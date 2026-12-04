@@ -1,5 +1,7 @@
 # n8n AI Automation Portfolio
 
+[![Isolated n8n execution](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml/badge.svg?branch=main)](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml)
+
 24 n8n workflow exports for real estate lead operations, customer communications, content publishing, and website monitoring. Each project includes importable JSON, an integration inventory, setup instructions, and a static validation report.
 
 [Featured workflows](#featured-workflows) · [Getting started](#getting-started) · [Projects](#projects) · [Visual gallery](docs/GALLERY.md)
@@ -13,6 +15,8 @@
 | **[03 · AI Email Reply Management](workflows/03-email-reply-management/README.md)** | Classify incoming customer replies and route them to sales follow-up. | Send synthetic replies through a test mailbox. Compare the AI intent with the expected route and check the resulting status or notification. |
 
 All 24 exports passed static validation. Workflow 16 also has [recorded local execution evidence](workflows/16-uptime-monitor/first-execution.json). Workflow 01 also has [local intake evidence](workflows/01-ai-real-estate-lead-management/intake-execution.json). A synthetic enquiry with both required fields reached a no-op stand-in for the CRM boundary, while enquiries missing a name or email were rejected before reaching it. This verifies intake validation only. Odoo deduplication, AI classification, Slack approval, and outbound delivery require separate test services. Reproduce with `python3 scripts/rehearse_lead_intake.py`.
+
+The [GitHub Actions execution](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/47263076857) reproduced all 16 fixture scenarios in one run across uptime, lead intake, and the four analytics collectors. The hosted JSON results match the local evidence.
 
 ### Verified execution · Analytics collectors
 
