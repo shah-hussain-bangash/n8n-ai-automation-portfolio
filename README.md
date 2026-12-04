@@ -12,7 +12,13 @@
 | **[16 · Website Uptime Monitor](workflows/16-uptime-monitor/README.md)** | Detect unavailable sites and record an alert for follow-up. | Call the workflow with a healthy test endpoint and a controlled failing endpoint. Inspect the availability classification and the alert row written to a test sheet. |
 | **[03 · AI Email Reply Management](workflows/03-email-reply-management/README.md)** | Classify incoming customer replies and route them to sales follow-up. | Send synthetic replies through a test mailbox. Compare the AI intent with the expected route and check the resulting status or notification. |
 
-The repository records **static validation for all 24 exports**. The scenarios above are test plans. Execution results are pending.
+All 24 exports passed static validation. Workflow 16 also has [recorded local execution evidence](workflows/16-uptime-monitor/first-execution.json). The other workflows still need execution evidence.
+
+### Verified execution · Website uptime monitor
+
+In n8n 2.50.6, a loopback endpoint returned HTTP 200 and was classified as **Up**, an HTTP 503 response was classified as **Down**, and a missing domain was classified as **Unknown** without an HTTP request. The 503 case generated exactly one correctly mapped critical alert. The test used the export's website request, classifier and routing nodes. It supplied test input manually and replaced the Google Sheets boundary with a loopback receiver. Google Sheets authentication and append behavior still need a connected test.
+
+With n8n 2.50.6 installed on `PATH`, run `python3 scripts/rehearse_uptime.py` from the repository root.
 
 ### First walkthrough · Real estate lead intake
 
