@@ -292,7 +292,7 @@
         "opportunityId": {
           "__rl": true,
           "mode": "id",
-          "value": "={{ $(\"Create New Lead in Odoo\").item.json.id || $(\"Update Existing Lead in Odoo\").item.json.id }}"
+          "value": "={{ $(\"Create New Lead in Odoo\").isExecuted ? $(\"Create New Lead in Odoo\").first().json.id : $(\"Update Existing Lead in Odoo\").first().json.id }}"
         },
         "fieldsToSend": {
           "mappingMode": "defineBelow",
@@ -505,7 +505,7 @@
           "conditions": [
             {
               "id": "approved",
-              "leftValue": "={{ $json.data.approved }}",
+              "leftValue": "={{ $json.data?.approved === true }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -570,7 +570,7 @@
         "opportunityId": {
           "__rl": true,
           "mode": "id",
-          "value": "={{ $(\"Create New Lead in Odoo\").item.json.id || $(\"Update Existing Lead in Odoo\").item.json.id }}"
+          "value": "={{ $(\"Create New Lead in Odoo\").isExecuted ? $(\"Create New Lead in Odoo\").first().json.id : $(\"Update Existing Lead in Odoo\").first().json.id }}"
         },
         "fieldsToSend": {
           "mappingMode": "defineBelow",
