@@ -12,7 +12,7 @@
 | **[16 · Website Uptime Monitor](workflows/16-uptime-monitor/README.md)** | Detect unavailable sites and record an alert for follow-up. | Call the workflow with a healthy test endpoint and a controlled failing endpoint. Inspect the availability classification and the alert row written to a test sheet. |
 | **[03 · AI Email Reply Management](workflows/03-email-reply-management/README.md)** | Classify incoming customer replies and route them to sales follow-up. | Send synthetic replies through a test mailbox. Compare the AI intent with the expected route and check the resulting status or notification. |
 
-All 24 exports passed static validation. Workflow 16 also has [recorded local execution evidence](workflows/16-uptime-monitor/first-execution.json). The other workflows still need execution evidence.
+All 24 exports passed static validation. Workflow 16 also has [recorded local execution evidence](workflows/16-uptime-monitor/first-execution.json). Workflow 01 also has [local intake evidence](workflows/01-ai-real-estate-lead-management/intake-execution.json). A synthetic enquiry with both required fields reached a no-op stand-in for the CRM boundary, while enquiries missing a name or email were rejected before reaching it. This verifies intake validation only. Odoo deduplication, AI classification, Slack approval, and outbound delivery require separate test services. Reproduce with `python3 scripts/rehearse_lead_intake.py`.
 
 ### Verified execution · Website uptime monitor
 
