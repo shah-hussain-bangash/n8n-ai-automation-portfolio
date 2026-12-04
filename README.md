@@ -30,6 +30,12 @@ In n8n 2.50.6, a loopback endpoint returned HTTP 200 and was classified as **Up*
 
 With n8n 2.50.6 installed on `PATH`, run `python3 scripts/rehearse_uptime.py` from the repository root.
 
+### Verified execution · Lead approval and delivery routing
+
+Four [isolated lead approval cases](workflows/01-ai-real-estate-lead-management/approval-execution.json) ran in n8n with loopback stand-ins for Odoo, the model, Slack approval, Brevo and WhatsApp. A new approved enquiry created one record and reached both delivery endpoints. Two replays updated the same record and sent nothing when approval was false or a string. A missing email reached no service. Before the fix, the duplicate route tried to read the lead ID from the unexecuted create branch.
+
+Reproduce with `python3 scripts/rehearse_lead_approval.py`. This exercises routing and field mappings. Live provider authentication, actual human approval and delivery receipts require connected test accounts.
+
 ### First walkthrough · Real estate lead intake
 
 Start with the webhook path using a synthetic Dubai property enquiry, a test Odoo workspace, and a test Slack channel. Check the workflow’s [configuration and review items](workflows/01-ai-real-estate-lead-management/CONFIGURATION.md) before running it. During the first walkthrough, keep outbound email and WhatsApp delivery disabled or route them to test destinations.
