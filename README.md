@@ -14,6 +14,12 @@
 
 All 24 exports passed static validation. Workflow 16 also has [recorded local execution evidence](workflows/16-uptime-monitor/first-execution.json). Workflow 01 also has [local intake evidence](workflows/01-ai-real-estate-lead-management/intake-execution.json). A synthetic enquiry with both required fields reached a no-op stand-in for the CRM boundary, while enquiries missing a name or email were rejected before reaching it. This verifies intake validation only. Odoo deduplication, AI classification, Slack approval, and outbound delivery require separate test services. Reproduce with `python3 scripts/rehearse_lead_intake.py`.
 
+### Verified execution · Analytics collectors
+
+The [collector report](docs/collector-execution-2026-12-04.json) records **10 n8n executions** across GA4, Search Console, PageSpeed and keyword ranking. The workflow guards, data mappings and status nodes ran in n8n. Local fixtures supplied the inputs and provider responses and substituted for Google Sheets. PageSpeed rejects a missing or invalid score before writing. Keyword ranking matches the hostname or a subdomain.
+
+Reproduce with n8n 2.50.6 on `PATH` and `python3 scripts/rehearse_collectors.py`.
+
 ### Verified execution · Website uptime monitor
 
 In n8n 2.50.6, a loopback endpoint returned HTTP 200 and was classified as **Up**, an HTTP 503 response was classified as **Down**, and a missing domain was classified as **Unknown** without an HTTP request. The 503 case generated exactly one correctly mapped critical alert. The test used the export's website request, classifier and routing nodes. It supplied test input manually and replaced the Google Sheets boundary with a loopback receiver. Google Sheets authentication and append behavior still need a connected test.
