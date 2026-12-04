@@ -2,7 +2,7 @@
 
 Callable mobile PageSpeed Insights check extracts performance score, first contentful paint and largest contentful paint, then upserts a dated Google Sheets row.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Sanitized workflow export for configuration and review. Inactive by default. [Fixture execution evidence](../../docs/collector-execution-2026-12-04.json) covers mapping and routing. The isolated regression test verifies that an upstream payload without a valid score returns an error status and skips the write. External provider authentication and sheet writes require a connected test.
 
 ## Architecture
 
