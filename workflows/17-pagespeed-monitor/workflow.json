@@ -99,7 +99,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const websiteId = $('Execute Workflow Trigger').first().json.Website_ID || '';\nconst domain = $('Execute Workflow Trigger').first().json.Domain || '';\n\nconst resp = $input.first() ? $input.first().json : {};\nconst lr = resp.lighthouseResult || {};\nconst cats = lr.categories || {};\nconst perf = cats.performance || {};\nconst audits = lr.audits || {};\n\nconst score = perf.score != null ? Math.round(Number(perf.score) * 100) : null;\nconst fcp = audits['first-contentful-paint'] ? audits['first-contentful-paint'].displayValue : '';\nconst lcp = audits['largest-contentful-paint'] ? audits['largest-contentful-paint'].displayValue : '';\n\nreturn [{\n  json: {\n    Website_ID: websiteId,\n    Domain: domain,\n    Date: $today.toISODate(),\n    Performance_Score: score,\n    FCP: fcp,\n    LCP: lcp,\n    ok: score != null,\n  },\n}];"
+        "jsCode": "const websiteId = $('Execute Workflow Trigger').first().json.Website_ID || '';\nconst domain = $('Execute Workflow Trigger').first().json.Domain || '';\n\nconst resp = $input.first() ? $input.first().json : {};\nconst lr = resp.lighthouseResult || {};\nconst cats = lr.categories || {};\nconst perf = cats.performance || {};\nconst audits = lr.audits || {};\n\nconst score = Number.isFinite(perf.score) && perf.score >= 0 && perf.score <= 1\n  ? Math.round(perf.score * 100)\n  : null;\nconst fcp = audits['first-contentful-paint'] ? audits['first-contentful-paint'].displayValue : '';\nconst lcp = audits['largest-contentful-paint'] ? audits['largest-contentful-paint'].displayValue : '';\n\nreturn [{\n  json: {\n    Website_ID: websiteId,\n    Domain: domain,\n    Date: $today.toISODate(),\n    Performance_Score: score,\n    FCP: fcp,\n    LCP: lcp,\n    ok: score != null,\n  },\n}];"
       },
       "id": "6f4137e8-bc7a-4798-a671-b9c4cc4308a4",
       "name": "Extract Scores",
@@ -293,6 +293,81 @@
         448,
         192
       ]
+    },
+    {
+      "id": "561fe859-1367-4c47-92e2-fd992f49a21e",
+      "name": "Has Valid Score?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "score-valid",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1",
+              "name": "Website_ID",
+              "value": "={{ $json.Website_ID }}",
+              "type": "string"
+            },
+            {
+              "id": "e2",
+              "name": "collector",
+              "value": "PageSpeed",
+              "type": "string"
+            },
+            {
+              "id": "e3",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "e5",
+              "name": "message",
+              "value": "PageSpeed returned no valid performance score",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a555939f-4cc0-4c2d-808c-54744d719bad",
+      "name": "Status Upstream Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1060,
+        160
+      ]
     }
   ],
   "connections": {
@@ -340,7 +415,7 @@
       "main": [
         [
           {
-            "node": "Upsert PageSpeed",
+            "node": "Has Valid Score?",
             "type": "main",
             "index": 0
           }
@@ -352,6 +427,24 @@
         [
           {
             "node": "Status OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Valid Score?": {
+      "main": [
+        [
+          {
+            "node": "Upsert PageSpeed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Status Upstream Error",
             "type": "main",
             "index": 0
           }
