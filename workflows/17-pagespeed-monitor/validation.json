@@ -1,11 +1,12 @@
 {
   "workflow": "PageSpeed Performance Monitor",
-  "nodes": 7,
-  "connections": 6,
+  "nodes": 9,
+  "connections": 8,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 8,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static graph checks and isolated n8n execution with synthetic input, provider responses and a no-op writer. External services were not tested.",
+  "runtime_evidence": "../../docs/collector-execution-2026-12-04.json"
 }
