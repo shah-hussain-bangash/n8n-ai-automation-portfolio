@@ -1,0 +1,48 @@
+name: Isolated n8n execution
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n8n-rehearsals.yml'
+      - 'scripts/rehearse_*.py'
+      - 'workflows/**/workflow.json'
+  pull_request:
+    paths:
+      - '.github/workflows/n8n-rehearsals.yml'
+      - 'scripts/rehearse_*.py'
+      - 'workflows/**/workflow.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-rehearsals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Install the tested n8n version
+        run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
+      - name: Execute local workflow fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          mkdir -p "$RUNNER_TEMP/n8n-evidence"
+          python3 scripts/rehearse_uptime.py > "$RUNNER_TEMP/n8n-evidence/uptime.json"
+          python3 scripts/rehearse_lead_intake.py > "$RUNNER_TEMP/n8n-evidence/lead-intake.json"
+          python3 scripts/rehearse_collectors.py > "$RUNNER_TEMP/n8n-evidence/collectors.json"
+      - name: Retain execution evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: isolated-n8n-execution
+          path: ${{ runner.temp }}/n8n-evidence/
+          if-no-files-found: error
+          retention-days: 7
