@@ -2,7 +2,7 @@
 
 Callable SerpApi search compares organic results with a supplied domain and stores the matched rank, keyword and date in Google Sheets.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Sanitized workflow export for configuration and review. Inactive by default. [Fixture execution evidence](../../docs/collector-execution-2026-12-04.json) covers mapping and routing. The isolated regression test verifies exact hostname and subdomain matching and ignores mentions of the domain in unrelated paths. External provider authentication and sheet writes require a connected test.
 
 ## Architecture
 
