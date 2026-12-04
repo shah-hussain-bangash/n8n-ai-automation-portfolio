@@ -38,6 +38,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/n8n-evidence"
           python3 scripts/rehearse_uptime.py > "$RUNNER_TEMP/n8n-evidence/uptime.json"
           python3 scripts/rehearse_lead_intake.py > "$RUNNER_TEMP/n8n-evidence/lead-intake.json"
+          python3 scripts/rehearse_lead_approval.py > "$RUNNER_TEMP/n8n-evidence/lead-approval.json"
           python3 scripts/rehearse_collectors.py > "$RUNNER_TEMP/n8n-evidence/collectors.json"
       - name: Retain execution evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
