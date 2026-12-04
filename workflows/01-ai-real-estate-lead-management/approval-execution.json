@@ -1,0 +1,62 @@
+{
+  "n8n_version": "2.50.6",
+  "source_sha256": "78f01ec45529f919a76b5ed9627fab24dc063b69ac832e7efc42c75418b147a6",
+  "scope": "local n8n with mock CRM, model, approval, and delivery services",
+  "cases": [
+    {
+      "scenario": "new-approved",
+      "fixture_calls": [
+        "/lookup",
+        "/create",
+        "/classify",
+        "/save-classification",
+        "/draft",
+        "/approval",
+        "/email",
+        "/whatsapp",
+        "/contacted"
+      ]
+    },
+    {
+      "scenario": "replay-denied",
+      "fixture_calls": [
+        "/lookup",
+        "/update",
+        "/classify",
+        "/save-classification",
+        "/draft",
+        "/approval",
+        "/review"
+      ]
+    },
+    {
+      "scenario": "replay-string-approval",
+      "fixture_calls": [
+        "/lookup",
+        "/update",
+        "/classify",
+        "/save-classification",
+        "/draft",
+        "/approval",
+        "/review"
+      ]
+    },
+    {
+      "scenario": "missing-email",
+      "fixture_calls": []
+    }
+  ],
+  "totals": {
+    "/lookup": 3,
+    "/create": 1,
+    "/classify": 3,
+    "/save-classification": 3,
+    "/draft": 3,
+    "/approval": 3,
+    "/email": 1,
+    "/whatsapp": 1,
+    "/contacted": 1,
+    "/update": 2,
+    "/review": 2
+  }
+}
