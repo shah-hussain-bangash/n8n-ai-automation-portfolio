@@ -2,7 +2,7 @@
 
 Webhook and manual intake, Odoo duplicate checks, AI classification and response drafting, Slack approval, email/WhatsApp outreach and follow-up.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status** Inactive export for configuration and review. See the [isolated approval routing report](approval-execution.json) and the local Odoo rehearsal below for the tested paths.
 
 ## Architecture
 
@@ -25,7 +25,19 @@ Integrations: Odoo, OpenAI, Slack, Brevo, WhatsApp Business, Power BI HTTP endpo
 
 ## Validation
 
-37 nodes and 36 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+The [static validation report](validation.json) covers JSON parsing, unique node names and IDs, and connection targets.
+
+### Reproduce the native Odoo CRM rehearsal
+
+On 5 December 2026, n8n 2.50.6 ran three sequential cases against a disposable Odoo Community 19.0 database. The missing-email case stopped before lookup, the new enquiry created one CRM record and replay updated that same record. [Recorded execution](odoo-crm-execution.json)
+
+Start a disposable Odoo Community 19 database with CRM and the RPC addon enabled on loopback. Set `ODOO_REHEARSAL_DB` and `ODOO_REHEARSAL_API_KEY` in the shell. Create the key for a dedicated test user allowed to search, create and update CRM leads in that database. The exported Odoo v2 nodes use the **Odoo API (API Key)** credential and the JSON-2 endpoint. Run from the repository root with n8n 2.50.6 on `PATH`.
+
+```bash
+python3 scripts/rehearse_lead_odoo.py --odoo-url http://127.0.0.1:8069
+```
+
+The runner executes the exported validation and CRM nodes with three synthetic inputs. It verifies that missing email stops before lookup, that a new enquiry creates one record and that a replay updates that same record. It reads Odoo independently after each run and prints aggregate JSON with the workflow hash and software versions. Each run uses a fresh synthetic email address. Model classification, Slack approval and outbound delivery are outside this rehearsal.
 
 ## Node inventory
 
