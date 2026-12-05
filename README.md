@@ -36,6 +36,10 @@ Four [isolated lead approval cases](workflows/01-ai-real-estate-lead-management/
 
 Reproduce with `python3 scripts/rehearse_lead_approval.py`. This exercises routing and field mappings. Live provider authentication, actual human approval and delivery receipts require connected test accounts.
 
+### Verified execution · Native Odoo CRM
+
+The lead workflow's native Odoo nodes ran against a disposable Odoo Community 19 database. Three sequential cases verified missing-email rejection, creation of one CRM record and an update to the same record on replay. [Execution report](workflows/01-ai-real-estate-lead-management/odoo-crm-execution.json) · [Reproduction steps](workflows/01-ai-real-estate-lead-management/README.md#reproduce-the-native-odoo-crm-rehearsal)
+
 ### First walkthrough · Real estate lead intake
 
 Start with the webhook path using a synthetic Dubai property enquiry, a test Odoo workspace, and a test Slack channel. Check the workflow’s [configuration and review items](workflows/01-ai-real-estate-lead-management/CONFIGURATION.md) before running it. During the first walkthrough, keep outbound email and WhatsApp delivery disabled or route them to test destinations.
