@@ -31,6 +31,8 @@ The [static validation report](validation.json) covers JSON parsing, unique node
 
 On 5 December 2026, n8n 2.50.6 ran three sequential cases against a disposable Odoo Community 19.0 database. The missing-email case stopped before lookup, the new enquiry created one CRM record and replay updated that same record. [Recorded execution](odoo-crm-execution.json)
 
+![Odoo CRM showing the synthetic enquiry with the description updated by the replay](odoo-crm-replay.png)
+
 Start a disposable Odoo Community 19 database with CRM and the RPC addon enabled on loopback. Set `ODOO_REHEARSAL_DB` and `ODOO_REHEARSAL_API_KEY` in the shell. Create the key for a dedicated test user allowed to search, create and update CRM leads in that database. The exported Odoo v2 nodes use the **Odoo API (API Key)** credential and the JSON-2 endpoint. Run from the repository root with n8n 2.50.6 on `PATH`.
 
 ```bash
