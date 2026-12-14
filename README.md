@@ -16,7 +16,7 @@ Run #7 passed **20 scenarios across six workflows** using n8n 2.50.6 and simulat
 
 ### EspoCRM lead management
 
-The uploaded export passed **3 of 4** local scenarios. Quotation marks in a lead message broke the JSON body for CRM creation. The local correction passed **4 of 4**, including a replay that updated the same record and a missing-email case that stopped before the CRM. [Read the before-and-after execution evidence](docs/evidence/2026-12-14/espocrm-lead-management.json).
+The original export passed **3 of 4** local scenarios. Quotation marks in a lead message broke the JSON body for CRM creation. The correction shown below passed **4 of 4** during the initial rehearsal. The [updated GitHub export](workflows/20-espocrm-lead-management/workflow.json) then passed **5 of 5** scenarios, including a replay containing quotation marks. Tests used a simulated CRM. [Before-and-after evidence](docs/evidence/2026-12-14/espocrm-lead-management.json) · [Updated export results](docs/evidence/2026-12-14/espocrm-export-regression.json).
 
 ![EspoCRM test output comparing the uploaded workflow with the local correction](docs/images/execution-evidence/espocrm-lead-management.png)
 

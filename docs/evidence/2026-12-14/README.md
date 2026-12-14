@@ -14,3 +14,5 @@
 ## EspoCRM lead management
 
 [Read the local test evidence](espocrm-lead-management.json). Three of four scenarios passed against the uploaded export. The quotation-mark case failed before the CRM create request because the JSON body was invalid. A local correction passed all four scenarios using the same test inputs and a simulated CRM. The correction was exercised locally. Live EspoCRM, approval, and message delivery were outside this test.
+
+The updated GitHub export subsequently passed five local scenarios, including quotation marks on both create and update. [Read the updated export results](espocrm-export-regression.json).
