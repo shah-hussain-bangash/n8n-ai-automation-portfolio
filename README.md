@@ -4,7 +4,21 @@
 
 24 n8n workflow exports for real estate lead operations, customer communications, content publishing, and website monitoring. Each project includes importable JSON, an integration inventory, setup instructions, and a static validation report.
 
-[Featured workflows](#featured-workflows) · [Getting started](#getting-started) · [Projects](#projects) · [Visual gallery](docs/GALLERY.md)
+[Featured workflows](#featured-workflows) · [Execution evidence](#execution-evidence) · [Getting started](#getting-started) · [Projects](#projects) · [Visual gallery](docs/GALLERY.md)
+
+## Execution evidence
+
+### GitHub Actions workflow run
+
+Run #7 passed **20 scenarios across six workflows** using n8n 2.50.6 and simulated integrations. [View the run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49292035537) or [open the archived execution JSON](docs/evidence/2026-12-14/README.md#github-actions-run-7).
+
+![Output from GitHub Actions run 7 showing 20 passed scenarios and sample analytics results](docs/images/execution-evidence/github-actions-run-7.png)
+
+### EspoCRM lead management
+
+The uploaded export passed **3 of 4** local scenarios. Quotation marks in a lead message broke the JSON body for CRM creation. The local correction passed **4 of 4**, including a replay that updated the same record and a missing-email case that stopped before the CRM. [Read the before-and-after execution evidence](docs/evidence/2026-12-14/espocrm-lead-management.json).
+
+![EspoCRM test output comparing the uploaded workflow with the local correction](docs/images/execution-evidence/espocrm-lead-management.png)
 
 ## Featured workflows
 
