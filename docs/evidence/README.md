@@ -31,6 +31,10 @@ All **24 workflow exports** passed structural validation and matched the SHA-256
 | 23 | [AI Outbound Call Agent](../../workflows/23-ai-outbound-call-agent/README.md) | [9/9 cases](2026-12-15/ai-outbound-call-agent.json) | Outbound call eligibility and completion gating. |
 | 24 | [Multi-site Traffic Monitoring](../../workflows/24-multi-site-traffic-monitoring/README.md) | [20 checks and 320 linked rows](2026-12-15/multi-site-traffic-monitoring.json) | Ordered and reordered metrics plus a 320-row association check. |
 
+## Before-and-after CRM evidence
+
+[EspoCRM initial rehearsal](2026-12-14/espocrm-lead-management.json) records three passing cases out of four on the original export and four passing cases on the local correction. The [updated export regression](2026-12-14/espocrm-export-regression.json) records five passing cases, including a replay with quotation marks. The CRM endpoint was simulated.
+
 ## Latest repeatable checks
 
 The December 15 audit reran **23 cases across six workflows** using n8n 2.50.6. Project 01 has separate intake and approval suites. The uptime and four analytics collector scripts cover Projects 14–18. The records in the table provide the execution context for the rest of the portfolio.
