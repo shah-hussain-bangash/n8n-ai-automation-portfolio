@@ -1,11 +1,17 @@
 {
   "workflow": "WhatsApp Template Campaigns",
   "nodes": 24,
-  "connections": 13,
+  "connections": 12,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 21,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static export checks and isolated runtime validation of Google Sheets and CSV recipient processing in n8n 2.50.6.",
+  "execution_evidence": {
+    "path": "../../docs/evidence/2026-12-15/whatsapp-template-campaigns.json",
+    "original_passed": 1,
+    "corrected_passed": 8,
+    "scenarios": 8
+  }
 }

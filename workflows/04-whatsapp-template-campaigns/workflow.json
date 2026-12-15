@@ -14,27 +14,16 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "4b9b72a3-917b-4ced-aa47-6cc5aa6ffc84",
-              "name": "Phone number",
-              "type": "string",
-              "value": "={{ $json[\"Phone number\"] }}"
-            }
-          ]
-        },
-        "includeOtherFields": true,
-        "options": {}
+        "jsCode": "const rows = $input.all();\n\nfunction recipientNumber(value) {\n  if (typeof value !== 'string') return null;\n  const number = value.trim().replace(/[ ()-]/g, '');\n  return /^\\+[1-9]\\d{7,14}$/.test(number) ? number : null;\n}\n\nconst recipients = rows.map((item, index) => ({\n  item,\n  index,\n  number: recipientNumber(item.json['Phone number']),\n  optIn: String(item.json['WhatsApp Opt-in'] ?? '').trim().toLowerCase(),\n}));\nconst suppressed = new Set(recipients\n  .filter(({ number, optIn }) => number && ['no', 'false', '0'].includes(optIn))\n  .map(({ number }) => number));\nconst sent = new Set();\nconst eligible = [];\nfor (const { item, index, number, optIn } of recipients) {\n  if (!number || suppressed.has(number) || sent.has(number) || !['yes', 'true'].includes(optIn)) continue;\n  sent.add(number);\n  eligible.push({ json: { ...item.json, 'Phone number': number }, pairedItem: { item: index } });\n}\nreturn eligible;"
       },
       "id": "41860342-ee59-4c13-a5e8-eb0576c01d30",
-      "name": "Edit Fields",
-      "type": "n8n-nodes-base.set",
+      "name": "Validate sheet recipients",
+      "type": "n8n-nodes-base.code",
       "position": [
-        1776,
+        1441,
         896
       ],
-      "typeVersion": 3.4
+      "typeVersion": 2
     },
     {
       "parameters": {
@@ -53,7 +42,8 @@
         2000,
         896
       ],
-      "typeVersion": 1
+      "typeVersion": 1,
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -115,7 +105,8 @@
         896
       ],
       "notesInFlow": true,
-      "typeVersion": 4.7
+      "typeVersion": 4.7,
+      "disabled": true
     },
     {
       "parameters": {
@@ -143,7 +134,8 @@
             }
           ]
         },
-        "options": {}
+        "options": {},
+        "authentication": "basicAuth"
       },
       "id": "72be80c6-4826-4e8f-9b33-abd2baaade0a",
       "name": "On form submission",
@@ -157,7 +149,8 @@
     {
       "parameters": {
         "binaryPropertyName": "File",
-        "options": {}
+        "options": {},
+        "operation": "csv"
       },
       "id": "85e4294b-b95b-4613-a688-cb5f5f37fd61",
       "name": "Extract from File",
@@ -170,27 +163,16 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "4b9b72a3-917b-4ced-aa47-6cc5aa6ffc84",
-              "name": "Phone number",
-              "type": "string",
-              "value": "={{ $json[\"Phone number\"] }}"
-            }
-          ]
-        },
-        "includeOtherFields": true,
-        "options": {}
+        "jsCode": "const rows = $input.all();\n\nfunction recipientNumber(value) {\n  if (typeof value !== 'string') return null;\n  const number = value.trim().replace(/[ ()-]/g, '');\n  return /^\\+[1-9]\\d{7,14}$/.test(number) ? number : null;\n}\n\nconst recipients = rows.map((item, index) => ({\n  item,\n  index,\n  number: recipientNumber(item.json['Phone number']),\n  optIn: String(item.json['WhatsApp Opt-in'] ?? '').trim().toLowerCase(),\n}));\nconst suppressed = new Set(recipients\n  .filter(({ number, optIn }) => number && ['no', 'false', '0'].includes(optIn))\n  .map(({ number }) => number));\nconst sent = new Set();\nconst eligible = [];\nfor (const { item, index, number, optIn } of recipients) {\n  if (!number || suppressed.has(number) || sent.has(number) || !['yes', 'true'].includes(optIn)) continue;\n  sent.add(number);\n  eligible.push({ json: { ...item.json, 'Phone number': number }, pairedItem: { item: index } });\n}\nreturn eligible;"
       },
       "id": "b2f71a69-c43d-4afb-a558-9044f95f0fde",
-      "name": "Edit Fields1",
-      "type": "n8n-nodes-base.set",
+      "name": "Validate CSV recipients",
+      "type": "n8n-nodes-base.code",
       "position": [
-        1776,
+        1441,
         1200
       ],
-      "typeVersion": 3.4
+      "typeVersion": 2
     },
     {
       "parameters": {
@@ -241,7 +223,8 @@
         2000,
         1200
       ],
-      "typeVersion": 1
+      "typeVersion": 1,
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -286,7 +269,7 @@
     },
     {
       "parameters": {
-        "content": "## ✨ What this template does\nThis workflow sends WhatsApp template messages in bulk to a contact list stored in Google Sheets or uploaded via CSV.\n\nIt automatically loops through each contact, sends the selected WhatsApp template via WOZTELL, and updates the sheet with the delivery status.\n\nUse this for campaigns, announcements, onboarding sequences, or follow up outreach.\n\n## 👷 Who it’s for\nBuilt for teams that need to send WhatsApp template messages to a contact list for campaigns, outreach, or announcements. Suitable for event organisers, marketing, sales, or agencies managing bulk messaging.\n\n## ⚙️ How it works\n1. Retrieves unsent contacts from Google Sheets or CSV upload.\n2. Loops through each contact.\n3. Sends a WhatsApp template message.\n4. Updates the sheet with success or failure status.\n5. Waits briefly before processing the next contact to prevent rate issues.\n\n## 🧭 How to use\n1. Import this template into n8n.\n2. Connect your Google Sheets credentials.\n3. Connect your WOZTELL credentials.\n4. Select your approved WhatsApp template.\n5. Map sheet columns to template variables.\n6. Execute the workflow.\n\n## 🧩 Requirements\n- Google Sheets access or CSV file\n- n8n account\n- WOZTELL account with WhatsApp channel configured\n- Approved WhatsApp template\n\n## 🧠 Customization ideas\n- Replace the CSV source with other supported inputs such as n8n Form upload, Google Sheets, OneDrive, or Zoho Sheet\n- Adjust the field mapping logic or add code nodes to match your data schema\n- Send messages through different WOZTELL channels or multiple sender numbers based on routing rules\n- Add opt in validation before sending\n- Schedule automatic campaign execution instead of manual trigger\n- Add campaign tags or tracking columns\n\n## 🤖About WOZTELL\nThis template uses WOZTELL to connect n8n with the official WhatsApp Business Platform, allowing you to send and receive WhatsApp messages through approved templates and automation workflows.\n\nYou can create a WOZTELL account and register a WhatsApp Business API account for free.\n\n1. Sign up [here](\nhttps://platform.woztell.com/signup?lang=en&utm_campaign=plugin-n8n&utm_medium=plugin-n8n&utm_source=N8N)\n2. Verify your email and complete your account setup.\n3. Follow the WhatsApp Business API [setup guide](\nhttps://doc.woztell.com/docs/procedures/basic-whatsapp-chatbot-setup/standard-procedures-wa-connect-waba/)\n##\nOnce your WhatsApp Business account is connected and message templates are approved, you can activate this workflow.\n\n## 🚀 More templates\nWe’re continuously building more WOZTELL n8n templates. Check our n8n profile to explore the latest workflows.",
+        "content": "## ✨ What this template does\nThis workflow sends WhatsApp template messages in bulk to a contact list stored in Google Sheets or uploaded via CSV.\n\nThe workflow validates the campaign list, loops through eligible contacts, and sends the configured template via WOZTELL. Sheet status writeback requires a separate receipt and row mapping.\n\nUse this for campaigns, announcements, onboarding sequences, or follow up outreach.\n\n## 👷 Who it’s for\nBuilt for teams that need to send WhatsApp template messages to a contact list for campaigns, outreach, or announcements. Suitable for event organisers, marketing, sales, or agencies managing bulk messaging.\n\n## ⚙️ How it works\n1. Retrieves unsent contacts from Google Sheets or CSV upload.\n2. Loops through each contact.\n3. Sends a WhatsApp template message.\n4. Updates the sheet with success or failure status.\n5. Waits briefly before processing the next contact to prevent rate issues.\n\n## 🧭 How to use\n1. Import this template into n8n.\n2. Connect your Google Sheets credentials.\n3. Connect your WOZTELL credentials.\n4. Select your approved WhatsApp template.\n5. Map sheet columns to template variables.\n6. Execute the workflow.\n\n## 🧩 Requirements\n- Google Sheets access or CSV file\n- n8n account\n- WOZTELL account with WhatsApp channel configured\n- Approved WhatsApp template\n\n## 🧠 Customization ideas\n- Replace the CSV source with other supported inputs such as n8n Form upload, Google Sheets, OneDrive, or Zoho Sheet\n- Adjust the field mapping logic or add code nodes to match your data schema\n- Send messages through different WOZTELL channels or multiple sender numbers based on routing rules\n- Add opt in validation before sending\n- Schedule automatic campaign execution instead of manual trigger\n- Add campaign tags or tracking columns\n\n## 🤖About WOZTELL\nThis template uses WOZTELL to connect n8n with the official WhatsApp Business Platform, allowing you to send and receive WhatsApp messages through approved templates and automation workflows.\n\nYou can create a WOZTELL account and register a WhatsApp Business API account for free.\n\n1. Sign up [here](\nhttps://platform.woztell.com/signup?lang=en&utm_campaign=plugin-n8n&utm_medium=plugin-n8n&utm_source=N8N)\n2. Verify your email and complete your account setup.\n3. Follow the WhatsApp Business API [setup guide](\nhttps://doc.woztell.com/docs/procedures/basic-whatsapp-chatbot-setup/standard-procedures-wa-connect-waba/)\n##\nOnce your WhatsApp Business account is connected and message templates are approved, you can activate this workflow.\n\n## 🚀 More templates\nWe’re continuously building more WOZTELL n8n templates. Check our n8n profile to explore the latest workflows.",
         "height": 1552,
         "width": 560,
         "color": 5
@@ -317,7 +300,7 @@
     },
     {
       "parameters": {
-        "content": "### 2) Retrieves unsent contacts from Google Sheets\n\nReads rows where the “Sent” column is empty.\n\nSet up Google Sheets credentials following the [official n8n documentation](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/).\n\nMake a copy of [this sample sheet template](https://example.com/REPLACE_WITH_REFERENCE_RESOURCE_1), or make sure your sheet includes:\n• Phone number column\n• Name column\n• Sent column\n\nOnly rows where “Sent” is empty will be processed.",
+        "content": "### Read campaign recipients from Google Sheets\n\nSelect the approved campaign's spreadsheet and tab. Include the headers `Phone number` and `WhatsApp Opt-in`. Store phone numbers as plain text.\n\n[Google Sheets setup](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/).",
         "height": 432,
         "width": 208
       },
@@ -347,7 +330,7 @@
     },
     {
       "parameters": {
-        "content": "### 4) Extracts the phone number for WhatsApp sending\n\nPlease ensure the phone number format includes country code without symbols.",
+        "content": "### Validate recipients before the loop\n\nUse a plus sign and country code. The workflow removes spaces, parentheses and hyphens, requires a yes or true opt-in, and keeps one row per number per run. Explicit opt-outs suppress that number.",
         "height": 192,
         "width": 208
       },
@@ -377,7 +360,7 @@
     },
     {
       "parameters": {
-        "content": "### 6) Updates delivery status in Google Sheets\n\nMarks the row as:\n• success\n• failed\n\nThis helps track campaign performance and prevents duplicate sending.\n\nRequires Google Sheets credentials.",
+        "content": "### Sheet status writeback requires configuration\n\nThe update node is disabled. To add writeback, configure a stable sheet key and map a verified provider receipt to a submission status.",
         "height": 288,
         "width": 208
       },
@@ -407,7 +390,7 @@
     },
     {
       "parameters": {
-        "content": "### 1) Alternative entry: Upload CSV file\n\nAllows uploading a CSV file containing contact details.\n\nMake a copy of [this sample csv template](https://example.com/REPLACE_WITH_REFERENCE_RESOURCE_2), or make sure your file includes:\n• Phone number column\n• Name column",
+        "content": "### Alternative entry through a CSV form\n\nConfigure the form's Basic Auth credentials. Upload a CSV with `Phone number` and `WhatsApp Opt-in` headers.",
         "height": 240,
         "width": 208
       },
@@ -437,19 +420,22 @@
     },
     {
       "parameters": {
-        "resource": "spreadsheet",
-        "title": "TestingProperty",
-        "sheetsUi": {
-          "sheetValues": [
-            {
-              "title": "TestingProperty"
-            }
-          ]
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DOCUMENTID_1",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEETNAME_1",
+          "mode": "id"
         },
         "options": {}
       },
       "id": "67aef980-1870-4744-ad6c-29e7800aba9e",
-      "name": "Create spreadsheet",
+      "name": "Read campaign recipients",
       "type": "n8n-nodes-base.googleSheets",
       "position": [
         1328,
@@ -482,34 +468,12 @@
         ]
       ]
     },
-    "Edit Fields": {
-      "main": [
-        [
-          {
-            "node": "Send message template",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Edit Fields1": {
-      "main": [
-        [
-          {
-            "node": "Send message template1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Loop Over Items": {
       "main": [
         [],
         [
           {
-            "node": "Edit Fields",
+            "node": "Send message template",
             "type": "main",
             "index": 0
           }
@@ -521,7 +485,7 @@
         [],
         [
           {
-            "node": "Edit Fields1",
+            "node": "Send message template1",
             "type": "main",
             "index": 0
           }
@@ -532,7 +496,7 @@
       "main": [
         [
           {
-            "node": "Loop Over Items1",
+            "node": "Validate CSV recipients",
             "type": "main",
             "index": 0
           }
@@ -550,22 +514,11 @@
         ]
       ]
     },
-    "Update row in sheet": {
-      "main": [
-        [
-          {
-            "node": "Wait",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Send message template": {
       "main": [
         [
           {
-            "node": "Update row in sheet",
+            "node": "Wait",
             "type": "main",
             "index": 0
           }
@@ -587,18 +540,40 @@
       "main": [
         [
           {
-            "node": "Create spreadsheet",
+            "node": "Read campaign recipients",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Create spreadsheet": {
+    "Read campaign recipients": {
+      "main": [
+        [
+          {
+            "node": "Validate sheet recipients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate sheet recipients": {
       "main": [
         [
           {
             "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate CSV recipients": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
             "type": "main",
             "index": 0
           }

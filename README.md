@@ -68,6 +68,12 @@ The [corrected workflow](workflows/02-lead-management-and-reporting/workflow.jso
 
 ![Nine isolated n8n execution results for lead management and outreach](docs/images/execution-evidence/lead-outreach-reporting.png)
 
+### WhatsApp template campaigns
+
+The [corrected workflow](workflows/04-whatsapp-template-campaigns/workflow.json) passed **8 of 8** isolated n8n scenarios, compared with **1 of 8** for the original. The Google Sheets and CSV paths check opt-in, reject invalid numbers, and deduplicate eligible recipients within each run. The tests used a simulated WOZTELL sender. [View execution evidence](docs/evidence/2026-12-15/whatsapp-template-campaigns.json).
+
+![Eight isolated n8n execution results for WhatsApp template campaigns](docs/images/execution-evidence/whatsapp-template-campaigns.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |
