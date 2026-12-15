@@ -1,0 +1,771 @@
+{
+  "project": "n8n AI Automation Portfolio",
+  "date": "2026-12-15",
+  "audited_commit": "34d22d15db6e3d56ceafbb868c2d875b3792d64d",
+  "n8n_version": "2.50.6",
+  "scope": "Validated the 24 workflow exports and compared their checksums with recorded evidence. Reran the four repository rehearsal scripts across six workflows. Used synthetic inputs and simulated integrations.",
+  "structural_checks": {
+    "workflow_count": 24,
+    "export_checksums_matched": 24,
+    "inactive_exports": 24,
+    "verified_readme_pngs": 20
+  },
+  "local_run": {
+    "passed_cases": 23,
+    "workflow_count": 6,
+    "fixture_results": {
+      "lead_intake": {
+        "n8n_version": "2.50.6",
+        "source_sha256": "78f01ec45529f919a76b5ed9627fab24dc063b69ac832e7efc42c75418b147a6",
+        "environment": "local n8n with synthetic enquiries",
+        "scope": "required-field validation and routing to a no-op stand-in for the CRM boundary",
+        "observations": [
+          {
+            "scenario": "complete",
+            "rejected": false,
+            "reached_crm_boundary": true
+          },
+          {
+            "scenario": "missing-email",
+            "rejected": true,
+            "reached_crm_boundary": false
+          },
+          {
+            "scenario": "missing-name",
+            "rejected": true,
+            "reached_crm_boundary": false
+          }
+        ]
+      },
+      "lead_approval": {
+        "n8n_version": "2.50.6",
+        "source_sha256": "78f01ec45529f919a76b5ed9627fab24dc063b69ac832e7efc42c75418b147a6",
+        "scope": "local n8n with mock CRM, model, approval, and delivery services",
+        "cases": [
+          {
+            "scenario": "new-approved",
+            "fixture_calls": [
+              "/lookup",
+              "/create",
+              "/classify",
+              "/save-classification",
+              "/draft",
+              "/approval",
+              "/email",
+              "/whatsapp",
+              "/contacted"
+            ]
+          },
+          {
+            "scenario": "replay-denied",
+            "fixture_calls": [
+              "/lookup",
+              "/update",
+              "/classify",
+              "/save-classification",
+              "/draft",
+              "/approval",
+              "/review"
+            ]
+          },
+          {
+            "scenario": "replay-string-approval",
+            "fixture_calls": [
+              "/lookup",
+              "/update",
+              "/classify",
+              "/save-classification",
+              "/draft",
+              "/approval",
+              "/review"
+            ]
+          },
+          {
+            "scenario": "missing-email",
+            "fixture_calls": []
+          }
+        ],
+        "totals": {
+          "/lookup": 3,
+          "/create": 1,
+          "/classify": 3,
+          "/save-classification": 3,
+          "/draft": 3,
+          "/approval": 3,
+          "/email": 1,
+          "/whatsapp": 1,
+          "/contacted": 1,
+          "/update": 2,
+          "/review": 2
+        }
+      },
+      "uptime": {
+        "n8n_version": "2.50.6",
+        "source_sha256": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+        "environment": "local n8n and loopback HTTP fixtures",
+        "simulated_boundaries": [
+          "manual fixture input",
+          "loopback alert sink in place of Google Sheets"
+        ],
+        "observations": [
+          {
+            "scenario": "healthy",
+            "status": "Up",
+            "http_status": 200
+          },
+          {
+            "scenario": "unavailable",
+            "status": "Down",
+            "http_status": 503
+          },
+          {
+            "scenario": "missing-domain",
+            "status": "Unknown",
+            "http_status": null
+          }
+        ],
+        "site_checks": [
+          "/healthy",
+          "/unavailable"
+        ],
+        "alerts": [
+          {
+            "Website_ID": "uptime-unavailable",
+            "Alert_Type": "Uptime",
+            "Severity": "Critical",
+            "Message": "Site is down (HTTP 503)"
+          }
+        ]
+      },
+      "analytics_collectors": {
+        "n8n_version": "2.50.6",
+        "environment": "local n8n with synthetic provider data",
+        "simulated_boundaries": [
+          "collector input",
+          "provider response",
+          "Google Sheets writer"
+        ],
+        "case_count": 13,
+        "collectors": {
+          "14-ga4-daily-collector": {
+            "source_sha256": "fd567948fb7c5a26309571283cdcd5d2098c89b6cfcc932806644d15d59fbe36",
+            "observations": [
+              {
+                "scenario": "valid",
+                "status": "Status OK",
+                "reached_sink": true,
+                "fields": {
+                  "Date": "2026-12-01",
+                  "Sessions": 17,
+                  "Users": 12
+                }
+              },
+              {
+                "scenario": "missing-input",
+                "status": "Status Skipped",
+                "reached_sink": false,
+                "fields": {}
+              }
+            ]
+          },
+          "15-gsc-daily-collector": {
+            "source_sha256": "cc01ccbc256ceb5097c676f30d96a2fe133fea14c53de53e4daed79672da19a9",
+            "observations": [
+              {
+                "scenario": "valid",
+                "status": "Status OK",
+                "reached_sink": true,
+                "fields": {
+                  "Date": "2026-12-01",
+                  "Clicks": 3,
+                  "Impressions": 12,
+                  "CTR": 0.25,
+                  "Position": 2
+                }
+              },
+              {
+                "scenario": "no-data",
+                "status": "GSC no data or error",
+                "reached_sink": false,
+                "fields": {}
+              },
+              {
+                "scenario": "upstream-error",
+                "status": "GSC no data or error",
+                "reached_sink": false,
+                "fields": {}
+              },
+              {
+                "scenario": "missing-input",
+                "status": "Status Skipped",
+                "reached_sink": false,
+                "fields": {}
+              }
+            ]
+          },
+          "17-pagespeed-monitor": {
+            "source_sha256": "12ada8344c242be5513ed37af36438bdd4c6fa1be562a6b2713ed8611b5d1d04",
+            "observations": [
+              {
+                "scenario": "valid",
+                "status": "Status OK",
+                "reached_sink": true,
+                "fields": {
+                  "Performance_Score": 82
+                }
+              },
+              {
+                "scenario": "upstream-error",
+                "status": "Status Upstream Error",
+                "reached_sink": false,
+                "fields": {
+                  "Performance_Score": null
+                }
+              },
+              {
+                "scenario": "missing-input",
+                "status": "Status Skipped",
+                "reached_sink": false,
+                "fields": {}
+              }
+            ]
+          },
+          "18-keyword-ranking": {
+            "source_sha256": "95f38d2da59c6164c6f56d689ed56379403844b9ff7f7c8991952d448655ef42",
+            "observations": [
+              {
+                "scenario": "valid",
+                "status": "Status OK",
+                "reached_sink": true,
+                "fields": {
+                  "Position": 3,
+                  "Found": true
+                }
+              },
+              {
+                "scenario": "absent",
+                "status": "Status OK",
+                "reached_sink": true,
+                "fields": {
+                  "Position": null,
+                  "Found": false
+                }
+              },
+              {
+                "scenario": "upstream-error",
+                "status": "Status Upstream Error",
+                "reached_sink": false,
+                "fields": {}
+              },
+              {
+                "scenario": "missing-input",
+                "status": "Status Skipped",
+                "reached_sink": false,
+                "fields": {}
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "hosted_confirmation": {
+    "id": 49492516339,
+    "name": "Isolated n8n execution",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 26,
+    "jobs_url": "https://api.github.com/repos/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49492516339/jobs",
+    "logs_url": "https://api.github.com/repos/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49492516339/logs",
+    "workflow_id": 440445673
+  },
+  "workflows": [
+    {
+      "id": "01",
+      "name": "AI Real Estate Lead Management",
+      "dir": "workflows/01-ai-real-estate-lead-management",
+      "git_blob": "9444ca6e714248dc8cb8e4b25212d5548c869ad1",
+      "nodes": 37,
+      "connections": 36,
+      "inactive": true,
+      "problems": [],
+      "sha256": "78f01ec45529f919a76b5ed9627fab24dc063b69ac832e7efc42c75418b147a6",
+      "evidence_sha256": "78f01ec45529f919a76b5ed9627fab24dc063b69ac832e7efc42c75418b147a6",
+      "evidence_matches": true,
+      "evidence_path": "workflows/01-ai-real-estate-lead-management/approval-execution.json",
+      "recorded_cases": 4,
+      "shared": false
+    },
+    {
+      "id": "02",
+      "name": "Lead Management, Outreach and Reporting",
+      "dir": "workflows/02-lead-management-and-reporting",
+      "git_blob": "986322bf75c2e2f1ad34bd8aa0e77e994309798c",
+      "nodes": 50,
+      "connections": 52,
+      "inactive": true,
+      "problems": [],
+      "sha256": "8fb973e38b9a1a77643cc3539073013d1ce8308cb279169fa6bf461c3952795b",
+      "evidence_sha256": "8fb973e38b9a1a77643cc3539073013d1ce8308cb279169fa6bf461c3952795b",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/lead-outreach-reporting.json",
+      "recorded_cases": 9,
+      "recorded_passes": 9,
+      "shared": false
+    },
+    {
+      "id": "03",
+      "name": "AI Email Reply Management",
+      "dir": "workflows/03-email-reply-management",
+      "git_blob": "d5d83bde8d969cd35233714683c2cd64a73b12c5",
+      "nodes": 27,
+      "connections": 26,
+      "inactive": true,
+      "problems": [],
+      "sha256": "00a2f66a3e2b35d0784fce19b75606e8df1a62011a5fc62a2043fa45287c5c54",
+      "evidence_sha256": "00a2f66a3e2b35d0784fce19b75606e8df1a62011a5fc62a2043fa45287c5c54",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/ai-email-reply-management.json",
+      "recorded_cases": 11,
+      "recorded_passes": 11,
+      "shared": false
+    },
+    {
+      "id": "04",
+      "name": "WhatsApp Template Campaigns",
+      "dir": "workflows/04-whatsapp-template-campaigns",
+      "git_blob": "63340193e3f95409b4540dfa917115b01005be05",
+      "nodes": 24,
+      "connections": 12,
+      "inactive": true,
+      "problems": [],
+      "sha256": "1108f40c0888425f8063cc1a4f9239c04fc6dde14a78cb3eb90b40d0fd8f640b",
+      "evidence_sha256": "1108f40c0888425f8063cc1a4f9239c04fc6dde14a78cb3eb90b40d0fd8f640b",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/whatsapp-template-campaigns.json",
+      "recorded_cases": 8,
+      "recorded_passes": 8,
+      "shared": false
+    },
+    {
+      "id": "05",
+      "name": "AI Video Generation and Delivery",
+      "dir": "workflows/05-ai-video-generation",
+      "git_blob": "bad6f6c49bbf4b07026dee5fea2ded2bf9143c79",
+      "nodes": 29,
+      "connections": 17,
+      "inactive": true,
+      "problems": [],
+      "sha256": "cc9e8839a508daf20f91da3125e4fe4956311401e24d26e934c896547919563f",
+      "evidence_sha256": "cc9e8839a508daf20f91da3125e4fe4956311401e24d26e934c896547919563f",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/ai-video-generation-and-delivery.json",
+      "recorded_cases": 9,
+      "recorded_passes": 9,
+      "shared": false
+    },
+    {
+      "id": "06",
+      "name": "Google Sheets Lead CRM",
+      "dir": "workflows/06-google-sheets-lead-crm",
+      "git_blob": "6672ca5bd46d7ec200a7e722819cd448da148b62",
+      "nodes": 48,
+      "connections": 36,
+      "inactive": true,
+      "problems": [],
+      "sha256": "1d08c88957653a42c2e52245aaeb1ac6a2c615a9e7b86dc3a5cd4987b696356e",
+      "evidence_sha256": "1d08c88957653a42c2e52245aaeb1ac6a2c615a9e7b86dc3a5cd4987b696356e",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/google-sheets-lead-crm.json",
+      "recorded_cases": 12,
+      "recorded_passes": 12,
+      "shared": false
+    },
+    {
+      "id": "07",
+      "name": "Real Estate Lead Agent",
+      "dir": "workflows/07-real-estate-lead-agent",
+      "git_blob": "08287b3bf0fbbb44476fc2a13192570cdc6e62a2",
+      "nodes": 28,
+      "connections": 29,
+      "inactive": true,
+      "problems": [],
+      "sha256": "1a3278375cd5d880f628d2d5a5ea1bb76ec19551fbcce55add196ded56112b05",
+      "evidence_sha256": "1a3278375cd5d880f628d2d5a5ea1bb76ec19551fbcce55add196ded56112b05",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/real-estate-lead-agent.json",
+      "recorded_cases": 12,
+      "recorded_passes": 12,
+      "shared": false
+    },
+    {
+      "id": "08",
+      "name": "WordPress Elementor Subworkflow",
+      "dir": "workflows/08-wordpress-elementor-subworkflow",
+      "git_blob": "d93c0e7314e16d155a16837cbda7d11e4e235468",
+      "nodes": 12,
+      "connections": 14,
+      "inactive": true,
+      "problems": [],
+      "sha256": "4b78befb64716342b8ffa357acf7de616180aa84bbf9a7a556ab8179cbf9d990",
+      "evidence_sha256": "4b78befb64716342b8ffa357acf7de616180aa84bbf9a7a556ab8179cbf9d990",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/wordpress-elementor-subworkflow.json",
+      "recorded_cases": 12,
+      "recorded_passes": 12,
+      "shared": false
+    },
+    {
+      "id": "09",
+      "name": "Elementor Chat Agent",
+      "dir": "workflows/09-elementor-chat-agent",
+      "git_blob": "c7d590fe0f505bd3012fe0c2eedc7c1024bf2d3e",
+      "nodes": 11,
+      "connections": 14,
+      "inactive": true,
+      "problems": [],
+      "sha256": "04cb7674488b7220d455bc4d55bb29cc75a31b9d198fba213c101bca34662e5a",
+      "evidence_sha256": "04cb7674488b7220d455bc4d55bb29cc75a31b9d198fba213c101bca34662e5a",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/elementor-chat-agent.json",
+      "recorded_cases": 12,
+      "recorded_passes": 12,
+      "shared": false
+    },
+    {
+      "id": "10",
+      "name": "AI Post Generator and Publisher",
+      "dir": "workflows/10-ai-post-generator-publisher",
+      "git_blob": "90e15eff5f4ab583f048e5a2b6c2c74827322bf0",
+      "nodes": 25,
+      "connections": 32,
+      "inactive": true,
+      "problems": [],
+      "sha256": "f5b303f655620708bbbb52bcc5d77c97e3e90b20c4a1e1c6267d56e662c11716",
+      "evidence_sha256": "f5b303f655620708bbbb52bcc5d77c97e3e90b20c4a1e1c6267d56e662c11716",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/ai-post-generator-and-publisher.json",
+      "recorded_cases": 12,
+      "recorded_passes": 12,
+      "shared": false
+    },
+    {
+      "id": "11",
+      "name": "WhatsApp Customer Service Agent",
+      "dir": "workflows/11-whatsapp-customer-service-agent",
+      "git_blob": "a7699bc4ddf6f075167e45ea117da1810c7271a8",
+      "nodes": 22,
+      "connections": 27,
+      "inactive": true,
+      "problems": [],
+      "sha256": "2468bc4615ba73675a20252bd44ca1c1fdd5742eff6c84419ff40345e6fa39a4",
+      "evidence_sha256": "2468bc4615ba73675a20252bd44ca1c1fdd5742eff6c84419ff40345e6fa39a4",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/whatsapp-customer-service-agent.json",
+      "recorded_cases": 12,
+      "recorded_passes": 12,
+      "shared": false
+    },
+    {
+      "id": "12",
+      "name": "Facebook Leads to Odoo CRM",
+      "dir": "workflows/12-facebook-leads-to-odoo",
+      "git_blob": "ac3bbaa359983f907816902110bf61d6b15228c4",
+      "nodes": 23,
+      "connections": 30,
+      "inactive": true,
+      "problems": [],
+      "sha256": "279a89fd305928e57bf21e96defe738621922deaefcc17a80ba1873c40d9b288",
+      "evidence_sha256": "279a89fd305928e57bf21e96defe738621922deaefcc17a80ba1873c40d9b288",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/facebook-leads-to-odoo.json",
+      "recorded_cases": 12,
+      "recorded_passes": 12,
+      "shared": false
+    },
+    {
+      "id": "13",
+      "name": "Zenith Slack AI Bot",
+      "dir": "workflows/13-zenith-slack-ai-bot",
+      "git_blob": "3598470c46cbe77e40115f22a5de60e46d8e711c",
+      "nodes": 9,
+      "connections": 9,
+      "inactive": true,
+      "problems": [],
+      "sha256": "427c363a992ff52aa3d0794e59164d80f19eb73e81c7ffee6d286493b7c47d27",
+      "evidence_sha256": "427c363a992ff52aa3d0794e59164d80f19eb73e81c7ffee6d286493b7c47d27",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/zenith-slack-ai-bot.json",
+      "recorded_cases": 12,
+      "recorded_passes": 12,
+      "shared": false
+    },
+    {
+      "id": "14",
+      "name": "GA4 Daily Collector",
+      "dir": "workflows/14-ga4-daily-collector",
+      "git_blob": "a4ae467d35fe86abc7af1e819625be546b751935",
+      "nodes": 7,
+      "connections": 6,
+      "inactive": true,
+      "problems": [],
+      "sha256": "fd567948fb7c5a26309571283cdcd5d2098c89b6cfcc932806644d15d59fbe36",
+      "evidence_sha256": "fd567948fb7c5a26309571283cdcd5d2098c89b6cfcc932806644d15d59fbe36",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/traffic-suite-integration.json",
+      "recorded_cases": 5,
+      "recorded_passes": 5,
+      "shared": true
+    },
+    {
+      "id": "15",
+      "name": "GSC Daily Collector",
+      "dir": "workflows/15-gsc-daily-collector",
+      "git_blob": "8216ae0afce86ba8cb9c95ba029a0a19ac42a6df",
+      "nodes": 9,
+      "connections": 8,
+      "inactive": true,
+      "problems": [],
+      "sha256": "cc01ccbc256ceb5097c676f30d96a2fe133fea14c53de53e4daed79672da19a9",
+      "evidence_sha256": "cc01ccbc256ceb5097c676f30d96a2fe133fea14c53de53e4daed79672da19a9",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/traffic-suite-integration.json",
+      "recorded_cases": 5,
+      "recorded_passes": 5,
+      "shared": true
+    },
+    {
+      "id": "16",
+      "name": "Website Uptime Monitor",
+      "dir": "workflows/16-uptime-monitor",
+      "git_blob": "e24dced3574ffee128d7676465235363cb2fbfd0",
+      "nodes": 8,
+      "connections": 8,
+      "inactive": true,
+      "problems": [],
+      "sha256": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+      "evidence_sha256": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/traffic-suite-integration.json",
+      "recorded_cases": 5,
+      "recorded_passes": 5,
+      "shared": true
+    },
+    {
+      "id": "17",
+      "name": "PageSpeed Performance Monitor",
+      "dir": "workflows/17-pagespeed-monitor",
+      "git_blob": "39e69cd3b42b91d5f14a16b8fd4a3d86d3ecaba4",
+      "nodes": 9,
+      "connections": 8,
+      "inactive": true,
+      "problems": [],
+      "sha256": "12ada8344c242be5513ed37af36438bdd4c6fa1be562a6b2713ed8611b5d1d04",
+      "evidence_sha256": "12ada8344c242be5513ed37af36438bdd4c6fa1be562a6b2713ed8611b5d1d04",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/traffic-suite-integration.json",
+      "recorded_cases": 5,
+      "recorded_passes": 5,
+      "shared": true
+    },
+    {
+      "id": "18",
+      "name": "Keyword Ranking Collector",
+      "dir": "workflows/18-keyword-ranking",
+      "git_blob": "ebad5792f880f099bea47e34bc92e96f882aef70",
+      "nodes": 9,
+      "connections": 8,
+      "inactive": true,
+      "problems": [],
+      "sha256": "95f38d2da59c6164c6f56d689ed56379403844b9ff7f7c8991952d448655ef42",
+      "evidence_sha256": "95f38d2da59c6164c6f56d689ed56379403844b9ff7f7c8991952d448655ef42",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/traffic-suite-integration.json",
+      "recorded_cases": 5,
+      "recorded_passes": 5,
+      "shared": true
+    },
+    {
+      "id": "19",
+      "name": "Master Traffic Orchestrator",
+      "dir": "workflows/19-master-traffic-orchestrator",
+      "git_blob": "a1ce873fbc9537a7d7f87dcb255f559ae3f7b86b",
+      "nodes": 15,
+      "connections": 20,
+      "inactive": true,
+      "problems": [],
+      "sha256": "978cf432c518c27d04ff5d655353767fce6142c603dd0899c0e409f32be7372e",
+      "evidence_sha256": "978cf432c518c27d04ff5d655353767fce6142c603dd0899c0e409f32be7372e",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/traffic-suite-integration.json",
+      "recorded_cases": 5,
+      "recorded_passes": 5,
+      "shared": true
+    },
+    {
+      "id": "20",
+      "name": "EspoCRM Lead Management",
+      "dir": "workflows/20-espocrm-lead-management",
+      "git_blob": "79bb7d94c849c2706f57c09ef1a26ac5a2d17f32",
+      "nodes": 34,
+      "connections": 34,
+      "inactive": true,
+      "problems": [],
+      "sha256": "63515bff42b515744d7566a22dee1c4bbccf86bcadc8a3b43a289ec8658fbd34",
+      "evidence_sha256": "63515bff42b515744d7566a22dee1c4bbccf86bcadc8a3b43a289ec8658fbd34",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-14/espocrm-export-regression.json",
+      "recorded_cases": 5,
+      "recorded_passes": 5,
+      "shared": false
+    },
+    {
+      "id": "21",
+      "name": "EspoCRM Email Reply Management",
+      "dir": "workflows/21-espocrm-email-reply-management",
+      "git_blob": "c65fafb2cc361b78ecb378d0b487a9b3be966d26",
+      "nodes": 50,
+      "connections": 49,
+      "inactive": true,
+      "problems": [],
+      "sha256": "74ce012689c13c7510283040ade1b2125dffe5ee48cd8d5559f97c917346159d",
+      "evidence_sha256": "74ce012689c13c7510283040ade1b2125dffe5ee48cd8d5559f97c917346159d",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/espocrm-email-reply-management.json",
+      "recorded_cases": 10,
+      "recorded_passes": 10,
+      "shared": false
+    },
+    {
+      "id": "22",
+      "name": "Social Media Post Automation",
+      "dir": "workflows/22-social-media-post-automation",
+      "git_blob": "8718f976c2ab45ca13d00e339c58e4e0969ebe26",
+      "nodes": 38,
+      "connections": 35,
+      "inactive": true,
+      "problems": [],
+      "sha256": "9d7aeeaa468b697cbf64e36fb604ae6602c7a41633f0cd7f56bc928b1903069b",
+      "evidence_sha256": "9d7aeeaa468b697cbf64e36fb604ae6602c7a41633f0cd7f56bc928b1903069b",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/social-media-post-automation.json",
+      "recorded_cases": 8,
+      "recorded_passes": 8,
+      "shared": false
+    },
+    {
+      "id": "23",
+      "name": "AI Outbound Call Agent",
+      "dir": "workflows/23-ai-outbound-call-agent",
+      "git_blob": "082178510931b670217110f069a714a15c75ce3e",
+      "nodes": 11,
+      "connections": 13,
+      "inactive": true,
+      "problems": [],
+      "sha256": "52214fa3474d0b5c24cbb27d2f1d65dd526592d551e51460cd25f8fe9a0b78ff",
+      "evidence_sha256": "52214fa3474d0b5c24cbb27d2f1d65dd526592d551e51460cd25f8fe9a0b78ff",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/ai-outbound-call-agent.json",
+      "recorded_cases": 9,
+      "recorded_passes": 9,
+      "shared": false
+    },
+    {
+      "id": "24",
+      "name": "Multi-site Traffic Monitoring",
+      "dir": "workflows/24-multi-site-traffic-monitoring",
+      "git_blob": "777cfca35141368ba54659bc01e5d766d3d8c74d",
+      "nodes": 85,
+      "connections": 89,
+      "inactive": true,
+      "problems": [],
+      "sha256": "8a5a267abcadb496f17541633ba7fb29a952d2c47a569d58a36e3c7179c19c2d",
+      "evidence_sha256": "8a5a267abcadb496f17541633ba7fb29a952d2c47a569d58a36e3c7179c19c2d",
+      "evidence_matches": true,
+      "evidence_path": "docs/evidence/2026-12-15/multi-site-traffic-monitoring.json",
+      "shared": false
+    }
+  ],
+  "readme_images": [
+    {
+      "path": "docs/images/execution-evidence/github-actions-run-7.png",
+      "git_blob": "d077be1ca8bf195d06b964940f6184d21b9ccb94"
+    },
+    {
+      "path": "docs/images/execution-evidence/espocrm-lead-management.png",
+      "git_blob": "afe99ac1a2cea50db25b4f238b3d52b8d0310968"
+    },
+    {
+      "path": "docs/images/execution-evidence/espocrm-email-reply-management.png",
+      "git_blob": "4351106c27f5bd3d2c599001a75ac61f92891743"
+    },
+    {
+      "path": "docs/images/execution-evidence/social-media-post-automation.png",
+      "git_blob": "e4af0012faf200dddc374f0ae8f64371be9eb030"
+    },
+    {
+      "path": "docs/images/execution-evidence/ai-outbound-call-agent.png",
+      "git_blob": "c2aba89ea91f79da62c894dad842280d1f0abeba"
+    },
+    {
+      "path": "docs/images/execution-evidence/multi-site-traffic-monitoring.png",
+      "git_blob": "f516d0882d02b2b446459b5a89446a13af06a70e"
+    },
+    {
+      "path": "docs/images/execution-evidence/master-traffic-orchestrator.png",
+      "git_blob": "3e2549df82bbb2178a52ad974a5c3e61fbca2add"
+    },
+    {
+      "path": "docs/images/execution-evidence/traffic-suite-integration.png",
+      "git_blob": "58f01e2fa736904a755f4d0e2d7a6c6b1632ad19"
+    },
+    {
+      "path": "docs/images/execution-evidence/ai-email-reply-management.png",
+      "git_blob": "d0db3d501a581b559a51c1634a3b7f61ebfb8af4"
+    },
+    {
+      "path": "docs/images/execution-evidence/lead-outreach-reporting.png",
+      "git_blob": "499686fc9b2fdec695f6f5ff6ab5515e5687eefc"
+    },
+    {
+      "path": "docs/images/execution-evidence/whatsapp-template-campaigns.png",
+      "git_blob": "8acb52b9b40151be3b7f1d1dc2bdd49c9a2db954"
+    },
+    {
+      "path": "docs/images/execution-evidence/ai-video-generation-and-delivery.png",
+      "git_blob": "4414909e44fce051406ec518d1c32a35ed999985"
+    },
+    {
+      "path": "docs/images/execution-evidence/google-sheets-lead-crm.png",
+      "git_blob": "28166121fc1e58af8b5735c0cddef48d9c4d7479"
+    },
+    {
+      "path": "docs/images/execution-evidence/real-estate-lead-agent.png",
+      "git_blob": "db6d865de93e0f7420ed0225cc61d0a7f4df1053"
+    },
+    {
+      "path": "docs/images/execution-evidence/wordpress-elementor-subworkflow.png",
+      "git_blob": "46fdbe62c918e81ddc81b4e1952dda04318c465b"
+    },
+    {
+      "path": "docs/images/execution-evidence/elementor-chat-agent.png",
+      "git_blob": "7745f9da3f56750d5853727ad50cb5286f110a69"
+    },
+    {
+      "path": "docs/images/execution-evidence/ai-post-generator-and-publisher.png",
+      "git_blob": "bca1a79b67e26c45e8b39a214d1a8c711a3873aa"
+    },
+    {
+      "path": "docs/images/execution-evidence/whatsapp-customer-service-agent.png",
+      "git_blob": "f22765c2d3670dd37ef8607fd4cb948e9a89cbac"
+    },
+    {
+      "path": "docs/images/execution-evidence/facebook-leads-to-odoo.png",
+      "git_blob": "72fb414a8f0269cf5e0cabdc9bd4e13938b6f7e4"
+    },
+    {
+      "path": "docs/images/execution-evidence/zenith-slack-ai-bot.png",
+      "git_blob": "a8dc811d300f0ebb11a99e406c4385339c5e23f6"
+    }
+  ]
+}

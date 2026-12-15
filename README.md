@@ -8,6 +8,8 @@
 
 ## Execution evidence
 
+[Open the evidence index for all 24 workflows](docs/evidence/README.md). It links each project to its recorded run and shows the latest repeatable n8n checks.
+
 ### GitHub Actions workflow run
 
 Run #7 passed **20 scenarios across six workflows** using n8n 2.50.6 and simulated integrations. [View the run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49292035537) or [open the archived execution JSON](docs/evidence/2026-12-14/README.md#github-actions-run-7).
