@@ -116,6 +116,12 @@ The [corrected workflow](workflows/11-whatsapp-customer-service-agent/workflow.j
 
 ![Twelve isolated execution results for the WhatsApp Customer Service Agent](docs/images/execution-evidence/whatsapp-customer-service-agent.png)
 
+### Facebook leads to Odoo CRM
+
+The [corrected workflow](workflows/12-facebook-leads-to-odoo/workflow.json) passed **12 of 12** isolated n8n scenarios, compared with **1 of 12** for the original. It reads nested Facebook form data, checks Odoo for duplicate contacts, creates an opportunity on a confirmed no-match, and checks email and WhatsApp consent separately. [View execution evidence](docs/evidence/2026-12-15/facebook-leads-to-odoo.json).
+
+![Twelve isolated execution results for Facebook Leads to Odoo CRM](docs/images/execution-evidence/facebook-leads-to-odoo.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

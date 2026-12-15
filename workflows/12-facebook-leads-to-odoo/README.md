@@ -1,48 +1,31 @@
 # Facebook Leads to Odoo CRM
 
-Facebook Lead Ads intake, rule-based segmentation and scoring, Odoo duplicate checks and opportunity creation, welcome WhatsApp/email messages and Slack notifications.
+Reads Facebook Lead Ads form responses, classifies each lead with deterministic rules, checks Odoo for existing opportunities, and sends welcome messages only when the lead opted into the relevant channel.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
-
-## Architecture
-
-Entry points: `New Facebook Lead`
-
-Integrations: Facebook Lead Ads, Odoo CRM, WhatsApp Business, Gmail, Slack.
+**Status:** Inactive by default. The Odoo node ran against a loopback JSON-RPC service. The Facebook trigger, Slack, Gmail and WhatsApp were simulated.
 
 ## Setup
 
-1. Import [workflow.json](workflow.json) into a compatible n8n installation. Verify that every node type and exported node version is supported.
-2. Create the service credentials and replace all values listed in [CONFIGURATION.md](CONFIGURATION.md), including any existing source placeholders.
-3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
-4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
+1. Import [workflow.json](workflow.json) and select the staging Facebook page and lead form.
+2. Configure Odoo, Slack, Gmail and WhatsApp using [CONFIGURATION.md](CONFIGURATION.md).
+3. Check the form field names and capture email and WhatsApp permission in separate fields.
+4. Run test leads through a staging CRM before connecting live Facebook events and welcome messages.
 
-## Review before activation
+## Processing rules
 
-- Select the Facebook page and form, configure Odoo and messaging credentials, and select notification channels.
-- Test the no-match result of Find Existing Lead. If the node returns zero items, enable appropriate empty-result handling so new leads can reach creation.
-- Segment desk IDs are all zero and the Odoo create mapping does not set user_id. Real salesperson assignment requires explicit mapping; a desk name in a description is not CRM assignment.
-- Validate required contact fields and form mappings before duplicate detection or outreach; qualification is deterministic rules, not an LLM model.
-- Verify consent, template requirements and test destinations before enabling welcome messages.
+- The workflow accepts the trigger's nested `data` shape, raw `field_data`, and legacy flat data. Each lead needs a Facebook lead ID and at least one valid contact.
+- Odoo lookup checks email first, then an exact international phone string when available. Keep existing phone values in the same format. Lookup errors route to review without creating an opportunity. Serialize intake for the same contact because a search followed by create is a non-atomic operation.
+- A new opportunity gets a segment, a desk and a score. Salesperson assignment uses a real Odoo user ID only when the desk mapping contains a positive ID.
+- An Odoo record ID is required before either welcome channel can run. Email and WhatsApp opt-in are evaluated independently, and a failure in one welcome channel does not block the other or the internal notification.
 
 ## Validation
 
-11 nodes and 8 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+The corrected workflow passed **12 of 12** isolated scenarios in n8n 2.50.6. The original passed **1 of 12** on the same checks. The suite exercised nested form intake, email and phone duplicates, consent gates, invalid contacts, Odoo failure paths, independent welcome channels, and multiple leads in one event.
 
-## Node inventory
+![Twelve isolated execution results for Facebook Leads to Odoo CRM](../../docs/images/execution-evidence/facebook-leads-to-odoo.png)
 
-| Node | Type | Exported operation |
-| --- | --- | --- |
-| New Facebook Lead | `n8n-nodes-base.facebookLeadAdsTrigger` | default |
-| Normalize & Qualify | `n8n-nodes-base.code` | default |
-| Find Existing Lead | `n8n-nodes-base.odoo` | default |
-| Is Duplicate? | `n8n-nodes-base.if` | default |
-| Notify Duplicate | `n8n-nodes-base.slack` | default |
-| Create Odoo Opportunity | `n8n-nodes-base.odoo` | create |
-| Welcome WhatsApp | `n8n-nodes-base.whatsApp` | send |
-| Welcome Email | `n8n-nodes-base.gmail` | default |
-| Notify Assigned Agent | `n8n-nodes-base.slack` | default |
+[Execution evidence](../../docs/evidence/2026-12-15/facebook-leads-to-odoo.json) · [Structural validation](validation.json). Live Facebook permissions, the deployed Odoo instance and outbound delivery remain unverified.
 
 ## Source
 
-Prepared from the owner-supplied export `Real Estate Lead Pipeline → Odoo CRM.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+Prepared from the owner-supplied export `Real Estate Lead Pipeline → Odoo CRM.json`. The original segment desks are retained. Unmapped desks are recorded in the opportunity description.

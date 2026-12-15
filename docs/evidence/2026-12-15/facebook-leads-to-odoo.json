@@ -1,0 +1,1274 @@
+{
+  "project": "12 - Facebook Leads to Odoo CRM",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "nodes": 23,
+  "connections": 30,
+  "scope": "Native Odoo nodes made search_read and create requests to a local JSON-RPC service. The Facebook lead events, WhatsApp and Gmail sends, and Slack notifications were fixtures. No live leads, CRM writes, or customer messages were sent.",
+  "original_export": {
+    "source_sha256": "ecbd99ff71586559e6d109184d6abb1aaf5a718d623076bfe9abdedfdec67280",
+    "scenarios": [
+      {
+        "scenario": "new-both",
+        "expected_route": "both",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "",
+            "operation": "send",
+            "template": ""
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "",
+            "message": "<p>Hi Unknown,</p><p>Thank you for your interest in <b>Off Plan</b>. Your dedicated specialist <b>Off Plan Desk</b> will contact you shortly.</p><p>Warm regards,<br/>Zenith Smart Group</p>"
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": ":tada: *New cold lead \u2014 Off Plan*\n*Name:* Unknown Lead\n*Email:* \n*Phone:* \n*Score:* 0 (cold)\n*Assigned to:* Off Plan Desk\n*Odoo Opportunity ID:* 701"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "legacy-flat-duplicate",
+        "expected_route": "email-duplicate",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  "fixture_buyer@example.invalid"
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": true,
+        "sales_alerts": [],
+        "review_alerts": []
+      },
+      {
+        "scenario": "phone-duplicate",
+        "expected_route": "phone-duplicate",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "",
+            "operation": "send",
+            "template": ""
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "",
+            "message": "<p>Hi Unknown,</p><p>Thank you for your interest in <b>Off Plan</b>. Your dedicated specialist <b>Off Plan Desk</b> will contact you shortly.</p><p>Warm regards,<br/>Zenith Smart Group</p>"
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": ":tada: *New cold lead \u2014 Off Plan*\n*Name:* Unknown Lead\n*Email:* \n*Phone:* \n*Score:* 0 (cold)\n*Assigned to:* Off Plan Desk\n*Odoo Opportunity ID:* 701"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "nested-email-duplicate",
+        "expected_route": "email-duplicate",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "",
+            "operation": "send",
+            "template": ""
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "",
+            "message": "<p>Hi Unknown,</p><p>Thank you for your interest in <b>Off Plan</b>. Your dedicated specialist <b>Off Plan Desk</b> will contact you shortly.</p><p>Warm regards,<br/>Zenith Smart Group</p>"
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": ":tada: *New cold lead \u2014 Off Plan*\n*Name:* Unknown Lead\n*Email:* \n*Phone:* \n*Score:* 0 (cold)\n*Assigned to:* Off Plan Desk\n*Odoo Opportunity ID:* 701"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "no-consent",
+        "expected_route": "none",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "",
+            "operation": "send",
+            "template": ""
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "",
+            "message": "<p>Hi Unknown,</p><p>Thank you for your interest in <b>Off Plan</b>. Your dedicated specialist <b>Off Plan Desk</b> will contact you shortly.</p><p>Warm regards,<br/>Zenith Smart Group</p>"
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": ":tada: *New cold lead \u2014 Off Plan*\n*Name:* Unknown Lead\n*Email:* \n*Phone:* \n*Score:* 0 (cold)\n*Assigned to:* Off Plan Desk\n*Odoo Opportunity ID:* 701"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "email-only",
+        "expected_route": "email-only",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "",
+            "operation": "send",
+            "template": ""
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "",
+            "message": "<p>Hi Unknown,</p><p>Thank you for your interest in <b>Off Plan</b>. Your dedicated specialist <b>Off Plan Desk</b> will contact you shortly.</p><p>Warm regards,<br/>Zenith Smart Group</p>"
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": ":tada: *New cold lead \u2014 Off Plan*\n*Name:* Unknown Lead\n*Email:* \n*Phone:* \n*Score:* 0 (cold)\n*Assigned to:* Off Plan Desk\n*Odoo Opportunity ID:* 701"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "whatsapp-only",
+        "expected_route": "wa-only",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "",
+            "operation": "send",
+            "template": ""
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "",
+            "message": "<p>Hi Unknown,</p><p>Thank you for your interest in <b>Off Plan</b>. Your dedicated specialist <b>Off Plan Desk</b> will contact you shortly.</p><p>Warm regards,<br/>Zenith Smart Group</p>"
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": ":tada: *New cold lead \u2014 Off Plan*\n*Name:* Unknown Lead\n*Email:* \n*Phone:* \n*Score:* 0 (cold)\n*Assigned to:* Off Plan Desk\n*Odoo Opportunity ID:* 701"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "bad-contact",
+        "expected_route": "invalid",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "",
+            "operation": "send",
+            "template": ""
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "",
+            "message": "<p>Hi Unknown,</p><p>Thank you for your interest in <b>Off Plan</b>. Your dedicated specialist <b>Off Plan Desk</b> will contact you shortly.</p><p>Warm regards,<br/>Zenith Smart Group</p>"
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": ":tada: *New cold lead \u2014 Off Plan*\n*Name:* Unknown Lead\n*Email:* \n*Phone:* \n*Score:* 0 (cold)\n*Assigned to:* Off Plan Desk\n*Odoo Opportunity ID:* 701"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "lookup-failure",
+        "expected_route": "lookup-error",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": false,
+        "sales_alerts": [],
+        "review_alerts": [],
+        "error": "Fixture lookup unavailable"
+      },
+      {
+        "scenario": "create-failure",
+        "expected_route": "create-error",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": false,
+        "sales_alerts": [],
+        "review_alerts": [],
+        "error": "Fixture create unavailable"
+      },
+      {
+        "scenario": "partial-send",
+        "expected_route": "partial",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": false,
+        "sales_alerts": [],
+        "review_alerts": [],
+        "error": "Fixture WhatsApp rejection"
+      },
+      {
+        "scenario": "multiple-leads",
+        "expected_route": "two",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=",
+                  ""
+                ]
+              ],
+              [],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "name": "Unknown Lead \u2014 Off Plan",
+                "contact_name": "Unknown Lead",
+                "email_from": "",
+                "phone": "",
+                "description": "Segment: Off Plan | Quality: cold | Score: 0 | Budget:  | City:  | Assigned: Off Plan Desk | Source: Facebook Lead Ads"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "",
+            "operation": "send",
+            "template": ""
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "",
+            "message": "<p>Hi Unknown,</p><p>Thank you for your interest in <b>Off Plan</b>. Your dedicated specialist <b>Off Plan Desk</b> will contact you shortly.</p><p>Warm regards,<br/>Zenith Smart Group</p>"
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": ":tada: *New cold lead \u2014 Off Plan*\n*Name:* Unknown Lead\n*Email:* \n*Phone:* \n*Score:* 0 (cold)\n*Assigned to:* Off Plan Desk\n*Odoo Opportunity ID:* 701"
+          }
+        ],
+        "review_alerts": []
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "279a89fd305928e57bf21e96defe738621922deaefcc17a80ba1873c40d9b288",
+    "scenarios": [
+      {
+        "scenario": "new-both",
+        "expected_route": "both",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "fixture\\_buyer@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "phone",
+                  "=",
+                  "+12025550108"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "type": "opportunity",
+                "name": "Fixture Buyer \u2014 Joint Venture",
+                "contact_name": "Fixture Buyer",
+                "email_from": "fixture_buyer@example.invalid",
+                "phone": "+12025550108",
+                "description": "Facebook lead: fb-1 | Segment: Joint Venture | Desk: Joint Venture Desk | Quality: hot | Score: 100 | Budget AED: 1200000"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "+12025550108",
+            "operation": "sendTemplate",
+            "template": "REPLACE_WITH_WELCOME_TEMPLATE|en_US"
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "fixture_buyer@example.invalid",
+            "message": "Thank you for your interest in Zenith Smart Group. Our team will review your enquiry."
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": "New Facebook opportunity #701 | Desk: Joint Venture Desk | Score: 100"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "legacy-flat-duplicate",
+        "expected_route": "email-duplicate",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "fixture\\_buyer@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": true,
+        "sales_alerts": [],
+        "review_alerts": []
+      },
+      {
+        "scenario": "phone-duplicate",
+        "expected_route": "phone-duplicate",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "phone",
+                  "=",
+                  "+12025550108"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": true,
+        "sales_alerts": [],
+        "review_alerts": []
+      },
+      {
+        "scenario": "nested-email-duplicate",
+        "expected_route": "email-duplicate",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "fixture\\_buyer@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": true,
+        "sales_alerts": [],
+        "review_alerts": []
+      },
+      {
+        "scenario": "no-consent",
+        "expected_route": "none",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "fixture\\_buyer@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "phone",
+                  "=",
+                  "+12025550108"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "type": "opportunity",
+                "name": "Fixture Buyer \u2014 Joint Venture",
+                "contact_name": "Fixture Buyer",
+                "email_from": "fixture_buyer@example.invalid",
+                "phone": "+12025550108",
+                "description": "Facebook lead: fb-5 | Segment: Joint Venture | Desk: Joint Venture Desk | Quality: hot | Score: 100 | Budget AED: 1200000"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": "New Facebook opportunity #701 | Desk: Joint Venture Desk | Score: 100"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "email-only",
+        "expected_route": "email-only",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "fixture\\_buyer@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "type": "opportunity",
+                "name": "Fixture Buyer \u2014 Joint Venture",
+                "contact_name": "Fixture Buyer",
+                "email_from": "fixture_buyer@example.invalid",
+                "description": "Facebook lead: fb-6 | Segment: Joint Venture | Desk: Joint Venture Desk | Quality: hot | Score: 70 | Budget AED: 1200000"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [
+          {
+            "recipient": "fixture_buyer@example.invalid",
+            "message": "Thank you for your interest in Zenith Smart Group. Our team will review your enquiry."
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": "New Facebook opportunity #701 | Desk: Joint Venture Desk | Score: 70"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "whatsapp-only",
+        "expected_route": "wa-only",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "phone",
+                  "=",
+                  "+12025550108"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "type": "opportunity",
+                "name": "Fixture Buyer \u2014 Joint Venture",
+                "contact_name": "Fixture Buyer",
+                "phone": "+12025550108",
+                "description": "Facebook lead: fb-7 | Segment: Joint Venture | Desk: Joint Venture Desk | Quality: hot | Score: 70 | Budget AED: 1200000"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "+12025550108",
+            "operation": "sendTemplate",
+            "template": "REPLACE_WITH_WELCOME_TEMPLATE|en_US"
+          }
+        ],
+        "outgoing_email": [],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": "New Facebook opportunity #701 | Desk: Joint Venture Desk | Score: 70"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "bad-contact",
+        "expected_route": "invalid",
+        "passed": true,
+        "odoo_requests": [],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": false,
+        "sales_alerts": [],
+        "review_alerts": [
+          {
+            "notification": "Facebook lead intake requires review. Check the form input or Odoo response in the workflow execution."
+          }
+        ]
+      },
+      {
+        "scenario": "lookup-failure",
+        "expected_route": "lookup-error",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "fixture\\_buyer@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": false,
+        "sales_alerts": [],
+        "review_alerts": [
+          {
+            "notification": "Facebook lead intake requires review. Check the form input or Odoo response in the workflow execution."
+          }
+        ]
+      },
+      {
+        "scenario": "create-failure",
+        "expected_route": "create-error",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "fixture\\_buyer@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "phone",
+                  "=",
+                  "+12025550108"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "type": "opportunity",
+                "name": "Fixture Buyer \u2014 Joint Venture",
+                "contact_name": "Fixture Buyer",
+                "email_from": "fixture_buyer@example.invalid",
+                "phone": "+12025550108",
+                "description": "Facebook lead: fb-10 | Segment: Joint Venture | Desk: Joint Venture Desk | Quality: hot | Score: 100 | Budget AED: 1200000"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [],
+        "outgoing_email": [],
+        "duplicate_alert": false,
+        "sales_alerts": [],
+        "review_alerts": [
+          {
+            "notification": "Facebook lead intake requires review. Check the form input or Odoo response in the workflow execution."
+          }
+        ]
+      },
+      {
+        "scenario": "partial-send",
+        "expected_route": "partial",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "fixture\\_buyer@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "phone",
+                  "=",
+                  "+12025550108"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "type": "opportunity",
+                "name": "Fixture Buyer \u2014 Joint Venture",
+                "contact_name": "Fixture Buyer",
+                "email_from": "fixture_buyer@example.invalid",
+                "phone": "+12025550108",
+                "description": "Facebook lead: fb-11 | Segment: Joint Venture | Desk: Joint Venture Desk | Quality: hot | Score: 100 | Budget AED: 1200000"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "id": 701
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "fixture_buyer@example.invalid",
+            "message": "Thank you for your interest in Zenith Smart Group. Our team will review your enquiry."
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": "New Facebook opportunity #701 | Desk: Joint Venture Desk | Score: 100"
+          }
+        ],
+        "review_alerts": []
+      },
+      {
+        "scenario": "multiple-leads",
+        "expected_route": "two",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "fixture\\_buyer@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "phone",
+                  "=",
+                  "+12025550108"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "type": "opportunity",
+                "name": "Buyer One \u2014 Joint Venture",
+                "contact_name": "Buyer One",
+                "email_from": "fixture_buyer@example.invalid",
+                "phone": "+12025550108",
+                "description": "Facebook lead: fb-12-a | Segment: Joint Venture | Desk: Joint Venture Desk | Quality: hot | Score: 100 | Budget AED: 1200000"
+              }
+            ]
+          },
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "email_from",
+                  "=ilike",
+                  "other@example.invalid"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "arguments": [
+              [
+                [
+                  "phone",
+                  "=",
+                  "+12025550109"
+                ]
+              ],
+              [
+                "id"
+              ],
+              0,
+              1
+            ]
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "arguments": [
+              {
+                "type": "opportunity",
+                "name": "Buyer Two \u2014 Joint Venture",
+                "contact_name": "Buyer Two",
+                "email_from": "other@example.invalid",
+                "phone": "+12025550109",
+                "description": "Facebook lead: fb-12-b | Segment: Joint Venture | Desk: Joint Venture Desk | Quality: hot | Score: 100 | Budget AED: 1200000"
+              }
+            ]
+          }
+        ],
+        "outgoing_whatsapp": [
+          {
+            "recipient": "+12025550108",
+            "operation": "sendTemplate",
+            "template": "REPLACE_WITH_WELCOME_TEMPLATE|en_US"
+          },
+          {
+            "recipient": "+12025550109",
+            "operation": "sendTemplate",
+            "template": "REPLACE_WITH_WELCOME_TEMPLATE|en_US"
+          }
+        ],
+        "outgoing_email": [
+          {
+            "recipient": "fixture_buyer@example.invalid",
+            "message": "Thank you for your interest in Zenith Smart Group. Our team will review your enquiry."
+          },
+          {
+            "recipient": "other@example.invalid",
+            "message": "Thank you for your interest in Zenith Smart Group. Our team will review your enquiry."
+          }
+        ],
+        "duplicate_alert": false,
+        "sales_alerts": [
+          {
+            "notification": "New Facebook opportunity #701 | Desk: Joint Venture Desk | Score: 100"
+          },
+          {
+            "notification": "New Facebook opportunity #702 | Desk: Joint Venture Desk | Score: 100"
+          }
+        ],
+        "review_alerts": []
+      }
+    ]
+  }
+}
