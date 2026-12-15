@@ -37,7 +37,7 @@ All **24 workflow exports** passed structural validation and matched the SHA-256
 
 ## Real estate lead case study
 
-The [two-minute walkthrough](../REAL_ESTATE_LEAD_CASE_STUDY.md) shows the recorded approval scenarios, how to reproduce them and how to measure a connected pilot. In [GitHub Actions run #27](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49518560435), the fixture execution and evidence upload steps passed. The [run artifact](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49518560435/artifacts/16867553264) contains the JSON outputs for intake, approval, uptime and analytics collectors.
+The [two-minute walkthrough](../REAL_ESTATE_LEAD_CASE_STUDY.md) shows the recorded approval scenarios, how to reproduce them and how to measure a connected pilot. In [GitHub Actions run #27](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49518560435), the fixture execution and evidence upload steps passed. The [archived run outputs](2026-12-15/github-actions-run-27/README.md) include the original JSON for intake, approval, uptime and analytics collectors, with SHA-256 checksums.
 
 ## Latest repeatable checks
 

@@ -1,0 +1,38 @@
+{
+  "n8n_version": "2.50.6",
+  "source_sha256": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+  "environment": "local n8n and loopback HTTP fixtures",
+  "simulated_boundaries": [
+    "manual fixture input",
+    "loopback alert sink in place of Google Sheets"
+  ],
+  "observations": [
+    {
+      "scenario": "healthy",
+      "status": "Up",
+      "http_status": 200
+    },
+    {
+      "scenario": "unavailable",
+      "status": "Down",
+      "http_status": 503
+    },
+    {
+      "scenario": "missing-domain",
+      "status": "Unknown",
+      "http_status": null
+    }
+  ],
+  "site_checks": [
+    "/healthy",
+    "/unavailable"
+  ],
+  "alerts": [
+    {
+      "Website_ID": "uptime-unavailable",
+      "Alert_Type": "Uptime",
+      "Severity": "Critical",
+      "Message": "Site is down (HTTP 503)"
+    }
+  ]
+}
