@@ -1,10 +1,38 @@
 # n8n AI Automation Portfolio
 
+**Workflow engineering · Real estate operations · AI-assisted CRM · SEO intelligence**
+
 [![Isolated n8n execution](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml/badge.svg?branch=main)](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml)
 
-24 n8n workflow exports for real estate lead operations, customer communications, content publishing, and website monitoring. Each project includes importable JSON, an integration inventory, setup instructions, and a static validation report.
+24 importable workflow exports with configuration guides, structural validation and recorded isolated execution evidence.
 
-[Featured workflows](#featured-workflows) · [Execution evidence](#execution-evidence) · [Getting started](#getting-started) · [Projects](#projects) · [Visual gallery](docs/GALLERY.md)
+| Portfolio exports | Structural checks | Latest recorded repeatable suite |
+| :---: | :---: | :---: |
+| 24 | 24/24 | 23 cases across 6 workflows |
+
+[Project catalog](#projects) · [Execution evidence](docs/evidence/README.md) · [Visual gallery](docs/GALLERY.md) · [Setup](#getting-started)
+
+## Engineering showcase
+
+| CRM & AI lead operations | Website intelligence |
+| :--- | :--- |
+| [![Google Sheets lead CRM execution results](docs/images/execution-evidence/google-sheets-lead-crm.png)](workflows/06-google-sheets-lead-crm/README.md) | [![Integrated traffic monitoring execution results](docs/images/execution-evidence/traffic-suite-integration.png)](workflows/19-master-traffic-orchestrator/README.md) |
+| 12/12 isolated lead identity and follow-up scenarios | 5/5 integrated fixture scenarios across orchestrator and collectors |
+| **AI communications** | **Content publishing** |
+| [![AI outbound call agent execution results](docs/images/execution-evidence/ai-outbound-call-agent.png)](workflows/23-ai-outbound-call-agent/README.md) | [![Social publishing execution results](docs/images/execution-evidence/social-media-post-automation.png)](workflows/22-social-media-post-automation/README.md) |
+| 9/9 isolated call eligibility and completion cases | 8/8 isolated approval and publication cases |
+
+## Verification at a glance
+
+[![Recorded portfolio verification results](docs/images/execution-evidence/portfolio-verification.png)](docs/evidence/README.md)
+
+[Successful GitHub Actions run #26](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49492516339) · [December 15 verification report](docs/evidence/2026-12-15/portfolio-verification.json) · [Per-project evidence index](docs/evidence/README.md)
+
+**Evidence boundary:** execution images and reports document synthetic inputs and simulated provider integrations, not live customer deliveries or production acceptance. Concept images in the gallery are labeled separately.
+
+## Portfolio expansion review
+
+The current catalog is a curated subset of the automation estate. Candidate additions include dedicated SEO audit modules, prospect intake and response routing, CRM backup and agent performance reporting. Before publishing any additional export, reconcile its source workflow with the existing catalog, verify publication rights, remove credentials and personal data, and capture isolated test evidence. A related project title alone does not establish identical implementation.
 
 ## Execution evidence
 
