@@ -1,0 +1,754 @@
+{
+  "project": "06 - Google Sheets Lead CRM",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "scope": "Native n8n logic with a synthetic webhook, stand-ins for Sheets, OpenAI, Slack and both outbound providers, and bypassed wait intervals. The rehearsal evaluates Sheets expressions but does not call live Sheets. Power BI and disconnected scoring are outside scope.",
+  "nodes": 48,
+  "connections": 36,
+  "original_export": {
+    "source_sha256": "e16f7ad0dd676479db4d69b405dc6eec364200c04422de759657a54b6a307cdf",
+    "scenarios": [
+      {
+        "scenario": "new-rejected",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "invalid-email",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "ambiguous-match",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Email": "buyer@example.invalid",
+            "Name": "Fixture Lead",
+            "Message": "Earlier enquiry\n\n[2026-12-15 10:00] Current enquiry",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Mobile": "+12025550101",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South"
+          },
+          {
+            "Email": "buyer@example.invalid",
+            "Name": "Fixture Lead",
+            "Message": "Earlier enquiry\n\n[2026-12-15 10:00] Current enquiry",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Mobile": "+12025550101",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South"
+          }
+        ],
+        "provider_branches": [
+          "Send Email (Brevo)",
+          "Send WhatsApp",
+          "Send Reminder Email",
+          "Send Reminder WhatsApp"
+        ],
+        "contact_write": [
+          {
+            "Email": "buyer@example.invalid",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South"
+          }
+        ],
+        "audit_write": [
+          {
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South"
+          }
+        ],
+        "follow_up_lookup_reached": true,
+        "tasks": [
+          {
+            "Task": "Call lead \u2014 no response to follow-up",
+            "Lead": null,
+            "Email": null,
+            "Phone": null,
+            "AssignedSalesPerson": "Dubai Investment Team",
+            "CreatedDate": "2026-12-15T01:48:14.281-05:00"
+          }
+        ],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "lookup-failure",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": [],
+        "error": "Fixture service rejection"
+      },
+      {
+        "scenario": "existing-rejected",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Email": "buyer@example.invalid",
+            "Name": "Fixture Lead",
+            "Message": "Earlier enquiry\n\n[2026-12-15 10:00] Current enquiry",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Mobile": "+12025550101",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South"
+          }
+        ],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "text-approval",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Email": "buyer@example.invalid",
+            "Name": "Fixture Lead",
+            "Message": "Earlier enquiry\n\n[2026-12-15 10:00] Current enquiry",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Mobile": "+12025550101",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South"
+          }
+        ],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": [],
+        "error": "Wrong type: 'true' is a string but was expecting a boolean [condition 0, item 0]"
+      },
+      {
+        "scenario": "no-provider-accepted",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Email": "buyer@example.invalid",
+            "Name": "Fixture Lead",
+            "Message": "Earlier enquiry\n\n[2026-12-15 10:00] Current enquiry",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Mobile": "+12025550101",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South"
+          }
+        ],
+        "provider_branches": [
+          "Send Email (Brevo)",
+          "Send WhatsApp",
+          "Send Reminder Email",
+          "Send Reminder WhatsApp"
+        ],
+        "contact_write": [
+          {
+            "Email": "buyer@example.invalid",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South"
+          }
+        ],
+        "audit_write": [
+          {
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South"
+          }
+        ],
+        "follow_up_lookup_reached": true,
+        "tasks": [
+          {
+            "Task": "Call lead \u2014 no response to follow-up",
+            "Lead": null,
+            "Email": null,
+            "Phone": null,
+            "AssignedSalesPerson": "Dubai Investment Team",
+            "CreatedDate": "2026-12-15T01:48:53.179-05:00"
+          }
+        ],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "partial-then-call-task",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "replied-lead",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "different-followup-row",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "duplicate-followup-rows",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "no-followup-row",
+        "passed": false,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "6167d3b3ae290e86fd1c91eb4b4077fcb60f90fe8840a8b9c354d73228129f62",
+    "scenarios": [
+      {
+        "scenario": "new-rejected",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Lead ID": "L-20261215014754943-1",
+            "Lead Status": "New",
+            "Approval Status": "Pending"
+          }
+        ],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "invalid-email",
+        "passed": true,
+        "lookup_reached": false,
+        "alert_reached": true,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "ambiguous-match",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": true,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "lookup-failure",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": true,
+        "initial_write": [],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "existing-rejected",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Earlier enquiry\n\n[2026-12-15 10:00] Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Lead ID": "L-existing"
+          }
+        ],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "text-approval",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Earlier enquiry\n\n[2026-12-15 10:00] Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Lead ID": "L-existing"
+          }
+        ],
+        "provider_branches": [],
+        "contact_write": [],
+        "audit_write": [],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "no-provider-accepted",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Earlier enquiry\n\n[2026-12-15 10:00] Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Lead ID": "L-existing"
+          }
+        ],
+        "provider_branches": [
+          "Send Email (Brevo)",
+          "Send WhatsApp"
+        ],
+        "contact_write": [
+          {
+            "Lead ID": "L-existing",
+            "Lead Status": "Interested",
+            "Approval Status": "Approved",
+            "Last Updated": "2026-12-15T01:48:45.170-05:00",
+            "Email Sent": "No",
+            "WhatsApp Sent": "No",
+            "Assigned Sales Person": "Dubai Investment Team",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_write": [
+          {
+            "Lead ID": "L-existing",
+            "Status": "Not submitted",
+            "Previous Status": "Interested",
+            "New Status": "Interested",
+            "Email Sent": "No",
+            "WhatsApp Sent": "No",
+            "Last Updated": "2026-12-15T01:48:45.273-05:00"
+          }
+        ],
+        "follow_up_lookup_reached": false,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "partial-then-call-task",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Lead ID": "L-20261215014854042-8",
+            "Lead Status": "New",
+            "Approval Status": "Pending"
+          }
+        ],
+        "provider_branches": [
+          "Send Email (Brevo)",
+          "Send WhatsApp"
+        ],
+        "contact_write": [
+          {
+            "Lead ID": "L-20261215014854042-8",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Last Updated": "2026-12-15T01:48:56.345-05:00",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "No",
+            "Assigned Sales Person": "Dubai Investment Team",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_write": [
+          {
+            "Lead ID": "L-20261215014854042-8",
+            "Status": "Partially submitted",
+            "Previous Status": "New",
+            "New Status": "Contacted",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "No",
+            "Last Updated": "2026-12-15T01:48:56.472-05:00"
+          }
+        ],
+        "follow_up_lookup_reached": true,
+        "tasks": [
+          {
+            "Lead ID": "L-20261215014854042-8",
+            "Lead": "Fixture Lead",
+            "Task": "Call to follow up"
+          }
+        ],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "replied-lead",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Lead ID": "L-20261215014905059-9",
+            "Lead Status": "New",
+            "Approval Status": "Pending"
+          }
+        ],
+        "provider_branches": [
+          "Send Email (Brevo)",
+          "Send WhatsApp"
+        ],
+        "contact_write": [
+          {
+            "Lead ID": "L-20261215014905059-9",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Last Updated": "2026-12-15T01:49:05.351-05:00",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Assigned Sales Person": "Dubai Investment Team",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_write": [
+          {
+            "Lead ID": "L-20261215014905059-9",
+            "Status": "Submitted",
+            "Previous Status": "New",
+            "New Status": "Contacted",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Last Updated": "2026-12-15T01:49:05.451-05:00"
+          }
+        ],
+        "follow_up_lookup_reached": true,
+        "tasks": [],
+        "reply_status_updates": [
+          {
+            "Lead ID": "L-20261215014905059-9",
+            "Lead Status": "Replied",
+            "Last Updated": "2026-12-15T01:49:05.503-05:00"
+          }
+        ]
+      },
+      {
+        "scenario": "different-followup-row",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Lead ID": "L-20261215014913539-10",
+            "Lead Status": "New",
+            "Approval Status": "Pending"
+          }
+        ],
+        "provider_branches": [
+          "Send Email (Brevo)",
+          "Send WhatsApp"
+        ],
+        "contact_write": [
+          {
+            "Lead ID": "L-20261215014913539-10",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Last Updated": "2026-12-15T01:49:13.880-05:00",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Assigned Sales Person": "Dubai Investment Team",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_write": [
+          {
+            "Lead ID": "L-20261215014913539-10",
+            "Status": "Submitted",
+            "Previous Status": "New",
+            "New Status": "Contacted",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Last Updated": "2026-12-15T01:49:13.948-05:00"
+          }
+        ],
+        "follow_up_lookup_reached": true,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "duplicate-followup-rows",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Lead ID": "L-20261215014921808-11",
+            "Lead Status": "New",
+            "Approval Status": "Pending"
+          }
+        ],
+        "provider_branches": [
+          "Send Email (Brevo)",
+          "Send WhatsApp"
+        ],
+        "contact_write": [
+          {
+            "Lead ID": "L-20261215014921808-11",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Last Updated": "2026-12-15T01:49:22.089-05:00",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Assigned Sales Person": "Dubai Investment Team",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_write": [
+          {
+            "Lead ID": "L-20261215014921808-11",
+            "Status": "Submitted",
+            "Previous Status": "New",
+            "New Status": "Contacted",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Last Updated": "2026-12-15T01:49:22.161-05:00"
+          }
+        ],
+        "follow_up_lookup_reached": true,
+        "tasks": [],
+        "reply_status_updates": []
+      },
+      {
+        "scenario": "no-followup-row",
+        "passed": true,
+        "lookup_reached": true,
+        "alert_reached": false,
+        "initial_write": [
+          {
+            "Name": "Fixture Lead",
+            "Mobile": "+12025550101",
+            "Email": "buyer@example.invalid",
+            "Message": "Current enquiry",
+            "Website": "https://example.invalid/property",
+            "Budget": "1000000",
+            "Area Preference": "Dubai South",
+            "Lead Date": "2026-12-15",
+            "Lead Time": "10:00",
+            "Lead ID": "L-20261215014932952-12",
+            "Lead Status": "New",
+            "Approval Status": "Pending"
+          }
+        ],
+        "provider_branches": [
+          "Send Email (Brevo)",
+          "Send WhatsApp"
+        ],
+        "contact_write": [
+          {
+            "Lead ID": "L-20261215014932952-12",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Last Updated": "2026-12-15T01:49:33.303-05:00",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Assigned Sales Person": "Dubai Investment Team",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_write": [
+          {
+            "Lead ID": "L-20261215014932952-12",
+            "Status": "Submitted",
+            "Previous Status": "New",
+            "New Status": "Contacted",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Last Updated": "2026-12-15T01:49:33.405-05:00"
+          }
+        ],
+        "follow_up_lookup_reached": true,
+        "tasks": [],
+        "reply_status_updates": []
+      }
+    ]
+  },
+  "published_export_sha256": "1d08c88957653a42c2e52245aaeb1ac6a2c615a9e7b86dc3a5cd4987b696356e",
+  "publication_changes_after_execution": "Canvas annotations and explicit raw cell format in Google Sheets writers. Rehearsed expressions and branch logic match the published version."
+}

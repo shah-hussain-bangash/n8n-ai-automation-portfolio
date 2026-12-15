@@ -1,7 +1,7 @@
 {
   "workflow": "Google Sheets Lead CRM",
-  "nodes": 42,
-  "connections": 32,
+  "nodes": 48,
+  "connections": 36,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
@@ -10,5 +10,11 @@
     "Send Reminder Email"
   ],
   "sanitization_changes": 126,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static graph checks and twelve isolated n8n runs using synthetic intake, simulated Sheets, OpenAI, Slack and delivery providers, and bypassed waits.",
+  "execution_evidence": {
+    "path": "../../docs/evidence/2026-12-15/google-sheets-lead-crm.json",
+    "original_passed": 0,
+    "corrected_passed": 12,
+    "scenarios": 12
+  }
 }

@@ -80,6 +80,12 @@ The [corrected workflow](workflows/05-ai-video-generation/workflow.json) passed 
 
 ![Nine local execution results for AI Video Generation and Delivery](docs/images/execution-evidence/ai-video-generation-and-delivery.png)
 
+### Google Sheets lead CRM
+
+The [corrected workflow](workflows/06-google-sheets-lead-crm/workflow.json) passed **12 of 12** isolated n8n scenarios, compared with **0 of 12** for the original. It stops on ambiguous intake matches, preserves existing lead IDs and enquiry history, and uses the same lead ID for outreach records and follow-up. The tests used synthetic leads and simulated integrations. [View execution evidence](docs/evidence/2026-12-15/google-sheets-lead-crm.json).
+
+![Twelve isolated execution results for Google Sheets Lead CRM](docs/images/execution-evidence/google-sheets-lead-crm.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |
