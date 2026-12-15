@@ -56,6 +56,12 @@ The orchestrator and all five uploaded collectors passed **5 of 5** integrated n
 
 ![Integrated traffic suite results showing five passing scenarios with simulated providers](docs/images/execution-evidence/traffic-suite-integration.png)
 
+### AI email reply management
+
+The [updated workflow](workflows/03-email-reply-management/workflow.json) passed **11 of 11** local scenarios, compared with **3 of 11** for the original. It filters out new enquiries, routes callback requests, preserves the lead status when the model response needs review, and sends meeting requests to sales for time confirmation. [View execution evidence](docs/evidence/2026-12-15/ai-email-reply-management.json).
+
+![AI Email Reply Management test output showing all eleven scenarios passing in n8n](docs/images/execution-evidence/ai-email-reply-management.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

@@ -1,0 +1,495 @@
+{
+  "project": "03 - AI Email Reply Management",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "scope": "Native reply filtering, sender validation, classifier parsing, routing, and audit expressions. IMAP messages, Google Sheets rows and writes, model responses, Slack, and Calendar were simulated. Live service calls and mailbox delivery were outside the test.",
+  "original_export": {
+    "workflow": "Email Reply Automation (Outlook + Google Sheets)",
+    "source_sha256": "0c746cf908d8767290b1e2b6979e696e8d6e16eb4d1d8179757305ae9deb6b6d",
+    "scenarios": [
+      {
+        "scenario": "interested-json",
+        "expected_status_nodes": [
+          "Update Lead Status (Interested)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Lost)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": null,
+          "Details": null,
+          "New Status": null
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "question-object",
+        "expected_status_nodes": [
+          "Update Lead Status (Question)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Question)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Question Asked",
+          "Details": "Synthetic reply summary",
+          "New Status": "Question Asked"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "callback-json",
+        "expected_status_nodes": [
+          "Update Lead Status (Callback Needed)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Lost)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": null,
+          "Details": null,
+          "New Status": null
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "meeting-object",
+        "expected_status_nodes": [
+          "Update Lead Status (Meeting Requested)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Meeting Requested)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Meeting Requested",
+          "Details": "Synthetic reply summary",
+          "New Status": "Meeting Requested"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": true,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "not-interested",
+        "expected_status_nodes": [
+          "Update Lead Status (Lost)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Lost)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Not Interested",
+          "Details": "Synthetic reply summary",
+          "New Status": "Not Interested"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "malformed-json",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [
+          "Update Lead Status (Lost)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": null,
+          "Details": null,
+          "New Status": null
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "unknown-intent",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [
+          "Update Lead Status (Lost)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Unrecognized",
+          "Details": "Synthetic reply summary",
+          "New Status": "Unrecognized"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "new-enquiry",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [
+          "Update Lead Status (Interested)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Interested",
+          "Details": "Synthetic reply summary",
+          "New Status": "Interested"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "reply-header",
+        "expected_status_nodes": [
+          "Update Lead Status (Question)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Question)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Question Asked",
+          "Details": "Synthetic reply summary",
+          "New Status": "Question Asked"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "unmatched-lead",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [],
+        "lead_lookup": true,
+        "reply_recorded": false,
+        "audit_record": null,
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": false,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "missing-sender",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [],
+        "lead_lookup": true,
+        "reply_recorded": false,
+        "audit_record": null,
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": false,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": false
+      }
+    ]
+  },
+  "corrected_export": {
+    "workflow": "Email Reply Automation (Outlook + Google Sheets)",
+    "source_sha256": "00a2f66a3e2b35d0784fce19b75606e8df1a62011a5fc62a2043fa45287c5c54",
+    "scenarios": [
+      {
+        "scenario": "interested-json",
+        "expected_status_nodes": [
+          "Update Lead Status (Interested)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Interested)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Interested",
+          "Details": "Synthetic reply summary",
+          "New Status": "Interested"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Priority": "Normal",
+          "Notes": "Synthetic reply summary"
+        },
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "question-object",
+        "expected_status_nodes": [
+          "Update Lead Status (Question)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Question)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Question Asked",
+          "Details": "Synthetic reply summary",
+          "New Status": "Question Asked"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "callback-json",
+        "expected_status_nodes": [
+          "Update Lead Status (Callback Needed)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Callback Needed)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Callback Needed",
+          "Details": "Synthetic reply summary",
+          "New Status": "Callback Needed"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Priority": "High",
+          "Notes": "Synthetic reply summary"
+        },
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "meeting-object",
+        "expected_status_nodes": [
+          "Update Lead Status (Meeting Requested)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Meeting Requested)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Meeting Requested",
+          "Details": "Synthetic reply summary",
+          "New Status": "Meeting Requested"
+        },
+        "manual_meeting_review": true,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "not-interested",
+        "expected_status_nodes": [
+          "Update Lead Status (Lost)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Lost)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Not Interested",
+          "Details": "Synthetic reply summary",
+          "New Status": "Not Interested"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "malformed-json",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Needs Review",
+          "Details": "",
+          "New Status": "Contacted"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "unknown-intent",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Needs Review",
+          "Details": "Synthetic reply summary",
+          "New Status": "Contacted"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "new-enquiry",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [],
+        "lead_lookup": false,
+        "reply_recorded": false,
+        "audit_record": null,
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": false,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "reply-header",
+        "expected_status_nodes": [
+          "Update Lead Status (Question)"
+        ],
+        "observed_status_nodes": [
+          "Update Lead Status (Question)"
+        ],
+        "lead_lookup": true,
+        "reply_recorded": true,
+        "audit_record": {
+          "Lead ID": "LEAD-FIXTURE-1",
+          "Status": "Question Asked",
+          "Details": "Synthetic reply summary",
+          "New Status": "Question Asked"
+        },
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": true,
+        "unmatched_marker": false,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "unmatched-lead",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [],
+        "lead_lookup": true,
+        "reply_recorded": false,
+        "audit_record": null,
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": false,
+        "unmatched_marker": true,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "missing-sender",
+        "expected_status_nodes": [],
+        "observed_status_nodes": [],
+        "lead_lookup": false,
+        "reply_recorded": false,
+        "audit_record": null,
+        "manual_meeting_review": false,
+        "calendar_marker": false,
+        "sales_notification_marker": false,
+        "unmatched_marker": true,
+        "call_task": null,
+        "exit_code": 0,
+        "passed": true
+      }
+    ]
+  }
+}

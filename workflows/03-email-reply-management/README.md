@@ -1,14 +1,14 @@
 # AI Email Reply Management
 
-IMAP email intake, lead lookup in Google Sheets, AI intent analysis, status routing, Slack notifications, calendar scheduling and audit logging.
+IMAP email intake, lead lookup in Google Sheets, AI intent analysis, status routing, Slack notifications, meeting confirmation, and audit logging.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive export. Eleven local n8n scenarios passed with synthetic messages and simulated services. [Execution evidence](../../docs/evidence/2026-12-15/ai-email-reply-management.json).
 
 ## Architecture
 
-Entry points: 
+Entry point is the IMAP email trigger.
 
-Integrations: IMAP mailbox, Google Sheets, OpenAI, Slack, Google Calendar.
+Integrations: IMAP mailbox, Google Sheets, OpenAI, Slack.
 
 ## Setup
 
@@ -20,19 +20,20 @@ Integrations: IMAP mailbox, Google Sheets, OpenAI, Slack, Google Calendar.
 ## Review before activation
 
 - The source name mentions Outlook; the actual trigger is IMAP. Configure mailbox access appropriate to the provider.
-- Parse AI Response accesses output text as an object. If the model returns a JSON string, parse and validate it before reading intent fields.
-- The calendar event uses a fixed next-day time rather than a negotiated meeting time; verify timezone, availability and approval behavior.
+- The parser accepts a JSON string or an object. An unrecognized or malformed result is logged for review with the existing lead status preserved.
+- Meeting requests reach the sales confirmation notification. The legacy fixed-time Calendar node is disabled. Check live notifications in a test channel before activation.
 
 ## Validation
 
-26 nodes and 22 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+27 nodes and 26 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Local n8n exercised reply filtering, model parsing, lead matching, routing, audit mapping, and manual meeting confirmation with simulated services.
 
 ## Node inventory
 
 | Node | Type | Exported operation |
 | --- | --- | --- |
 | IF (Is Reply?) | `n8n-nodes-base.if` | default |
-| Extract Details | `n8n-nodes-base.set` | default |
+| Extract Details | `n8n-nodes-base.code` | default |
+| Has Sender Email? | `n8n-nodes-base.if` | default |
 | Google Sheets Get Row(s) | `n8n-nodes-base.googleSheets` | default |
 | IF (Lead Found?) | `n8n-nodes-base.if` | default |
 | Google Sheets Update Row | `n8n-nodes-base.googleSheets` | update |
@@ -43,7 +44,7 @@ Integrations: IMAP mailbox, Google Sheets, OpenAI, Slack, Google Calendar.
 | Slack Notification (Customer Interested) | `n8n-nodes-base.slack` | default |
 | Create Call Task (Interested) | `n8n-nodes-base.googleSheets` | append |
 | Update Lead Status (Meeting Requested) | `n8n-nodes-base.googleSheets` | update |
-| Create Calendar Event (Meeting) | `n8n-nodes-base.googleCalendar` | default |
+| Create Calendar Event (Meeting) | `n8n-nodes-base.googleCalendar` | disabled |
 | Slack Notification (Meeting Requested) | `n8n-nodes-base.slack` | default |
 | Update Lead Status (Question) | `n8n-nodes-base.googleSheets` | update |
 | Slack Notification (Question Received) | `n8n-nodes-base.slack` | default |
