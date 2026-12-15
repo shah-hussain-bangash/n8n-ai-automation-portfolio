@@ -8,7 +8,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 | ---: | ---: | ---: |
 | 24 | 24/24 | 23 cases across six workflows |
 
-[Start with the walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
+[Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Engineering showcase
 
