@@ -32,6 +32,12 @@ The [updated LinkedIn workflow](workflows/22-social-media-post-automation/workfl
 
 ![n8n results showing eight passing LinkedIn approval and publication scenarios](docs/images/execution-evidence/social-media-post-automation.png)
 
+### AI outbound call agent
+
+The [updated export](workflows/23-ai-outbound-call-agent/workflow.json) passed **9 of 9** local n8n scenarios, compared with **1 of 9** for the original. It serializes lead fields for the ElevenLabs request, skips invalid numbers, checks that the call was accepted with a conversation ID, and reaches the sheet-update step only after the simulated conversation completes. Live calling, wait timing, and spreadsheet mappings remain outside the verification. [View execution evidence](docs/evidence/2026-12-15/ai-outbound-call-agent.json).
+
+![Nine isolated n8n execution results for the AI outbound call agent](docs/images/execution-evidence/ai-outbound-call-agent.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

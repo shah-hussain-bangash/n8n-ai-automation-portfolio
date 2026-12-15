@@ -1,0 +1,548 @@
+{
+  "project": "23 - AI Outbound Call Agent",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "scope": "Native n8n lead selection, ElevenLabs request construction, conversation lookup routing and completion gating. A loopback HTTP server simulated ElevenLabs, the delay was bypassed, and a marker represented the Google Sheets update boundary. No phone number was dialed.",
+  "original_export": {
+    "workflow": "AI Outbound Call Agent (ElevenLabs + Twilio)",
+    "source_sha256": "40852a286f8dafb427b47973cbd7d7fa57a401276f2fe91ea2f068221b45ec0f",
+    "scenarios": [
+      {
+        "scenario": "eligible",
+        "expected_requests": [
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "REPLACE_WITH_PROVIDER_ID_1": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          }
+        ],
+        "expected_sheet_updates": 1,
+        "observed_sheet_markers": 0,
+        "expected_error_node": null,
+        "last_executed_node": "Start AI Call (ElevenLabs + Twilio)",
+        "exit_code": 1,
+        "passed": false,
+        "error": "Your request is invalid or could not be processed by the service"
+      },
+      {
+        "scenario": "quoted-data",
+        "expected_requests": [
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [],
+        "expected_sheet_updates": 1,
+        "observed_sheet_markers": 0,
+        "expected_error_node": null,
+        "last_executed_node": "Start AI Call (ElevenLabs + Twilio)",
+        "exit_code": 1,
+        "passed": false,
+        "error": "The value in the \"JSON Body\" field is not valid JSON"
+      },
+      {
+        "scenario": "already-contacted",
+        "expected_requests": [],
+        "observed_requests": [],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 0,
+        "expected_error_node": null,
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "invalid-phone",
+        "expected_requests": [],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "REPLACE_WITH_PROVIDER_ID_1": "fixture-phone-id",
+              "to_number": "not-a-phone",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          }
+        ],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 1,
+        "expected_error_node": null,
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "missing-conversation-id",
+        "expected_requests": [
+          "POST"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "REPLACE_WITH_PROVIDER_ID_1": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/"
+          }
+        ],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 1,
+        "expected_error_node": "Call outcome requires review",
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "rejected-call",
+        "expected_requests": [
+          "POST"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "REPLACE_WITH_PROVIDER_ID_1": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          }
+        ],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 1,
+        "expected_error_node": "Call outcome requires review",
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "processing-conversation",
+        "expected_requests": [
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "REPLACE_WITH_PROVIDER_ID_1": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          }
+        ],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 1,
+        "expected_error_node": "Call outcome requires review",
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "failed-conversation",
+        "expected_requests": [
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "REPLACE_WITH_PROVIDER_ID_1": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          }
+        ],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 1,
+        "expected_error_node": "Call outcome requires review",
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": false
+      },
+      {
+        "scenario": "mixed-batch",
+        "expected_requests": [
+          "POST",
+          "GET",
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "REPLACE_WITH_PROVIDER_ID_1": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          }
+        ],
+        "expected_sheet_updates": 2,
+        "observed_sheet_markers": 0,
+        "expected_error_node": null,
+        "last_executed_node": "Start AI Call (ElevenLabs + Twilio)",
+        "exit_code": 1,
+        "passed": false,
+        "error": "Your request is invalid or could not be processed by the service"
+      }
+    ]
+  },
+  "corrected_export": {
+    "workflow": "AI Outbound Call Agent (ElevenLabs + Twilio)",
+    "source_sha256": "52214fa3474d0b5c24cbb27d2f1d65dd526592d551e51460cd25f8fe9a0b78ff",
+    "scenarios": [
+      {
+        "scenario": "eligible",
+        "expected_requests": [
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "agent_phone_number_id": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          }
+        ],
+        "expected_sheet_updates": 1,
+        "observed_sheet_markers": 1,
+        "expected_error_node": null,
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "quoted-data",
+        "expected_requests": [
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "agent_phone_number_id": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture \"Lead\"",
+                  "company": "Fixture \"Company\""
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          }
+        ],
+        "expected_sheet_updates": 1,
+        "observed_sheet_markers": 1,
+        "expected_error_node": null,
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "already-contacted",
+        "expected_requests": [],
+        "observed_requests": [],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 0,
+        "expected_error_node": null,
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "invalid-phone",
+        "expected_requests": [],
+        "observed_requests": [],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 0,
+        "expected_error_node": null,
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "missing-conversation-id",
+        "expected_requests": [
+          "POST"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "agent_phone_number_id": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          }
+        ],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 0,
+        "expected_error_node": "Call outcome requires review",
+        "last_executed_node": "Call outcome requires review",
+        "exit_code": 1,
+        "passed": true,
+        "error": "Call acceptance or conversation completion could not be confirmed. Check the provider record before replaying this lead."
+      },
+      {
+        "scenario": "rejected-call",
+        "expected_requests": [
+          "POST"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "agent_phone_number_id": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          }
+        ],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 0,
+        "expected_error_node": "Call outcome requires review",
+        "last_executed_node": "Call outcome requires review",
+        "exit_code": 1,
+        "passed": true,
+        "error": "Call acceptance or conversation completion could not be confirmed. Check the provider record before replaying this lead."
+      },
+      {
+        "scenario": "processing-conversation",
+        "expected_requests": [
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "agent_phone_number_id": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          }
+        ],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 0,
+        "expected_error_node": "Call outcome requires review",
+        "last_executed_node": "Call outcome requires review",
+        "exit_code": 1,
+        "passed": true,
+        "error": "Call acceptance or conversation completion could not be confirmed. Check the provider record before replaying this lead."
+      },
+      {
+        "scenario": "failed-conversation",
+        "expected_requests": [
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "agent_phone_number_id": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          }
+        ],
+        "expected_sheet_updates": 0,
+        "observed_sheet_markers": 0,
+        "expected_error_node": "Call outcome requires review",
+        "last_executed_node": "Call outcome requires review",
+        "exit_code": 1,
+        "passed": true,
+        "error": "Call acceptance or conversation completion could not be confirmed. Check the provider record before replaying this lead."
+      },
+      {
+        "scenario": "mixed-batch",
+        "expected_requests": [
+          "POST",
+          "GET",
+          "POST",
+          "GET"
+        ],
+        "observed_requests": [
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "agent_phone_number_id": "fixture-phone-id",
+              "to_number": "+12025550101",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Fixture Lead",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          },
+          {
+            "method": "POST",
+            "path": "/v1/convai/twilio/outbound-call",
+            "request": {
+              "agent_id": "fixture-agent",
+              "agent_phone_number_id": "fixture-phone-id",
+              "to_number": "+12025550102",
+              "conversation_initiation_client_data": {
+                "dynamic_variables": {
+                  "lead_name": "Second Fixture",
+                  "company": "Fixture Company"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/v1/convai/conversations/conv_fixture"
+          }
+        ],
+        "expected_sheet_updates": 2,
+        "observed_sheet_markers": 2,
+        "expected_error_node": null,
+        "last_executed_node": "Loop Over Leads",
+        "exit_code": 0,
+        "passed": true
+      }
+    ]
+  }
+}
