@@ -44,6 +44,12 @@ The [corrected export](workflows/24-multi-site-traffic-monitoring/workflow.json)
 
 ![Multi-site traffic monitoring output showing order, partial-response, and 320-row checks](docs/images/execution-evidence/multi-site-traffic-monitoring.png)
 
+### Master traffic orchestrator
+
+The [updated orchestrator](workflows/19-master-traffic-orchestrator/workflow.json) passed **5 of 5** integrated fixture scenarios, compared with **0 of 5** for the original suite. The two-batch test processed **12 sites**, detected **2 down sites**, and reported **5 alerts**. Collector results are matched by website ID, and the summary uses the full set of processed batches. The [updated uptime collector](workflows/16-uptime-monitor/workflow.json) also passed its three loopback regression checks. [View execution evidence](docs/evidence/2026-12-15/master-traffic-orchestrator.json).
+
+![Master Traffic Orchestrator execution output showing all five n8n scenarios passing](docs/images/execution-evidence/master-traffic-orchestrator.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

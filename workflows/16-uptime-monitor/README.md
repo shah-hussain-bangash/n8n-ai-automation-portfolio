@@ -2,7 +2,7 @@
 
 Callable monitor checks a supplied domain with an HTTP timeout, classifies response status and logs downtime alerts to Google Sheets.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive export. Three loopback scenarios passed with simulated Google Sheets. The parent fixture confirmed that Up and Down statuses are returned after the alert branch. [Execution evidence](../../docs/evidence/2026-12-15/master-traffic-orchestrator.json).
 
 ## Architecture
 
@@ -22,11 +22,11 @@ Integrations: HTTP website checks, Google Sheets, Parent n8n workflow.
 - Requires a caller supplying Website_ID and Domain. It has no independent schedule.
 - Test DNS, TLS, timeout and network exceptions; neverError handles HTTP status responses but does not establish recovery from every transport failure.
 - Classify Status sets ok=true even when the site is Down. The parent must distinguish collector execution status from website availability.
-- The alert-write branch may change the output shape. Normalize the returned status before relying on the parent aggregator.
+- The return node emits the classifier result for both healthy and down sites. A missing domain uses the existing Unknown result.
 
 ## Validation
 
-7 nodes and 6 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+8 nodes and 8 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Local fixtures checked Up, Down, and Unknown. One downtime alert reached the simulated Sheets destination.
 
 ## Node inventory
 
@@ -38,6 +38,7 @@ Integrations: HTTP website checks, Google Sheets, Parent n8n workflow.
 | Classify Status | `n8n-nodes-base.code` | default |
 | Is Down? | `n8n-nodes-base.if` | default |
 | Log Downtime Alert | `n8n-nodes-base.googleSheets` | append |
+| Return Uptime Status | `n8n-nodes-base.code` | default |
 | Status Skipped | `n8n-nodes-base.set` | default |
 
 ## Source
