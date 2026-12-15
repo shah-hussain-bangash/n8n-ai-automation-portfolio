@@ -35,6 +35,10 @@ All **24 workflow exports** passed structural validation and matched the SHA-256
 
 [EspoCRM initial rehearsal](2026-12-14/espocrm-lead-management.json) records three passing cases out of four on the original export and four passing cases on the local correction. The [updated export regression](2026-12-14/espocrm-export-regression.json) records five passing cases, including a replay with quotation marks. The CRM endpoint was simulated.
 
+## Real estate lead case study
+
+The [two-minute walkthrough](../REAL_ESTATE_LEAD_CASE_STUDY.md) shows the recorded approval scenarios, how to reproduce them and how to measure a connected pilot. In [GitHub Actions run #27](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49518560435), the fixture execution and evidence upload steps passed. The [run artifact](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49518560435/artifacts/16867553264) contains the JSON outputs for intake, approval, uptime and analytics collectors.
+
 ## Latest repeatable checks
 
 The December 15 audit reran **23 cases across six workflows** using n8n 2.50.6. Project 01 has separate intake and approval suites. The uptime and four analytics collector scripts cover Projects 14–18. The records in the table provide the execution context for the rest of the portfolio.
