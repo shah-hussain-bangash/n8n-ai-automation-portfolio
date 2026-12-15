@@ -1,16 +1,14 @@
 # n8n AI Automation Portfolio
 
-**Workflow engineering · Real estate operations · AI-assisted CRM · SEO intelligence**
+I build and test n8n workflows for real estate operations, including lead qualification, CRM updates, approval-based outreach, publishing, and website monitoring.
 
 [![Isolated n8n execution](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml/badge.svg?branch=main)](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml)
 
-24 importable workflow exports with configuration guides, structural validation and recorded isolated execution evidence.
+| Importable exports | Structural checks and evidence fingerprints | Latest recorded repeatable suite |
+| ---: | ---: | ---: |
+| 24 | 24/24 | 23 cases across six workflows |
 
-| Portfolio exports | Structural checks | Latest recorded repeatable suite |
-| :---: | :---: | :---: |
-| 24 | 24/24 | 23 cases across 6 workflows |
-
-[Project catalog](#projects) · [Execution evidence](docs/evidence/README.md) · [Visual gallery](docs/GALLERY.md) · [Setup](#getting-started)
+[Start with the walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Engineering showcase
 
@@ -22,42 +20,66 @@
 | [![AI outbound call agent execution results](docs/images/execution-evidence/ai-outbound-call-agent.png)](workflows/23-ai-outbound-call-agent/README.md) | [![Social publishing execution results](docs/images/execution-evidence/social-media-post-automation.png)](workflows/22-social-media-post-automation/README.md) |
 | 9/9 isolated call eligibility and completion cases | 8/8 isolated approval and publication cases |
 
-## Verification at a glance
+## End-to-end walkthrough
 
-[![Recorded portfolio verification results](docs/images/execution-evidence/portfolio-verification.png)](docs/evidence/README.md)
+The [AI Real Estate Lead Management project](workflows/01-ai-real-estate-lead-management/README.md) receives a property enquiry, checks Odoo for an existing lead, classifies the enquiry and drafts a follow-up, then requests Slack approval before delivery.
 
-[Successful GitHub Actions run #26](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49492516339) · [December 15 verification report](docs/evidence/2026-12-15/portfolio-verification.json) · [Per-project evidence index](docs/evidence/README.md)
+```mermaid
+flowchart TD
+    Intake["Property enquiry"] --> Validate{"Required fields present?"}
+    Validate -->|Yes| CRM["Find, create or update Odoo lead"]
+    Validate -->|No| Reject["Reject intake"]
+    CRM --> Draft["Classify enquiry and draft follow-up"]
+    Draft --> Approval{"Slack approval is true?"}
+    Approval -->|Yes| Deliver["Route to email and WhatsApp"]
+    Approval -->|No| Review["Keep in review"]
+```
 
-**Evidence boundary:** execution images and reports document synthetic inputs and simulated provider integrations, not live customer deliveries or production acceptance. Concept images in the gallery are labeled separately.
+| Scenario | Recorded result |
+| --- | --- |
+| New approved enquiry | The workflow created one CRM record and reached both delivery endpoints. |
+| Duplicate enquiry with approval denied or returned as text | The two replays updated the same CRM record and reached neither delivery endpoint. |
+| Missing email | The workflow rejected the enquiry before calling an external service. |
 
-## Expansion roadmap
+The [intake evidence](workflows/01-ai-real-estate-lead-management/intake-execution.json) and [approval evidence](workflows/01-ai-real-estate-lead-management/approval-execution.json) used synthetic enquiries and local stand-ins for the CRM, model, Slack, email and WhatsApp. For a connected demo, use the [configuration guide](workflows/01-ai-real-estate-lead-management/CONFIGURATION.md) with test accounts. Capture the n8n execution path, the Slack decision and the CRM result for the same enquiry, then replay it to check that the lead ID stays stable.
 
-[Source-name reconciliation and acceptance checklist](docs/WORKFLOW_CATALOG_RECONCILIATION.md)
+## Getting started
 
-The following are proposed additions, not implemented or verified exports. Review source identity, publication authorization and dependencies before importing or testing each candidate.
-
-| Priority | Proposed project | Status |
-| ---: | --- | --- |
-| 1 | Multi-site SEO audit orchestration | Source review pending |
-| 2 | SEO AI analysis | Source review pending |
-| 3 | AI-assisted professional outreach | Source review pending |
-| 4 | Lead discovery | Source review pending |
-| 5 | WhatsApp AI reply and lead qualification | Source review pending |
-| 6 | CRM agent performance reporting | Source review pending |
-| 7 | Reply capture and routing | Source review pending |
-| 8 | Approved outreach delivery | Source review pending |
-| 9 | CRM backup | Source review pending |
-| 10 | Technical SEO audit | Source review pending |
-
-Each addition requires a sanitized inactive workflow export, project README, architecture documentation, setup instructions, structural validation, isolated execution tests and genuine output evidence. Existing exports and evidence remain unchanged.
-
-## Portfolio expansion review
-
-The current catalog is a curated subset of the automation estate. Candidate additions include dedicated SEO audit modules, prospect intake and response routing, CRM backup and agent performance reporting. Before publishing any additional export, reconcile its source workflow with the existing catalog, verify publication rights, remove credentials and personal data, and capture isolated test evidence. A related project title alone does not establish identical implementation.
+1. Choose a project below and read its README and `CONFIGURATION.md` for required credentials, destinations and mappings.
+2. Import its `workflow.json` into a test n8n instance. The exports are inactive. For the traffic suite, [import and map collectors 14–18 before the master orchestrator](workflows/19-master-traffic-orchestrator/README.md#collector-import-and-mapping-order).
+3. Configure test credentials and destinations. Run a synthetic input manually and inspect the execution and destination records before activating triggers.
+4. Open the project's `validation.json` and [recorded evidence](docs/evidence/README.md) to compare your results with the tested paths.
 
 ## Execution evidence
 
-[Open the evidence index for all 24 workflows](docs/evidence/README.md). It links each project to its recorded run and shows the latest repeatable n8n checks.
+[![Recorded portfolio verification results](docs/images/execution-evidence/portfolio-verification.png)](docs/evidence/README.md)
+
+| Evidence | What a reviewer can verify |
+| --- | --- |
+| [Portfolio verification report](docs/evidence/2026-12-15/portfolio-verification.json) | Structural checks and matching evidence fingerprints for all 24 exports, plus recorded output from four rehearsal scripts. |
+| [GitHub Actions run #26](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49492516339) | Successful hosted rehearsal job, including execution and artifact retention steps. |
+| [Project-by-project execution index](docs/evidence/README.md) | Each recorded result and its scope, including shared evidence for the traffic collectors and orchestrator. |
+| [EspoCRM before-and-after report](docs/evidence/2026-12-14/espocrm-lead-management.json) and [export regression](docs/evidence/2026-12-14/espocrm-export-regression.json) | A quoted lead message caused a JSON serialization failure in the original. The local fix passed 4/4 cases and the updated export passed 5/5 regression cases against a simulated CRM. |
+
+### Reproduce the isolated checks
+
+Install Node.js and Python 3. With n8n `2.50.6` on your `PATH`, run these commands from the repository root. The [CI workflow](.github/workflows/n8n-rehearsals.yml) records the Node version and installation command.
+
+```bash
+python3 scripts/rehearse_lead_intake.py
+python3 scripts/rehearse_lead_approval.py
+python3 scripts/rehearse_uptime.py
+python3 scripts/rehearse_collectors.py
+```
+
+### Remaining verification
+
+- Live credentials and downstream receipts require connected tests in dedicated test accounts. Archived screenshots, reports and CI results cover synthetic inputs and simulated providers.
+- The [multi-site traffic export](workflows/24-multi-site-traffic-monitoring/README.md) passed 20 fixture checks, and one transformer matched 320 synthetic rows. Live throughput at that scale remains open.
+- See the [workflow catalog review](docs/WORKFLOW_CATALOG_RECONCILIATION.md) for the checklist used to evaluate additional exports.
+
+<details>
+<summary>Archived execution results and screenshots</summary>
 
 ### GitHub Actions workflow run
 
@@ -179,55 +201,7 @@ The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed 
 
 ![Twelve isolated execution results for the Zenith Slack AI Bot](docs/images/execution-evidence/zenith-slack-ai-bot.png)
 
-## Featured workflows
-
-| Workflow | Business problem | Practical test to reproduce |
-| --- | --- | --- |
-| **[01 · AI Real Estate Lead Management](workflows/01-ai-real-estate-lead-management/README.md)** | Qualify a property enquiry, keep the CRM current, and have a sales manager review AI-drafted outreach. | Submit a synthetic enquiry through the webhook. Inspect the AI classification and draft, record the Slack approval decision, then check the Odoo result. Replay the same enquiry and confirm whether it updates the existing lead or creates a second record. |
-| **[16 · Website Uptime Monitor](workflows/16-uptime-monitor/README.md)** | Detect unavailable sites and record an alert for follow-up. | Call the workflow with a healthy test endpoint and a controlled failing endpoint. Inspect the availability classification and the alert row written to a test sheet. |
-| **[03 · AI Email Reply Management](workflows/03-email-reply-management/README.md)** | Classify incoming customer replies and route them to sales follow-up. | Send synthetic replies through a test mailbox. Compare the AI intent with the expected route and check the resulting status or notification. |
-
-All 24 exports passed static validation. Workflow 16 also has [recorded local execution evidence](workflows/16-uptime-monitor/first-execution.json). Workflow 01 also has [local intake evidence](workflows/01-ai-real-estate-lead-management/intake-execution.json). A synthetic enquiry with both required fields reached a no-op stand-in for the CRM boundary, while enquiries missing a name or email were rejected before reaching it. This verifies intake validation only. Odoo deduplication, AI classification, Slack approval, and outbound delivery require separate test services. Reproduce with `python3 scripts/rehearse_lead_intake.py`.
-
-The [GitHub Actions execution](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/47263076857) reproduced all 16 fixture scenarios in one run across uptime, lead intake, and the four analytics collectors. The hosted JSON results match the local evidence.
-
-### Verified execution · Analytics collectors
-
-The [collector report](docs/collector-execution-2026-12-04.json) records **10 n8n executions** across GA4, Search Console, PageSpeed and keyword ranking. The workflow guards, data mappings and status nodes ran in n8n. Local fixtures supplied the inputs and provider responses and substituted for Google Sheets. PageSpeed rejects a missing or invalid score before writing. Keyword ranking matches the hostname or a subdomain.
-
-Reproduce with n8n 2.50.6 on `PATH` and `python3 scripts/rehearse_collectors.py`.
-
-### Verified execution · Website uptime monitor
-
-In n8n 2.50.6, a loopback endpoint returned HTTP 200 and was classified as **Up**, an HTTP 503 response was classified as **Down**, and a missing domain was classified as **Unknown** without an HTTP request. The 503 case generated exactly one correctly mapped critical alert. The test used the export's website request, classifier and routing nodes. It supplied test input manually and replaced the Google Sheets boundary with a loopback receiver. Google Sheets authentication and append behavior still need a connected test.
-
-With n8n 2.50.6 installed on `PATH`, run `python3 scripts/rehearse_uptime.py` from the repository root.
-
-### Verified execution · Lead approval and delivery routing
-
-Four [isolated lead approval cases](workflows/01-ai-real-estate-lead-management/approval-execution.json) ran in n8n with loopback stand-ins for Odoo, the model, Slack approval, Brevo and WhatsApp. A new approved enquiry created one record and reached both delivery endpoints. Two replays updated the same record and sent nothing when approval was false or a string. A missing email reached no service. Before the fix, the duplicate route tried to read the lead ID from the unexecuted create branch.
-
-Reproduce with `python3 scripts/rehearse_lead_approval.py`. This exercises routing and field mappings. Live provider authentication, actual human approval and delivery receipts require connected test accounts.
-
-### First walkthrough · Real estate lead intake
-
-Start with the webhook path using a synthetic Dubai property enquiry, a test Odoo workspace, and a test Slack channel. Check the workflow’s [configuration and review items](workflows/01-ai-real-estate-lead-management/CONFIGURATION.md) before running it. During the first walkthrough, keep outbound email and WhatsApp delivery disabled or route them to test destinations.
-
-A reproducible walkthrough should capture three views from the same execution.
-
-1. **n8n execution** — Show the input and the path taken through validation, duplicate checking, AI classification, and approval.
-2. **Human decision** — Capture the draft and the approval or rejection in the test Slack channel.
-3. **CRM result** — Capture the Odoo lead result and compare it with what happens when the same enquiry is replayed.
-
-Record the workflow revision, n8n version, run date, expected and observed behavior, and which integrations were simulated. Use synthetic contact details in screenshots and examples.
-
-## Getting started
-
-1. Choose a project from the catalog and read its README and `CONFIGURATION.md`.
-2. Import its `workflow.json` into a compatible n8n test instance. Exports are inactive and require configuration.
-3. Configure test credentials and destinations, resolve the project’s review items, and run a synthetic input manually. Check the execution and destination records before activating any trigger.
-
-Each project directory contains `README.md`, `CONFIGURATION.md`, `workflow.json`, and `validation.json`. Existing template attribution and source references are retained in the relevant workflows.
+</details>
 
 ## Projects
 
@@ -258,16 +232,6 @@ Each project directory contains `README.md`, `CONFIGURATION.md`, `workflow.json`
 | 23 | [AI Outbound Call Agent](workflows/23-ai-outbound-call-agent/README.md) | Configure an outbound AI calling workflow. | [JSON](workflows/23-ai-outbound-call-agent/workflow.json) |
 | 24 | [Multi-site Traffic Monitoring](workflows/24-multi-site-traffic-monitoring/README.md) | Aggregate traffic and monitoring results for multiple sites. | [JSON](workflows/24-multi-site-traffic-monitoring/workflow.json) |
 
-## Traffic monitoring suite
-
-Import [collectors 14–18 and master orchestrator 19](workflows/19-master-traffic-orchestrator/README.md#collector-import-and-mapping-order) in the documented order, then reassign the subworkflow destinations in n8n. [Project 24](workflows/24-multi-site-traffic-monitoring/README.md) is a separate multi-site reporting export. Its source filename references 320 sites. One daily transformer passed a 320-row synthetic association test. Live API throughput at that scale remains unverified.
-
-## Publication status
-
-Static validation checked JSON parsing, unique node names and IDs, and valid connection targets. Public exports were sanitized to remove account references and hardcoded contact values. Known incomplete mappings and logic assumptions are documented per workflow.
-
-The published evidence covers static checks on the exports. Runtime behavior, external deliveries, and production performance still require verification.
-
 ## Visual gallery
 
-Browse [35 architecture diagrams, dashboard concepts, and historical screenshots](docs/GALLERY.md). The gallery labels each image by type and explains where designs or depicted capabilities extend beyond the workflow exports. Use the project setup and validation files to check the current implementation.
+Browse [35 architecture diagrams, dashboard concepts and historical screenshots](docs/GALLERY.md). The gallery labels the image types and explains where depicted capabilities extend beyond the workflow exports.
