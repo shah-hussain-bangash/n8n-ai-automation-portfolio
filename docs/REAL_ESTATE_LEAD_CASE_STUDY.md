@@ -1,0 +1,46 @@
+# Real estate lead automation case study
+
+A property enquiry can arrive twice, and a draft can reach an approval step without receiving a valid approval. This n8n workflow checks Odoo for an existing lead, drafts a follow-up, and routes delivery only after an explicit approval.
+
+[Workflow and setup](../workflows/01-ai-real-estate-lead-management/README.md) · [Recorded approval JSON](../workflows/01-ai-real-estate-lead-management/approval-execution.json) · [Portfolio verification](evidence/2026-12-15/portfolio-verification.json)
+
+## Two-minute walkthrough
+
+| Time | What to show | What to verify |
+| --- | --- | --- |
+| 0:00–0:25 | Open the [workflow export](../workflows/01-ai-real-estate-lead-management/workflow.json) and show the validation, Odoo lookup and approval decisions. | Missing required fields stop before CRM lookup. |
+| 0:25–0:55 | Open `new-approved` in the [execution JSON](../workflows/01-ai-real-estate-lead-management/approval-execution.json). | One create request, followed by approval, one email request, one WhatsApp request and a contacted-status update. |
+| 0:55–1:25 | Compare `replay-denied` with `replay-string-approval`. | The two replays use the existing CRM record. Both reach review without sending. The string `"true"` does not count as approval. |
+| 1:25–2:00 | Open the [rehearsal implementation](../scripts/rehearse_lead_approval.py) and the [hosted rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49518560435). | n8n executes the selected workflow nodes, with loopback services checking the CRM field mappings and routing. |
+
+## Recorded results
+
+| Scenario | CRM creates | CRM updates to existing lead | Email requests | WhatsApp requests | Review requests |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `new-approved` | 1 | 0 | 1 | 1 | 0 |
+| `replay-denied` | 0 | 1 | 0 | 0 | 1 |
+| `replay-string-approval` | 0 | 1 | 0 | 0 | 1 |
+| `missing-email` | 0 | 0 | 0 | 0 | 0 |
+
+The update column counts duplicate-handling updates. Classification and contacted-status writes are recorded separately in the JSON. The fixture rejected mismatched record IDs, used synthetic enquiries and simulated provider responses. The [December 15 report](evidence/2026-12-15/portfolio-verification.json) ties the four approval and three intake results to the same workflow SHA-256.
+
+![Previously recorded portfolio verification results](images/execution-evidence/portfolio-verification.png)
+
+### Reproduce
+
+With n8n `2.50.6` available on `PATH`, run the existing scripts from the repository root.
+
+```bash
+python3 scripts/rehearse_lead_intake.py
+python3 scripts/rehearse_lead_approval.py
+```
+
+## Connected pilot and measurement
+
+Configure a dedicated Odoo test workspace and a Slack test channel using the [project configuration](../workflows/01-ai-real-estate-lead-management/CONFIGURATION.md). Disable delivery or point both channels at team-controlled test destinations. Exercise a new approved enquiry, a denied replay, and a missing-field enquiry. Capture the n8n execution, Slack decision and Odoo result together. Verify that the replay keeps the same Odoo record ID and produces zero outbound requests.
+
+Compare manual and automated handling of the same synthetic cases. Use separate test datasets so neither path inherits records from the other. Record hands-on time and elapsed time separately, since approval wait affects elapsed time. Report the sample size and median time for each path. Record manual actions, duplicate records and denied sends as counts. Time savings and live provider outcomes require an observed connected pilot.
+
+## SEO monitoring recovery verification
+
+The [multi-site traffic workflow](../workflows/24-multi-site-traffic-monitoring/README.md) has [isolated evidence](evidence/2026-12-15/multi-site-traffic-monitoring.json) for 20 checks and a 320-row synthetic association test. For a connected recovery check, verify GA4 property access first, then use one authorized test property and dedicated Sheets and Slack destinations. Compare the emitted summary with the sheet rows for the same run. A recovery result requires a successful post-fix execution and confirmed downstream outputs.
