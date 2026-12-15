@@ -1,47 +1,30 @@
 # Zenith Slack AI Bot
 
-Slack app mentions feed a Gemini assistant with memory; channel metadata is merged with the generated response and sent back to Slack.
+Answers questions about Slack navigation, threads, and collaboration. A human app mention starts or continues a conversation in its original thread. The bot can explain how to find workspace files or change settings through Slack's interface.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
-
-## Architecture
-
-Entry points: `Slack Trigger`
-
-Integrations: Slack, Google Gemini.
+**Status:** Inactive by default. The native Gemini agent, conversation memory and outbound HTTP nodes were rehearsed with local Gemini and Slack simulations.
 
 ## Setup
 
-1. Import [workflow.json](workflow.json) into a compatible n8n installation. Verify that every node type and exported node version is supported.
-2. Create the service credentials and replace all values listed in [CONFIGURATION.md](CONFIGURATION.md), including any existing source placeholders.
-3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
-4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
+1. Import [workflow.json](workflow.json) and connect a Slack test workspace using [CONFIGURATION.md](CONFIGURATION.md).
+2. Attach the Gemini credential in the chat model node.
+3. Verify root mentions, follow-up mentions, and a separate thread in a private test channel before activating the workflow.
 
-## Review before activation
+## Routing and memory
 
-- Configure Slack event subscriptions and bot permissions, then test event payload and reply channel mappings.
-- The memory key includes an event timestamp, which creates separate sessions per event. Use a deliberate conversation/thread key if multi-turn memory is required.
-- The prompt asks for workspace file finding, but no search tool is connected. Do not present unsupported retrieval as an implemented capability.
-- Review the organization-specific persona and personal endorsement in the source prompt before broader use.
-- Verify mention filtering, bot-loop prevention and reply threading using a private test channel.
+- The normalizer accepts human `app_mention` events, removes leading mention tags, and skips bot events, invalid thread IDs, and empty questions. Repeated copies of the same event within one input batch are collapsed.
+- Replies use the originating channel and the parent message timestamp. The memory key combines the workspace when it is available, channel and parent timestamp, so a follow-up can reuse history in that thread.
+- The workflow escapes Slack mention markup in model replies and turns off link previews and channel broadcasts. If Gemini fails, it returns a brief fallback. If Slack does not confirm the reply, the execution records an unconfirmed result for review.
+- Conversations in each thread can share context across participants. Keep the Simple Memory deployment consistent across executions, and use shared storage if deploying across multiple workers.
 
 ## Validation
 
-8 nodes and 8 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+The corrected workflow passed **12 of 12** isolated scenarios in n8n 2.50.6. The original passed **0 of 12** on the same checks. Cases covered root and nested mentions, memory reuse and isolation, invalid events, duplicate events in a batch, model failure, escaped mentions, and negative Slack receipts.
 
-## Node inventory
+![Twelve isolated execution results for the Zenith Slack AI Bot](../../docs/images/execution-evidence/zenith-slack-ai-bot.png)
 
-| Node | Type | Exported operation |
-| --- | --- | --- |
-| Slack Trigger | `n8n-nodes-base.slackTrigger` | default |
-| AI Agent | `@n8n/n8n-nodes-langchain.agent` | default |
-| Google Gemini Chat Model1 | `@n8n/n8n-nodes-langchain.lmChatGoogleGemini` | default |
-| Simple Memory | `@n8n/n8n-nodes-langchain.memoryBufferWindow` | default |
-| Merge | `n8n-nodes-base.merge` | default |
-| Get Channel ID | `n8n-nodes-base.set` | default |
-| Get Text | `n8n-nodes-base.set` | default |
-| Send a message2 | `n8n-nodes-base.slack` | default |
+[Execution evidence](../../docs/evidence/2026-12-15/zenith-slack-ai-bot.json) · [Structural validation](validation.json). Live Slack event delivery, Google Gemini credentials, and production message posting remain unverified.
 
 ## Source
 
-Prepared from the owner-supplied export `Zenith AI Bot.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+Prepared from the owner-supplied export `Zenith AI Bot.json`. The workspace help prompt is retained in scope, with no connected workspace search tool.

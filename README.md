@@ -122,6 +122,12 @@ The [corrected workflow](workflows/12-facebook-leads-to-odoo/workflow.json) pass
 
 ![Twelve isolated execution results for Facebook Leads to Odoo CRM](docs/images/execution-evidence/facebook-leads-to-odoo.png)
 
+### Zenith Slack AI Bot
+
+The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed **12 of 12** isolated n8n scenarios, compared with **0 of 12** for the original. It replies in the originating Slack thread, keeps conversation history scoped to that thread, filters bot events, and checks Slack's reply receipt. [View execution evidence](docs/evidence/2026-12-15/zenith-slack-ai-bot.json).
+
+![Twelve isolated execution results for the Zenith Slack AI Bot](docs/images/execution-evidence/zenith-slack-ai-bot.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |
