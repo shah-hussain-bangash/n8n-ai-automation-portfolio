@@ -1,7 +1,7 @@
 {
   "workflow": "Lead Management, Outreach and Reporting",
-  "nodes": 48,
-  "connections": 50,
+  "nodes": 50,
+  "connections": 52,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
@@ -9,5 +9,11 @@
     "Send Reminder Email"
   ],
   "sanitization_changes": 139,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static graph inspection and isolated execution of the webhook outreach branch in n8n 2.50.6. Simulated integrations. No live provider or sheet validation.",
+  "execution_evidence": {
+    "path": "../../docs/evidence/2026-12-15/lead-outreach-reporting.json",
+    "original_passed": 1,
+    "corrected_passed": 9,
+    "scenarios": 9
+  }
 }

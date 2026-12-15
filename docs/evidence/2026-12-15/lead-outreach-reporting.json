@@ -1,0 +1,404 @@
+{
+  "project": "02 - Lead Management, Outreach and Reporting",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "scope": "The webhook outreach graph ran in native n8n using synthetic leads, mock AI and approval decisions, simulated Brevo and WhatsApp responses, and mapped sheet and audit fixtures. The separate calling branch, follow-up automation, and live provider delivery were outside this run.",
+  "original_export": {
+    "source_sha256": "3891d2d321ea7d0763293c9054718f4e8e477a49b4660ef43ede1301fffead98",
+    "scenarios": [
+      {
+        "scenario": "both-accepted",
+        "expected_submission": "Submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "L-20261215012500956",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Follow-up Date": "2026-12-18",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "L-20261215012500956",
+            "Status": "Success",
+            "Details": "Approved outreach was sent through Brevo email and WhatsApp.",
+            "Previous Status": "New",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": false,
+        "exit_code": 0
+      },
+      {
+        "scenario": "email-only",
+        "expected_submission": "Partially submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "L-20261215012512827",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Follow-up Date": "2026-12-18",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "L-20261215012512827",
+            "Status": "Success",
+            "Details": "Approved outreach was sent through Brevo email and WhatsApp.",
+            "Previous Status": "New",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": false,
+        "exit_code": 0
+      },
+      {
+        "scenario": "whatsapp-only",
+        "expected_submission": "Partially submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "L-20261215012525276",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Follow-up Date": "2026-12-18",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "L-20261215012525276",
+            "Status": "Success",
+            "Details": "Approved outreach was sent through Brevo email and WhatsApp.",
+            "Previous Status": "New",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": false,
+        "exit_code": 0
+      },
+      {
+        "scenario": "both-failed",
+        "expected_submission": "Not submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [],
+        "audit_rows": [],
+        "passed": false,
+        "exit_code": 1,
+        "error": "Node 'Create New Lead' hasn't been executed"
+      },
+      {
+        "scenario": "missing-receipt",
+        "expected_submission": "Partially submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "L-20261215012554564",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Follow-up Date": "2026-12-18",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "L-20261215012554564",
+            "Status": "Success",
+            "Details": "Approved outreach was sent through Brevo email and WhatsApp.",
+            "Previous Status": "New",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": false,
+        "exit_code": 0
+      },
+      {
+        "scenario": "rejected",
+        "expected_submission": "No outreach",
+        "email_provider_marker": false,
+        "whatsapp_provider_marker": false,
+        "rejection_marker": true,
+        "sheet_rows": [],
+        "audit_rows": [],
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "text-approval",
+        "expected_submission": "No outreach",
+        "email_provider_marker": false,
+        "whatsapp_provider_marker": false,
+        "rejection_marker": false,
+        "sheet_rows": [],
+        "audit_rows": [],
+        "passed": false,
+        "exit_code": 1,
+        "error": "Wrong type: 'true' is a string but was expecting a boolean [condition 0, item 0]"
+      },
+      {
+        "scenario": "empty-draft",
+        "expected_submission": "No outreach",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "L-20261215012633848",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Follow-up Date": "2026-12-18",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "L-20261215012633848",
+            "Status": "Success",
+            "Details": "Approved outreach was sent through Brevo email and WhatsApp.",
+            "Previous Status": "New",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": false,
+        "exit_code": 0
+      },
+      {
+        "scenario": "existing-lead",
+        "expected_submission": "Submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [],
+        "audit_rows": [],
+        "passed": false,
+        "exit_code": 1,
+        "error": "Node 'Create New Lead' hasn't been executed"
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "8fb973e38b9a1a77643cc3539073013d1ce8308cb279169fa6bf461c3952795b",
+    "scenarios": [
+      {
+        "scenario": "both-accepted",
+        "expected_submission": "Submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "L-20261215012732902",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "L-20261215012732902",
+            "Status": "Submitted",
+            "Details": "Email accepted: Yes | WhatsApp accepted: Yes",
+            "Previous Status": "New",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "email-only",
+        "expected_submission": "Partially submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "L-20261215012741211",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "No",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "L-20261215012741211",
+            "Status": "Partially submitted",
+            "Details": "Email accepted: Yes | WhatsApp accepted: No",
+            "Previous Status": "New",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "whatsapp-only",
+        "expected_submission": "Partially submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "L-20261215012751480",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Email Sent": "No",
+            "WhatsApp Sent": "Yes",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "L-20261215012751480",
+            "Status": "Partially submitted",
+            "Details": "Email accepted: No | WhatsApp accepted: Yes",
+            "Previous Status": "New",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "both-failed",
+        "expected_submission": "Not submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "FIXTURE-EXISTING",
+            "Lead Status": "Interested",
+            "Approval Status": "Approved",
+            "Email Sent": "No",
+            "WhatsApp Sent": "No",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "FIXTURE-EXISTING",
+            "Status": "Not submitted",
+            "Details": "Email accepted: No | WhatsApp accepted: No",
+            "Previous Status": "Interested",
+            "New Status": "Interested"
+          }
+        ],
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "missing-receipt",
+        "expected_submission": "Partially submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "L-20261215012820757",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "No",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "L-20261215012820757",
+            "Status": "Partially submitted",
+            "Details": "Email accepted: Yes | WhatsApp accepted: No",
+            "Previous Status": "New",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "rejected",
+        "expected_submission": "No outreach",
+        "email_provider_marker": false,
+        "whatsapp_provider_marker": false,
+        "rejection_marker": true,
+        "sheet_rows": [],
+        "audit_rows": [],
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "text-approval",
+        "expected_submission": "No outreach",
+        "email_provider_marker": false,
+        "whatsapp_provider_marker": false,
+        "rejection_marker": true,
+        "sheet_rows": [],
+        "audit_rows": [],
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "empty-draft",
+        "expected_submission": "No outreach",
+        "email_provider_marker": false,
+        "whatsapp_provider_marker": false,
+        "rejection_marker": true,
+        "sheet_rows": [],
+        "audit_rows": [],
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "existing-lead",
+        "expected_submission": "Submitted",
+        "email_provider_marker": true,
+        "whatsapp_provider_marker": true,
+        "rejection_marker": false,
+        "sheet_rows": [
+          {
+            "Lead ID": "FIXTURE-EXISTING",
+            "Lead Status": "Contacted",
+            "Approval Status": "Approved",
+            "Email Sent": "Yes",
+            "WhatsApp Sent": "Yes",
+            "Follow-up Date": "2026-12-18"
+          }
+        ],
+        "audit_rows": [
+          {
+            "Lead ID": "FIXTURE-EXISTING",
+            "Status": "Submitted",
+            "Details": "Email accepted: Yes | WhatsApp accepted: Yes",
+            "Previous Status": "Interested",
+            "New Status": "Contacted"
+          }
+        ],
+        "passed": true,
+        "exit_code": 0
+      }
+    ]
+  }
+}

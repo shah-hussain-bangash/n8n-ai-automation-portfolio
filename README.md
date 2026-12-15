@@ -62,6 +62,12 @@ The [updated workflow](workflows/03-email-reply-management/workflow.json) passed
 
 ![AI Email Reply Management test output showing all eleven scenarios passing in n8n](docs/images/execution-evidence/ai-email-reply-management.png)
 
+### Lead management, outreach and reporting
+
+The [corrected workflow](workflows/02-lead-management-and-reporting/workflow.json) passed **9 of 9** isolated n8n scenarios. The original passed **1 of 9**. The workflow requires explicit approval and a complete draft, records the two provider receipts separately, and keeps the existing lead status if both submissions fail. Provider responses were simulated. [View execution evidence](docs/evidence/2026-12-15/lead-outreach-reporting.json).
+
+![Nine isolated n8n execution results for lead management and outreach](docs/images/execution-evidence/lead-outreach-reporting.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

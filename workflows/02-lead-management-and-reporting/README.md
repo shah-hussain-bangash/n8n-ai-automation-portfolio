@@ -2,7 +2,7 @@
 
 Google Sheets lead intake, AI scoring and drafting, Slack approval, email/WhatsApp outreach, audit rows and an ElevenLabs/Twilio call branch.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive by default. The webhook outreach branch passed nine isolated scenarios in n8n 2.50.6 with simulated integrations.
 
 ## Architecture
 
@@ -15,9 +15,12 @@ Integrations: Google Sheets, OpenAI, Slack, Brevo, WhatsApp Business, ElevenLabs
 1. Import [workflow.json](workflow.json) into a compatible n8n installation. Verify that every node type and exported node version is supported.
 2. Create the service credentials and replace all values listed in [CONFIGURATION.md](CONFIGURATION.md), including any existing source placeholders.
 3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
-4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
+4. Resolve the review items below. Run a connected rehearsal with test recipients, confirm provider receipts and inspect the resulting lead and audit rows before activation.
 
 ## Review before activation
+
+- Configure the approved WhatsApp template and its parameter mapping in `Send WhatsApp`. The export uses the sample `hello_world|en_US` template.
+- The `Email Sent` and `WhatsApp Sent` fields record acceptance of the submission by each provider. Verify delivery separately using provider delivery events.
 
 - The source filename mentions Power BI, but this export contains no configured Power BI destination. Its MySQL node has no query. Reporting integration remains to be completed.
 - Check Response Status is configured as appendOrUpdate, not a read. Review this before relying on response detection.
@@ -26,7 +29,11 @@ Integrations: Google Sheets, OpenAI, Slack, Brevo, WhatsApp Business, ElevenLabs
 
 ## Validation
 
-48 nodes and 50 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+The corrected webhook outreach branch passed **9 of 9** local scenarios. The original export passed **1 of 9** on the same checks. The workflow requires boolean approval and a complete draft, logs each channel's receipt separately, and preserves the prior lead status when both submissions fail. Existing leads are updated by their existing `Lead ID`.
+
+![Nine isolated n8n execution results for lead management and outreach](../../docs/images/execution-evidence/lead-outreach-reporting.png)
+
+[Open the execution evidence](../../docs/evidence/2026-12-15/lead-outreach-reporting.json) or [view structural validation](validation.json). The tests used synthetic leads and simulated services. Calling, follow-up, Power BI, and live provider delivery are outside the verified scope. The inactive export contains 50 nodes and 52 connections.
 
 ## Node inventory
 
@@ -51,7 +58,9 @@ Integrations: Google Sheets, OpenAI, Slack, Brevo, WhatsApp Business, ElevenLabs
 | Send Email (Brevo) | `n8n-nodes-base.sendInBlue` | default |
 | Merge Comms | `n8n-nodes-base.merge` | default |
 | Send WhatsApp | `n8n-nodes-base.whatsApp` | default |
-| Track Delivery Status | `n8n-nodes-base.set` | default |
+| Record Email Receipt | `n8n-nodes-base.code` | default |
+| Record WhatsApp Receipt | `n8n-nodes-base.code` | default |
+| Track Delivery Status | `n8n-nodes-base.code` | default |
 | Update Google Sheets (Contacted) | `n8n-nodes-base.googleSheets` | update |
 | Log & Audit Trail | `n8n-nodes-base.googleSheets` | append |
 | Wait Until Follow-up Date | `n8n-nodes-base.wait` | default |
