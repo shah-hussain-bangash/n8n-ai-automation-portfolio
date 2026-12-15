@@ -2,11 +2,11 @@
 
 IMAP reply intake, EspoCRM lead lookup and activity logging, OpenAI intent analysis, status/task routing, Slack notifications, calendar scheduling and opportunity updates.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive export. Ten local routing scenarios passed in n8n 2.50.6 with synthetic replies and simulated providers. A meeting reaches the calendar branch only with a valid future date and 24-hour time in the Dubai timezone. Other meeting requests route to time confirmation. [Test evidence](../../docs/evidence/2026-12-15/espocrm-email-reply-management.json).
 
 ## Architecture
 
-Entry points: 
+Entry point is the IMAP email trigger.
 
 Integrations: IMAP mailbox, EspoCRM REST API, OpenAI, Slack, Google Calendar.
 
@@ -22,7 +22,7 @@ Integrations: IMAP mailbox, EspoCRM REST API, OpenAI, Slack, Google Calendar.
 - Configure CRM authentication consistently. Source header names include leading whitespace and the misspelling X-Api-Ke; use the correct header or a credential-backed connection.
 - The export includes older intent branches and a unified action-routing branch. Inspect connected paths to avoid duplicate updates or notifications.
 - Verify the expected n8n Code-node return shape and availability of DateTime in Prepare Action Data for the installed version.
-- Test the reliable-date gate, timezone and calendar availability before allowing event creation from extracted meeting requests.
+- Verify the calendar account, availability and event creation in a connected test environment before activation.
 - Validate lead correlation, custom status fields, opportunity linkage, replay protection and unknown/malformed AI output with synthetic emails.
 
 ## Validation

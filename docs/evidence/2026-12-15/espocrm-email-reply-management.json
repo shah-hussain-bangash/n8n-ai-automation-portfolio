@@ -1,0 +1,247 @@
+{
+  "project": "21 - EspoCRM Email Reply Management",
+  "run_date": "2026-12-15",
+  "environment": "Local n8n 2.50.6 with synthetic replies and simulated provider responses.",
+  "nodes_exercised": [
+    "Parse AI Response",
+    "Prepare Action Data",
+    "Action Router",
+    "Has Reliable Meeting Date?1"
+  ],
+  "scope": "CRM and model inputs were supplied as fixtures. Calendar and Slack actions were represented by route markers. Production provider calls were outside the test.",
+  "change": "Accept only a valid future meeting date and HH:mm time in Asia/Dubai. Other meeting requests go to time confirmation.",
+  "original_export": {
+    "workflow": "Customer Email Reply Management - EspoCRM",
+    "source_sha256": "fd47d8031a6f8476d4b9c1734eaeb1554aaf99675570d111023631073255886a",
+    "runtime": "n8n 2.50.6",
+    "scenarios": [
+      {
+        "scenario": "interested",
+        "expected_route": "Slack Notification - General Reply",
+        "reached_routes": [
+          "Slack Notification - General Reply"
+        ],
+        "expected_status": "Interested",
+        "actual_status": "Interested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "callback",
+        "expected_route": "Slack Notification - Callback Requested1",
+        "reached_routes": [
+          "Slack Notification - Callback Requested1"
+        ],
+        "expected_status": "Callback Requested",
+        "actual_status": "Callback Requested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "lost",
+        "expected_route": "Slack Notification - General Reply",
+        "reached_routes": [
+          "Slack Notification - General Reply"
+        ],
+        "expected_status": "Lost",
+        "actual_status": "Lost",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "malformed-ai",
+        "expected_route": "Slack Notification - General Reply",
+        "reached_routes": [
+          "Slack Notification - General Reply"
+        ],
+        "expected_status": "Contacted",
+        "actual_status": "Contacted",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "valid-meeting",
+        "expected_route": "Create Google Calendar Event1",
+        "reached_routes": [
+          "Create Google Calendar Event1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "missing-time",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Slack Notification - Meeting (Confirm Time)1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "invalid-date",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Create Google Calendar Event1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": false,
+        "exit_code": 0
+      },
+      {
+        "scenario": "invalid-time",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Create Google Calendar Event1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": false,
+        "exit_code": 0
+      },
+      {
+        "scenario": "midnight-rollover",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Create Google Calendar Event1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": false,
+        "exit_code": 0
+      },
+      {
+        "scenario": "past-meeting",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Create Google Calendar Event1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": false,
+        "exit_code": 0
+      }
+    ]
+  },
+  "corrected_export": {
+    "workflow": "Customer Email Reply Management - EspoCRM",
+    "source_sha256": "74ce012689c13c7510283040ade1b2125dffe5ee48cd8d5559f97c917346159d",
+    "runtime": "n8n 2.50.6",
+    "scenarios": [
+      {
+        "scenario": "interested",
+        "expected_route": "Slack Notification - General Reply",
+        "reached_routes": [
+          "Slack Notification - General Reply"
+        ],
+        "expected_status": "Interested",
+        "actual_status": "Interested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "callback",
+        "expected_route": "Slack Notification - Callback Requested1",
+        "reached_routes": [
+          "Slack Notification - Callback Requested1"
+        ],
+        "expected_status": "Callback Requested",
+        "actual_status": "Callback Requested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "lost",
+        "expected_route": "Slack Notification - General Reply",
+        "reached_routes": [
+          "Slack Notification - General Reply"
+        ],
+        "expected_status": "Lost",
+        "actual_status": "Lost",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "malformed-ai",
+        "expected_route": "Slack Notification - General Reply",
+        "reached_routes": [
+          "Slack Notification - General Reply"
+        ],
+        "expected_status": "Contacted",
+        "actual_status": "Contacted",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "valid-meeting",
+        "expected_route": "Create Google Calendar Event1",
+        "reached_routes": [
+          "Create Google Calendar Event1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "missing-time",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Slack Notification - Meeting (Confirm Time)1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "invalid-date",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Slack Notification - Meeting (Confirm Time)1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "invalid-time",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Slack Notification - Meeting (Confirm Time)1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "midnight-rollover",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Slack Notification - Meeting (Confirm Time)1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "scenario": "past-meeting",
+        "expected_route": "Slack Notification - Meeting (Confirm Time)1",
+        "reached_routes": [
+          "Slack Notification - Meeting (Confirm Time)1"
+        ],
+        "expected_status": "Meeting Requested",
+        "actual_status": "Meeting Requested",
+        "passed": true,
+        "exit_code": 0
+      }
+    ]
+  }
+}

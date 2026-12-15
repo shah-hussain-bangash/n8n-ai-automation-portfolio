@@ -20,6 +20,12 @@ The original export passed **3 of 4** local scenarios. Quotation marks in a lead
 
 ![EspoCRM test output comparing the uploaded workflow with the local correction](docs/images/execution-evidence/espocrm-lead-management.png)
 
+### EspoCRM email reply management
+
+The [updated workflow](workflows/21-espocrm-email-reply-management/workflow.json) passed **10 of 10** local routing scenarios. The original export passed **6 of 10** because it sent impossible, out-of-range, and past meeting times to the calendar branch. The corrected workflow asks for a confirmed time when the proposed Dubai date or time is missing, invalid, or in the past. [View the execution evidence](docs/evidence/2026-12-15/espocrm-email-reply-management.json).
+
+![Recorded n8n outcomes for 10 EspoCRM email reply routing scenarios](docs/images/execution-evidence/espocrm-email-reply-management.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

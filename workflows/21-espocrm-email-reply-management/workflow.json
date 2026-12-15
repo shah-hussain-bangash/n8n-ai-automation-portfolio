@@ -1317,20 +1317,11 @@
           "conditions": [
             {
               "id": "md1",
-              "leftValue": "={{ $('Parse AI Response').item.json.SuggestedMeetingDate }}",
+              "leftValue": "={{ (() => {\n  const reply = $('Parse AI Response').item.json;\n  const date = reply.SuggestedMeetingDate;\n  const time = reply.SuggestedMeetingTime;\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date || '') || !/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(time || '')) return false;\n  const meeting = DateTime.fromISO(date + 'T' + time, { zone: 'Asia/Dubai' });\n  return meeting.isValid && meeting.toMillis() > $now.toMillis();\n})() }}",
               "rightValue": "",
               "operator": {
-                "type": "string",
-                "operation": "notEmpty"
-              }
-            },
-            {
-              "id": "ec46c88e-b14b-497d-b43b-633563f88d13",
-              "leftValue": "={{ $('Parse AI Response').item.json.SuggestedMeetingTime }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
+                "type": "boolean",
+                "operation": "true",
                 "singleValue": true
               }
             }
