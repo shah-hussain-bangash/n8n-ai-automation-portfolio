@@ -1,11 +1,11 @@
 {
   "workflow": "GSC Daily Collector",
-  "nodes": 7,
-  "connections": 6,
+  "nodes": 9,
+  "connections": 8,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 8,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static graph checks, isolated collector cases, and end-to-end orchestrator fixtures with simulated services."
 }

@@ -53,6 +53,10 @@ Integrations: Google Sheets, Five n8n collector subworkflows, Slack.
 
 Prepared from the owner-supplied export `WF-01 Master Traffic Orchestrator.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No independently verified production performance metrics are claimed. User-supplied visual references are identified below.
 
+## Integrated collector test
+
+All five uploaded collector workflows ran as native n8n subworkflows with simulated providers. All five scenarios passed, including two batches, valid no-data responses, search provider errors, downtime, and a PageSpeed failure. An 11-site case exercised batching and skipped an inactive row. [Read the execution evidence](../../docs/evidence/2026-12-15/traffic-suite-integration.json).
+
 ## Collector import and mapping order
 
 Import the collectors below, then import this orchestrator. In each Execute Workflow node, select the corresponding imported workflow and verify its input mapping. GitHub folder numbers and source WF labels are different identifiers; neither assigns n8n installation IDs.

@@ -71,7 +71,8 @@
         "options": {
           "response": {
             "response": {
-              "neverError": true
+              "neverError": true,
+              "fullResponse": true
             }
           }
         }
@@ -88,7 +89,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const websiteId = $('Execute Workflow Trigger').first().json.Website_ID || '';\nconst domain = $('Execute Workflow Trigger').first().json.Domain || '';\n\nconst out = [];\nfor (const item of $input.all()) {\n  const resp = item.json || {};\n  const rows = Array.isArray(resp.rows) ? resp.rows : [];\n  for (const r of rows) {\n    const date = Array.isArray(r.keys) && r.keys.length ? r.keys[0] : '';\n    out.push({\n      json: {\n        Website_ID: websiteId,\n        Domain: domain,\n        Date: date,\n        Clicks: Number(r.clicks || 0),\n        Impressions: Number(r.impressions || 0),\n        CTR: Number(r.ctr || 0),\n        Position: Number(r.position || 0),\n      },\n    });\n  }\n}\n\nreturn out;"
+        "jsCode": "const websiteId = $('Execute Workflow Trigger').first().json.Website_ID || '';\nconst domain = $('Execute Workflow Trigger').first().json.Domain || '';\n\nconst out = [];\nfor (const item of $input.all()) {\n  const response = item.json || {};\n  const statusCode = response.statusCode;\n  const resp = statusCode == null ? response : response.body;\n  const failed = (statusCode != null && (statusCode < 200 || statusCode >= 300))\n    || !resp || typeof resp !== 'object' || Array.isArray(resp) || Boolean(resp.error)\n    || (resp.rows != null && !Array.isArray(resp.rows));\n  if (failed) {\n    return [{ json: { Website_ID: websiteId, hasRows: false, ok: false, message: 'Search Console returned an error or invalid payload' } }];\n  }\n  const rows = resp.rows ?? [];\n  for (const r of rows) {\n    const date = Array.isArray(r.keys) && r.keys.length ? r.keys[0] : '';\n    out.push({\n      json: {\n        Website_ID: websiteId,\n        hasRows: true,\n        Domain: domain,\n        Date: date,\n        Clicks: Number(r.clicks || 0),\n        Impressions: Number(r.impressions || 0),\n        CTR: Number(r.ctr || 0),\n        Position: Number(r.position || 0),\n      },\n    });\n  }\n}\n\nreturn out.length ? out : [{ json: { Website_ID: websiteId, hasRows: false, ok: true, message: 'Search Console returned no rows' } }];"
       },
       "id": "d2770af8-a7ce-4a8a-b771-6b9366361010",
       "name": "Build GSC Rows",
@@ -200,7 +201,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        896,
+        1062,
         0
       ]
     },
@@ -247,7 +248,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1120,
+        1282,
         0
       ],
       "executeOnce": true
@@ -298,6 +299,53 @@
         448,
         192
       ]
+    },
+    {
+      "name": "Has Search Console rows?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        862,
+        0
+      ],
+      "id": "11a801ae-e5f1-4b11-beb1-bc5cae9d8cad",
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "continue",
+              "leftValue": "={{ $json.hasRows === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "GSC no data or error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1062,
+        190
+      ],
+      "id": "11a801ae-e5f1-4b11-beb1-4abfe9108cad",
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nreturn [{ json: { Website_ID: result.Website_ID, collector: 'GSC_Daily', ok: result.ok, rows_written: 0, message: result.message } }];"
+      }
     }
   ],
   "connections": {
@@ -345,7 +393,7 @@
       "main": [
         [
           {
-            "node": "Upsert GSC_Daily",
+            "node": "Has Search Console rows?",
             "type": "main",
             "index": 0
           }
@@ -357,6 +405,24 @@
         [
           {
             "node": "Status OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Search Console rows?": {
+      "main": [
+        [
+          {
+            "node": "Upsert GSC_Daily",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GSC no data or error",
             "type": "main",
             "index": 0
           }

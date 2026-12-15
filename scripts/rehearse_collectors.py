@@ -23,7 +23,10 @@ COLLECTORS = {
     "15-gsc-daily-collector": (
         "GSC Search Analytics", "Build GSC Rows", "Upsert GSC_Daily", "GSC_Property", "sc-domain:example.test",
         [("valid", {"rows": [{"keys": ["2026-12-01"], "clicks": 3, "impressions": 12, "ctr": 0.25, "position": 2}]},
-          {"Date": "2026-12-01", "Clicks": 3, "Impressions": 12, "CTR": 0.25, "Position": 2}, "Status OK")],
+          {"Date": "2026-12-01", "Clicks": 3, "Impressions": 12, "CTR": 0.25, "Position": 2}, "Status OK"),
+         ("no-data", {"statusCode": 200, "body": {}}, {}, "GSC no data or error"),
+         ("upstream-error", {"statusCode": 429, "body": {"error": {"message": "fixture quota"}}},
+          {}, "GSC no data or error")],
     ),
     "17-pagespeed-monitor": (
         "PageSpeed Insights", "Extract Scores", "Upsert PageSpeed", "Domain", "example.test",
@@ -39,7 +42,9 @@ COLLECTORS = {
             {"position": 3, "link": "https://www.example.test/article"},
         ]}, {"Position": 3, "Found": True}, "Status OK"),
          ("absent", {"organic_results": [{"position": 1, "link": "https://other.test/"}]},
-          {"Position": None, "Found": False}, "Status OK")],
+          {"Position": None, "Found": False}, "Status OK"),
+         ("upstream-error", {"statusCode": 503, "body": {"error": "fixture provider failure"}},
+          {}, "Status Upstream Error")],
     ),
 }
 
@@ -84,7 +89,7 @@ def verify_local_workflow(workflow):
 def inspect(result, key, scenario, expected_fields, expected_status):
     upstream, transform, sink, *_ = COLLECTORS[key]
     runs = result["data"]["resultData"]["runData"]
-    statuses = set(runs) & {"Status OK", "Status Skipped", "Status Upstream Error"}
+    statuses = set(runs) & {"Status OK", "Status Skipped", "Status Upstream Error", "GSC no data or error"}
     if statuses != {expected_status}:
         raise RuntimeError(f"{key}/{scenario}: unexpected statuses {sorted(statuses)}")
     should_write = expected_status == "Status OK"
@@ -98,7 +103,8 @@ def inspect(result, key, scenario, expected_fields, expected_status):
         if observed != expected_fields:
             raise RuntimeError(f"{key}/{scenario}: expected {expected_fields}, observed {observed}")
     status = node_output(result, expected_status)
-    if status.get("ok") is not should_write:
+    expected_ok = should_write or (key == "15-gsc-daily-collector" and scenario == "no-data")
+    if status.get("ok") is not expected_ok:
         raise RuntimeError(f"{key}/{scenario}: inconsistent status flag")
     return {"scenario": scenario, "status": expected_status, "reached_sink": should_write, "fields": observed}
 

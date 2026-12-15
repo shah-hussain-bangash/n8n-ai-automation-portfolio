@@ -50,6 +50,12 @@ The [updated orchestrator](workflows/19-master-traffic-orchestrator/workflow.jso
 
 ![Master Traffic Orchestrator execution output showing all five n8n scenarios passing](docs/images/execution-evidence/master-traffic-orchestrator.png)
 
+### Integrated traffic suite
+
+The orchestrator and all five uploaded collectors passed **5 of 5** integrated n8n scenarios, including a run across two batches with **11 active sites**. The Search Console collector now reports a successful query with no rows separately from a provider failure. The keyword collector reports provider errors and skips the corresponding ranking write. The updated collector regression suite also passed **13 cases** locally. [View execution evidence](docs/evidence/2026-12-15/traffic-suite-integration.json).
+
+![Integrated traffic suite results showing five passing scenarios with simulated providers](docs/images/execution-evidence/traffic-suite-integration.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

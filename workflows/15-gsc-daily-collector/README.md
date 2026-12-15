@@ -2,7 +2,7 @@
 
 Callable collector accepts website metadata and a Search Console property, requests date-level search analytics for the previous three days and upserts daily Google Sheets metrics.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive export. Local fixtures verified valid rows, empty successful responses, and provider errors. [Integrated suite evidence](../../docs/evidence/2026-12-15/traffic-suite-integration.json).
 
 ## Architecture
 
@@ -21,13 +21,13 @@ Integrations: Google Search Console API, Google Sheets, Parent n8n workflow.
 
 - This export has an Execute Workflow Trigger, not a daily schedule. Configure a parent workflow to call it with Website_ID, Domain and GSC_Property.
 - Configure the HTTP node Google API credential and grant access to the exact URL-prefix or domain property supplied by the caller.
-- neverError is enabled, while Build GSC Rows treats missing rows as an empty result. Add explicit API-error and empty-data handling before reporting success.
+- An empty successful response returns a zero-row success without a sheet upsert. HTTP errors and invalid payloads return a collector warning without writing rows.
 - Select the spreadsheet and daily tab, create the listed columns and verify upsert matching on Website_ID and Date.
 - Preserve CTR units consistently in reporting; the code stores the API CTR value directly without percentage conversion.
 
 ## Validation
 
-7 nodes and 6 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+9 nodes and 8 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). The fixture suite verified metric mapping and positive, empty, and error routes with simulated provider and Sheets responses.
 
 ## Node inventory
 
@@ -37,6 +37,8 @@ Integrations: Google Search Console API, Google Sheets, Parent n8n workflow.
 | Has GSC Property? | `n8n-nodes-base.if` | default |
 | GSC Search Analytics | `n8n-nodes-base.httpRequest` | default |
 | Build GSC Rows | `n8n-nodes-base.code` | default |
+| Has Search Console rows? | `n8n-nodes-base.if` | default |
+| GSC no data or error | `n8n-nodes-base.code` | default |
 | Upsert GSC_Daily | `n8n-nodes-base.googleSheets` | appendOrUpdate |
 | Status OK | `n8n-nodes-base.set` | default |
 | Status Skipped | `n8n-nodes-base.set` | default |
