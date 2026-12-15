@@ -98,6 +98,12 @@ The [corrected subworkflow](workflows/08-wordpress-elementor-subworkflow/workflo
 
 ![Twelve isolated n8n execution results for the WordPress Elementor Subworkflow](docs/images/execution-evidence/wordpress-elementor-subworkflow.png)
 
+### Elementor chat agent
+
+The [corrected workflow](workflows/09-elementor-chat-agent/workflow.json) passed **12 of 12** isolated n8n scenarios, compared with **3 of 12** for the original. It sends screenshot data to the model, returns a plan for ordinary chats, and calls the configured builder only for a valid `draft:` request. [View execution evidence](docs/evidence/2026-12-15/elementor-chat-agent.json).
+
+![Twelve local execution results for the Elementor Chat Agent](docs/images/execution-evidence/elementor-chat-agent.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |
