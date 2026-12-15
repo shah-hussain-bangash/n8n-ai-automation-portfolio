@@ -110,6 +110,12 @@ The [corrected workflow](workflows/10-ai-post-generator-publisher/workflow.json)
 
 ![Twelve isolated execution results for the AI Post Generator and Publisher](docs/images/execution-evidence/ai-post-generator-and-publisher.png)
 
+### WhatsApp customer service agent
+
+The [corrected workflow](workflows/11-whatsapp-customer-service-agent/workflow.json) passed **12 of 12** isolated n8n scenarios, compared with **1 of 12** for the original. It filters inbound events, keeps separate conversation keys for each sender, and checks inventory before recording an explicit order request. [View execution evidence](docs/evidence/2026-12-15/whatsapp-customer-service-agent.json).
+
+![Twelve isolated execution results for the WhatsApp Customer Service Agent](docs/images/execution-evidence/whatsapp-customer-service-agent.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

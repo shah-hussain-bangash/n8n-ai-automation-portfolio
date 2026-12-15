@@ -1,25 +1,18 @@
 # Configuration
 
-Original account values are not included. Configure the resources in these nodes after import. Numbered placeholders distinguish original resource values; use the same replacement wherever a placeholder repeats. Do not treat placeholders as usable credentials.
-
-| Node | Public placeholder |
+| Integration | Setup |
 | --- | --- |
-| Send message | `REPLACE_WITH_PHONENUMBERID_1` |
+| WhatsApp Trigger | Attach the Meta application credential and use a test business number. |
+| Normalize Incoming Text and Send message | Replace `REPLACE_WITH_PHONENUMBERID_1` in both nodes with the same WhatsApp Business phone number ID. The normalizer checks inbound metadata against this ID. |
+| Google Gemini Chat Model | Attach the Gemini credential and select the model for the FAQ and inventory agent. |
+| Google Sheets | Replace `REPLACE_WITH_SPREADSHEET_ID` and the three tab ID placeholders. Attach Sheets credentials to the reads and the separate order writer. |
 
-## Credential types present in the source
+| Tab | Required headers |
+| --- | --- |
+| `REPLACE_WITH_INVENTORY_TAB_ID` | `sku`, `available_quantity`. Use unique uppercase SKU values and nonnegative whole-number quantities. |
+| `REPLACE_WITH_FAQ_TAB_ID` | `question`, `answer`. Keep this a small, public-facing reference tab. |
+| `REPLACE_WITH_ORDERS_TAB_ID` | `message_id`, `sender`, `sku`, `quantity`, `status`. Keep IDs and sender numbers as plain text. |
 
-`googlePalmApi`, `googleSheetsOAuth2Api`
+The order command accepts whole quantities from 1 to 100. A confirmed write records `pending_review`. Restrict access to the orders tab because it stores customer phone numbers. The agent tools read the public-facing inventory and FAQ tabs.
 
-This is an inventory of exported credential types, not an exhaustive list of required connections. Nodes with empty configuration may require additional credentials.
-
-## Existing source placeholders
-
-No legacy placeholder markers detected.
-
-## Google Sheets mapped columns
-
-No explicit column mappings exported.
-
-## Public-export preparation
-
-Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.
+[Google Sheets row operations](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/sheet-operations/)
