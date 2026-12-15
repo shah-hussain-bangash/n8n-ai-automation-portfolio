@@ -14,8 +14,8 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
       "position": [
-        -480,
-        -256
+        -800,
+        160
       ],
       "id": "71879271-2de1-466e-87d4-7fdcb63940bb",
       "name": "Schedule Trigger"
@@ -40,26 +40,31 @@
             }
           ]
         },
-        "options": {}
+        "options": {
+          "returnFirstMatch": false
+        },
+        "operation": "read"
       },
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -64,
-        -256
+        -540,
+        160
       ],
       "id": "05603f49-c8dd-46ae-a973-b53a47677b14",
-      "name": "Get row(s) in sheet"
+      "name": "Get row(s) in sheet",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
-        "jsCode": "const items = $input.all();\n\nif (items.length === 0) {\n  throw new Error('هیچ موضوع \"not_used\" ای توی شیت پیدا نشد. باید ورک‌فلوی تولید ایده رو اجرا کنی.');\n}\n\n// انتخاب رندوم یکی از بین موضوعات موجود\nconst randomIndex = Math.floor(Math.random() * items.length);\nconst selected = items[randomIndex].json;\n\nreturn [{\n  json: selected\n}];"
+        "jsCode": "const input = $('Get row(s) in sheet').all().map(item => item.json);\nif (input.some(row => row.error)) return [{json:{stopReason:'The topics sheet could not be read.'}}];\nconst idOf = row => String(row.id ?? '').trim();\nconst counts = new Map();\nfor (const row of input) {\n  const id = idOf(row);\n  counts.set(id, (counts.get(id) ?? 0) + 1);\n}\nconst eligible = input.filter(row => row.status === 'not_used' && idOf(row) && counts.get(idOf(row)) === 1\n  && typeof row.topic === 'string' && row.topic.trim().length > 0);\nconst attempt = $runIndex;\nconst selected = eligible[attempt];\nif (attempt >= 3 || !selected) return [{json:{stopReason:attempt ? 'No draft was approved within three distinct topics.' : 'No unused topic with a unique ID is available.'}}];\nreturn [{json:{...selected, id:idOf(selected)}}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        576,
-        -256
+        -280,
+        160
       ],
       "id": "828b2c67-714a-4592-aa16-2ea7699c39e3",
       "name": "Choose one topic"
@@ -86,21 +91,23 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
       "position": [
-        960,
-        -256
+        320,
+        160
       ],
       "id": "fda31555-da8d-4faf-8548-321ba035dc9a",
-      "name": "Message a model"
+      "name": "Message a model",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
-        "jsCode": "const data = $input.first().json;\nconst raw = data.content?.parts?.[0]?.text;\n\nif (typeof raw !== 'string') {\n  throw new Error('متن پیدا نشد: ' + JSON.stringify(data));\n}\n\nconst cleaned = raw.replace(/```json|```/g, '').trim();\n\nlet parsed;\ntry {\n  parsed = JSON.parse(cleaned);\n} catch (e) {\n  throw new Error('پارس JSON شکست خورد: ' + cleaned);\n}\n\nconst original = $('Choose one topic').first().json; // اسم node انتخاب موضوع رو دقیق بذار\n\nreturn [{\n  json: {\n    draftText: parsed.post.trim(),\n    imageQuery: parsed.imageQuery.trim(),\n    id: original.id,\n    pillar: original.pillar,\n    topic: original.topic\n  }\n}];"
+        "jsCode": "const data = $input.first().json;\nconst raw = data.content?.parts?.[0]?.text ?? data.text;\nconst invalid = [{json:{valid:false,stopReason:'Gemini did not return a usable post and image query.'}}];\nif (data.error || typeof raw !== 'string') return invalid;\nlet parsed;\ntry { parsed = JSON.parse(raw.trim().replace(/^```(?:json)?\\s*([\\s\\S]*?)\\s*```$/i,'$1')); }\ncatch { return invalid; }\nif (typeof parsed?.post !== 'string' || typeof parsed?.imageQuery !== 'string') return invalid;\nconst draftText = parsed.post.trim();\nconst imageQuery = parsed.imageQuery.trim();\nif (!draftText || draftText.length > 2700 || !imageQuery || imageQuery.length > 100) return invalid;\nconst topic = $('Choose one topic').last().json;\nreturn [{json:{valid:true,draftText,imageQuery,id:topic.id,topic:topic.topic,pillar:topic.pillar}}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1264,
-        -256
+        470,
+        160
       ],
       "id": "f31ca585-d2e4-4eb6-93b0-b74394c571f7",
       "name": "Code in JavaScript"
@@ -109,7 +116,7 @@
       "parameters": {
         "operation": "sendAndWait",
         "chatId": "REPLACE_WITH_CHATID_1",
-        "message": "=📝 پیش‌نویس پست جدید (Pillar: {{ $('Code in JavaScript').first().json.draftText }}\n\n   آیا تأیید می‌کنی منتشر بشه؟",
+        "message": "={{ 'Review this LinkedIn post for topic '+ $json.id + ':\\n\\n' + $json.postText + '\\n\\nImage preview: '+ $json.imageUrl + '\\n\\nApprove this text and image?' }}",
         "approvalOptions": {
           "values": {
             "approvalType": "double"
@@ -120,8 +127,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        320,
-        288
+        1230,
+        160
       ],
       "id": "fa8aa640-36a3-4aeb-b2ef-b4a49334b479",
       "name": "Send message and wait for response"
@@ -137,12 +144,13 @@
           },
           "conditions": [
             {
-              "id": "b0ccc670-4ffb-4b69-be61-cc1c0f51184f",
-              "leftValue": "={{ $json.data.approved }}",
+              "id": "57fdd1d0-710f-40f7-a966-822a5eb58a51",
+              "leftValue": "={{ $json.data?.approved === true }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
-                "operation": "equals"
+                "operation": "true",
+                "singleValue": true
               }
             }
           ],
@@ -153,8 +161,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        560,
-        288
+        1430,
+        160
       ],
       "id": "e4d47fa4-e865-47f9-8aaa-2d1b5ba6418c",
       "name": "If"
@@ -163,108 +171,59 @@
       "parameters": {
         "postAs": "organization",
         "organization": "REPLACE_WITH_ORGANIZATION_1",
-        "text": "={{ $('Code in JavaScript').first().json.draftText }}\n\nPhoto by {{ $('Code in JavaScript1').first().json.photographerName }} on Unsplash",
+        "text": "={{ $json.postText }}",
         "shareMediaCategory": "IMAGE",
-        "additionalFields": {}
+        "additionalFields": {},
+        "binaryPropertyName": "data"
       },
       "type": "n8n-nodes-base.linkedIn",
       "typeVersion": 1,
       "position": [
-        944,
-        352
+        3120,
+        160
       ],
       "id": "f2aa2cf5-7935-4412-94a4-6afe962dc6ae",
-      "name": "Create a post"
+      "name": "Create a post",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
-        "jsCode": "const results = $input.first().json.results;\n\nconst staticData = $getWorkflowStaticData('global');\nstaticData.usedPhotoIds = staticData.usedPhotoIds || [];\n\n// عکس پیش‌فرض امن، برای وقتی که هیچ نتیجه‌ای پیدا نشد\nconst fallbackPhoto = {\n  id: 'fallback',\n  urls: { regular: 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09' },\n  user: { name: 'Unsplash', links: { html: 'https://unsplash.com' } }\n};\n\nlet available = (results || []).filter(p => !staticData.usedPhotoIds.includes(p.id));\n\nif (available.length === 0 && results && results.length > 0) {\n  // همه قبلاً استفاده شدن، برگرد به کل لیست\n  available = results;\n}\n\nconst photo = available.length > 0 ? available[Math.floor(Math.random() * available.length)] : fallbackPhoto;\n\nif (photo.id !== 'fallback') {\n  staticData.usedPhotoIds.push(photo.id);\n  if (staticData.usedPhotoIds.length > 40) {\n    staticData.usedPhotoIds.shift();\n  }\n}\n\nreturn [{\n  json: {\n    imageUrl: photo.urls.regular,\n    downloadLocation: photo.links ? photo.links.download_location : null,\n    photographerName: photo.user.name,\n    photographerLink: photo.user.links.html\n  }\n}];"
+        "jsCode": "const response = $input.first().json;\nconst photos = Array.isArray(response.results) && !response.error ? response.results : [];\nconst safeUrl = (url, pattern) => typeof url === 'string' && pattern.test(url);\nconst picked = photos.find(p => safeUrl(p?.urls?.regular,/^https:\\/\\/images\\.unsplash\\.com\\/[^\\s\\\\]+$/i)\n  && safeUrl(p?.links?.download_location,/^https:\\/\\/api\\.unsplash\\.com\\/photos\\/[a-z0-9_-]+\\/download(?:\\?[^\\s\\\\]*)?$/i)\n  && safeUrl(p?.user?.links?.html,/^https:\\/\\/unsplash\\.com\\/@[a-z0-9_-]+\\/?$/i)\n  && typeof p?.user?.name === 'string' && p.user.name.trim().length > 0 && p.user.name.length <= 100);\nif (!picked) return [{json:{stopReason:'Unsplash did not return a photo with a usable download event and attribution.'}}];\nconst draft = $('Code in JavaScript').last().json;\nconst credit = 'Photo by '+picked.user.name.trim()+' on Unsplash: '+picked.user.links.html+'?utm_source=n8n_portfolio&utm_medium=referral';\nconst postText = draft.draftText+'\\n\\n'+credit;\nif (postText.length > 3000) return [{json:{stopReason:'The post and attribution exceed the configured text limit.'}}];\nreturn [{json:{id:draft.id,topic:draft.topic,postText,imageUrl:picked.urls.regular,downloadLocation:picked.links.download_location}}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        320,
-        48
+        910,
+        160
       ],
       "id": "da28e269-d101-45e9-ad5b-103cfec2c76d",
       "name": "Code in JavaScript1"
     },
     {
       "parameters": {
-        "url": "={{ $('Code in JavaScript1').first().json.downloadLocation }}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "REPLACE_WITH_API_KEY_1"
+        "url": "={{ $('Code in JavaScript1').last().json.downloadLocation }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
             }
-          ]
+          }
         },
-        "options": {}
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
       "position": [
-        944,
-        192
+        1630,
+        160
       ],
       "id": "d0d1fff7-3de8-481d-a913-a46def814392",
-      "name": "HTTP Request2"
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://api.linkedin.com/rest/images?action=initializeUpload",
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "linkedInOAuth2Api",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "LinkedIn-Version",
-              "value": "202506"
-            },
-            {
-              "name": "X-Restli-Protocol-Version",
-              "value": "2.0.0"
-            },
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "{\n    \"initializeUploadRequest\": {\n      \"owner\": \"urn:li:organization:ORG_ID\"\n    }\n  }",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.4,
-      "position": [
-        2304,
-        -96
-      ],
-      "id": "aa3a9c03-f728-4cd3-964f-2adba6fec9d9",
-      "name": "HTTP Request3"
-    },
-    {
-      "parameters": {
-        "method": "PUT",
-        "url": "={{ $json.value.uploadUrl }}",
-        "sendBody": true,
-        "contentType": "binaryData",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.4,
-      "position": [
-        2288,
-        144
-      ],
-      "id": "84e5a04b-4dc7-4649-a903-b6692dc98aaf",
-      "name": "HTTP Request4"
+      "name": "HTTP Request2",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -278,7 +237,7 @@
             },
             {
               "name": "per_page",
-              "value": "100"
+              "value": "10"
             },
             {
               "name": "orientation",
@@ -286,33 +245,41 @@
             }
           ]
         },
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "REPLACE_WITH_API_KEY_1"
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
             }
-          ]
+          }
         },
-        "options": {}
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
       "position": [
-        48,
-        48
+        780,
+        160
       ],
       "id": "a4287a10-ce73-4007-8f9f-81bce1895dbf",
-      "name": "Searching in Unsplash"
+      "name": "Searching in Unsplash",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
-        "url": "={{ $('Code in JavaScript1').first().json.imageUrl }}",
+        "url": "={{ $('Code in JavaScript1').last().json.imageUrl }}",
         "options": {
           "response": {
             "response": {
               "responseFormat": "file"
+            }
+          },
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
             }
           }
         }
@@ -320,82 +287,25 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
       "position": [
-        768,
-        272
+        2030,
+        160
       ],
       "id": "df30f767-4886-4d72-8a37-bf517d83512d",
-      "name": "Download Image"
-    },
-    {
-      "parameters": {
-        "jsCode": "const staticData = $getWorkflowStaticData('node');\nstaticData.attempts = (staticData.attempts || 0) + 1;\n\nreturn $input.all().map(item => ({\n  json: {\n    ...item.json,\n    attemptCount: staticData.attempts\n  }\n}));"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        144,
-        -256
-      ],
-      "id": "b36da68d-75e5-4535-bd72-ec560f02de7b",
-      "name": "Check  Attempt"
-    },
-    {
-      "parameters": {
-        "jsCode": "const staticData = $getWorkflowStaticData('node');\nstaticData.attempts = 0;\n\nreturn $input.all();"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -272,
-        -256
-      ],
-      "id": "e2815185-1095-4e28-909b-fa172e01d7d9",
-      "name": "Reset Attempt Counter"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 3
-          },
-          "conditions": [
-            {
-              "id": "925bc702-31aa-40f3-b7f7-da030621ce79",
-              "leftValue": "={{ $json.attemptCount }}",
-              "rightValue": 5,
-              "operator": {
-                "type": "number",
-                "operation": "gt"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        384,
-        -432
-      ],
-      "id": "b1179b5c-2310-4ce6-93e1-b9bf6404eae8",
-      "name": "If1"
+      "name": "Download Image",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
         "chatId": "REPLACE_WITH_CHATID_1",
-        "text": "بعد از ۳ بار تلاش، هیچ موضوعی تأیید نشد. لطفاً دستی بررسی کن.",
+        "text": "={{ $json.stopReason || (\n  $('Create a post').isExecuted\n  ? 'LinkedIn publishing or sheet writeback was not confirmed. Review the topic left in publishing before retrying.'\n  : 'Publishing stopped before LinkedIn. Review the draft, media, and topic status before retrying.'\n) }}",
         "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        592,
-        -480
+        1950,
+        500
       ],
       "id": "14f13fb3-229d-4b83-bb43-18992645deb9",
       "name": "Send a text message"
@@ -407,11 +317,431 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        784,
-        -256
+        180,
+        160
       ],
       "id": "1257b93f-12c3-475a-92e5-0def4f296ac5",
       "name": "Code in JavaScript2"
+    },
+    {
+      "id": "2576790b-d5ac-49a2-a270-ee184341b96e",
+      "name": "Topic Available?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e6046b01-c595-47a8-b796-cfdf7e873f46",
+              "leftValue": "={{ !$json.stopReason && typeof $json.id === 'string' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f354930c-c339-43fe-bd09-70178633334b",
+      "name": "Draft Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        620,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2a0f3871-fd99-49d6-b451-90eb9fac8f54",
+              "leftValue": "={{ $json.valid === true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "79b8e6b2-6c70-4b7b-aa95-b959eca82aa5",
+      "name": "Photo Ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1040,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3757219c-7fba-4974-a162-1acbc1a03c8e",
+              "leftValue": "={{ typeof $json.imageUrl === 'string' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "83514781-6245-4f5a-ad2e-185a63d88009",
+      "name": "Download Event Accepted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1830,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b6efdaa1-ec50-41a4-b233-04f68591c1e2",
+              "leftValue": "={{ !$json.error && typeof $json.url === 'string' && $json.url.length > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a80b0d9c-176b-4452-857c-4a43811292d3",
+      "name": "Image Ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2220,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "392e80c0-4643-4fb7-91fc-035bffbf26d6",
+              "leftValue": "={{ !$json.error && ['image/jpeg','image/png'].includes($binary?.data?.mimeType) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "832eb679-e964-4c45-8d57-c81855980d1b",
+      "name": "Mark Topic Publishing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2450,
+        160
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DOCUMENTID_1",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEETNAME_1",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Code in JavaScript1').last().json.id }}",
+            "status": "publishing"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "8bfbbc1e-153e-4ef9-8861-f2659f7e3523",
+      "name": "Topic Reserved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2690,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "348687bb-2e93-4665-9cde-c9985c8fce01",
+              "leftValue": "={{ !$json.error && String($json.id ?? '') === $('Code in JavaScript1').last().json.id && $json.status === 'publishing' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7d1ead6d-6753-4ba9-acf9-65832c7695b9",
+      "name": "Restore Approved Image",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2910,
+        160
+      ],
+      "parameters": {
+        "jsCode": "const download = $('Download Image').first();\nconst approved = $('Code in JavaScript1').last().json;\nreturn [{json:{id:approved.id,postText:approved.postText},binary:download.binary}];"
+      }
+    },
+    {
+      "id": "9a823b59-7dd2-4270-a453-a94a7cfb77d4",
+      "name": "LinkedIn Receipt Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3340,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1c3f1f12-f159-4527-aa0e-0c76347fdd97",
+              "leftValue": "={{ !$json.error && typeof $json.urn === 'string' && /^urn:li:(share|ugcPost):[0-9]+$/.test($json.urn) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7b4afcc7-02ec-4c68-9901-072b8b984f99",
+      "name": "Mark Topic Used",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3560,
+        160
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DOCUMENTID_1",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEETNAME_1",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Code in JavaScript1').last().json.id }}",
+            "status": "used",
+            "linkedin_urn": "={{ $json.urn }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "linkedin_urn",
+              "displayName": "linkedin_urn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "d720fa1c-4806-46fc-a2c6-8c2d54b3acb3",
+      "name": "Topic Marked Used?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3780,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5386fba8-5e6f-4183-a716-8ca4c1e7ab90",
+              "leftValue": "={{ !$json.error && String($json.id ?? '') === $('Code in JavaScript1').last().json.id && $json.status === 'used' && $json.linkedin_urn === $('Create a post').first().json.urn }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
     }
   ],
   "connections": {
@@ -419,7 +749,7 @@
       "main": [
         [
           {
-            "node": "Reset Attempt Counter",
+            "node": "Get row(s) in sheet",
             "type": "main",
             "index": 0
           }
@@ -430,7 +760,7 @@
       "main": [
         [
           {
-            "node": "Check  Attempt",
+            "node": "Choose one topic",
             "type": "main",
             "index": 0
           }
@@ -441,7 +771,36 @@
       "main": [
         [
           {
+            "node": "Topic Available?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Available?": {
+      "main": [
+        [
+          {
             "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
             "type": "main",
             "index": 0
           }
@@ -463,7 +822,65 @@
       "main": [
         [
           {
+            "node": "Draft Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Valid?": {
+      "main": [
+        [
+          {
             "node": "Searching in Unsplash",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Searching in Unsplash": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Photo Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo Ready?": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
             "type": "main",
             "index": 0
           }
@@ -485,25 +902,14 @@
       "main": [
         [
           {
-            "node": "Download Image",
+            "node": "HTTP Request2",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Get row(s) in sheet",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Code in JavaScript1": {
-      "main": [
-        [
-          {
-            "node": "Send message and wait for response",
+            "node": "Choose one topic",
             "type": "main",
             "index": 0
           }
@@ -512,30 +918,27 @@
     },
     "HTTP Request2": {
       "main": [
-        []
-      ]
-    },
-    "HTTP Request3": {
-      "main": [
         [
           {
-            "node": "HTTP Request4",
+            "node": "Download Event Accepted?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "HTTP Request4": {
-      "main": [
-        []
-      ]
-    },
-    "Searching in Unsplash": {
+    "Download Event Accepted?": {
       "main": [
         [
           {
-            "node": "Code in JavaScript1",
+            "node": "Download Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
             "type": "main",
             "index": 0
           }
@@ -546,10 +949,63 @@
       "main": [
         [
           {
-            "node": "HTTP Request2",
+            "node": "Image Ready?",
             "type": "main",
             "index": 0
-          },
+          }
+        ]
+      ]
+    },
+    "Image Ready?": {
+      "main": [
+        [
+          {
+            "node": "Mark Topic Publishing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Topic Publishing": {
+      "main": [
+        [
+          {
+            "node": "Topic Reserved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Reserved?": {
+      "main": [
+        [
+          {
+            "node": "Restore Approved Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Approved Image": {
+      "main": [
+        [
           {
             "node": "Create a post",
             "type": "main",
@@ -558,45 +1014,52 @@
         ]
       ]
     },
-    "Check  Attempt": {
+    "Create a post": {
       "main": [
         [
           {
-            "node": "Choose one topic",
+            "node": "LinkedIn Receipt Valid?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Reset Attempt Counter": {
+    "LinkedIn Receipt Valid?": {
       "main": [
         [
           {
-            "node": "Get row(s) in sheet",
+            "node": "Mark Topic Used",
             "type": "main",
             "index": 0
           }
-        ]
-      ]
-    },
-    "If1": {
-      "main": [
+        ],
         [
           {
             "node": "Send a text message",
             "type": "main",
             "index": 0
           }
-        ],
-        []
+        ]
       ]
     },
-    "Code in JavaScript2": {
+    "Mark Topic Used": {
       "main": [
         [
           {
-            "node": "Message a model",
+            "node": "Topic Marked Used?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Marked Used?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send a text message",
             "type": "main",
             "index": 0
           }

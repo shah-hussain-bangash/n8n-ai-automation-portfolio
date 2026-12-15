@@ -1,11 +1,17 @@
 {
   "workflow": "AI Post Generator and Publisher",
-  "nodes": 19,
-  "connections": 17,
+  "nodes": 25,
+  "connections": 32,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 26,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static structure checks and twelve native n8n scenarios with a loopback image API and simulated LinkedIn, Telegram, Gemini and Sheets.",
+  "execution_evidence": {
+    "path": "../../docs/evidence/2026-12-15/ai-post-generator-and-publisher.json",
+    "original_passed": 0,
+    "corrected_passed": 12,
+    "scenarios": 12
+  }
 }

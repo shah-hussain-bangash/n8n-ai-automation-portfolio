@@ -104,6 +104,12 @@ The [corrected workflow](workflows/09-elementor-chat-agent/workflow.json) passed
 
 ![Twelve local execution results for the Elementor Chat Agent](docs/images/execution-evidence/elementor-chat-agent.png)
 
+### AI post generator and publisher
+
+The [corrected workflow](workflows/10-ai-post-generator-publisher/workflow.json) passed **12 of 12** isolated n8n scenarios, compared with **0 of 12** for the original. It requests approval for the exact post and photo, considers at most three distinct topics per run, and marks a topic used only after receiving a LinkedIn post URN. [View execution evidence](docs/evidence/2026-12-15/ai-post-generator-and-publisher.json).
+
+![Twelve isolated execution results for the AI Post Generator and Publisher](docs/images/execution-evidence/ai-post-generator-and-publisher.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |
