@@ -74,6 +74,12 @@ The [corrected workflow](workflows/04-whatsapp-template-campaigns/workflow.json)
 
 ![Eight isolated n8n execution results for WhatsApp template campaigns](docs/images/execution-evidence/whatsapp-template-campaigns.png)
 
+### AI video generation and delivery
+
+The [corrected workflow](workflows/05-ai-video-generation/workflow.json) passed **9 of 9** isolated n8n scenarios, compared with **1 of 9** for the original. It preserves prompts with special characters, stops polling after five checks, and sends a link only after receiving a valid Drive file ID. The tests used a local API and simulated Drive and SMTP. [View execution evidence](docs/evidence/2026-12-15/ai-video-generation-and-delivery.json).
+
+![Nine local execution results for AI Video Generation and Delivery](docs/images/execution-evidence/ai-video-generation-and-delivery.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

@@ -14,7 +14,8 @@
             }
           ]
         },
-        "options": {}
+        "options": {},
+        "authentication": "basicAuth"
       },
       "id": "a1b4a7ad-efec-4a7c-a7d0-057b01cae303",
       "name": "On form submission",
@@ -40,21 +41,21 @@
     },
     {
       "parameters": {
-        "url": "=https://veo-3-fast.p.rapidapi.com/predictions/{{ $json.id }}",
+        "url": "={{ 'https://veo-3-fast.p.rapidapi.com/predictions/' + $('Veo 3 Fast API Processor').first().json.id }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "x-rapidapi-host",
               "value": "veo-3-fast.p.rapidapi.com"
-            },
-            {
-              "name": "x-rapidapi-key",
-              "value": "REPLACE_WITH_API_KEY_1"
             }
           ]
         },
-        "options": {}
+        "options": {
+          "timeout": 15000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "id": "0af22a6f-812c-4c1c-9a89-b06adeaaed47",
       "name": "API Request: Check Task Status",
@@ -63,7 +64,9 @@
         2464,
         208
       ],
-      "typeVersion": 4.2
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -85,8 +88,8 @@
                       "type": "string",
                       "operation": "equals"
                     },
-                    "leftValue": "={{ $json.status }}",
-                    "rightValue": "succeeded"
+                    "leftValue": "={{ $json.state }}",
+                    "rightValue": "success"
                   }
                 ]
               }
@@ -107,8 +110,8 @@
                       "type": "string",
                       "operation": "equals"
                     },
-                    "leftValue": "={{ $json.status }}",
-                    "rightValue": "processing"
+                    "leftValue": "={{ $json.state }}",
+                    "rightValue": "waiting"
                   }
                 ]
               }
@@ -129,8 +132,8 @@
                       "type": "string",
                       "operation": "equals"
                     },
-                    "leftValue": "={{ $json.status }}",
-                    "rightValue": "failed"
+                    "leftValue": "={{ $json.state }}",
+                    "rightValue": "failure"
                   }
                 ]
               }
@@ -144,7 +147,7 @@
       "name": "Condition: Task Output Status",
       "type": "n8n-nodes-base.switch",
       "position": [
-        2784,
+        2984,
         320
       ],
       "typeVersion": 3.2
@@ -164,11 +167,12 @@
     },
     {
       "parameters": {
-        "fromEmail": "REPLACE_WITH_EMAIL_1@example.com",
-        "toEmail": "REPLACE_WITH_EMAIL_1",
-        "subject": "Failed To Get Task ID",
-        "html": "Hey This Just Inform To You API Doesn't Return task id",
-        "options": {}
+        "fromEmail": "REPLACE_WITH_SMTP_SENDER",
+        "toEmail": "REPLACE_WITH_NOTIFICATION_EMAIL",
+        "subject": "Video request has no usable task ID",
+        "options": {},
+        "emailFormat": "text",
+        "text": "The provider request failed or returned no usable task ID."
       },
       "id": "b966188f-dd27-453b-b029-d0b720ac3598",
       "name": "Send Email: API Error - Task ID Missing",
@@ -181,7 +185,7 @@
     },
     {
       "parameters": {
-        "name": "Dubai Property Testing",
+        "name": "={{ 'veo-' + $('Veo 3 Fast API Processor').first().json.id + '.mp4' }}",
         "driveId": {
           "__rl": true,
           "mode": "id",
@@ -189,10 +193,14 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "",
-          "mode": "list"
+          "mode": "id",
+          "value": "REPLACE_WITH_FOLDERID_1"
         },
-        "options": {}
+        "options": {
+          "simplifyOutput": false
+        },
+        "operation": "upload",
+        "inputDataFieldName": "data"
       },
       "id": "ddde32c8-f9dc-40cf-8180-b232bb40d6a8",
       "name": "Upload File to Google Drive",
@@ -201,15 +209,18 @@
         3296,
         224
       ],
-      "typeVersion": 3
+      "typeVersion": 3,
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
-        "fromEmail": "REPLACE_WITH_EMAIL_1",
-        "toEmail": "REPLACE_WITH_EMAIL_1",
-        "subject": "Failed To Generate Image ",
-        "html": "Task id : {{ $json.id }}\nFailed to generate video.",
-        "options": {}
+        "fromEmail": "REPLACE_WITH_SMTP_SENDER",
+        "toEmail": "REPLACE_WITH_NOTIFICATION_EMAIL",
+        "subject": "Video workflow could not complete",
+        "options": {},
+        "emailFormat": "text",
+        "text": "={{ 'Task ' + $('Veo 3 Fast API Processor').first().json.id + ': ' + ($json.reason || 'Video download or private Drive upload failed.') }}"
       },
       "id": "973a3938-043f-4ce7-8122-e7d1946c24c0",
       "name": "Send Email: API Error - Task Failed",
@@ -222,28 +233,37 @@
     },
     {
       "parameters": {
-        "operation": "share",
-        "fileId": {
-          "__rl": true,
-          "value": "REPLACE_WITH_FILEID_1",
-          "mode": "id"
-        },
-        "permissionsUi": {
-          "permissionsValues": {
-            "role": "owner",
-            "type": "anyone"
-          }
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "277ab4a5-8b2d-4767-bc20-2dd496fa84f3",
+              "leftValue": "={{ !$json.error && typeof $json.id === 'string' && /^[A-Za-z0-9_-]{1,200}$/.test($json.id) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
         },
         "options": {}
       },
       "id": "5e5256dd-e767-484d-8b4f-c0dc62b71f9d",
-      "name": "Set Google Drive Permissions",
-      "type": "n8n-nodes-base.googleDrive",
+      "name": "Confirm Drive Upload",
+      "type": "n8n-nodes-base.if",
       "position": [
         3616,
         320
       ],
-      "typeVersion": 3
+      "typeVersion": 2.2
     },
     {
       "parameters": {
@@ -275,7 +295,7 @@
     },
     {
       "parameters": {
-        "content": "Sets the necessary permissions for the uploaded Google Drive file.",
+        "content": "Checks the uploaded file ID. Access follows the permissions of the configured Drive folder.",
         "height": 208
       },
       "id": "5fa2259b-54dc-4974-9198-730ba8e756e9",
@@ -310,19 +330,19 @@
             "typeValidation": "strict",
             "version": 2
           },
-          "combinator": "and",
           "conditions": [
             {
-              "id": "bcc58e3d-9609-4ec3-adb9-bc6098205818",
+              "id": "8631a1ff-c96c-49a9-831f-83fe20aa96e6",
+              "leftValue": "={{ !$json.error && typeof $json.id === 'string' && /^[A-Za-z0-9_-]{1,200}$/.test($json.id) }}",
+              "rightValue": true,
               "operator": {
-                "type": "string",
-                "operation": "exists",
+                "type": "boolean",
+                "operation": "true",
                 "singleValue": true
-              },
-              "leftValue": "={{ $json.id }}",
-              "rightValue": "success"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
         },
         "options": {}
       },
@@ -338,30 +358,25 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://veo-3-fast.p.rapidapi.com/predictions ",
+        "url": "https://veo-3-fast.p.rapidapi.com/predictions",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "x-rapidapi-host",
               "value": "veo-3-fast.p.rapidapi.com"
-            },
-            {
-              "name": "x-rapidapi-key",
-              "value": "REPLACE_WITH_API_KEY_1"
             }
           ]
         },
         "sendBody": true,
-        "contentType": "=json",
+        "contentType": "json",
         "specifyBody": "json",
-        "bodyParameters": {
-          "parameters": [
-            {}
-          ]
+        "jsonBody": "={{ {\n  version: 'd7aca9396ea28c4ef46700a43cb59546c9948396eb571ca083df8344391335b3',\n  input: { prompt: $json.Prompt, enhance_prompt: true }\n} }}",
+        "options": {
+          "timeout": 15000
         },
-        "jsonBody": "={\n  \"version\": \"d7aca9396ea28c4ef46700a43cb59546c9948396eb571ca083df8344391335b3\",\n  \"input\": {\n    \"prompt\": \"{{ $json.Prompt }}\",\n    \"enhance_prompt\": true\n  }\n}",
-        "options": {}
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "id": "6510719b-49cf-4264-985b-1ed5b98b1a9f",
       "name": "Veo 3 Fast API Processor",
@@ -371,7 +386,8 @@
         688
       ],
       "typeVersion": 4.2,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -388,10 +404,12 @@
     },
     {
       "parameters": {
-        "fromEmail": "REPLACE_WITH_EMAIL_1",
-        "toEmail": "REPLACE_WITH_EMAIL_1",
-        "html": "=Hey , \nYour video is ready.\nLink : {{ $('Upload File to Google Drive').item.json.webViewLink }}",
-        "options": {}
+        "fromEmail": "REPLACE_WITH_SMTP_SENDER",
+        "toEmail": "REPLACE_WITH_NOTIFICATION_EMAIL",
+        "options": {},
+        "emailFormat": "text",
+        "subject": "Generated video is ready",
+        "text": "={{ 'Your video is ready. Open it with an account that can access the Drive folder: https://drive.google.com/file/d/' + $json.id + '/view' }}"
       },
       "id": "e2f94f99-24d9-45ce-b69e-b2971b44b4a3",
       "name": "Send an email : Video Link",
@@ -404,8 +422,21 @@
     },
     {
       "parameters": {
-        "url": "={{ $json.output }}",
-        "options": {}
+        "url": "={{ $json.videoUrl }}",
+        "options": {
+          "timeout": 60000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
       },
       "id": "adeb491a-668c-47ef-bcff-31058cc05087",
       "name": "Download Video",
@@ -414,7 +445,9 @@
         3040,
         240
       ],
-      "typeVersion": 4.2
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -502,7 +535,7 @@
     },
     {
       "parameters": {
-        "content": "- Checks the task's output status for success, processing, or failure.",
+        "content": "Routes successful, pending and failed tasks. Stops after five status checks.",
         "height": 272
       },
       "id": "0ab9da31-c810-4693-a72b-fa0828d94f2e",
@@ -516,7 +549,7 @@
     },
     {
       "parameters": {
-        "content": "- Downloads the processed video from the output URL provided by the API response.",
+        "content": "Downloads the video from the configured HTTPS asset host. Redirects are disabled and the workflow expects an MP4 response.",
         "height": 240
       },
       "id": "f38dbac6-555d-4ad3-830d-9ecb8ba9dba8",
@@ -542,6 +575,53 @@
         240
       ],
       "typeVersion": 1
+    },
+    {
+      "id": "efe11aac-83d6-4892-a6c9-c6d9dc4289ea",
+      "name": "Evaluate Prediction Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2784,
+        320
+      ],
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nconst attempt = $runIndex + 1;\nconst maxPolls = 5;\nconst allowedHost = 'REPLACE_WITH_VIDEO_DOWNLOAD_HOST';\nconst taskId = $('Veo 3 Fast API Processor').first().json.id;\n\nfunction route(state, reason, videoUrl) {\n  return [{ json: { state, reason, attempt, taskId, videoUrl } }];\n}\nif (result.error) return route('failure', 'Status request failed.');\nif (result.id && result.id !== taskId) return route('failure', 'Status response returned a different task ID.');\nif (result.status === 'succeeded') {\n  const output = Array.isArray(result.output) && result.output.length === 1 ? result.output[0] : result.output;\n  const host = typeof output === 'string' && output.match(/^https:\\/\\/([a-z0-9.-]+)\\/[^\\s\\\\]+$/i);\n  if (!host || host[1].toLowerCase() !== allowedHost.toLowerCase()) {\n    return route('failure', 'Task finished without an approved HTTPS video URL.');\n  }\n  return route('success', undefined, output);\n}\nif (['starting', 'queued', 'pending', 'processing'].includes(result.status)) {\n  return attempt < maxPolls ? route('waiting') : route('failure', 'Prediction did not complete after five status checks.');\n}\nif (['failed', 'canceled', 'cancelled'].includes(result.status)) return route('failure', 'Provider reported a failed or canceled prediction.');\nreturn route('failure', 'Provider returned an unrecognized prediction status.');"
+      }
+    },
+    {
+      "id": "47f23d9e-e91f-40f7-bb1d-b0dcc63cc89a",
+      "name": "Check Downloaded Video",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        3296,
+        224
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e8e8af09-25f1-4916-9331-b118ce9d320b",
+              "leftValue": "={{ !$json.error && $binary?.data?.mimeType === 'video/mp4' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
     }
   ],
   "connections": {
@@ -549,7 +629,7 @@
       "main": [
         [
           {
-            "node": "Upload File to Google Drive",
+            "node": "Check Downloaded Video",
             "type": "main",
             "index": 0
           }
@@ -622,18 +702,7 @@
       "main": [
         [
           {
-            "node": "Set Google Drive Permissions",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Set Google Drive Permissions": {
-      "main": [
-        [
-          {
-            "node": "Send an email : Video Link",
+            "node": "Confirm Drive Upload",
             "type": "main",
             "index": 0
           }
@@ -669,7 +738,54 @@
       "main": [
         [
           {
+            "node": "Evaluate Prediction Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Prediction Status": {
+      "main": [
+        [
+          {
             "node": "Condition: Task Output Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Downloaded Video": {
+      "main": [
+        [
+          {
+            "node": "Upload File to Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Email: API Error - Task Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirm Drive Upload": {
+      "main": [
+        [
+          {
+            "node": "Send an email : Video Link",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Email: API Error - Task Failed",
             "type": "main",
             "index": 0
           }

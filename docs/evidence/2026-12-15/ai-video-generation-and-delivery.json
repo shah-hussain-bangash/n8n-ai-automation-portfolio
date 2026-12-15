@@ -1,0 +1,384 @@
+{
+  "project": "05 - AI Video Generation and Delivery",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "scope": "Native n8n HTTP request nodes exercised a local mock prediction and media API. A synthetic form submission, simulated Drive and SMTP nodes, bypassed waits and a fixture asset hostname were used. No live provider, Drive permissions, actual wait intervals or SMTP delivery were exercised.",
+  "nodes": 29,
+  "connections": 17,
+  "original_export": {
+    "source_sha256": "c45b110e81cc37016f80fa3d11e167cb142815dda5c70907d46db0ed4d61d4fd",
+    "scenarios": [
+      {
+        "scenario": "safe-prompt",
+        "expected_route": "success",
+        "observed_routes": [
+          "missing"
+        ],
+        "status_checks": [],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": false,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Hey This Just Inform To You API Doesn't Return task id"
+          }
+        ],
+        "passed": false
+      },
+      {
+        "scenario": "queued-then-ready",
+        "expected_route": "success",
+        "observed_routes": [],
+        "status_checks": [
+          "task-queued-then-ready"
+        ],
+        "expected_status_checks": 3,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [],
+        "passed": false
+      },
+      {
+        "scenario": "missing-id",
+        "expected_route": "missing",
+        "observed_routes": [
+          "missing"
+        ],
+        "status_checks": [],
+        "expected_status_checks": 0,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Hey This Just Inform To You API Doesn't Return task id"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "pending-limit",
+        "expected_route": "failure",
+        "observed_routes": [
+          "failure"
+        ],
+        "status_checks": [
+          "task-pending-limit",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "expected_status_checks": 5,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Task id : {{ $json.id }}\nFailed to generate video."
+          }
+        ],
+        "passed": false
+      },
+      {
+        "scenario": "canceled",
+        "expected_route": "failure",
+        "observed_routes": [],
+        "status_checks": [
+          "task-canceled"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [],
+        "passed": false
+      },
+      {
+        "scenario": "provider-error",
+        "expected_route": "failure",
+        "observed_routes": [],
+        "status_checks": [
+          "task-provider-error"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [],
+        "passed": false,
+        "error": "Service unavailable - try again later or consider setting this node to retry automatically (in the node settings)"
+      },
+      {
+        "scenario": "foreign-output",
+        "expected_route": "failure",
+        "observed_routes": [],
+        "status_checks": [
+          "task-foreign-output"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [],
+        "passed": false,
+        "error": "URL parameter must be a string, got object"
+      },
+      {
+        "scenario": "invalid-download",
+        "expected_route": "failure",
+        "observed_routes": [],
+        "status_checks": [
+          "task-invalid-download"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [],
+        "passed": false,
+        "error": "URL parameter must be a string, got object"
+      },
+      {
+        "scenario": "upload-without-id",
+        "expected_route": "failure",
+        "observed_routes": [],
+        "status_checks": [
+          "task-upload-without-id"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [],
+        "passed": false,
+        "error": "URL parameter must be a string, got object"
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "cc9e8839a508daf20f91da3125e4fe4956311401e24d26e934c896547919563f",
+    "scenarios": [
+      {
+        "scenario": "safe-prompt",
+        "expected_route": "success",
+        "observed_routes": [
+          "success"
+        ],
+        "status_checks": [
+          "task-safe-prompt"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": true,
+        "upload_results": [
+          {
+            "id": "fixture-file-01",
+            "binaryMime": "video/mp4"
+          }
+        ],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Your video is ready. Open it with an account that can access the Drive folder: https://drive.google.com/file/d/fixture-file-01/view"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "queued-then-ready",
+        "expected_route": "success",
+        "observed_routes": [
+          "success"
+        ],
+        "status_checks": [
+          "task-queued-then-ready",
+          "task-queued-then-ready",
+          "task-queued-then-ready"
+        ],
+        "expected_status_checks": 3,
+        "prompt_round_tripped": true,
+        "download_called": true,
+        "upload_results": [
+          {
+            "id": "fixture-file-01",
+            "binaryMime": "video/mp4"
+          }
+        ],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Your video is ready. Open it with an account that can access the Drive folder: https://drive.google.com/file/d/fixture-file-01/view"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "missing-id",
+        "expected_route": "missing",
+        "observed_routes": [
+          "missing"
+        ],
+        "status_checks": [],
+        "expected_status_checks": 0,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "The provider request failed or returned no usable task ID."
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "pending-limit",
+        "expected_route": "failure",
+        "observed_routes": [
+          "failure"
+        ],
+        "status_checks": [
+          "task-pending-limit",
+          "task-pending-limit",
+          "task-pending-limit",
+          "task-pending-limit",
+          "task-pending-limit"
+        ],
+        "expected_status_checks": 5,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Task task-pending-limit: Prediction did not complete after five status checks."
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "canceled",
+        "expected_route": "failure",
+        "observed_routes": [
+          "failure"
+        ],
+        "status_checks": [
+          "task-canceled"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Task task-canceled: Provider reported a failed or canceled prediction."
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "provider-error",
+        "expected_route": "failure",
+        "observed_routes": [
+          "failure"
+        ],
+        "status_checks": [
+          "task-provider-error"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Task task-provider-error: Status request failed."
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "foreign-output",
+        "expected_route": "failure",
+        "observed_routes": [
+          "failure"
+        ],
+        "status_checks": [
+          "task-foreign-output"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": false,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Task task-foreign-output: Task finished without an approved HTTPS video URL."
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "invalid-download",
+        "expected_route": "failure",
+        "observed_routes": [
+          "failure"
+        ],
+        "status_checks": [
+          "task-invalid-download"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": true,
+        "upload_results": [],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Task task-invalid-download: Video download or private Drive upload failed."
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "upload-without-id",
+        "expected_route": "failure",
+        "observed_routes": [
+          "failure"
+        ],
+        "status_checks": [
+          "task-upload-without-id"
+        ],
+        "expected_status_checks": 1,
+        "prompt_round_tripped": true,
+        "download_called": true,
+        "upload_results": [
+          {
+            "id": "",
+            "binaryMime": "video/mp4"
+          }
+        ],
+        "public_sharing_node_called": false,
+        "messages": [
+          {
+            "message": "Task task-upload-without-id: Video download or private Drive upload failed."
+          }
+        ],
+        "passed": true
+      }
+    ]
+  }
+}
