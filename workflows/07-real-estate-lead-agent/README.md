@@ -1,8 +1,8 @@
 # Real Estate Lead Agent
 
-Webhook intake, Odoo duplicate handling, AI agents with structured output schemas, Slack approval, Brevo email and placeholder WhatsApp/Power BI HTTP steps.
+Webhook intake, Odoo opportunity lookup and creation, AI classification and drafts, Slack approval, and Brevo and WhatsApp submission tracking.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive by default. Native Odoo nodes were rehearsed against a local test endpoint. AI, Slack and message providers were simulated.
 
 ## Architecture
 
@@ -15,18 +15,22 @@ Integrations: Odoo, OpenAI, Slack, Brevo, WhatsApp Cloud API, Power BI HTTP endp
 1. Import [workflow.json](workflow.json) into a compatible n8n installation. Verify that every node type and exported node version is supported.
 2. Create the service credentials and replace all values listed in [CONFIGURATION.md](CONFIGURATION.md), including any existing source placeholders.
 3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
-4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
+4. Run a connected rehearsal with an isolated Odoo database and consented test recipients. Check the Odoo opportunity ID, the posted Slack review, and both submission receipts before activation.
 
 ## Review before activation
 
-- Slack Lead Summary is configured as a conversation get operation, rather than sending a summary. Review the intended behavior.
-- The WhatsApp and Power BI destinations are source placeholders. Configure credentials, resource IDs and request schemas.
-- Verify that the Odoo record being updated exists for every intake path; duplicate checking alone does not establish record creation.
-- Configure memory session keys for webhook requests and confirm structured parser outputs match downstream mappings.
+- Use a valid sender and WhatsApp endpoint. The WhatsApp path requires boolean `whatsappOptIn: true` and an international phone number. Verify the configured messaging policy allows the text reply.
+- Each new enquiry is classified independently. Session memory was removed from the webhook classification path.
+- Existing opportunities retain their ID and prior notes. Duplicate enquiries update the existing opportunity and stop before automated outreach.
+- Power BI is disconnected and disabled pending a configured reporting destination.
 
 ## Validation
 
-21 nodes and 20 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+The corrected workflow passed **12 of 12** local n8n scenarios. The original passed **0 of 12**. Cases covered new and duplicate opportunities, ambiguous matches, unavailable Odoo operations, malformed input, explicit approval, incomplete drafts, WhatsApp eligibility, and per-channel submission receipts.
+
+![Twelve isolated execution results for the real estate lead agent](../../docs/images/execution-evidence/real-estate-lead-agent.png)
+
+[Execution evidence](../../docs/evidence/2026-12-15/real-estate-lead-agent.json) · [Structural validation](validation.json). Live AI, Slack, Odoo and message delivery were outside the rehearsal.
 
 ## Node inventory
 
@@ -34,25 +38,32 @@ Integrations: Odoo, OpenAI, Slack, Brevo, WhatsApp Cloud API, Power BI HTTP endp
 | --- | --- | --- |
 | Lead Webhook | `n8n-nodes-base.webhook` | default |
 | Validate Required Fields | `n8n-nodes-base.if` | default |
-| Duplicate Lead Check | `n8n-nodes-base.odoo` | default |
+| Normalize Enquiry | `n8n-nodes-base.code` | default |
+| Duplicate Lead Check | `n8n-nodes-base.odoo` | getAll |
+| Resolve Odoo Match | `n8n-nodes-base.code` | default |
+| Odoo Lookup Usable? | `n8n-nodes-base.if` | default |
 | Duplicate Found? | `n8n-nodes-base.if` | default |
 | Update Existing Lead | `n8n-nodes-base.odoo` | update |
+| Create Odoo Opportunity | `n8n-nodes-base.odoo` | create |
+| Odoo Opportunity Ready? | `n8n-nodes-base.if` | default |
 | AI Classification | `@n8n/n8n-nodes-langchain.agent` | default |
 | Classification Model | `@n8n/n8n-nodes-langchain.lmChatOpenAi` | default |
 | Classification Schema | `@n8n/n8n-nodes-langchain.outputParserStructured` | default |
 | AI Draft Response | `@n8n/n8n-nodes-langchain.agent` | default |
 | Draft Model | `@n8n/n8n-nodes-langchain.lmChatOpenAi` | default |
 | Draft Schema | `@n8n/n8n-nodes-langchain.outputParserStructured` | default |
-| Slack Lead Summary | `n8n-nodes-base.slack` | get |
+| Slack Lead Summary | `n8n-nodes-base.slack` | post |
 | Human Approval | `n8n-nodes-base.slack` | sendAndWait |
+| Validate Approval and Draft | `n8n-nodes-base.code` | default |
 | Approved? | `n8n-nodes-base.if` | default |
 | Send Brevo Email | `n8n-nodes-base.sendInBlue` | default |
-| Send WhatsApp | `n8n-nodes-base.httpRequest` | default |
+| WhatsApp Eligible? | `n8n-nodes-base.if` | default |
+| Send WhatsApp | `n8n-nodes-base.httpRequest` | POST |
+| Record Outreach Receipts | `n8n-nodes-base.code` | default |
 | Update Odoo CRM | `n8n-nodes-base.odoo` | update |
-| Power BI Push | `n8n-nodes-base.httpRequest` | default |
+| Power BI Push | `n8n-nodes-base.httpRequest` | disabled |
 | Return to Sales Team | `n8n-nodes-base.slack` | default |
 | Invalid Lead - Missing Fields | `n8n-nodes-base.noOp` | default |
-| Simple Memory | `@n8n/n8n-nodes-langchain.memoryBufferWindow` | default |
 
 ## Source
 

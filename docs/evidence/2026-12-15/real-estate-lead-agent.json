@@ -1,0 +1,1102 @@
+{
+  "project": "07 - Real Estate Lead Agent",
+  "runtime": "n8n 2.50.6",
+  "date": "2026-12-15",
+  "scope": "Native Odoo search, create and write nodes used an isolated loopback JSON-2 endpoint. The webhook input, AI agents, Slack, Brevo and WhatsApp used fixtures. No live CRM records, provider delivery, or Power BI reporting were exercised.",
+  "nodes": 28,
+  "connections": 29,
+  "original_export": {
+    "source_sha256": "487221737c00aa14e2654c7d0e5f964d0ce81570d82f6eeb11d897c2a2e847b7",
+    "scenarios": [
+      {
+        "scenario": "approved-new",
+        "expected_route": "new-approved",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                999
+              ],
+              "vals": {
+                "description": "AI Classification: Buyer / Priority High / Team Residential. Email sent: yes. WhatsApp sent: yes.",
+                "date_deadline": "2026-12-18"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "channelInfo": true
+          }
+        ]
+      },
+      {
+        "scenario": "duplicate",
+        "expected_route": "existing",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                41
+              ],
+              "vals": {
+                "description": "Duplicate inbound lead re-engaged from Fixture form on 2026-12-15T01:55:23.881-05:00"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [],
+        "review_node_reached": false,
+        "slack_summary": []
+      },
+      {
+        "scenario": "duplicate-ambiguous",
+        "expected_route": "review",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                41
+              ],
+              "vals": {
+                "description": "Duplicate inbound lead re-engaged from Fixture form on 2026-12-15T01:55:30.571-05:00"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [],
+        "review_node_reached": false,
+        "slack_summary": []
+      },
+      {
+        "scenario": "lookup-error",
+        "expected_route": "review",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          }
+        ],
+        "outreach_nodes": [],
+        "review_node_reached": false,
+        "slack_summary": [],
+        "error": "Service unavailable - try again later or consider setting this node to retry automatically (in the node settings)"
+      },
+      {
+        "scenario": "bad-email",
+        "expected_route": "invalid",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  "broken"
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                999
+              ],
+              "vals": {
+                "description": "AI Classification: Buyer / Priority High / Team Residential. Email sent: yes. WhatsApp sent: yes.",
+                "date_deadline": "2026-12-18"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "channelInfo": true
+          }
+        ]
+      },
+      {
+        "scenario": "text-approval",
+        "expected_route": "rejected",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                999
+              ],
+              "vals": {
+                "description": "AI Classification: Buyer / Priority High / Team Residential. Email sent: yes. WhatsApp sent: yes.",
+                "date_deadline": "2026-12-18"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "channelInfo": true
+          }
+        ]
+      },
+      {
+        "scenario": "empty-draft",
+        "expected_route": "rejected",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                999
+              ],
+              "vals": {
+                "description": "AI Classification: Buyer / Priority High / Team Residential. Email sent: yes. WhatsApp sent: yes.",
+                "date_deadline": "2026-12-18"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "channelInfo": true
+          }
+        ]
+      },
+      {
+        "scenario": "no-whatsapp-optin",
+        "expected_route": "email-only",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                999
+              ],
+              "vals": {
+                "description": "AI Classification: Buyer / Priority High / Team Residential. Email sent: yes. WhatsApp sent: yes.",
+                "date_deadline": "2026-12-18"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "channelInfo": true
+          }
+        ]
+      },
+      {
+        "scenario": "email-rejects",
+        "expected_route": "whatsapp-only",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "channelInfo": true
+          }
+        ],
+        "error": "Fixture provider rejection"
+      },
+      {
+        "scenario": "whatsapp-no-receipt",
+        "expected_route": "missing-wa-receipt",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                999
+              ],
+              "vals": {
+                "description": "AI Classification: Buyer / Priority High / Team Residential. Email sent: yes. WhatsApp sent: yes.",
+                "date_deadline": "2026-12-18"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "channelInfo": true
+          }
+        ]
+      },
+      {
+        "scenario": "odoo-create-error",
+        "expected_route": "create-error",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                999
+              ],
+              "vals": {
+                "description": "AI Classification: Buyer / Priority High / Team Residential. Email sent: yes. WhatsApp sent: yes.",
+                "date_deadline": "2026-12-18"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "channelInfo": true
+          }
+        ]
+      },
+      {
+        "scenario": "bad-phone",
+        "expected_route": "email-only",
+        "passed": false,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=",
+                  " Test_Buyer@Example.invalid "
+                ]
+              ],
+              "fields": [],
+              "offset": 0,
+              "limit": 1
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                999
+              ],
+              "vals": {
+                "description": "AI Classification: Buyer / Priority High / Team Residential. Email sent: yes. WhatsApp sent: yes.",
+                "date_deadline": "2026-12-18"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "channelInfo": true
+          }
+        ]
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "1a3278375cd5d880f628d2d5a5ea1bb76ec19551fbcce55add196ded56112b05",
+    "scenarios": [
+      {
+        "scenario": "approved-new",
+        "expected_route": "new-approved",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "data": {
+              "vals_list": [
+                {
+                  "type": "opportunity",
+                  "name": "Fixture Buyer",
+                  "contact_name": "Fixture Buyer",
+                  "email_from": "test_buyer@example.invalid",
+                  "phone": "+12025550108",
+                  "description": "I would like a floor plan &lt;test&gt;."
+                }
+              ]
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                701
+              ],
+              "vals": {
+                "description": "I would like a floor plan &lt;test&gt;.<p>Email submission: Accepted. WhatsApp submission: Accepted.</p>"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "postedText": "New real-estate opportunity #701 is ready for sales review. Priority: High"
+          }
+        ]
+      },
+      {
+        "scenario": "duplicate",
+        "expected_route": "existing",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                41
+              ],
+              "vals": {
+                "description": "<p>Earlier enquiry.</p><p>Repeat enquiry on 2026-12-15.</p>I would like a floor plan &lt;test&gt;."
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [],
+        "review_node_reached": false,
+        "slack_summary": []
+      },
+      {
+        "scenario": "duplicate-ambiguous",
+        "expected_route": "review",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          }
+        ],
+        "outreach_nodes": [],
+        "review_node_reached": true,
+        "slack_summary": []
+      },
+      {
+        "scenario": "lookup-error",
+        "expected_route": "review",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          }
+        ],
+        "outreach_nodes": [],
+        "review_node_reached": true,
+        "slack_summary": []
+      },
+      {
+        "scenario": "bad-email",
+        "expected_route": "invalid",
+        "passed": true,
+        "odoo_requests": [],
+        "outreach_nodes": [],
+        "review_node_reached": false,
+        "slack_summary": []
+      },
+      {
+        "scenario": "text-approval",
+        "expected_route": "rejected",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "data": {
+              "vals_list": [
+                {
+                  "type": "opportunity",
+                  "name": "Fixture Buyer",
+                  "contact_name": "Fixture Buyer",
+                  "email_from": "test_buyer@example.invalid",
+                  "phone": "+12025550108",
+                  "description": "I would like a floor plan &lt;test&gt;."
+                }
+              ]
+            }
+          }
+        ],
+        "outreach_nodes": [],
+        "review_node_reached": true,
+        "slack_summary": [
+          {
+            "postedText": "New real-estate opportunity #701 is ready for sales review. Priority: High"
+          }
+        ]
+      },
+      {
+        "scenario": "empty-draft",
+        "expected_route": "rejected",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "data": {
+              "vals_list": [
+                {
+                  "type": "opportunity",
+                  "name": "Fixture Buyer",
+                  "contact_name": "Fixture Buyer",
+                  "email_from": "test_buyer@example.invalid",
+                  "phone": "+12025550108",
+                  "description": "I would like a floor plan &lt;test&gt;."
+                }
+              ]
+            }
+          }
+        ],
+        "outreach_nodes": [],
+        "review_node_reached": true,
+        "slack_summary": [
+          {
+            "postedText": "New real-estate opportunity #701 is ready for sales review. Priority: High"
+          }
+        ]
+      },
+      {
+        "scenario": "no-whatsapp-optin",
+        "expected_route": "email-only",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "data": {
+              "vals_list": [
+                {
+                  "type": "opportunity",
+                  "name": "Fixture Buyer",
+                  "contact_name": "Fixture Buyer",
+                  "email_from": "test_buyer@example.invalid",
+                  "phone": "+12025550108",
+                  "description": "I would like a floor plan &lt;test&gt;."
+                }
+              ]
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                701
+              ],
+              "vals": {
+                "description": "I would like a floor plan &lt;test&gt;.<p>Email submission: Accepted. WhatsApp submission: Skipped.</p>"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "postedText": "New real-estate opportunity #701 is ready for sales review. Priority: High"
+          }
+        ]
+      },
+      {
+        "scenario": "email-rejects",
+        "expected_route": "whatsapp-only",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "data": {
+              "vals_list": [
+                {
+                  "type": "opportunity",
+                  "name": "Fixture Buyer",
+                  "contact_name": "Fixture Buyer",
+                  "email_from": "test_buyer@example.invalid",
+                  "phone": "+12025550108",
+                  "description": "I would like a floor plan &lt;test&gt;."
+                }
+              ]
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                701
+              ],
+              "vals": {
+                "description": "I would like a floor plan &lt;test&gt;.<p>Email submission: Not accepted. WhatsApp submission: Accepted.</p>"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "postedText": "New real-estate opportunity #701 is ready for sales review. Priority: High"
+          }
+        ]
+      },
+      {
+        "scenario": "whatsapp-no-receipt",
+        "expected_route": "missing-wa-receipt",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "data": {
+              "vals_list": [
+                {
+                  "type": "opportunity",
+                  "name": "Fixture Buyer",
+                  "contact_name": "Fixture Buyer",
+                  "email_from": "test_buyer@example.invalid",
+                  "phone": "+12025550108",
+                  "description": "I would like a floor plan &lt;test&gt;."
+                }
+              ]
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                701
+              ],
+              "vals": {
+                "description": "I would like a floor plan &lt;test&gt;.<p>Email submission: Accepted. WhatsApp submission: Not accepted.</p>"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email",
+          "Send WhatsApp"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "postedText": "New real-estate opportunity #701 is ready for sales review. Priority: High"
+          }
+        ]
+      },
+      {
+        "scenario": "odoo-create-error",
+        "expected_route": "create-error",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "data": {
+              "vals_list": [
+                {
+                  "type": "opportunity",
+                  "name": "Fixture Buyer",
+                  "contact_name": "Fixture Buyer",
+                  "email_from": "test_buyer@example.invalid",
+                  "phone": "+12025550108",
+                  "description": "I would like a floor plan &lt;test&gt;."
+                }
+              ]
+            }
+          }
+        ],
+        "outreach_nodes": [],
+        "review_node_reached": true,
+        "slack_summary": []
+      },
+      {
+        "scenario": "bad-phone",
+        "expected_route": "email-only",
+        "passed": true,
+        "odoo_requests": [
+          {
+            "method": "search_read",
+            "model": "crm.lead",
+            "data": {
+              "domain": [
+                [
+                  "email_from",
+                  "=ilike",
+                  "test\\_buyer@example.invalid"
+                ]
+              ],
+              "fields": [
+                "id",
+                "email_from",
+                "description"
+              ],
+              "offset": 0,
+              "limit": 2
+            }
+          },
+          {
+            "method": "create",
+            "model": "crm.lead",
+            "data": {
+              "vals_list": [
+                {
+                  "type": "opportunity",
+                  "name": "Fixture Buyer",
+                  "contact_name": "Fixture Buyer",
+                  "email_from": "test_buyer@example.invalid",
+                  "phone": false,
+                  "description": "I would like a floor plan &lt;test&gt;."
+                }
+              ]
+            }
+          },
+          {
+            "method": "write",
+            "model": "crm.lead",
+            "data": {
+              "ids": [
+                701
+              ],
+              "vals": {
+                "description": "I would like a floor plan &lt;test&gt;.<p>Email submission: Accepted. WhatsApp submission: Skipped.</p>"
+              }
+            }
+          }
+        ],
+        "outreach_nodes": [
+          "Send Brevo Email"
+        ],
+        "review_node_reached": false,
+        "slack_summary": [
+          {
+            "postedText": "New real-estate opportunity #701 is ready for sales review. Priority: High"
+          }
+        ]
+      }
+    ]
+  }
+}

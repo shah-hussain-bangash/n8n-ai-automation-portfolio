@@ -27,21 +27,13 @@
           },
           "conditions": [
             {
-              "id": "has-name",
-              "leftValue": "={{ $json.body.name }}",
-              "rightValue": "",
+              "id": "d98a9628-d04f-4577-94b0-48ebbb615f8e",
+              "leftValue": "={{ typeof $json.body?.name === 'string' && $json.body.name.trim().length > 0\n  && typeof $json.body?.email === 'string' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.email.trim()) }}",
+              "rightValue": true,
               "operator": {
-                "type": "string",
-                "operation": "notEmpty"
-              }
-            },
-            {
-              "id": "has-email",
-              "leftValue": "={{ $json.body.email }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty"
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
               }
             }
           ],
@@ -61,16 +53,25 @@
     {
       "parameters": {
         "resource": "opportunity",
-        "limit": 1,
+        "limit": 2,
         "filters": {
           "filter": [
             {
               "fieldName": "email_from",
-              "value": "={{ $json.body.email }}"
+              "operator": "={{ '=ilike' }}",
+              "value": "={{ $json.email.replace(/[\\\\%_]/g, char => '\\\\' + char) }}"
             }
           ]
         },
-        "options": {}
+        "options": {
+          "fieldsList": [
+            "id",
+            "email_from",
+            "description"
+          ]
+        },
+        "operation": "getAll",
+        "returnAll": false
       },
       "id": "3801b564-404c-4e20-a588-09a568237120",
       "name": "Duplicate Lead Check",
@@ -80,29 +81,31 @@
         432,
         64
       ],
-      "alwaysOutputData": true
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "conditions": {
-          "combinator": "and",
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
+            "typeValidation": "strict",
+            "version": 3
           },
           "conditions": [
             {
-              "id": "has-id",
-              "leftValue": "={{ $json.id }}",
-              "rightValue": "",
+              "id": "3abe5e21-8fc0-4f4f-9967-80de476de98b",
+              "leftValue": "={{ $json.match === 'existing' }}",
+              "rightValue": true,
               "operator": {
-                "type": "string",
-                "operation": "notEmpty"
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
               }
             }
-          ]
+          ],
+          "combinator": "and"
         },
         "options": {}
       },
@@ -127,7 +130,7 @@
         "fieldsToSend": {
           "mappingMode": "defineBelow",
           "value": {
-            "description": "=Duplicate inbound lead re-engaged from {{ $('Lead Webhook').item.json.body.source }} on {{ $now.toISO() }}"
+            "description": "={{ [\n  $json.description,\n  '<p>Repeat enquiry on ' + $now.toISODate() + '.</p>',\n  $('Normalize Enquiry').first().json.message.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])\n].filter(Boolean).join('') }}"
           }
         }
       },
@@ -242,14 +245,19 @@
     },
     {
       "parameters": {
-        "resource": "channel",
-        "operation": "get",
+        "resource": "message",
+        "operation": "post",
         "channelId": {
           "__rl": true,
           "mode": "id",
           "value": "REPLACE_WITH_CHANNELID_1"
         },
-        "options": {}
+        "select": "channel",
+        "text": "={{ 'New real-estate opportunity #' + $('Create Odoo Opportunity').first().json.id\n  + ' is ready for sales review. Priority: ' + (['High','Medium','Low'].includes($('AI Classification').first().json.output?.priority) ? $('AI Classification').first().json.output.priority : 'unclassified') }}",
+        "otherOptions": {
+          "unfurl_links": false,
+          "unfurl_media": false
+        }
       },
       "id": "c5689caf-3196-433d-8a75-c9e26b150e56",
       "name": "Slack Lead Summary",
@@ -290,17 +298,16 @@
     {
       "parameters": {
         "conditions": {
-          "combinator": "and",
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
+            "typeValidation": "strict",
+            "version": 3
           },
           "conditions": [
             {
-              "id": "approved",
-              "leftValue": "={{ $json.data.approved }}",
+              "id": "d23e4fe2-f8e6-42f0-aa5f-36cfa93b48ec",
+              "leftValue": "={{ $json.approvedOutreach === true }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -308,7 +315,8 @@
                 "singleValue": true
               }
             }
-          ]
+          ],
+          "combinator": "and"
         },
         "options": {}
       },
@@ -325,8 +333,8 @@
       "parameters": {
         "subject": "={{ $('AI Draft Response').item.json.output.emailSubject }}",
         "textContent": "={{ $('AI Draft Response').item.json.output.emailBody }}",
-        "sender": "<__PLACEHOLDER_VALUE__Sender email (e.g. REPLACE_WITH_EMAIL_1@example.com)__>",
-        "receipients": "={{ $('Lead Webhook').item.json.body.email }}",
+        "sender": "REPLACE_WITH_EMAIL_1@example.com",
+        "receipients": "={{ $('Normalize Enquiry').first().json.email }}",
         "additionalFields": {},
         "requestOptions": {}
       },
@@ -337,18 +345,22 @@
       "position": [
         2272,
         208
-      ]
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "<__PLACEHOLDER_VALUE__WhatsApp Cloud API URL e.g. https://graph.facebook.com/v21.0/<PHONE_NUMBER_ID>/messages__>",
+        "url": "REPLACE_WITH_WHATSAPP_MESSAGES_URL",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "whatsAppApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $('Lead Webhook').item.json.body.phone }}\",\n  \"type\": \"text\",\n  \"text\": { \"body\": {{ JSON.stringify($('AI Draft Response').item.json.output.whatsappMessage) }} }\n}",
-        "options": {}
+        "jsonBody": "={{ {\n  messaging_product: 'whatsapp',\n  to: $('Normalize Enquiry').first().json.phone.slice(1),\n  type: 'text',\n  text: { body: $('AI Draft Response').first().json.output.whatsappMessage }\n} }}",
+        "options": {
+          "timeout": 15000
+        }
       },
       "id": "b3db9185-087f-460b-8d2c-c1470ed132b4",
       "name": "Send WhatsApp",
@@ -357,7 +369,9 @@
       "position": [
         2496,
         208
-      ]
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -366,13 +380,12 @@
         "opportunityId": {
           "__rl": true,
           "mode": "id",
-          "value": "={{ $('Lead Webhook').item.json.body.leadId }}"
+          "value": "={{ $json.leadId }}"
         },
         "fieldsToSend": {
           "mappingMode": "defineBelow",
           "value": {
-            "description": "=AI Classification: {{ $('AI Classification').item.json.output.leadType }} / Priority {{ $('AI Classification').item.json.output.priority }} / Team {{ $('AI Classification').item.json.output.recommendedSalesTeam }}. Email sent: yes. WhatsApp sent: yes.",
-            "date_deadline": "={{ $now.plus(3, 'days').toFormat('yyyy-MM-dd') }}"
+            "description": "={{\n  $('Normalize Enquiry').first().json.message.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])\n  + '<p>Email submission: ' + $json.email + '. WhatsApp submission: ' + $json.whatsapp + '.</p>'\n}}"
           }
         }
       },
@@ -401,7 +414,8 @@
       "position": [
         2944,
         208
-      ]
+      ],
+      "disabled": true
     },
     {
       "parameters": {
@@ -411,7 +425,7 @@
           "mode": "id",
           "value": "REPLACE_WITH_CHANNELID_3"
         },
-        "text": "=Lead {{ $('Lead Webhook').item.json.body.name }} outreach was REJECTED by the sales manager. Please review and follow up manually.",
+        "text": "Real-estate lead automation paused. Review the intake, CRM result or approval in the n8n execution before following up.",
         "otherOptions": {}
       },
       "id": "7599b3e2-9dc6-4251-a5dd-8757de95ac32",
@@ -435,15 +449,185 @@
       ]
     },
     {
-      "parameters": {},
-      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.4,
+      "name": "Normalize Enquiry",
+      "id": "7ef0a93b-c1a6-4d07-93b4-168fdeef91b9",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
-        928,
-        512
+        -80,
+        -140
       ],
-      "id": "8c8d8291-a52d-42a3-a631-61d72a2f78ae",
-      "name": "Simple Memory"
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body;\nconst clean = value => typeof value === 'string' ? value.trim() : '';\nconst rawPhone = clean(body.phone).replace(/[ ()-]/g, '');\nreturn [{json: {\n  name: clean(body.name),\n  email: clean(body.email).toLowerCase(),\n  phone: /^\\+[1-9]\\d{7,14}$/.test(rawPhone) ? rawPhone : '',\n  whatsappOptIn: body.whatsappOptIn === true,\n  source: clean(body.source),\n  message: clean(body.message),\n}}];"
+      }
+    },
+    {
+      "name": "Resolve Odoo Match",
+      "id": "561591cf-ae63-4859-81c8-9a9aa6bf8bda",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        360,
+        -160
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(item => item.json);\nif (rows.length === 1 && Object.keys(rows[0]).length === 0) return [{json:{match:'new'}}];\nconst row = rows[0];\nconst email = $('Normalize Enquiry').first().json.email;\nif (rows.length === 1 && !row.error && Number.isSafeInteger(row.id) && row.id > 0\n  && typeof row.email_from === 'string' && row.email_from.trim().toLowerCase() === email) {\n  return [{json:{match:'existing',id:row.id,description:row.description || ''}}];\n}\nreturn [{json:{match:'review'}}];"
+      }
+    },
+    {
+      "name": "Odoo Lookup Usable?",
+      "id": "4036f11b-f9e1-4045-a4a9-9d79e0bd5c41",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        520,
+        -160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "92b9f9b3-1f3e-4e18-a912-83a121d7ea0d",
+              "leftValue": "={{ ['existing','new'].includes($json.match) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Create Odoo Opportunity",
+      "id": "80bf5c40-9e72-48e5-a9cd-b75b9640754e",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        820,
+        100
+      ],
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "create",
+        "fieldsToSend": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "type": "opportunity",
+            "name": "={{ $('Normalize Enquiry').first().json.name }}",
+            "contact_name": "={{ $('Normalize Enquiry').first().json.name }}",
+            "email_from": "={{ $('Normalize Enquiry').first().json.email }}",
+            "phone": "={{ $('Normalize Enquiry').first().json.phone || false }}",
+            "description": "={{ $('Normalize Enquiry').first().json.message.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]) }}"
+          }
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "name": "Odoo Opportunity Ready?",
+      "id": "2ac4f746-49ac-4ff8-bb7a-e69f80c274ce",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a96f002e-9cf0-401d-8fd0-34af49d8425a",
+              "leftValue": "={{ !$json.error && Number.isSafeInteger($json.id) && $json.id > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Validate Approval and Draft",
+      "id": "24a71217-6432-40c8-8588-13643d56faf8",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1923,
+        144
+      ],
+      "parameters": {
+        "jsCode": "const decision = $input.first().json.data;\nconst response = $('AI Draft Response').first().json;\nconst draft = response.output;\nconst complete = ['emailSubject', 'emailBody', 'whatsappMessage'].every(key =>\n  typeof draft?.[key] === 'string' && draft[key].trim().length > 0\n);\nreturn [{json:{approvedOutreach: decision?.approved === true && complete}}];"
+      }
+    },
+    {
+      "name": "WhatsApp Eligible?",
+      "id": "85d7ba6d-36e4-4019-8a26-f330d36b37e8",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2371,
+        68
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "593eaf12-ef34-4aba-8421-0505c378f973",
+              "leftValue": "={{ $('Normalize Enquiry').first().json.whatsappOptIn === true && Boolean($('Normalize Enquiry').first().json.phone) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Record Outreach Receipts",
+      "id": "38c3f985-bb3f-41c5-9166-9b73170e8ce6",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2590,
+        308
+      ],
+      "parameters": {
+        "jsCode": "const email = $('Send Brevo Email').first().json;\nconst whatsapp = $('Send WhatsApp').isExecuted ? $('Send WhatsApp').first().json : null;\nconst validReceipt = value => typeof value === 'string' && value.trim().length > 0;\nreturn [{json:{\n  leadId: $('Create Odoo Opportunity').first().json.id,\n  email: !email.error && validReceipt(email.messageId || email.messageIds?.[0]) ? 'Accepted' : 'Not accepted',\n  whatsapp: !whatsapp ? 'Skipped' : !whatsapp.error && validReceipt(whatsapp.messages?.[0]?.id) ? 'Accepted' : 'Not accepted',\n}}];"
+      }
     }
   ],
   "connections": {
@@ -462,7 +646,7 @@
       "main": [
         [
           {
-            "node": "Duplicate Lead Check",
+            "node": "Normalize Enquiry",
             "type": "main",
             "index": 0
           }
@@ -480,7 +664,7 @@
       "main": [
         [
           {
-            "node": "Duplicate Found?",
+            "node": "Resolve Odoo Match",
             "type": "main",
             "index": 0
           }
@@ -498,7 +682,7 @@
         ],
         [
           {
-            "node": "AI Classification",
+            "node": "Create Odoo Opportunity",
             "type": "main",
             "index": 0
           }
@@ -586,7 +770,7 @@
       "main": [
         [
           {
-            "node": "Approved?",
+            "node": "Validate Approval and Draft",
             "type": "main",
             "index": 0
           }
@@ -615,7 +799,7 @@
       "main": [
         [
           {
-            "node": "Send WhatsApp",
+            "node": "WhatsApp Eligible?",
             "type": "main",
             "index": 0
           }
@@ -626,30 +810,117 @@
       "main": [
         [
           {
-            "node": "Update Odoo CRM",
+            "node": "Record Outreach Receipts",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Update Odoo CRM": {
+    "Normalize Enquiry": {
       "main": [
         [
           {
-            "node": "Power BI Push",
+            "node": "Duplicate Lead Check",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Simple Memory": {
-      "ai_memory": [
+    "Resolve Odoo Match": {
+      "main": [
+        [
+          {
+            "node": "Odoo Lookup Usable?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odoo Lookup Usable?": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return to Sales Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Odoo Opportunity": {
+      "main": [
+        [
+          {
+            "node": "Odoo Opportunity Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odoo Opportunity Ready?": {
+      "main": [
         [
           {
             "node": "AI Classification",
-            "type": "ai_memory",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return to Sales Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Approval and Draft": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Eligible?": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Outreach Receipts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Outreach Receipts": {
+      "main": [
+        [
+          {
+            "node": "Update Odoo CRM",
+            "type": "main",
             "index": 0
           }
         ]

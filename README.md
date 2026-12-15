@@ -86,6 +86,12 @@ The [corrected workflow](workflows/06-google-sheets-lead-crm/workflow.json) pass
 
 ![Twelve isolated execution results for Google Sheets Lead CRM](docs/images/execution-evidence/google-sheets-lead-crm.png)
 
+### Real estate lead agent
+
+The [corrected workflow](workflows/07-real-estate-lead-agent/workflow.json) passed **12 of 12** isolated n8n scenarios, compared with **0 of 12** for the original. New enquiries create an Odoo opportunity before review, duplicate enquiries keep the existing opportunity ID, and outreach uses the ID returned by Odoo. Native Odoo nodes were exercised against a local test endpoint. [View execution evidence](docs/evidence/2026-12-15/real-estate-lead-agent.json).
+
+![Twelve isolated n8n execution results for the real estate lead agent](docs/images/execution-evidence/real-estate-lead-agent.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |
