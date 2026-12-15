@@ -30,6 +30,27 @@
 
 **Evidence boundary:** execution images and reports document synthetic inputs and simulated provider integrations, not live customer deliveries or production acceptance. Concept images in the gallery are labeled separately.
 
+## Expansion roadmap
+
+[Source-name reconciliation and acceptance checklist](docs/WORKFLOW_CATALOG_RECONCILIATION.md)
+
+The following are proposed additions, not implemented or verified exports. Review source identity, publication authorization and dependencies before importing or testing each candidate.
+
+| Priority | Proposed project | Status |
+| ---: | --- | --- |
+| 1 | Multi-site SEO audit orchestration | Source review pending |
+| 2 | SEO AI analysis | Source review pending |
+| 3 | AI-assisted professional outreach | Source review pending |
+| 4 | Lead discovery | Source review pending |
+| 5 | WhatsApp AI reply and lead qualification | Source review pending |
+| 6 | CRM agent performance reporting | Source review pending |
+| 7 | Reply capture and routing | Source review pending |
+| 8 | Approved outreach delivery | Source review pending |
+| 9 | CRM backup | Source review pending |
+| 10 | Technical SEO audit | Source review pending |
+
+Each addition requires a sanitized inactive workflow export, project README, architecture documentation, setup instructions, structural validation, isolated execution tests and genuine output evidence. Existing exports and evidence remain unchanged.
+
 ## Portfolio expansion review
 
 The current catalog is a curated subset of the automation estate. Candidate additions include dedicated SEO audit modules, prospect intake and response routing, CRM backup and agent performance reporting. Before publishing any additional export, reconcile its source workflow with the existing catalog, verify publication rights, remove credentials and personal data, and capture isolated test evidence. A related project title alone does not establish identical implementation.
