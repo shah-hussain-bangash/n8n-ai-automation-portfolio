@@ -6,6 +6,8 @@ A property enquiry can arrive twice, and a draft can reach an approval step with
 
 ## Two-minute walkthrough
 
+[Watch the evidence walkthrough (MP4)](case-study-assets/n8n_CRM_Evidence_Walkthrough.mp4). It presents the archived simulated execution results.
+
 | Time | What to show | What to verify |
 | --- | --- | --- |
 | 0:00–0:25 | Open the [workflow export](../workflows/01-ai-real-estate-lead-management/workflow.json) and show the validation, Odoo lookup and approval decisions. | Missing required fields stop before CRM lookup. |
@@ -38,6 +40,23 @@ python3 scripts/rehearse_lead_approval.py
 ## Connected pilot and measurement
 
 Configure a dedicated Odoo test workspace using the [project configuration](../workflows/01-ai-real-estate-lead-management/CONFIGURATION.md). Use a separate inactive workflow copy and end the test path after the CRM create or update. Submit a new synthetic enquiry, replay it, and submit one with a missing required field. Capture the n8n execution and the Odoo result. Check that the new enquiry creates one record, the replay keeps the same Odoo record ID and the incomplete enquiry produces no CRM write. The approval and delivery paths remain covered by the isolated rehearsal.
+
+Post JSON to the Webhook node's **Test URL** while n8n is listening for a test event. Start with a unique email in the sandbox. Reuse that exact email for the replay.
+
+```json
+{
+  "name": "Synthetic Dubai Enquiry",
+  "email": "crm-pilot-001@example.invalid",
+  "phone": "",
+  "message": "Test enquiry about a two-bedroom apartment in Dubai."
+}
+```
+
+| Run | Input change | Expected sandbox result |
+| --- | --- | --- |
+| Create | Submit the payload above. | One opportunity has the matching email and enquiry description. Capture its Odoo ID. |
+| Replay | Keep the name and email, and change `message` to `Synthetic replay for the same enquiry.` | The existing ID receives the updated description. There is still one matching opportunity. |
+| Reject | Omit `email`. | The validation branch rejects the payload before the Odoo lookup. |
 
 Compare manual and automated handling of the same synthetic cases. Use separate test datasets so neither path inherits records from the other. Record hands-on time and elapsed time separately. Report the sample size and median time for each path. Record manual actions, duplicate records and rejected incomplete enquiries as counts. Time savings and live provider outcomes require an observed connected pilot.
 
