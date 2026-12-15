@@ -7,5 +7,5 @@
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 102,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static graph checks plus local n8n tests for 20 Search Console and GA4 transformations and one 320-row synthetic mapping test."
 }

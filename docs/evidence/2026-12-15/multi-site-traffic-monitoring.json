@@ -1,0 +1,2816 @@
+{
+  "project": "24 - Multi-site Traffic Monitoring",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "scope": "Native transformations for 15 Search Console and five GA4 reporting/discovery nodes. Simulated upstream responses preserved n8n item links while reordering outputs and omitting one response per branch. Empty responses were retained where appropriate. An isolated daily Search Console transformer also processed 320 reversed synthetic site responses. Google APIs, sheet writes, Slack delivery and production throughput were outside these runs.",
+  "original_export": {
+    "source_sha256": "8fe4a474127fc2e91cd2085b8e6f65974b7d77fab37bd347c3d078c4c5fc4a9f",
+    "scenarios": {
+      "ordered": {
+        "n8n_exit_code": 0,
+        "passed_checks": 20,
+        "total_checks": 20,
+        "checks": [
+          {
+            "node": "Clean Daily KPIs",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Daily KPIs2",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs2",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Daily KPIs3",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs3",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs2",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance2",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance2",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs3",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance3",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance3",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Properties & Streams",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "propertyId": "1001",
+                "domain": "fixture-002.example.invalid"
+              },
+              {
+                "propertyId": "1002",
+                "domain": "fixture-003.example.invalid"
+              },
+              {
+                "propertyId": "1003",
+                "domain": "fixture-004.example.invalid"
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1001",
+                "domain": "fixture-002.example.invalid"
+              },
+              {
+                "propertyId": "1002",
+                "domain": "fixture-003.example.invalid"
+              },
+              {
+                "propertyId": "1003",
+                "domain": "fixture-004.example.invalid"
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Daily All Properties",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Weekly All Properties",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Monthly All Properties",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ]
+          },
+          {
+            "node": "Code in JavaScript",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "propertyId": "1000",
+                "activeUsers": 0
+              },
+              {
+                "propertyId": "1001",
+                "activeUsers": 2
+              },
+              {
+                "propertyId": "1002",
+                "activeUsers": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "activeUsers": 0
+              },
+              {
+                "propertyId": "1001",
+                "activeUsers": 2
+              },
+              {
+                "propertyId": "1002",
+                "activeUsers": 3
+              }
+            ]
+          }
+        ]
+      },
+      "reordered": {
+        "n8n_exit_code": 0,
+        "passed_checks": 0,
+        "total_checks": 20,
+        "checks": [
+          {
+            "node": "Clean Daily KPIs",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance",
+            "passed": false,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance",
+            "passed": false,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Daily KPIs2",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs2",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Daily KPIs3",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs3",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs2",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance2",
+            "passed": false,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance2",
+            "passed": false,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs3",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance3",
+            "passed": false,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance3",
+            "passed": false,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Properties & Streams",
+            "passed": false,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "domain": "fixture-003.example.invalid"
+              },
+              {
+                "propertyId": "1001",
+                "domain": "fixture-002.example.invalid"
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "domain": "fixture-003.example.invalid"
+              },
+              {
+                "propertyId": "1002",
+                "domain": "fixture-002.example.invalid"
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Daily All Properties",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Weekly All Properties",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Monthly All Properties",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 4
+              }
+            ]
+          },
+          {
+            "node": "Code in JavaScript",
+            "passed": false,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "activeUsers": 3
+              },
+              {
+                "propertyId": "1000",
+                "activeUsers": 0
+              },
+              {
+                "propertyId": "1001",
+                "activeUsers": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "activeUsers": 3
+              },
+              {
+                "propertyId": "1001",
+                "activeUsers": 0
+              },
+              {
+                "propertyId": "1002",
+                "activeUsers": 2
+              }
+            ]
+          }
+        ]
+      },
+      "scale": {
+        "n8n_exit_code": 0,
+        "passed_checks": 0,
+        "total_checks": 1,
+        "checks": [
+          {
+            "node": "Clean Daily KPIs",
+            "passed": false,
+            "expected_rows": 320,
+            "observed_rows": 320,
+            "correctly_linked_rows": 0,
+            "expected_sample": [
+              {
+                "domain": "fixture-320.example.invalid",
+                "clicks": 320
+              },
+              {
+                "domain": "fixture-319.example.invalid",
+                "clicks": 319
+              },
+              {
+                "domain": "fixture-318.example.invalid",
+                "clicks": 318
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 320
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 319
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 318
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "corrected_export": {
+    "source_sha256": "8a5a267abcadb496f17541633ba7fb29a952d2c47a569d58a36e3c7179c19c2d",
+    "scenarios": {
+      "ordered": {
+        "n8n_exit_code": 0,
+        "passed_checks": 20,
+        "total_checks": 20,
+        "checks": [
+          {
+            "node": "Clean Daily KPIs",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Daily KPIs2",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs2",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Daily KPIs3",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs3",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs2",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance2",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance2",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs3",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance3",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance3",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              },
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-004.example.invalid",
+                "clicks": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Properties & Streams",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "propertyId": "1001",
+                "domain": "fixture-002.example.invalid"
+              },
+              {
+                "propertyId": "1002",
+                "domain": "fixture-003.example.invalid"
+              },
+              {
+                "propertyId": "1003",
+                "domain": "fixture-004.example.invalid"
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1001",
+                "domain": "fixture-002.example.invalid"
+              },
+              {
+                "propertyId": "1002",
+                "domain": "fixture-003.example.invalid"
+              },
+              {
+                "propertyId": "1003",
+                "domain": "fixture-004.example.invalid"
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Daily All Properties",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Weekly All Properties",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Monthly All Properties",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              },
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              }
+            ]
+          },
+          {
+            "node": "Code in JavaScript",
+            "passed": true,
+            "expected_rows": 4,
+            "observed_rows": 4,
+            "correctly_linked_rows": 4,
+            "expected_sample": [
+              {
+                "propertyId": "1000",
+                "activeUsers": 0
+              },
+              {
+                "propertyId": "1001",
+                "activeUsers": 2
+              },
+              {
+                "propertyId": "1002",
+                "activeUsers": 3
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1000",
+                "activeUsers": 0
+              },
+              {
+                "propertyId": "1001",
+                "activeUsers": 2
+              },
+              {
+                "propertyId": "1002",
+                "activeUsers": 3
+              }
+            ]
+          }
+        ]
+      },
+      "reordered": {
+        "n8n_exit_code": 0,
+        "passed_checks": 20,
+        "total_checks": 20,
+        "checks": [
+          {
+            "node": "Clean Daily KPIs",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance",
+            "passed": true,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 2,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance",
+            "passed": true,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 2,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Daily KPIs2",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs2",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Daily KPIs3",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Weekly KPIs3",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs2",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance2",
+            "passed": true,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 2,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance2",
+            "passed": true,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 2,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Monthly KPIs3",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-001.example.invalid",
+                "clicks": 0
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Page Performance3",
+            "passed": true,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 2,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean Query Performance3",
+            "passed": true,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 2,
+            "expected_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-003.example.invalid",
+                "clicks": 3
+              },
+              {
+                "domain": "fixture-002.example.invalid",
+                "clicks": 2
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Properties & Streams",
+            "passed": true,
+            "expected_rows": 2,
+            "observed_rows": 2,
+            "correctly_linked_rows": 2,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "domain": "fixture-003.example.invalid"
+              },
+              {
+                "propertyId": "1001",
+                "domain": "fixture-002.example.invalid"
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1002",
+                "domain": "fixture-003.example.invalid"
+              },
+              {
+                "propertyId": "1001",
+                "domain": "fixture-002.example.invalid"
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Daily All Properties",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Weekly All Properties",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              }
+            ]
+          },
+          {
+            "node": "Clean GA4 Monthly All Properties",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1002",
+                "sessions": 6
+              },
+              {
+                "propertyId": "1000",
+                "sessions": 0
+              },
+              {
+                "propertyId": "1001",
+                "sessions": 4
+              }
+            ]
+          },
+          {
+            "node": "Code in JavaScript",
+            "passed": true,
+            "expected_rows": 3,
+            "observed_rows": 3,
+            "correctly_linked_rows": 3,
+            "expected_sample": [
+              {
+                "propertyId": "1002",
+                "activeUsers": 3
+              },
+              {
+                "propertyId": "1000",
+                "activeUsers": 0
+              },
+              {
+                "propertyId": "1001",
+                "activeUsers": 2
+              }
+            ],
+            "observed_sample": [
+              {
+                "propertyId": "1002",
+                "activeUsers": 3
+              },
+              {
+                "propertyId": "1000",
+                "activeUsers": 0
+              },
+              {
+                "propertyId": "1001",
+                "activeUsers": 2
+              }
+            ]
+          }
+        ]
+      },
+      "scale": {
+        "n8n_exit_code": 0,
+        "passed_checks": 1,
+        "total_checks": 1,
+        "checks": [
+          {
+            "node": "Clean Daily KPIs",
+            "passed": true,
+            "expected_rows": 320,
+            "observed_rows": 320,
+            "correctly_linked_rows": 320,
+            "expected_sample": [
+              {
+                "domain": "fixture-320.example.invalid",
+                "clicks": 320
+              },
+              {
+                "domain": "fixture-319.example.invalid",
+                "clicks": 319
+              },
+              {
+                "domain": "fixture-318.example.invalid",
+                "clicks": 318
+              }
+            ],
+            "observed_sample": [
+              {
+                "domain": "fixture-320.example.invalid",
+                "clicks": 320
+              },
+              {
+                "domain": "fixture-319.example.invalid",
+                "clicks": 319
+              },
+              {
+                "domain": "fixture-318.example.invalid",
+                "clicks": 318
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -38,6 +38,12 @@ The [updated export](workflows/23-ai-outbound-call-agent/workflow.json) passed *
 
 ![Nine isolated n8n execution results for the AI outbound call agent](docs/images/execution-evidence/ai-outbound-call-agent.png)
 
+### Multi-site traffic monitoring
+
+The [corrected export](workflows/24-multi-site-traffic-monitoring/workflow.json) uses n8n item links to match Search Console and GA4 responses to their original sites or properties. It passed **20 of 20** checks with reordered and partial responses, compared with **0 of 20** for the original export. One daily Search Console transformer also matched **320 of 320** reversed synthetic responses. [View execution evidence](docs/evidence/2026-12-15/multi-site-traffic-monitoring.json).
+
+![Multi-site traffic monitoring output showing order, partial-response, and 320-row checks](docs/images/execution-evidence/multi-site-traffic-monitoring.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |
@@ -119,7 +125,7 @@ Each project directory contains `README.md`, `CONFIGURATION.md`, `workflow.json`
 
 ## Traffic monitoring suite
 
-Import [collectors 14–18 and master orchestrator 19](workflows/19-master-traffic-orchestrator/README.md#collector-import-and-mapping-order) in the documented order, then reassign the subworkflow destinations in n8n. [Project 24](workflows/24-multi-site-traffic-monitoring/README.md) is a separate multi-site reporting export. Its source filename references 320 sites. Load testing at that scale remains unverified.
+Import [collectors 14–18 and master orchestrator 19](workflows/19-master-traffic-orchestrator/README.md#collector-import-and-mapping-order) in the documented order, then reassign the subworkflow destinations in n8n. [Project 24](workflows/24-multi-site-traffic-monitoring/README.md) is a separate multi-site reporting export. Its source filename references 320 sites. One daily transformer passed a 320-row synthetic association test. Live API throughput at that scale remains unverified.
 
 ## Publication status
 
