@@ -1,28 +1,20 @@
 # Configuration
 
-Original account values are not included. Configure the resources in these nodes after import. Numbered placeholders distinguish original resource values; use the same replacement wherever a placeholder repeats. Do not treat placeholders as usable credentials.
+Assign an HTTP Basic Auth credential with a staging WordPress username and application password to the connected HTTP nodes. Replace `REPLACE_WITH_WORDPRESS_HOST.example.com` with the staging host in **WordPress – Connection Test**, **Create Draft Page**, **Save Elementor Layout**, and **Apply Requested Page Status**. The disconnected diagnostic also requires a chosen staging page ID.
 
-| Node | Public placeholder |
+## Parent workflow input
+
+| Field | Expected value |
 | --- | --- |
-| WordPress – Connection Test | `REPLACE_WITH_WORDPRESS_HOST` |
-| HTTP Request | `REPLACE_WITH_WORDPRESS_HOST` |
-| WordPress – Connection Test1 | `REPLACE_WITH_PAGE_ID`, `REPLACE_WITH_WORDPRESS_HOST` |
-| HTTP Request1 | `REPLACE_WITH_WORDPRESS_HOST` |
+| `page_title` | Non-blank string |
+| `page_slug` | Non-blank string. WordPress returns the assigned slug. |
+| `page_status` | Optional. Defaults to `draft`. Supports `draft`, `pending`, `private`, and `publish`. |
+| `elementor_data` | Non-empty array of Elementor layout objects |
 
-## Credential types present in the source
+Map the fields in the parent Execute Sub-workflow node. For multiple records, choose **Run once for each item** and wait for completion. A call containing multiple items returns an input error before any HTTP request.
 
-`httpBasicAuth`
+## Custom Elementor save endpoint
 
-This is an inventory of exported credential types, not an exhaustive list of required connections. Nodes with empty configuration may require additional credentials.
+The custom `POST /wp-json/zenith-n8n/v1/elementor/save` implementation is supplied by the WordPress installation. This repository contains the n8n caller. It sends a JSON body with a numeric `page_id` and `elementor_data` as a serialized JSON string. Configure the endpoint to return a JSON object with `success: true` and the same numeric `page_id`, only after persisting the layout. Run this contract against staging before requesting a non-draft status. A missing or mismatched receipt stops finalization.
 
-## Existing source placeholders
-
-No legacy placeholder markers detected.
-
-## Google Sheets mapped columns
-
-No explicit column mappings exported.
-
-## Public-export preparation
-
-Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.
+[WordPress Pages REST API reference](https://developer.wordpress.org/rest-api/reference/pages/)

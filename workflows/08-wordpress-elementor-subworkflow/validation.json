@@ -1,11 +1,17 @@
 {
   "workflow": "WordPress Elementor Subworkflow",
-  "nodes": 5,
-  "connections": 3,
+  "nodes": 12,
+  "connections": 14,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 14,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static graph checks and twelve isolated n8n scenarios using a native calling workflow and a loopback simulation of the WordPress and Elementor endpoints.",
+  "execution_evidence": {
+    "path": "../../docs/evidence/2026-12-15/wordpress-elementor-subworkflow.json",
+    "original_passed": 3,
+    "corrected_passed": 12,
+    "scenarios": 12
+  }
 }

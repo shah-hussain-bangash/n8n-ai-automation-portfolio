@@ -92,6 +92,12 @@ The [corrected workflow](workflows/07-real-estate-lead-agent/workflow.json) pass
 
 ![Twelve isolated n8n execution results for the real estate lead agent](docs/images/execution-evidence/real-estate-lead-agent.png)
 
+### WordPress Elementor subworkflow
+
+The [corrected subworkflow](workflows/08-wordpress-elementor-subworkflow/workflow.json) passed **12 of 12** isolated n8n scenarios, compared with **3 of 12** for the original. It creates draft pages first, keeps each Elementor layout with its own page, and applies the requested final status only after the save endpoint confirms the page ID. [View execution evidence](docs/evidence/2026-12-15/wordpress-elementor-subworkflow.json).
+
+![Twelve isolated n8n execution results for the WordPress Elementor Subworkflow](docs/images/execution-evidence/wordpress-elementor-subworkflow.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

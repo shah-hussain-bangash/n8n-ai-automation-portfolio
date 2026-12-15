@@ -1,0 +1,1362 @@
+{
+  "project": "08 - WordPress Elementor Subworkflow",
+  "runtime": "n8n 2.50.6",
+  "date": "2026-12-15",
+  "scope": "A native Execute Sub-workflow caller ran the workflow with synthetic page layouts. The native HTTP nodes contacted a loopback simulation of authenticated WordPress reads, page creation, Elementor save and page status updates. The custom server endpoint and live WordPress or Elementor were not tested.",
+  "nodes": 12,
+  "connections": 14,
+  "original_export": {
+    "source_sha256": "d56108381a98c13f782c6f47e2cfcd947e1f87bda6ac6827f2c8a3c9448cf0f2",
+    "scenarios": [
+      {
+        "scenario": "publish-after-save",
+        "passed": false,
+        "entry_mode": "once",
+        "expected_stage": "complete",
+        "structured_result_verified": false,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save",
+          "finalize"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "publish",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "publish",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "draft-only",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "complete",
+        "structured_result_verified": false,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "draft",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "two-pages-each",
+        "passed": true,
+        "entry_mode": "each",
+        "expected_stage": "complete",
+        "structured_result_verified": false,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save",
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "draft",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          },
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Second fixture page",
+              "status": "draft",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-b",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 702,
+              "elementor_data": "[{\"id\":\"b456\",\"elType\":\"widget\",\"widgetType\":\"heading\",\"settings\":{\"title\":\"Different layout\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          },
+          "702": {
+            "slug": "fixture-b",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "b456",
+                "elType": "widget",
+                "widgetType": "heading",
+                "settings": {
+                  "title": "Different layout"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": 701
+          },
+          {
+            "success": true,
+            "page_id": 702
+          }
+        ]
+      },
+      {
+        "scenario": "bulk-call-once",
+        "passed": false,
+        "entry_mode": "once",
+        "expected_stage": "input",
+        "structured_result_verified": false,
+        "expected_actions": [],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "draft",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Second fixture page",
+              "status": "draft",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-b",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 702,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          },
+          "702": {
+            "slug": "fixture-b",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": 701
+          },
+          {
+            "success": true,
+            "page_id": 702
+          }
+        ]
+      },
+      {
+        "scenario": "missing-layout",
+        "passed": false,
+        "entry_mode": "once",
+        "expected_stage": "input",
+        "structured_result_verified": false,
+        "expected_actions": [],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "draft",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": []
+          }
+        },
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "unsupported-status",
+        "passed": false,
+        "entry_mode": "once",
+        "expected_stage": "input",
+        "structured_result_verified": false,
+        "expected_actions": [],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "future",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "future",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "auth-denied",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "connection",
+        "structured_result_verified": false,
+        "expected_actions": [
+          "auth"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          }
+        ],
+        "observed_pages": {},
+        "returned_items": [],
+        "error": "Authorization failed - please check your credentials"
+      },
+      {
+        "scenario": "invalid-create-id",
+        "passed": false,
+        "entry_mode": "once",
+        "expected_stage": "draft",
+        "structured_result_verified": false,
+        "expected_actions": [
+          "auth",
+          "create"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "draft",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {},
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": null
+          }
+        ]
+      },
+      {
+        "scenario": "layout-http-error",
+        "passed": false,
+        "entry_mode": "once",
+        "expected_stage": "layout",
+        "structured_result_verified": false,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "publish",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "publish",
+            "layout": null
+          }
+        },
+        "returned_items": [],
+        "error": "Service unavailable - try again later or consider setting this node to retry automatically (in the node settings)"
+      },
+      {
+        "scenario": "layout-wrong-id",
+        "passed": false,
+        "entry_mode": "once",
+        "expected_stage": "layout",
+        "structured_result_verified": false,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "publish",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "publish",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": 702
+          }
+        ]
+      },
+      {
+        "scenario": "wrong-final-status",
+        "passed": false,
+        "entry_mode": "once",
+        "expected_stage": "finalize",
+        "structured_result_verified": false,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save",
+          "finalize"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": "private",
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "private",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "default-draft",
+        "passed": false,
+        "entry_mode": "once",
+        "expected_stage": "complete",
+        "structured_result_verified": false,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "status": null,
+              "content": "This is a test page created automatically by n8n.",
+              "slug": "fixture-a",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": null,
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "success": true,
+            "page_id": 701
+          }
+        ]
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "4b78befb64716342b8ffa357acf7de616180aa84bbf9a7a556ab8179cbf9d990",
+    "scenarios": [
+      {
+        "scenario": "publish-after-save",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "complete",
+        "structured_result_verified": true,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save",
+          "finalize"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "slug": "fixture-a",
+              "status": "draft",
+              "content": "",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          },
+          {
+            "action": "finalize",
+            "page_id": 701,
+            "body": {
+              "status": "publish"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "publish",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "ok": true,
+            "stage": "complete",
+            "reason": null,
+            "page_id": 701,
+            "slug": "fixture-a",
+            "requested_status": "publish",
+            "page_status": "publish",
+            "link": "https://wordpress.example.invalid/fixture-a"
+          }
+        ]
+      },
+      {
+        "scenario": "draft-only",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "complete",
+        "structured_result_verified": true,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "slug": "fixture-a",
+              "status": "draft",
+              "content": "",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "ok": true,
+            "stage": "complete",
+            "reason": null,
+            "page_id": 701,
+            "slug": "fixture-a",
+            "requested_status": "draft",
+            "page_status": "draft",
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "two-pages-each",
+        "passed": true,
+        "entry_mode": "each",
+        "expected_stage": "complete",
+        "structured_result_verified": true,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save",
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "slug": "fixture-a",
+              "status": "draft",
+              "content": "",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          },
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Second fixture page",
+              "slug": "fixture-b",
+              "status": "draft",
+              "content": "",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 702,
+              "elementor_data": "[{\"id\":\"b456\",\"elType\":\"widget\",\"widgetType\":\"heading\",\"settings\":{\"title\":\"Different layout\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          },
+          "702": {
+            "slug": "fixture-b",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "b456",
+                "elType": "widget",
+                "widgetType": "heading",
+                "settings": {
+                  "title": "Different layout"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "ok": true,
+            "stage": "complete",
+            "reason": null,
+            "page_id": 701,
+            "slug": "fixture-a",
+            "requested_status": "draft",
+            "page_status": "draft",
+            "link": null
+          },
+          {
+            "ok": true,
+            "stage": "complete",
+            "reason": null,
+            "page_id": 702,
+            "slug": "fixture-b",
+            "requested_status": "draft",
+            "page_status": "draft",
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "bulk-call-once",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "input",
+        "structured_result_verified": true,
+        "expected_actions": [],
+        "observed_requests": [],
+        "observed_pages": {},
+        "returned_items": [
+          {
+            "ok": false,
+            "stage": "input",
+            "reason": "Send one page per subworkflow call.",
+            "page_id": null,
+            "slug": null,
+            "requested_status": null,
+            "page_status": null,
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "missing-layout",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "input",
+        "structured_result_verified": true,
+        "expected_actions": [],
+        "observed_requests": [],
+        "observed_pages": {},
+        "returned_items": [
+          {
+            "ok": false,
+            "stage": "input",
+            "reason": "Provide a non-empty array of Elementor objects.",
+            "page_id": null,
+            "slug": null,
+            "requested_status": null,
+            "page_status": null,
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "unsupported-status",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "input",
+        "structured_result_verified": true,
+        "expected_actions": [],
+        "observed_requests": [],
+        "observed_pages": {},
+        "returned_items": [
+          {
+            "ok": false,
+            "stage": "input",
+            "reason": "Page status must be draft, pending, private, or publish.",
+            "page_id": null,
+            "slug": null,
+            "requested_status": null,
+            "page_status": null,
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "auth-denied",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "connection",
+        "structured_result_verified": true,
+        "expected_actions": [
+          "auth"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          }
+        ],
+        "observed_pages": {},
+        "returned_items": [
+          {
+            "ok": false,
+            "stage": "connection",
+            "reason": "WordPress credentials could not be confirmed.",
+            "page_id": null,
+            "slug": null,
+            "requested_status": "draft",
+            "page_status": null,
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "invalid-create-id",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "draft",
+        "structured_result_verified": true,
+        "expected_actions": [
+          "auth",
+          "create"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "slug": "fixture-a",
+              "status": "draft",
+              "content": "",
+              "template": "elementor_canvas"
+            }
+          }
+        ],
+        "observed_pages": {},
+        "returned_items": [
+          {
+            "ok": false,
+            "stage": "draft",
+            "reason": "WordPress did not confirm draft creation.",
+            "page_id": null,
+            "slug": "fixture-a",
+            "requested_status": "draft",
+            "page_status": null,
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "layout-http-error",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "layout",
+        "structured_result_verified": true,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "slug": "fixture-a",
+              "status": "draft",
+              "content": "",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": null
+          }
+        },
+        "returned_items": [
+          {
+            "ok": false,
+            "stage": "layout",
+            "reason": "The layout endpoint did not confirm the created page ID. Review the draft before retrying.",
+            "page_id": 701,
+            "slug": "fixture-a",
+            "requested_status": "publish",
+            "page_status": "draft",
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "layout-wrong-id",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "layout",
+        "structured_result_verified": true,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "slug": "fixture-a",
+              "status": "draft",
+              "content": "",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "ok": false,
+            "stage": "layout",
+            "reason": "The layout endpoint did not confirm the created page ID. Review the draft before retrying.",
+            "page_id": 701,
+            "slug": "fixture-a",
+            "requested_status": "publish",
+            "page_status": "draft",
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "wrong-final-status",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "finalize",
+        "structured_result_verified": true,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save",
+          "finalize"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "slug": "fixture-a",
+              "status": "draft",
+              "content": "",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          },
+          {
+            "action": "finalize",
+            "page_id": 701,
+            "body": {
+              "status": "private"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "ok": false,
+            "stage": "finalize",
+            "reason": "The requested status was not confirmed. Check the existing page before retrying.",
+            "page_id": 701,
+            "slug": "fixture-a",
+            "requested_status": "private",
+            "page_status": null,
+            "link": null
+          }
+        ]
+      },
+      {
+        "scenario": "default-draft",
+        "passed": true,
+        "entry_mode": "once",
+        "expected_stage": "complete",
+        "structured_result_verified": true,
+        "expected_actions": [
+          "auth",
+          "create",
+          "save"
+        ],
+        "observed_requests": [
+          {
+            "action": "auth",
+            "credential_authenticated": true
+          },
+          {
+            "action": "create",
+            "body": {
+              "title": "Fixture \"Dubai\" page",
+              "slug": "fixture-a",
+              "status": "draft",
+              "content": "",
+              "template": "elementor_canvas"
+            }
+          },
+          {
+            "action": "save",
+            "body": {
+              "page_id": 701,
+              "elementor_data": "[{\"id\":\"a123\",\"elType\":\"container\",\"settings\":{\"title\":\"First \\\"page\\\"\\nDubai\"},\"elements\":[]}]"
+            }
+          }
+        ],
+        "observed_pages": {
+          "701": {
+            "slug": "fixture-a",
+            "status": "draft",
+            "layout": [
+              {
+                "id": "a123",
+                "elType": "container",
+                "settings": {
+                  "title": "First \"page\"\nDubai"
+                },
+                "elements": []
+              }
+            ]
+          }
+        },
+        "returned_items": [
+          {
+            "ok": true,
+            "stage": "complete",
+            "reason": null,
+            "page_id": 701,
+            "slug": "fixture-a",
+            "requested_status": "draft",
+            "page_status": "draft",
+            "link": null
+          }
+        ]
+      }
+    ]
+  },
+  "retry_note": "Two initial CLI invocations returned no execution result and issued no HTTP calls. The same export and fixtures were rerun; the completed results determine the comparison.",
+  "interrupted_attempts": [
+    {
+      "scenario": "layout-http-error",
+      "passed": false,
+      "entry_mode": "once",
+      "expected_stage": "layout",
+      "structured_result_verified": false,
+      "expected_actions": [
+        "auth",
+        "create",
+        "save"
+      ],
+      "observed_requests": [],
+      "observed_pages": {},
+      "returned_items": []
+    },
+    {
+      "scenario": "layout-wrong-id",
+      "passed": false,
+      "entry_mode": "once",
+      "expected_stage": "layout",
+      "structured_result_verified": false,
+      "expected_actions": [
+        "auth",
+        "create",
+        "save"
+      ],
+      "observed_requests": [],
+      "observed_pages": {},
+      "returned_items": []
+    }
+  ]
+}
