@@ -26,6 +26,12 @@ The [updated workflow](workflows/21-espocrm-email-reply-management/workflow.json
 
 ![Recorded n8n outcomes for 10 EspoCRM email reply routing scenarios](docs/images/execution-evidence/espocrm-email-reply-management.png)
 
+### Social media post automation
+
+The [updated LinkedIn workflow](workflows/22-social-media-post-automation/workflow.json) passed **8 of 8** isolated scenarios. The original export passed **6 of 8**. The approval step now accepts only boolean `true`, and the sheet records `Posted` only after the publish step returns a valid LinkedIn post reference. [View execution evidence](docs/evidence/2026-12-15/social-media-post-automation.json).
+
+![n8n results showing eight passing LinkedIn approval and publication scenarios](docs/images/execution-evidence/social-media-post-automation.png)
+
 ## Featured workflows
 
 | Workflow | Business problem | Practical test to reproduce |

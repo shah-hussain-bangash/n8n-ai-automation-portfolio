@@ -2,7 +2,7 @@
 
 Scheduled Google Sheets content selection, Anthropic post generation, Telegram review, Google Drive media retrieval, LinkedIn publishing and draft Facebook/Instagram media branches.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive workflow export. The approval-gated LinkedIn branch passed eight local n8n scenarios using synthetic posts and simulated providers. [Execution evidence](../../docs/evidence/2026-12-15/social-media-post-automation.json).
 
 ## Architecture
 
@@ -23,11 +23,11 @@ Integrations: Google Sheets, Anthropic, Telegram, Google Drive, LinkedIn, Facebo
 - Review both scheduled entry paths and the Telegram trigger to confirm approval, selected content and media remain correlated.
 - Configure LinkedIn profile, Telegram chat, Drive resources, sheet columns and all required service credentials.
 - Validate image/video binary mappings, publishing status polling and post-success sheet updates using test destinations.
-- Confirm rejection and duplicate-run behavior before enabling scheduled publication.
+- Test duplicate-run behavior with connected test destinations before enabling scheduled publication. When LinkedIn returns no post reference, check whether it created a post before retrying.
 
 ## Validation
 
-36 nodes and 33 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+38 nodes and 35 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). The local run covered pending-row selection, final AI text extraction, approval handling, simulated publish results, and the sheet status mapping. Connected provider behavior, overlapping schedules, and the draft Facebook and Instagram branches remain to be tested.
 
 ## Node inventory
 
@@ -67,6 +67,8 @@ Integrations: Google Sheets, Anthropic, Telegram, Google Drive, LinkedIn, Facebo
 | Filter1 | `n8n-nodes-base.filter` | default |
 | Limit1 | `n8n-nodes-base.limit` | default |
 | Create a post1 | `n8n-nodes-base.linkedIn` | default |
+| LinkedIn post receipt valid? | `n8n-nodes-base.if` | default |
+| LinkedIn receipt missing | `n8n-nodes-base.stopAndError` | default |
 | Update row in sheet1 | `n8n-nodes-base.googleSheets` | update |
 | Telegram Trigger | `n8n-nodes-base.telegramTrigger` | default |
 

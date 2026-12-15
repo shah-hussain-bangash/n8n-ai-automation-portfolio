@@ -1,0 +1,218 @@
+{
+  "project": "22 - Social Media Post Automation",
+  "run_date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "scope": "Tested scheduled row selection, Claude text extraction, strict approval gating, publish receipt validation and mapped sheet output on the LinkedIn branch. Model output, Telegram approval, Google Drive, LinkedIn, and Google Sheets were simulated. Facebook and Instagram branches were outside the run.",
+  "original_export": {
+    "workflow": "Social Media Post Automation",
+    "source_sha256": "0915a4db6a09b8a7ec54282d9e7ad1e02159551af992a296982caa6d79406500",
+    "scenarios": [
+      {
+        "scenario": "approved",
+        "expected_publish_attempt": true,
+        "reached_mock_publisher": true,
+        "expected_sheet_update": true,
+        "reached_mock_sheet_update": true,
+        "expected_error_node": null,
+        "last_executed_node": "Update row in sheet1",
+        "exit_code": 0,
+        "passed": true,
+        "fixture_sheet_fields": {
+          "ID": "fixture-ready",
+          "Status": "Posted",
+          "Generated Post": "Fixture update\nWith two lines",
+          "LinkedIn URL": "https://www.linkedin.com/feed/update/urn:li:share:123456789/"
+        }
+      },
+      {
+        "scenario": "rejected",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": null,
+        "last_executed_node": "If",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "string-approval",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": null,
+        "last_executed_node": "If",
+        "exit_code": 1,
+        "passed": false,
+        "error": "Wrong type: 'true' is a string but was expecting a boolean [condition 0, item 0]"
+      },
+      {
+        "scenario": "missing-approval",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": null,
+        "last_executed_node": "If",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "already-posted",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": null,
+        "last_executed_node": "Filter1",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "missing-draft",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": "Prepare LinkedIn Post",
+        "last_executed_node": "Prepare LinkedIn Post",
+        "exit_code": 1,
+        "passed": true,
+        "error": "Claude did not return a final LinkedIn post. Check the Message a model node output. [line 18]"
+      },
+      {
+        "scenario": "missing-post-receipt",
+        "expected_publish_attempt": true,
+        "reached_mock_publisher": true,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": true,
+        "expected_error_node": "LinkedIn receipt missing",
+        "last_executed_node": "Update row in sheet1",
+        "exit_code": 0,
+        "passed": false,
+        "fixture_sheet_fields": {
+          "ID": "fixture-ready",
+          "Status": "Posted",
+          "Generated Post": "Fixture update\nWith two lines",
+          "LinkedIn URL": "https://www.linkedin.com/feed/update/undefined/"
+        }
+      },
+      {
+        "scenario": "publish-error",
+        "expected_publish_attempt": true,
+        "reached_mock_publisher": true,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": "Create a post1",
+        "last_executed_node": "Create a post1",
+        "exit_code": 1,
+        "passed": true,
+        "error": "Simulated publish error"
+      }
+    ]
+  },
+  "corrected_export": {
+    "workflow": "Social Media Post Automation",
+    "source_sha256": "9d7aeeaa468b697cbf64e36fb604ae6602c7a41633f0cd7f56bc928b1903069b",
+    "scenarios": [
+      {
+        "scenario": "approved",
+        "expected_publish_attempt": true,
+        "reached_mock_publisher": true,
+        "expected_sheet_update": true,
+        "reached_mock_sheet_update": true,
+        "expected_error_node": null,
+        "last_executed_node": "Update row in sheet1",
+        "exit_code": 0,
+        "passed": true,
+        "fixture_sheet_fields": {
+          "ID": "fixture-ready",
+          "Status": "Posted",
+          "Generated Post": "Fixture update\nWith two lines",
+          "LinkedIn URL": "https://www.linkedin.com/feed/update/urn:li:share:123456789/"
+        }
+      },
+      {
+        "scenario": "rejected",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": null,
+        "last_executed_node": "If",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "string-approval",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": null,
+        "last_executed_node": "If",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "missing-approval",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": null,
+        "last_executed_node": "If",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "already-posted",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": null,
+        "last_executed_node": "Filter1",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "scenario": "missing-draft",
+        "expected_publish_attempt": false,
+        "reached_mock_publisher": false,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": "Prepare LinkedIn Post",
+        "last_executed_node": "Prepare LinkedIn Post",
+        "exit_code": 1,
+        "passed": true,
+        "error": "Claude did not return a final LinkedIn post. Check the Message a model node output. [line 18]"
+      },
+      {
+        "scenario": "missing-post-receipt",
+        "expected_publish_attempt": true,
+        "reached_mock_publisher": true,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": "LinkedIn receipt missing",
+        "last_executed_node": "LinkedIn receipt missing",
+        "exit_code": 1,
+        "passed": true,
+        "error": "LinkedIn returned no valid post reference. Check LinkedIn for an existing post before retrying."
+      },
+      {
+        "scenario": "publish-error",
+        "expected_publish_attempt": true,
+        "reached_mock_publisher": true,
+        "expected_sheet_update": false,
+        "reached_mock_sheet_update": false,
+        "expected_error_node": "Create a post1",
+        "last_executed_node": "Create a post1",
+        "exit_code": 1,
+        "passed": true,
+        "error": "Simulated publish error"
+      }
+    ]
+  }
+}
