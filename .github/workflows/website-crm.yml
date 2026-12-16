@@ -9,6 +9,9 @@ on:
       - 'scripts/enquiry_fields.py'
       - 'scripts/test_enquiry_fields.py'
       - 'scripts/rehearse_elementor_fields.py'
+      - 'scripts/enquiry_approval.py'
+      - 'scripts/test_enquiry_approval.py'
+      - 'scripts/rehearse_enquiry_approval.py'
       - 'examples/website-enquiry/**'
       - 'workflows/01-ai-real-estate-lead-management/workflow.json'
       - '.github/workflows/website-crm.yml'
@@ -41,6 +44,7 @@ jobs:
           python3 scripts/website_crm_demo.py verify
           python3 scripts/rehearse_request_delivery.py
           python3 scripts/rehearse_elementor_fields.py
+          python3 scripts/rehearse_enquiry_approval.py
       - name: Retain sanitized result
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
@@ -49,6 +53,7 @@ jobs:
             examples/website-enquiry/verification.json
             examples/website-enquiry/delivery-verification.json
             examples/website-enquiry/elementor-verification.json
+            examples/website-enquiry/approval-verification.json
           if-no-files-found: error
           retention-days: 7
       - name: Remove disposable services
