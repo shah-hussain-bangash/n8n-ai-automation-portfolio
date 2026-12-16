@@ -18,7 +18,7 @@ from threading import Thread
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from rehearse_uptime import run_n8n
 
@@ -92,7 +92,7 @@ def make_fixture(source, provider):
     entry = node("Entry", "webhook", 2, {"httpMethod": "GET", "path": WORKFLOW_ID, "responseMode": "onReceived"})
     entry["webhookId"] = WORKFLOW_ID
     waiting = node("Wait for fixture decision", "wait", 1.1, {
-        "resume": "webhook", "httpMethod": "GET", "responseMode": "onReceived", "options": {},
+        "resume": "webhook", "httpMethod": "POST", "responseMode": "onReceived", "options": {},
     })
     waiting["webhookId"] = WORKFLOW_ID + "-resume"
     nodes = [
@@ -104,7 +104,7 @@ def make_fixture(source, provider):
         post("Review sink", "/review", binary=True, include_resume=True),
         waiting,
         node("Decode fixture decision", "code", 2, {
-            "jsCode": "return [{json: {data: {approved: $input.first().json.query.approved === 'yes'}}}];",
+            "jsCode": "return [{json: {data: {approved: $input.first().json.body.approved === true}}}];",
         }),
         original["If"], original["Use Reviewed Image"],
         post("Publish sink", "/publish", binary=True), post("Reject sink", "/reject"),
@@ -236,7 +236,9 @@ def run(exe, source, directory, provider, events):
         ):
             if not execution_status(database, execution_id, "waiting"):
                 raise RuntimeError("The execution was not waiting after restart.")
-            get(resume + "?approved=" + decision)
+            callback = Request(resume, data=json.dumps({"approved": decision == "yes"}).encode(),
+                               headers={"Content-Type": "application/json"}, method="POST")
+            get(callback)
             event, _, payload = get_event(events)
             if event != sink or (event == "/publish" and payload != preview):
                 raise RuntimeError("Unexpected branch, duplicate fetch, or changed image bytes.")
