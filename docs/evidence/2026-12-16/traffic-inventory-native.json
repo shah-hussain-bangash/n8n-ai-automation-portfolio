@@ -1,0 +1,19 @@
+{
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "e057f4b4f3c511dfcd3195c2f32449bf23ff812206857838ba985a0ef717899f",
+  "scope": "Native n8n Code node, synthetic inventory only",
+  "cases": [
+    {
+      "case": "unique-inventory",
+      "outcome": "accepted"
+    },
+    {
+      "case": "duplicate-id",
+      "outcome": "rejected"
+    },
+    {
+      "case": "missing-id",
+      "outcome": "rejected"
+    }
+  ]
+}
