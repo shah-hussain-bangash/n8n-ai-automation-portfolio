@@ -72,6 +72,10 @@ Run `python3 scripts/rehearse_traffic_inventory_suite.py` with n8n 2.50.6 on `PA
 
 Collector results are tied to their paired input website. A missing or different returned ID becomes a warning for the source site, and an unpaired result cannot affect another row. A thrown Execute Workflow error is attributed through that output’s paired input, so the Slack summary names the affected site and collector. It keeps raw child error details in n8n execution history. The mixed case checks a valid empty Search Console response, a quota failure, an HTTP 503 uptime alert, an invalid PageSpeed response, and keyword hostname matching and provider failure. The report records the SHA-256 of all six exports and the controller results.
 
+## Connected acceptance
+
+Use the [connected Sheets and Slack test plan](CONNECTED_ACCEPTANCE.md) to verify one authorized test run from inventory through receipt. The [archived native rehearsal result](../../docs/evidence/2026-12-16/traffic-controller-and-collectors-native.json) records the tested source revisions separately.
+
 ## Integrated collector test
 
 All five uploaded collector workflows ran as native n8n subworkflows with simulated providers. All five scenarios passed, including two batches, valid no-data responses, search provider errors, downtime, and a PageSpeed failure. An 11-site case exercised batching and skipped an inactive row. [Read the execution evidence](../../docs/evidence/2026-12-15/traffic-suite-integration.json).
