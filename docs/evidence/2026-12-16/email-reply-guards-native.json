@@ -1,0 +1,67 @@
+{
+  "scope": "Native n8n gates, routing and audit branch with synthetic email, simulated Sheets, OpenAI, Slack",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "b0ff7560b5bc660c4a789a3b183126035436984cacc66292608dd7fd19315577",
+  "cases": [
+    {
+      "case": "not-a-reply",
+      "outcome": "ignored",
+      "reply_metadata_write_reached": false,
+      "status_update_reached": false
+    },
+    {
+      "case": "ambiguous-lead",
+      "outcome": "crm-review",
+      "reply_metadata_write_reached": false,
+      "status_update_reached": false
+    },
+    {
+      "case": "wrong-email",
+      "outcome": "crm-review",
+      "reply_metadata_write_reached": false,
+      "status_update_reached": false
+    },
+    {
+      "case": "lookup-error",
+      "outcome": "crm-review",
+      "reply_metadata_write_reached": false,
+      "status_update_reached": false
+    },
+    {
+      "case": "unknown-confidence",
+      "outcome": "Needs Review",
+      "reply_metadata_write_reached": true,
+      "status_update_reached": false
+    },
+    {
+      "case": "low-confidence",
+      "outcome": "Needs Review",
+      "reply_metadata_write_reached": true,
+      "status_update_reached": false
+    },
+    {
+      "case": "invalid-confidence",
+      "outcome": "Needs Review",
+      "reply_metadata_write_reached": true,
+      "status_update_reached": false
+    },
+    {
+      "case": "model-error",
+      "outcome": "Needs Review",
+      "reply_metadata_write_reached": true,
+      "status_update_reached": false
+    },
+    {
+      "case": "callback-at-threshold",
+      "outcome": "Callback Needed",
+      "reply_metadata_write_reached": true,
+      "status_update_reached": true
+    },
+    {
+      "case": "confident-lost",
+      "outcome": "Not Interested",
+      "reply_metadata_write_reached": true,
+      "status_update_reached": true
+    }
+  ]
+}

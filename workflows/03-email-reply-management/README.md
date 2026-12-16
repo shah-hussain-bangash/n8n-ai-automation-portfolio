@@ -31,7 +31,7 @@ Integrations: IMAP mailbox, Google Sheets, OpenAI, Slack.
 
 A reply reaches the CRM update only when one returned row has a usable lead ID and a matching sender email. An ambiguous or failed lookup goes to CRM review. Runs with multiple extracted replies go to review for individual handling.
 
-After a unique match, the workflow can record receipt metadata. Intent-based status updates require a supported intent and a valid confidence score of at least 80. The threshold is a conservative routing rule. Model-reported confidence has not been calibrated against real responses. Lower, invalid or missing confidence and provider errors take the audit and review path.
+Keep Lead ID unique in the CRM sheet because the write nodes use that key. After a unique sender match, the workflow can record receipt metadata. Intent-based status updates require a supported intent and a valid confidence score of at least 80. The threshold is a conservative routing rule. Model-reported confidence has not been calibrated against real responses. Lower, invalid or missing confidence and provider errors take the audit and review path.
 
 With n8n 2.50.6 and Python 3 installed, run from the repository root.
 
@@ -40,6 +40,8 @@ python3 scripts/rehearse_email_reply_guards.py
 ```
 
 The rehearsal uses native n8n routing with synthetic email and simulated Sheets, OpenAI and Slack. Test your mailbox and authorized destinations before connected use.
+
+All ten cases passed on n8n 2.50.6 at commit `c591087eea56ea3de84e10c4f04a41b3e284631f`. The archived JSON is the original output from the checksum-verified Actions artifact. [Execution report](../../docs/evidence/2026-12-16/email-reply-guards-native.json) · [CI run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49736908240)
 
 ## Node inventory
 
