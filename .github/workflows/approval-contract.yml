@@ -1,0 +1,21 @@
+name: Local approval contract
+on:
+  pull_request:
+    paths:
+      - 'scripts/enquiry_approval.py'
+      - 'scripts/test_enquiry_approval.py'
+      - 'docs/LOCAL-APPROVAL-CONTRACT.md'
+      - '.github/workflows/approval-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  approval-regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify approval and existing enquiry contracts
+        run: python3 -m unittest discover -s scripts -p 'test_enquiry_*.py' -v
