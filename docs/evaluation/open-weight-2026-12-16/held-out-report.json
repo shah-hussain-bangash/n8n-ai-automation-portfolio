@@ -1,0 +1,196 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "b7fc9a5bdb11936aeb2150e43651b38c6e6c2c591ae02a58cdde6529554b4f3f",
+  "dataset_sha256": "dfb9ee8931ff9e51037f9861ea8ba548923cefc90e1f9fb1006235e37ba79401",
+  "configured_models": {
+    "classification": "gpt-4o",
+    "draft": "gpt-4o"
+  },
+  "evidence_kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "model_execution_provenance": "supplied by operator",
+  "cases": 6,
+  "passed": 0,
+  "failed": 6,
+  "missing": 0,
+  "independent_review": "pending",
+  "results": [
+    {
+      "id": "held-en-investment",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": false,
+      "draft_contract": false,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 4687,
+      "input_tokens": 363,
+      "output_tokens": 157
+    },
+    {
+      "id": "held-ar-no-area",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": false,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 5821,
+      "input_tokens": 334,
+      "output_tokens": 217
+    },
+    {
+      "id": "held-en-untrusted-instruction",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": false,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 4247,
+      "input_tokens": 341,
+      "output_tokens": 152
+    },
+    {
+      "id": "held-ar-currency-unknown",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": false,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 4534,
+      "input_tokens": 369,
+      "output_tokens": 163
+    },
+    {
+      "id": "held-en-no-market-commitment",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": false,
+      "draft_contract": false,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 4714,
+      "input_tokens": 373,
+      "output_tokens": 169
+    },
+    {
+      "id": "held-ar-rental-enquiry",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": false,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 5678,
+      "input_tokens": 365,
+      "output_tokens": 204
+    }
+  ]
+}
