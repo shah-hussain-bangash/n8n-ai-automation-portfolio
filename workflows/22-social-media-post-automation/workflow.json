@@ -736,6 +736,19 @@
     },
     {
       "parameters": {
+        "jsCode": "let bytes;\n\ntry {\n  bytes = await this.helpers.getBinaryDataBuffer(0, 'data');\n} catch {\n  throw new Error('The reviewed image could not be read. Request a new approval before publishing.');\n}\n\nif (!bytes.length) {\n  throw new Error('The reviewed image is empty. Request a new approval before publishing.');\n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -416,
+        832
+      ],
+      "id": "ad18bdb4-358f-4609-9847-e058063fe5b1",
+      "name": "Verify Reviewed Image Bytes"
+    },
+    {
+      "parameters": {
         "rule": {
           "interval": [
             {
@@ -1322,7 +1335,7 @@
       "main": [
         [
           {
-            "node": "Create a post1",
+            "node": "Verify Reviewed Image Bytes",
             "type": "main",
             "index": 0
           }
@@ -1396,6 +1409,17 @@
         [
           {
             "node": "LinkedIn receipt missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Reviewed Image Bytes": {
+      "main": [
+        [
+          {
+            "node": "Create a post1",
             "type": "main",
             "index": 0
           }
