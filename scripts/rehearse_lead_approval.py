@@ -218,6 +218,10 @@ def main():
              True, "/update", [], 650000, "budget_amount_unverified"),
             ("different-aed-amount", {**LEAD, "message": "سقف الشراء ٧٥٠ ألف درهم."},
              True, "/update", [], 800000, "budget_amount_unverified"),
+            ("arabic-compound-budget-matches", {**LEAD, "message": "سقف الشراء مليون وسبعمئة وخمسون ألف درهم."},
+             False, "/update", ["/review"], 1750000, None),
+            ("arabic-compound-tail-only", {**LEAD, "message": "سقف الشراء مليون وسبعمئة وخمسون ألف درهم."},
+             True, "/update", [], 750000, "budget_amount_unverified"),
         ]
         for name, lead, approval, write, terminal, classified_budget, hold_reason in cases:
             state["approval"] = approval
