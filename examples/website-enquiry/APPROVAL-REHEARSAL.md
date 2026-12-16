@@ -15,6 +15,12 @@ This local rehearsal uses the same SQLite ledger as the website enquiry gateway.
 
 The review endpoint binds to loopback and starts with a fresh bearer credential for one allowlisted reviewer fixture. The server derives the recorded reviewer identity from that credential. The request body contains only the draft ID, its fingerprint and the decision. The credential stays in memory and is excluded from logs and artifacts. Mailpit mode verifies local SMTP capture for a fixed synthetic email address.
 
+## Recorded rehearsal
+
+The [verified Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49774195963) passed 29 local checks and the disposable service journey. n8n returned the same Odoo record ID that a separate CRM read found. The loopback endpoint rejected missing and incorrect credentials, a forged reviewer field, a changed fingerprint and a repeated decision. One message reached Mailpit for the approved draft. The rehearsal verified the captured recipient, subject and body and read the accepted state after reopening the ledger. [Archived JSON result](authenticated-reviewer-native.json)
+
+The reviewer and recipient were synthetic. Production identity, deployed staging and external provider delivery remain to be verified.
+
 ## Reproduce
 
 From the repository root, run the local regression tests:
