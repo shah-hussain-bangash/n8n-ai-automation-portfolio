@@ -1,0 +1,47 @@
+name: n8n video provider rehearsal
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n8n-video-delivery.yml'
+      - 'scripts/rehearse_video_delivery.py'
+      - 'scripts/rehearse_uptime.py'
+      - 'workflows/05-ai-video-generation/workflow.json'
+  pull_request:
+    paths:
+      - '.github/workflows/n8n-video-delivery.yml'
+      - 'scripts/rehearse_video_delivery.py'
+      - 'scripts/rehearse_uptime.py'
+      - 'workflows/05-ai-video-generation/workflow.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  video-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Install the tested n8n version
+        run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
+      - name: Execute video provider fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          python3 scripts/rehearse_video_delivery.py > "$RUNNER_TEMP/video-delivery.json"
+      - name: Retain execution evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: video-delivery-native
+          path: ${{ runner.temp }}/video-delivery.json
+          if-no-files-found: error
+          retention-days: 7
