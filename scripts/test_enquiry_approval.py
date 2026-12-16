@@ -8,6 +8,8 @@ from uuid import uuid4
 
 from enquiry_approval import ApprovalLedger, deliver
 from enquiry_delivery import Ledger, submit
+from enquiry_reviewer import reviewer_endpoint
+from website_crm_demo import api
 
 
 DRAFT = {"subject": "Synthetic offer", "body": "Synthetic bilingual offer\nعقار تجريبي",
@@ -138,6 +140,26 @@ class ApprovalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "verified record ID"):
             self.approvals.stage(key, self.now + 60, **DRAFT)
         self.assertEqual(self.sends, [])
+
+
+    def test_loopback_review_requires_authentication_and_binds_server_identity(self):
+        draft = self.draft()
+        review = {"draft_id": draft["draft_id"], "fingerprint": draft["fingerprint"], "decision": "approve"}
+        with reviewer_endpoint(self.approvals, "reviewer-1") as (port, credential):
+            self.assertEqual(api(port, "/review", review)[0], 401)
+            self.assertEqual(api(port, "/review", review, {"Authorization": "Bearer incorrect"})[0], 401)
+            headers = {"Authorization": credential}
+            self.assertEqual(api(port, "/review", {**review, "reviewer": "visitor"}, headers)[0], 400)
+            self.assertEqual(api(port, "/review", {**review, "fingerprint": "different"}, headers)[0], 409)
+            self.assertEqual(self.approvals.read_draft(draft["draft_id"])["state"], "pending")
+            self.assertEqual(api(port, "/review", review, headers), (200, {"state": "approved"}))
+            self.assertEqual(api(port, "/review", review, headers)[0], 409)
+        self.assertEqual(self.reopen().read_draft(draft["draft_id"])["reviewer"], "reviewer-1")
+
+    def test_loopback_reviewer_endpoint_rejects_unconfigured_identity(self):
+        with self.assertRaisesRegex(ValueError, "authorized rehearsal reviewer"):
+            with reviewer_endpoint(self.approvals, "visitor"):
+                self.fail("Unexpected reviewer listener")
 
 
 if __name__ == "__main__":
