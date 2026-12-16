@@ -43,7 +43,7 @@ Controlled fault tests must stay within the approved test environment. Label del
 
 ## Phase B · Approval contract and connected verification
 
-The full export includes Slack approval routing, and existing fixtures check its boolean decision. That alone does **not** establish a request-bound approval for this connected staging journey. The [local approval rehearsal](../examples/website-enquiry/APPROVAL-REHEARSAL.md) evaluates this contract with fixture reviewers and transport. Before enabling any outbound adapter, integrate and verify the contract with the real staging reviewer and approved test destination:
+The full export includes Slack approval routing, and existing fixtures check its boolean decision. That alone does **not** establish a request-bound approval for this connected staging journey. The [local approval rehearsal](../examples/website-enquiry/APPROVAL-REHEARSAL.md) evaluates this contract with a fixture reviewer and a disposable SMTP inbox. Before enabling any outbound adapter, integrate and verify the contract with the real staging reviewer and approved test destination:
 
 - Save an immutable draft version linked to the request ID and CRM record ID.
 - Bind the approval to the exact draft fingerprint, channel and recipient alias, reviewer identity and expiry time.
@@ -52,7 +52,7 @@ The full export includes Slack approval routing, and existing fixtures check its
 - Record who decided, what was reviewed and when. Keep the independent human test decision distinct from automated routing tests.
 - Claim a delivery attempt atomically before contacting the outbound provider. An uncertain result must enter reconciliation, not an automatic retry loop.
 
-These are implementation and acceptance requirements, not claims that the current local CRM slice already provides them. AI drafting, if enabled, needs a separately specified model, approved knowledge sources and evaluation; CRM persistence does not prove draft quality.
+Authenticated reviewer access and external provider delivery remain staging acceptance requirements. AI drafting, if enabled, needs a separately specified model, approved knowledge sources and evaluation; CRM persistence does not prove draft quality.
 
 ## Phase C · One approved test delivery
 
