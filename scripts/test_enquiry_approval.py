@@ -241,18 +241,18 @@ class ApprovalTests(unittest.TestCase):
         self.assertEqual(self.approvals.read_draft(draft["draft_id"])["state"], "superseded")
 
 
-    def test_reconcile_unknown_records_positive_proof_without_a_second_send(self):
+    def test_reconcile_held_records_positive_proof_without_a_second_send(self):
         draft = self.draft()
         self.approve(draft)
-        with self.assertRaisesRegex(ValueError, "Only an unknown"):
-            self.approvals.reconcile_unknown(draft["draft_id"], lambda _: self.fail("Unexpected observer"))
+        with self.assertRaisesRegex(ValueError, "Only a claimed or unknown"):
+            self.approvals.reconcile_held(draft["draft_id"], lambda _: self.fail("Unexpected observer"))
 
         def lose_receipt(message):
             self.sends.append(message)
             return None
 
         self.assertEqual(deliver(self.approvals, draft["draft_id"], lose_receipt, **DRAFT), "unknown")
-        self.assertEqual(self.approvals.reconcile_unknown(draft["draft_id"], lambda _: None), "unknown")
+        self.assertEqual(self.approvals.reconcile_held(draft["draft_id"], lambda _: None), "unknown")
         self.assertIsNone(self.reopen().read_draft(draft["draft_id"])["provider_receipt"])
         observed = []
 
@@ -260,7 +260,7 @@ class ApprovalTests(unittest.TestCase):
             observed.append(snapshot["fingerprint"])
             return "<fixture-proof@example.invalid>"
 
-        self.assertEqual(self.approvals.reconcile_unknown(draft["draft_id"], observe), "accepted")
+        self.assertEqual(self.approvals.reconcile_held(draft["draft_id"], observe), "accepted")
         self.assertEqual(observed, [draft["fingerprint"]])
         saved = self.reopen().read_draft(draft["draft_id"])
         self.assertEqual((saved["state"], saved["provider_receipt"]), ("accepted", "<fixture-proof@example.invalid>"))
@@ -298,6 +298,36 @@ class ApprovalTests(unittest.TestCase):
                         {"To": "wrong@example.invalid"}, {"From": "wrong@example.invalid"}):
             with self.subTest(changes=changes):
                 self.assertIsNone(observe_mailpit_receipt(draft, reader({"right": message(**changes)})))
+
+
+    def test_claimed_delivery_recovers_only_from_positive_evidence_without_resend(self):
+        draft = self.draft()
+        self.approve(draft)
+        self.approvals.claim(draft["draft_id"], **DRAFT)
+        reopened = self.reopen()
+        self.assertEqual(reopened.reconcile_held(draft["draft_id"], lambda _: None), "claimed")
+        with self.assertRaises(ValueError):
+            deliver(reopened, draft["draft_id"], self.sender, **DRAFT)
+        self.assertEqual(reopened.reconcile_held(draft["draft_id"], lambda _: "observed-receipt"), "accepted")
+        saved = self.reopen().read_draft(draft["draft_id"])
+        self.assertEqual((saved["state"], saved["provider_receipt"]), ("accepted", "observed-receipt"))
+        self.assertEqual(self.sends, [])
+
+    def test_late_sender_completion_preserves_reconciled_receipt(self):
+        draft = self.draft()
+        self.approve(draft)
+
+        def sender(message):
+            self.sends.append(message)
+            self.assertEqual(self.reopen().reconcile_held(draft["draft_id"], lambda _: "observed-receipt"), "accepted")
+            raise TimeoutError("Receipt arrived through independent evidence")
+
+        self.assertEqual(deliver(self.approvals, draft["draft_id"], sender, **DRAFT), "accepted")
+        self.assertEqual(self.reopen().finish(draft["draft_id"], "observed-receipt"), "accepted")
+        with self.assertRaisesRegex(RuntimeError, "could not be finalized"):
+            self.reopen().finish(draft["draft_id"], "different-receipt")
+        self.assertEqual(self.reopen().read_draft(draft["draft_id"])["provider_receipt"], "observed-receipt")
+        self.assertEqual(len(self.sends), 1)
 
 
 if __name__ == "__main__":
