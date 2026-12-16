@@ -35,7 +35,8 @@ test('the LinkedIn path publishes only after approval using the prior preview do
   assert.equal(node('If').parameters.conditions.conditions[0].leftValue, '={{ $json.data?.approved === true }}');
   assert.deepEqual(next('If'), ['Use Reviewed Image']);
   assert.deepEqual(next('If', 1), []);
-  assert.deepEqual(next('Use Reviewed Image'), ['Create a post1']);
+  assert.deepEqual(next('Use Reviewed Image'), ['Verify Reviewed Image Bytes']);
+  assert.deepEqual(next('Verify Reviewed Image Bytes'), ['Create a post1']);
   assert.deepEqual(next('Create a post1'), ['LinkedIn post receipt valid?']);
 });
 
@@ -57,4 +58,34 @@ test('missing and empty reviewed images fail before LinkedIn can publish', () =>
   for (const item of [undefined, {}, { binary: { data: {} } }]) {
     assert.throws(() => useReviewedImage(item), /reviewed image is unavailable/);
   }
+});
+
+function verifyReviewedBytes(item, readBinary) {
+  const source = node('Verify Reviewed Image Bytes').parameters.jsCode;
+  const execute = runInNewContext(
+    '(async function () { ' + source + '\n })',
+    { $input: { all: () => [item] } },
+  );
+  return execute.call({
+    helpers: {
+      getBinaryDataBuffer: (index, property) => {
+        assert.equal(index, 0);
+        assert.equal(property, 'data');
+        return readBinary();
+      },
+    },
+  });
+}
+
+test('the guard reads the stored bytes and passes the original item to LinkedIn', async () => {
+  const input = { binary: { data: { id: 'reviewed-image-id' } } };
+  const result = await verifyReviewedBytes(input, async () => Buffer.from('reviewed bytes'));
+  assert.equal(result[0], input);
+});
+
+test('unreadable and empty stored files stop before the publisher', async () => {
+  await assert.rejects(verifyReviewedBytes({}, async () => {
+    throw new Error('missing storage object');
+  }), /reviewed image could not be read/);
+  await assert.rejects(verifyReviewedBytes({}, async () => Buffer.alloc(0)), /reviewed image is empty/);
 });
