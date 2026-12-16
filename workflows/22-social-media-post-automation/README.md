@@ -2,7 +2,7 @@
 
 Scheduled Google Sheets content selection, Anthropic post generation, Telegram review, Google Drive media retrieval, LinkedIn publishing and draft Facebook/Instagram media branches.
 
-**Status:** Inactive workflow export. The approval-gated LinkedIn branch passed eight local n8n scenarios using synthetic posts and simulated providers. [Execution evidence](../../docs/evidence/2026-12-15/social-media-post-automation.json).
+**Status:** Inactive workflow export. An earlier revision of the approval-gated LinkedIn branch passed eight local n8n scenarios using synthetic posts and simulated providers. [Execution evidence](../../docs/evidence/2026-12-15/social-media-post-automation.json).
 
 ## Architecture
 
@@ -17,6 +17,14 @@ Integrations: Google Sheets, Anthropic, Telegram, Google Drive, LinkedIn, Facebo
 3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
 4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
 
+## Reviewed image and recovery
+
+The LinkedIn route reuses the same n8n binary item sent to Telegram for review. It does not fetch the Drive file again after approval. Immediately before publication, the workflow reads the stored image bytes. If the preview attachment is unavailable or empty, the workflow stops before LinkedIn and requires a fresh approval. Preserve n8n binary data for the review period.
+
+Run `node --test scripts/check_linkedin_reviewed_media.mjs` from the repository root. The check exercises the exported Code node, inline and storage-backed data, missing data, and the approval-to-publisher connections. It runs in Node with fixture data. [Reviewed-media execution report](../../docs/evidence/2026-12-16/linkedin-reviewed-media.json). Run `python3 scripts/rehearse_linkedin_media_restart.py` with n8n 2.50.6 and `psql` on `PATH`, and a [disposable PostgreSQL fixture](CONFIGURATION.md#publication-claims) to exercise restart recovery. It starts a disposable n8n server, waits for nine individual executions and two competing approvals, restarts it and submits synthetic decisions using the original callback URLs. The report compares reviewed and published image hashes and verifies denial, missing media, valid post references and uncertain publication. The [earlier archived restart report](../../docs/evidence/2026-12-16/linkedin-media-restart.json) records that both cases resumed and the approved image hashes matched. The [connected acceptance plan](CONNECTED_ACCEPTANCE.md) covers live Telegram review and LinkedIn delivery. The earlier eight native n8n fixture scenarios apply to the earlier export recorded in the evidence report.
+
+The LinkedIn path writes **Posted** only for a numeric `urn:li:share` or `urn:li:ugcPost` receipt. A missing or unrelated reference, or an error from the LinkedIn publishing node, updates only the source row’s status to **Reconciliation Required**. The workflow then raises an error. Scheduled intake selects **Pending** rows, so the held row requires manual reconciliation. Check provider history and record a confirmed post, or return the row to **Pending** after confirming no post exists. Before calling LinkedIn, the workflow sets the row to **Publishing** and confirms the acknowledgment matches the source row. If that write fails, the publisher is skipped. If the final **Posted** update fails, the row remains **Publishing**, outside the scheduled set. Recover the post reference from execution data and reconcile against LinkedIn before resetting a held row. Before setting **Publishing**, an atomic PostgreSQL claim reserves the source row for its configured queue. Competing executions stop before any provider call. An interrupted or successful execution leaves its claim in place for safe reconciliation. [LinkedIn Posts API reference](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api#post-creation-response).
+
 ## Review before activation
 
 - Several Facebook/Instagram Graph API nodes contain only empty options. These are unfinished publishing steps; configure destinations, operations and media payloads before use.
@@ -27,7 +35,7 @@ Integrations: Google Sheets, Anthropic, Telegram, Google Drive, LinkedIn, Facebo
 
 ## Validation
 
-38 nodes and 35 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). The local run covered pending-row selection, final AI text extraction, approval handling, simulated publish results, and the sheet status mapping. Connected provider behavior, overlapping schedules, and the draft Facebook and Instagram branches remain to be tested.
+45 nodes and 43 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). The local run covered pending-row selection, final AI text extraction, approval handling, simulated publish results, and the sheet status mapping. Connected providers and the draft Facebook and Instagram branches remain to be tested.
 
 ## Node inventory
 
@@ -61,13 +69,20 @@ Integrations: Google Sheets, Anthropic, Telegram, Google Drive, LinkedIn, Facebo
 | Send a photo message | `n8n-nodes-base.telegram` | sendPhoto |
 | Search files and folders | `n8n-nodes-base.googleDrive` | default |
 | Download file | `n8n-nodes-base.googleDrive` | download |
-| Download Approved Image | `n8n-nodes-base.googleDrive` | download |
+| Use Reviewed Image | `n8n-nodes-base.code` | default |
+| Verify Reviewed Image Bytes | `n8n-nodes-base.code` | default |
+| Acquire LinkedIn publication claim | `n8n-nodes-base.postgres` | executeQuery |
+| LinkedIn publication claim acquired? | `n8n-nodes-base.if` | default |
+| LinkedIn publication claim unavailable | `n8n-nodes-base.stopAndError` | default |
+| Mark row Publishing | `n8n-nodes-base.googleSheets` | update |
+| Restore reviewed image for LinkedIn | `n8n-nodes-base.code` | default |
 | Schedule Trigger1 | `n8n-nodes-base.scheduleTrigger` | default |
 | Get row(s) in sheet1 | `n8n-nodes-base.googleSheets` | default |
 | Filter1 | `n8n-nodes-base.filter` | default |
 | Limit1 | `n8n-nodes-base.limit` | default |
 | Create a post1 | `n8n-nodes-base.linkedIn` | default |
 | LinkedIn post receipt valid? | `n8n-nodes-base.if` | default |
+| Hold row for LinkedIn reconciliation | `n8n-nodes-base.googleSheets` | update |
 | LinkedIn receipt missing | `n8n-nodes-base.stopAndError` | default |
 | Update row in sheet1 | `n8n-nodes-base.googleSheets` | update |
 | Telegram Trigger | `n8n-nodes-base.telegramTrigger` | default |

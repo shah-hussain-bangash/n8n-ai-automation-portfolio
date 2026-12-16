@@ -723,22 +723,164 @@
     },
     {
       "parameters": {
-        "operation": "download",
-        "fileId": {
-          "__rl": true,
-          "value": "={{ $('Search files and folders').first().json.id }}",
-          "mode": "id"
-        },
-        "options": {}
+        "jsCode": "const reviewedImage = $('Download file').first()?.binary?.data;\n\nif (!reviewedImage || (!reviewedImage.id && !reviewedImage.data)) {\n  throw new Error('The reviewed image is unavailable. Request a new approval before publishing.');\n}\n\nreturn [{ json: $input.first().json, binary: { data: reviewedImage }, pairedItem: { item: 0 } }];"
       },
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         -528,
         832
       ],
       "id": "31b091f3-7a74-4c41-bcbd-a683d7204f90",
-      "name": "Download Approved Image"
+      "name": "Use Reviewed Image"
+    },
+    {
+      "parameters": {
+        "jsCode": "let bytes;\n\ntry {\n  bytes = await this.helpers.getBinaryDataBuffer(0, 'data');\n} catch {\n  throw new Error('The reviewed image could not be read. Request a new approval before publishing.');\n}\n\nif (!bytes.length) {\n  throw new Error('The reviewed image is empty. Request a new approval before publishing.');\n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -416,
+        832
+      ],
+      "id": "ad18bdb4-358f-4609-9847-e058063fe5b1",
+      "name": "Verify Reviewed Image Bytes"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "WITH claim AS (\n    INSERT INTO public.linkedin_publish_claim (queue_key, source_id, execution_id)\n    SELECT $1::text, $2::text, $3::text\n    WHERE $1::text <> 'REPLACE_WITH_LINKEDIN_QUEUE_KEY'\n      AND NULLIF(btrim($1::text), '') IS NOT NULL\n      AND NULLIF(btrim($2::text), '') IS NOT NULL\n    ON CONFLICT (queue_key, source_id) DO NOTHING\n    RETURNING source_id\n)\nSELECT EXISTS (SELECT 1 FROM claim) AS acquired;",
+        "options": {
+          "queryReplacement": "={{ ['REPLACE_WITH_LINKEDIN_QUEUE_KEY', $('Prepare LinkedIn Post').first().json.ID ?? null, String($execution.id)] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        -300,
+        832
+      ],
+      "id": "51bcaa81-743b-4cc9-b0e5-4f5daec55c06",
+      "name": "Acquire LinkedIn publication claim"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a75ad0ef-45a1-4417-baea-539aef1afaa7",
+              "leftValue": "={{ $json.acquired === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -76,
+        832
+      ],
+      "id": "277ac377-a64f-420d-a4e5-2cd213bcb081",
+      "name": "LinkedIn publication claim acquired?"
+    },
+    {
+      "parameters": {
+        "errorMessage": "LinkedIn publication claim was not acquired. Check the queue configuration or reconcile the previous claim before retrying."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        148,
+        1040
+      ],
+      "id": "5c5c5432-4902-44a7-aa79-d4dec2f5cef7",
+      "name": "LinkedIn publication claim unavailable"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DOCUMENTID_1",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEETNAME_1",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Prepare LinkedIn Post').first().json.ID }}",
+            "Status": "Publishing"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        148,
+        832
+      ],
+      "id": "e8c68add-e423-40c4-8182-64bdf48b0a0b",
+      "name": "Mark row Publishing"
+    },
+    {
+      "parameters": {
+        "jsCode": "const confirmation = $input.first().json;\nconst rowId = $('Prepare LinkedIn Post').first().json.ID;\nif (rowId == null || !String(rowId).trim() ||\n    String(confirmation.ID) !== String(rowId) || confirmation.Status !== 'Publishing') {\n  throw new Error('The source row was not confirmed as Publishing. Check the sheet before retrying.');\n}\n\nconst reviewed = $('Verify Reviewed Image Bytes').first();\nreturn [{ json: confirmation, binary: reviewed.binary, pairedItem: { item: 0 } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        372,
+        832
+      ],
+      "id": "3d6e01c4-6ab0-46d2-8ff7-5ebe28b6ff8a",
+      "name": "Restore reviewed image for LinkedIn"
     },
     {
       "parameters": {
@@ -844,11 +986,12 @@
       "type": "n8n-nodes-base.linkedIn",
       "typeVersion": 1,
       "position": [
-        -304,
+        594,
         832
       ],
       "id": "a7aab846-3267-4a0f-91ac-e591372b39cc",
-      "name": "Create a post1"
+      "name": "Create a post1",
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -962,7 +1105,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        96,
+        994,
         832
       ],
       "id": "448b2051-e7d7-43d6-920e-7aa6e7c4cd29",
@@ -996,7 +1139,7 @@
           "conditions": [
             {
               "id": "87511d75-af14-4d34-aa21-733598b27137",
-              "leftValue": "={{ typeof $json.urn === 'string' && /^urn:li:[^:\\s]+:[^\\s]+$/.test($json.urn) }}",
+              "leftValue": "={{ typeof $json.urn === 'string' && /^urn:li:(?:share|ugcPost):[1-9][0-9]*$/.test($json.urn) && $json.urn === $json.urn.trim() }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -1012,7 +1155,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -134,
+        764,
         832
       ],
       "id": "5db3165a-8929-4bf2-ac6c-055aef806f17",
@@ -1020,13 +1163,70 @@
     },
     {
       "parameters": {
-        "errorMessage": "LinkedIn returned no valid post reference. Check LinkedIn for an existing post before retrying."
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DOCUMENTID_1",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEETNAME_1",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Prepare LinkedIn Post').first().json.ID }}",
+            "Status": "Reconciliation Required"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        994,
+        1000
+      ],
+      "id": "168a20ee-db29-4a47-84d0-15eeb29512b2",
+      "name": "Hold row for LinkedIn reconciliation"
+    },
+    {
+      "parameters": {
+        "errorMessage": "LinkedIn returned no valid post reference. The sheet row requires reconciliation. Check LinkedIn for an existing post before retrying."
       },
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        96,
-        1002
+        1202,
+        1000
       ],
       "id": "73273ebb-1e35-4ae4-b2ac-5d44c3d8dfaf",
       "name": "LinkedIn receipt missing"
@@ -1251,7 +1451,7 @@
       "main": [
         [
           {
-            "node": "Download Approved Image",
+            "node": "Use Reviewed Image",
             "type": "main",
             "index": 0
           }
@@ -1324,11 +1524,11 @@
         ]
       ]
     },
-    "Download Approved Image": {
+    "Use Reviewed Image": {
       "main": [
         [
           {
-            "node": "Create a post1",
+            "node": "Verify Reviewed Image Bytes",
             "type": "main",
             "index": 0
           }
@@ -1387,6 +1587,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Hold row for LinkedIn reconciliation",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -1401,7 +1608,80 @@
         ],
         [
           {
+            "node": "Hold row for LinkedIn reconciliation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Reviewed Image Bytes": {
+      "main": [
+        [
+          {
+            "node": "Acquire LinkedIn publication claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hold row for LinkedIn reconciliation": {
+      "main": [
+        [
+          {
             "node": "LinkedIn receipt missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark row Publishing": {
+      "main": [
+        [
+          {
+            "node": "Restore reviewed image for LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore reviewed image for LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Create a post1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acquire LinkedIn publication claim": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn publication claim acquired?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn publication claim acquired?": {
+      "main": [
+        [
+          {
+            "node": "Mark row Publishing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "LinkedIn publication claim unavailable",
             "type": "main",
             "index": 0
           }

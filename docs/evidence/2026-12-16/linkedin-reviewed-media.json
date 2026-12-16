@@ -1,0 +1,21 @@
+{
+  "observed_on": "2026-12-16",
+  "runtime": "Node.js 24.24.0",
+  "command": "node --test scripts/check_linkedin_reviewed_media.mjs",
+  "workflow": "workflows/22-social-media-post-automation/workflow.json",
+  "source_sha256": "e8db34ffa2808ec2fe1c7ad627b232e9f6ef28eeb625b9e1e66ee469b4a06fc0",
+  "scope": "Exported workflow graph and Code node run with synthetic n8n objects in Node.js.",
+  "passed": 4,
+  "failed": 0,
+  "observations": [
+    "the LinkedIn path publishes only after approval using the prior preview download",
+    "the published image is the same inline binary that was shown for review",
+    "the workflow preserves a storage-backed binary reference",
+    "missing and empty reviewed images fail before LinkedIn can publish"
+  ],
+  "pending": [
+    "Native n8n binary retention across approval and restart",
+    "Telegram and LinkedIn connected acceptance",
+    "Concurrent runs and duplicate publication recovery"
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "workflow": "Social Media Post Automation",
-  "nodes": 38,
-  "connections": 35,
+  "nodes": 45,
+  "connections": 43,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 62,
-  "validation": "Static JSON and graph inspection. The LinkedIn branch was also exercised in local n8n with simulated providers."
+  "validation": "Static JSON and graph inspection. See the workflow README and CI for scoped execution evidence."
 }
