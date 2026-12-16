@@ -71,4 +71,4 @@ Choose an authorized site and staging CRM, define retention and consent, validat
 
 ## Draft approval rehearsal
 
-The [approval rehearsal](APPROVAL-REHEARSAL.md) binds a synthetic draft and test recipient alias to a confirmed Odoo record, then tests the one-time delivery claim using an in-process transport fixture.
+The [approval rehearsal](APPROVAL-REHEARSAL.md) binds a synthetic draft and test recipient alias to a confirmed Odoo record, then verifies one SMTP capture in a disposable Mailpit inbox through GitHub Actions. The reviewer is simulated.
