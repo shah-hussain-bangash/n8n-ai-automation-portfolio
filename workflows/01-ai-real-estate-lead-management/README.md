@@ -47,6 +47,8 @@ The export stops at `Hold Classification for Review` when the lead has conflicti
 
 Review the reason codes in the failed n8n execution. The intake lead may already exist in Odoo because lookup and intake creation or update precede classification. Review the original enquiry on that lead, confirm intent or currency, and correct the CRM entry manually. The held execution ends before AI classification writeback, drafting and delivery. It creates no separate review queue or notification.
 
+The native n8n rehearsal verified both hold reasons and the existing approval paths using loopback test services. [Execution evidence](../../docs/evidence/2026-12-16/lead-classification-review.md)
+
 The draft receives the original enquiry as a JSON string alongside the lead's name, area and budget. The instructions ask it to match the enquiry language and treat the quoted text as customer data. The approval rehearsal checks that native n8n preserves message text at the simulated model boundary.
 
 The [lead model evaluation](../../docs/evaluation/LEAD_MODEL_EVALUATION.md) provides prepared prompts, an English and Arabic case set, a scorer using the exported output guards, and a draft review rubric. Model inference and independent review require separate execution evidence.
