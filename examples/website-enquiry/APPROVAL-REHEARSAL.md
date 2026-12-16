@@ -23,6 +23,10 @@ The [verified Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automa
 
 The reviewer and recipient were synthetic. Production identity, deployed staging and external provider delivery remain to be verified.
 
+## Authenticated preview evidence
+
+The [connected rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49779865017) ran 31 local checks before the disposable n8n, Odoo and Mailpit journey. The authenticated preview returned the same pending draft that was staged for the independently verified Odoo record. Reading it left the state pending. The rehearsal submitted the preview's fingerprint, verified that a decided draft could no longer be previewed, and observed exactly one captured email after approval. The [archived result](authenticated-draft-preview-native.json) records these checks without the reviewer credential or message text.
+
 ## Reproduce
 
 From the repository root, run the local regression tests:
