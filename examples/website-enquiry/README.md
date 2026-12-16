@@ -68,3 +68,7 @@ The 16 December 2026 local run passed all seven HTTP checks. [Browser evidence](
 The [six-field Elementor JSON bridge](ELEMENTOR-BRIDGE.md) extends the local gateway for the selected WordPress form. It retains phone, exact AED budget and Arabic area preference, with a separate native-CRM verification report. It is not installed on WordPress or connected to the public site.
 
 Choose an authorized site and staging CRM, define retention and consent, validate request coordination for the intended deployment topology, add rate limiting and abuse controls, document ownership and recovery, and verify approval and outbound delivery separately with approved test recipients. Keep every production claim tied to its own observed evidence.
+
+## Draft approval rehearsal
+
+The [approval rehearsal](APPROVAL-REHEARSAL.md) binds a synthetic draft and test recipient alias to a confirmed Odoo record, then tests the one-time delivery claim using an in-process transport fixture.
