@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 from secrets import token_urlsafe
 from threading import Thread
+from uuid import UUID
 
 
 @contextmanager
@@ -33,13 +34,36 @@ def reviewer_endpoint(approvals, reviewer):
             self.end_headers()
             self.wfile.write(data)
 
+        def authorized(self):
+            authorization = self.headers.get_all("Authorization", [])
+            if len(authorization) == 1 and compare_digest(authorization[0].encode("utf-8"), expected):
+                return True
+            self.reply(401, {"error": "reviewer_credential_required"})
+            return False
+
+        def do_GET(self):
+            prefix = "/draft/"
+            if not self.path.startswith(prefix):
+                return self.reply(404, {"error": "not_found"})
+            if not self.authorized():
+                return
+            try:
+                draft_id = str(UUID(self.path[len(prefix):]))
+                snapshot = approvals.read_draft(draft_id)
+            except ValueError:
+                return self.reply(404, {"error": "draft_not_found"})
+
+            if snapshot["state"] != "pending" or approvals.clock() >= snapshot["expires_at"]:
+                return self.reply(409, {"error": "draft_not_pending"})
+            fields = ("draft_id", "request_id", "crm_record_id", "subject", "body",
+                      "channel", "recipient_alias", "expires_at", "fingerprint")
+            return self.reply(200, {field: snapshot[field] for field in fields})
+
         def do_POST(self):
             if self.path != "/review":
                 return self.reply(404, {"error": "not_found"})
-
-            authorization = self.headers.get_all("Authorization", [])
-            if len(authorization) != 1 or not compare_digest(authorization[0].encode("utf-8"), expected):
-                return self.reply(401, {"error": "reviewer_credential_required"})
+            if not self.authorized():
+                return
 
             lengths = self.headers.get_all("Content-Length", [])
             try:
