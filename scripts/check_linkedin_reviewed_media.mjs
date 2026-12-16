@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
+
+const path = 'workflows/22-social-media-post-automation/workflow.json';
+const workflow = JSON.parse(readFileSync(path, 'utf8'));
+const node = (name) => workflow.nodes.find((entry) => entry.name === name);
+const next = (name, output = 0) =>
+  workflow.connections[name]?.main[output]?.map((entry) => entry.node) ?? [];
+const approval = { data: { approved: true } };
+
+function useReviewedImage(downloadedItem) {
+  const calls = [];
+  const result = runInNewContext(
+    `(() => {${node('Use Reviewed Image').parameters.jsCode}\n})()`,
+    {
+      $: (name) => {
+        calls.push(name);
+        assert.equal(name, 'Download file');
+        return { first: () => downloadedItem };
+      },
+      $input: { first: () => ({ json: approval }) },
+    },
+  );
+  assert.deepEqual(calls, ['Download file']);
+  return result[0];
+}
+
+test('the LinkedIn path publishes only after approval using the prior preview download', () => {
+  assert.equal(workflow.active, false);
+  assert.deepEqual(next('Download file'), ['Send a photo message']);
+  assert.deepEqual(next('Send a photo message'), ['Send message and wait for response']);
+  assert.deepEqual(next('Send message and wait for response'), ['If']);
+  assert.equal(node('If').parameters.conditions.conditions[0].leftValue, '={{ $json.data?.approved === true }}');
+  assert.deepEqual(next('If'), ['Use Reviewed Image']);
+  assert.deepEqual(next('If', 1), []);
+  assert.deepEqual(next('Use Reviewed Image'), ['Create a post1']);
+  assert.deepEqual(next('Create a post1'), ['LinkedIn post receipt valid?']);
+});
+
+test('the published image is the same inline binary that was shown for review', () => {
+  const original = { data: Buffer.from('reviewed bytes').toString('base64'), mimeType: 'image/png' };
+  const result = useReviewedImage({ binary: { data: original } });
+  assert.equal(result.binary.data, original);
+  assert.equal(result.json, approval);
+  assert.equal(result.pairedItem.item, 0);
+});
+
+test('the workflow preserves a storage-backed binary reference', () => {
+  const original = { id: 'test-binary-id', mimeType: 'image/png' };
+  const result = useReviewedImage({ binary: { data: original } });
+  assert.equal(result.binary.data, original);
+});
+
+test('missing and empty reviewed images fail before LinkedIn can publish', () => {
+  for (const item of [undefined, {}, { binary: { data: {} } }]) {
+    assert.throws(() => useReviewedImage(item), /reviewed image is unavailable/);
+  }
+});
