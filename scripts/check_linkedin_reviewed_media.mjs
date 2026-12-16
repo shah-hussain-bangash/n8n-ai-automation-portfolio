@@ -93,7 +93,7 @@ test('unreadable and empty stored files stop before the publisher', async () => 
 test('sheet writeback requires a LinkedIn share or ugcPost receipt', () => {
   const gate = 'LinkedIn post receipt valid?';
   assert.deepEqual(next(gate), ['Update row in sheet1']);
-  assert.deepEqual(next(gate, 1), ['LinkedIn receipt missing']);
+  assert.deepEqual(next(gate, 1), ['Hold row for LinkedIn reconciliation']);
   const expression = node(gate).parameters.conditions.conditions[0].leftValue.slice(3, -2);
   const evaluate = (urn) => runInNewContext(expression, { $json: { urn } });
 
@@ -106,4 +106,27 @@ test('sheet writeback requires a LinkedIn share or ugcPost receipt', () => {
   ]) {
     assert.equal(evaluate(urn), false, JSON.stringify(urn));
   }
+});
+
+test('an uncertain publication holds only the source row outside the next scheduled batch', () => {
+  const hold = 'Hold row for LinkedIn reconciliation';
+  assert.equal(node('Create a post1').onError, 'continueErrorOutput');
+  assert.deepEqual(next('Create a post1', 1), [hold]);
+  assert.deepEqual(next(hold), ['LinkedIn receipt missing']);
+
+  const update = node(hold).parameters;
+  const successUpdate = node('Update row in sheet1').parameters;
+  assert.equal(update.operation, 'update');
+  assert.deepEqual(update.documentId, successUpdate.documentId);
+  assert.deepEqual(update.sheetName, successUpdate.sheetName);
+  assert.deepEqual(update.columns.matchingColumns, ['ID']);
+  assert.deepEqual(update.columns.value, {
+    ID: successUpdate.columns.value.ID,
+    Status: 'Reconciliation Required',
+  });
+  const filter = node('Filter1').parameters.conditions.conditions[0];
+  assert.equal(filter.leftValue, '={{ $json.Status }}');
+  assert.equal(filter.operator.operation, 'equals');
+  assert.equal(filter.rightValue, 'Pending');
+  assert.notEqual(update.columns.value.Status, filter.rightValue);
 });
