@@ -37,9 +37,22 @@ python3 scripts/rehearse_lead_intake.py
 python3 scripts/rehearse_lead_approval.py
 ```
 
+## Verified website-to-CRM and email rehearsal
+
+| Run stage | Observed outcome |
+| --- | --- |
+| Website enquiry → n8n → Odoo | Native CRM create and update returned the same ID as an independent Odoo read. |
+| Same enquiry submitted concurrently | Eight simultaneous requests using the same key produced one CRM record and one delivery claim in the gateway. |
+| Edited or repeated approval request | Unapproved, edited and replayed sends were blocked. |
+| Approved email | One message reached the disposable Mailpit inbox. The captured message ID, recipient, subject and body matched. |
+
+The run used synthetic enquiries, a disposable Odoo database and a simulated reviewer. The Odoo read and SMTP capture are separate checks in the same hosted job. Authenticated human review and external provider delivery remain staging acceptance tasks.
+
+[Archived run evidence](evidence/2026-12-16/website-crm-and-approval.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971) · [Step-by-step reproduction](../examples/website-enquiry/APPROVAL-REHEARSAL.md)
+
 ## Connected pilot and measurement
 
-Configure a dedicated Odoo test workspace using the [project configuration](../workflows/01-ai-real-estate-lead-management/CONFIGURATION.md). Use a separate inactive workflow copy and end the test path after the CRM create or update. Submit a new synthetic enquiry, replay it, and submit one with a missing required field. Capture the n8n execution and the Odoo result. Check that the new enquiry creates one record, the replay keeps the same Odoo record ID and the incomplete enquiry produces no CRM write. The approval and delivery paths remain covered by the isolated rehearsal.
+Configure a dedicated Odoo test workspace using the [project configuration](../workflows/01-ai-real-estate-lead-management/CONFIGURATION.md). Use a separate inactive workflow copy and end the test path after the CRM create or update. Submit a new synthetic enquiry, replay it, and submit one with a missing required field. Capture the n8n execution and the Odoo result. Check that the new enquiry creates one record, the replay keeps the same Odoo record ID and the incomplete enquiry produces no CRM write. The staging reviewer and approved-recipient delivery use the [staging acceptance plan](STAGING-ACCEPTANCE.md).
 
 Post JSON to the Webhook node's **Test URL** while n8n is listening for a test event. Start with a unique email in the sandbox. Reuse that exact email for the replay.
 
