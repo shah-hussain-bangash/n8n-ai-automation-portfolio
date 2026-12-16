@@ -36,7 +36,9 @@ test('the LinkedIn path publishes only after approval using the prior preview do
   assert.deepEqual(next('If'), ['Use Reviewed Image']);
   assert.deepEqual(next('If', 1), []);
   assert.deepEqual(next('Use Reviewed Image'), ['Verify Reviewed Image Bytes']);
-  assert.deepEqual(next('Verify Reviewed Image Bytes'), ['Create a post1']);
+  assert.deepEqual(next('Verify Reviewed Image Bytes'), ['Mark row Publishing']);
+  assert.deepEqual(next('Mark row Publishing'), ['Restore reviewed image for LinkedIn']);
+  assert.deepEqual(next('Restore reviewed image for LinkedIn'), ['Create a post1']);
   assert.deepEqual(next('Create a post1'), ['LinkedIn post receipt valid?']);
 });
 
@@ -129,4 +131,35 @@ test('an uncertain publication holds only the source row outside the next schedu
   assert.equal(filter.operator.operation, 'equals');
   assert.equal(filter.rightValue, 'Pending');
   assert.notEqual(update.columns.value.Status, filter.rightValue);
+});
+
+test('writing the publishing state matches only the source row and fails closed', () => {
+  const claim = node('Mark row Publishing');
+  assert.equal(claim.parameters.operation, 'update');
+  assert.equal(claim.onError, undefined);
+  assert.equal(claim.alwaysOutputData, undefined);
+  assert.deepEqual(claim.parameters.columns.matchingColumns, ['ID']);
+  assert.deepEqual(claim.parameters.columns.value, {
+    ID: node('Update row in sheet1').parameters.columns.value.ID,
+    Status: 'Publishing',
+  });
+  assert.equal(node('Filter1').parameters.conditions.conditions[0].rightValue, 'Pending');
+});
+
+test('publisher input requires acknowledgement for the same row and restores only reviewed bytes', () => {
+  const verified = { binary: { data: { id: 'reviewed-image' } } };
+  const source = node('Restore reviewed image for LinkedIn').parameters.jsCode;
+  const run = (confirmation, id = 'row-1') => runInNewContext('(function () { ' + source + '\n })()', {
+    $input: { first: () => ({ json: confirmation }) },
+    $: (name) => ({ first: () => {
+      if (name === 'Prepare LinkedIn Post') return { json: { ID: id } };
+      assert.equal(name, 'Verify Reviewed Image Bytes');
+      return verified;
+    } }),
+  });
+  const confirmation = { ID: 'row-1', Status: 'Publishing' };
+  assert.equal(run(confirmation)[0].binary, verified.binary);
+  assert.throws(() => run({ ...confirmation, ID: 'other-row' }), /not confirmed as Publishing/);
+  assert.throws(() => run({ ...confirmation, Status: 'Pending' }), /not confirmed as Publishing/);
+  assert.throws(() => run({ ...confirmation, ID: '' }, ''), /not confirmed as Publishing/);
 });
