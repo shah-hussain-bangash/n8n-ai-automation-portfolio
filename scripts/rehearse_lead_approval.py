@@ -23,7 +23,9 @@ CHAIN = {
     "Update Existing Lead in Odoo": ["AI Classification (OpenAI / GPT)"],
     "Create New Lead in Odoo": ["AI Classification (OpenAI / GPT)"],
     "AI Classification (OpenAI / GPT)": ["Validate AI Classification"],
-    "Validate AI Classification": ["Save AI Data to Odoo Lead"],
+    "Validate AI Classification": ["Assess Classification Writeback"],
+    "Assess Classification Writeback": ["Classification Cleared for Writeback?"],
+    "Classification Cleared for Writeback?": ["Save AI Data to Odoo Lead", "Hold Classification for Review"],
     "Save AI Data to Odoo Lead": ["AI Draft Response (OpenAI / GPT)"],
     "AI Draft Response (OpenAI / GPT)": ["Validate AI Draft"],
     "Validate AI Draft": ["Format Email (HTML/Text)"],
@@ -35,7 +37,7 @@ CHAIN = {
     "Send WhatsApp (Approved Template)": ["Update Odoo CRM Lead Status"],
 }
 LEAD = {"name": "Synthetic Enquiry", "email": "lead@example.invalid", "phone": "+15550101000",
-        "message": "Synthetic enquiry", "area": "Test neighbourhood", "budget": 1000000}
+        "message": "Synthetic enquiry with an AED 1,000,000 budget.", "area": "Test neighbourhood", "budget": 1000000}
 
 
 def output(**fields):
@@ -75,7 +77,7 @@ def fixture(state):
                         assert "Status: Contacted" in body["description"]
                     return state["lead"]
                 case "/classify":
-                    return output(lead_type="purchase", budget=LEAD["budget"], investment_interest=False,
+                    return output(lead_type="purchase", budget=state["classified_budget"], investment_interest=False,
                                   priority="normal", area_preference=LEAD["area"], sentiment="neutral",
                                   recommended_sales_team="fixture-team")
                 case "/draft":
@@ -171,7 +173,7 @@ def make_workflow(source, origin, lead):
     for node in kept:
         if node.get("credentials") or node["type"] not in {
             "n8n-nodes-base.if", "n8n-nodes-base.set", "n8n-nodes-base.noOp", "n8n-nodes-base.code",
-            "n8n-nodes-base.httpRequest", "n8n-nodes-base.manualTrigger",
+            "n8n-nodes-base.httpRequest", "n8n-nodes-base.manualTrigger", "n8n-nodes-base.stopAndError",
         }:
             raise RuntimeError(f"Unexpected fixture node: {node['name']}")
         if node["type"] == "n8n-nodes-base.httpRequest" and not node["parameters"]["url"].startswith(origin + "/"):
@@ -202,28 +204,43 @@ def main():
         version = run_n8n(exe, env, "--version").strip().splitlines()[-1]
         case_file = Path(directory) / "workflow.json"
         cases = [
-            ("new-approved", LEAD, True, "/create", ["/email", "/whatsapp", "/contacted"]),
-            ("replay-denied", {**LEAD, "message": 'أرغب في شقة "مارينا"\nهل يمكنكم المساعدة؟'}, False, "/update", ["/review"]),
+            ("new-approved", LEAD, True, "/create", ["/email", "/whatsapp", "/contacted"], LEAD["budget"], None),
+            ("replay-denied", {**LEAD, "message": 'أرغب في شقة "مارينا"\nهل يمكنكم المساعدة؟'},
+             False, "/update", ["/review"], None, None),
             ("replay-string-approval", {key: value for key, value in LEAD.items() if key != "message"},
-             "true", "/update", ["/review"]),
-            ("missing-email", {**LEAD, "email": ""}, True, None, []),
+             "true", "/update", ["/review"], None, None),
+            ("missing-email", {**LEAD, "email": ""}, True, None, [], None, None),
+            ("unconfirmed-currency", {**LEAD, "message": "My budget is 650,000 and I have not confirmed the currency."},
+             True, "/update", [], 650000, "budget_currency_unconfirmed"),
+            ("conflicting-intent", {**LEAD, "message": "أرغب في شراء شقة في دبي وتأجيرها للاستثمار. الميزانية درهم."},
+             True, "/update", [], LEAD["budget"], "buyer_intent_conflict"),
         ]
-        for name, lead, approval, write, terminal in cases:
+        for name, lead, approval, write, terminal, classified_budget, hold_reason in cases:
             state["approval"] = approval
+            state["classified_budget"] = classified_budget
             state["expected_enquiry"] = lead.get("message", "")
             before = len(state["calls"])
             workflow = make_workflow(source, origin, lead)
             workflow["id"] = f"lead-approval-{name}"
             case_file.write_text(json.dumps([workflow]))
             run_n8n(exe, env, "import:workflow", f"--input={case_file}")
-            run_n8n(exe, env, "execute", f"--id={workflow['id']}", "--rawOutput")
+            try:
+                run_n8n(exe, env, "execute", f"--id={workflow['id']}", "--rawOutput")
+            except RuntimeError as error:
+                if not hold_reason or f"Classification review required: {hold_reason}" not in str(error):
+                    raise
+            else:
+                if hold_reason:
+                    raise RuntimeError(f"{name} should require classification review")
             observed = state["calls"][before:]
-            expected = [] if write is None else ["/lookup", write, "/classify", "/save-classification",
-                                                "/draft", "/approval", *terminal]
+            expected = [] if write is None else ["/lookup", write, "/classify"]
+            if write is not None and hold_reason is None:
+                expected.extend(["/save-classification", "/draft", "/approval", *terminal])
             if observed != expected:
                 raise RuntimeError(f"{name} expected {expected}, observed {observed}")
             observations.append({
                 "scenario": name, "fixture_calls": observed, "draft_context_verified": "/draft" in observed,
+                **({"classification_review_reason": hold_reason} if hold_reason else {}),
             })
     counts = Counter(state["calls"])
     if counts["/create"] != 1 or counts["/email"] != 1 or counts["/whatsapp"] != 1:
