@@ -24,6 +24,10 @@ No legacy placeholder markers detected.
 
 `Errors_Count`, `Run_At`, `Status`, `Websites_Processed`
 
+## Connected verification
+
+Use a dedicated test spreadsheet and Slack channel to complete the [connected acceptance run](CONNECTED_ACCEPTANCE.md). Match the Sheets log row and Slack message to the same controller execution before reporting live delivery.
+
 ## Public-export preparation
 
 Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.

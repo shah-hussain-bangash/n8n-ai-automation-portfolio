@@ -1,0 +1,60 @@
+name: n8n traffic inventory preflight
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n8n-traffic-inventory.yml'
+      - 'scripts/rehearse_traffic_inventory*'
+      - 'scripts/rehearse_uptime.py'
+      - 'workflows/19-master-traffic-orchestrator/workflow.json'
+      - 'workflows/1[4-8]-*/workflow.json'
+  pull_request:
+    paths:
+      - '.github/workflows/n8n-traffic-inventory.yml'
+      - 'scripts/rehearse_traffic_inventory*'
+      - 'scripts/rehearse_uptime.py'
+      - 'workflows/19-master-traffic-orchestrator/workflow.json'
+      - 'workflows/1[4-8]-*/workflow.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Verify graph placement and guard behavior
+        run: node --test scripts/rehearse_traffic_inventory.mjs
+      - name: Verify the guard in native n8n
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          python3 scripts/rehearse_traffic_inventory_n8n.py > "$RUNNER_TEMP/traffic-inventory-native.json"
+      - name: Rehearse controller batches and summary delivery
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          python3 scripts/rehearse_traffic_inventory_controller.py | tee "$RUNNER_TEMP/traffic-controller-native.json"
+          python3 scripts/rehearse_traffic_inventory_suite.py | tee "$RUNNER_TEMP/traffic-suite-native.json"
+      - name: Retain native execution evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: traffic-inventory-native
+          path: |
+            ${{ runner.temp }}/traffic-inventory-native.json
+            ${{ runner.temp }}/traffic-controller-native.json
+            ${{ runner.temp }}/traffic-suite-native.json
+          if-no-files-found: error
+          retention-days: 7

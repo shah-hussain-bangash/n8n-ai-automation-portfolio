@@ -81,7 +81,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const rows = $input.all()\n  .map((i) => i.json || {})\n  .filter((j) => Object.keys(j).length > 0 && j.Website_ID);\n\nconst total = rows.length;\nconst downSites = rows.filter((r) => r.uptime_status === 'Down');\nconst errorSites = rows.filter((r) => (r.collectors_error || 0) > 0);\n\nconst alerts = [];\nfor (const r of downSites) {\n  alerts.push({ Website_ID: r.Website_ID, Domain: r.Domain, type: 'Uptime', severity: 'Critical', message: 'Site is DOWN' });\n}\nfor (const r of errorSites) {\n  alerts.push({ Website_ID: r.Website_ID, Domain: r.Domain, type: 'Collector', severity: 'Warning', message: (r.collectors_error) + ' collector(s) reported an issue' });\n}\n\nreturn [{\n  json: {\n    run_at: $now.toISO(),\n    websites_processed: total,\n    sites_down: downSites.length,\n    sites_with_errors: errorSites.length,\n    errors_count: alerts.length,\n    status: total === 0 ? 'No active websites' : (alerts.length === 0 ? 'Healthy' : 'Issues detected'),\n    alerts: alerts,\n  },\n}];"
+        "jsCode": "const rows = $input.all()\n  .map((i) => i.json || {})\n  .filter((j) => Object.keys(j).length > 0 && j.Website_ID);\n\nconst total = rows.length;\nconst downSites = rows.filter((r) => r.uptime_status === 'Down');\nconst errorSites = rows.filter((r) => (r.collectors_error || 0) > 0);\n\nconst alerts = [];\nfor (const r of downSites) {\n  alerts.push({ Website_ID: r.Website_ID, Domain: r.Domain, type: 'Uptime', severity: 'Critical', message: 'Site is DOWN' });\n}\nconst labels = { ga4: 'GA4', gsc: 'Search Console', uptime: 'Uptime', pagespeed: 'PageSpeed', keyword: 'Keyword ranking' };\nfor (const r of errorSites) {\n  const failed = Object.entries(r.details ?? {})\n    .filter(([, status]) => status.ok === false)\n    .map(([key]) => labels[key] ?? key);\n  const message = failed.length\n    ? 'Collector issues: ' + failed.join(', ')\n    : r.collectors_error + ' collector(s) reported an issue';\n  alerts.push({ Website_ID: r.Website_ID, Domain: r.Domain, type: 'Collector', severity: 'Warning', message });\n}\n\nreturn [{\n  json: {\n    run_at: $now.toISO(),\n    websites_processed: total,\n    sites_down: downSites.length,\n    sites_with_errors: errorSites.length,\n    errors_count: alerts.length,\n    status: total === 0 ? 'No active websites' : (alerts.length === 0 ? 'Healthy' : 'Issues detected'),\n    alerts: alerts,\n  },\n}];"
       },
       "id": "5994f60b-1ca2-40de-87ca-36941f4e8b9f",
       "name": "KPI Engine",
@@ -484,7 +484,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const sites = $('Loop Over Websites').all(1, $runIndex);\nconst collectors = {\n  ga4: 'WF-02 GA4 Daily',\n  gsc: 'WF-04 GSC Daily',\n  uptime: 'WF-06 Uptime',\n  pagespeed: 'WF-07 PageSpeed',\n  keyword: 'WF-08 Keyword',\n};\n\nconst resultsByCollector = Object.fromEntries(\n  Object.entries(collectors).map(([key, name]) => {\n    const indexed = new Map();\n    for (const { json } of $(name).all(0, $runIndex)) {\n      const id = String(json.Website_ID ?? '').trim();\n      if (!id) continue;\n      if (indexed.has(id)) {\n        indexed.set(id, { ok: false, message: 'Collector returned multiple statuses for this website' });\n      } else if (typeof json.ok !== 'boolean') {\n        indexed.set(id, { ok: false, message: 'Collector returned an invalid status' });\n      } else {\n        indexed.set(id, json);\n      }\n    }\n    return [key, indexed];\n  }),\n);\n\nreturn sites.map(({ json: site }) => {\n  const id = String(site.Website_ID ?? '').trim();\n  if (!id) throw new Error('Active website is missing Website_ID');\n  const details = Object.fromEntries(\n    Object.entries(resultsByCollector).map(([key, results]) => [\n      key,\n      results.get(id) ?? { ok: false, message: 'Collector returned no status for this website' },\n    ]),\n  );\n  const statuses = Object.values(details);\n  return {\n    json: {\n      Website_ID: id,\n      Domain: site.Domain ?? '',\n      uptime_status: details.uptime.status ?? 'Unknown',\n      collectors_ok: statuses.filter((status) => status.ok === true).length,\n      collectors_error: statuses.filter((status) => status.ok === false).length,\n      keyword_position: details.keyword.position ?? null,\n      details,\n    },\n  };\n});"
+        "jsCode": "const sites = $('Loop Over Websites').all(1, $runIndex);\nconst collectors = {\n  ga4: 'WF-02 GA4 Daily',\n  gsc: 'WF-04 GSC Daily',\n  uptime: 'WF-06 Uptime',\n  pagespeed: 'WF-07 PageSpeed',\n  keyword: 'WF-08 Keyword',\n};\n\nconst resultsByCollector = Object.fromEntries(\n  Object.entries(collectors).map(([key, name]) => {\n    const indexed = new Map();\n    for (const { json, pairedItem } of $(name).all(0, $runIndex)) {\n      const failed = typeof json.error === 'string' && typeof json.ok !== 'boolean';\n      // The paired input owns this result. A returned ID cannot redirect it to another site.\n      const source = Number.isInteger(pairedItem?.item) ? sites[pairedItem.item]?.json : undefined;\n      const id = String(source?.Website_ID ?? '').trim();\n      if (!id || (!failed && Object.keys(json).length === 0)) continue;\n      const returnedId = String(json.Website_ID ?? '').trim();\n      if (indexed.has(id)) {\n        indexed.set(id, { ok: false, message: 'Collector returned multiple statuses for this website' });\n      } else if (failed) {\n        indexed.set(id, { ok: false, message: 'Collector execution failed; see the n8n execution details' });\n      } else if (returnedId !== id) {\n        indexed.set(id, { ok: false, message: 'Collector returned a missing or mismatched website ID' });\n      } else if (typeof json.ok !== 'boolean') {\n        indexed.set(id, { ok: false, message: 'Collector returned an invalid status' });\n      } else {\n        indexed.set(id, json);\n      }\n    }\n    return [key, indexed];\n  }),\n);\n\nreturn sites.map(({ json: site }) => {\n  const id = String(site.Website_ID ?? '').trim();\n  if (!id) throw new Error('Active website is missing Website_ID');\n  const details = Object.fromEntries(\n    Object.entries(resultsByCollector).map(([key, results]) => [\n      key,\n      results.get(id) ?? { ok: false, message: 'Collector returned no status for this website' },\n    ]),\n  );\n  const statuses = Object.values(details);\n  return {\n    json: {\n      Website_ID: id,\n      Domain: site.Domain ?? '',\n      uptime_status: details.uptime.status ?? 'Unknown',\n      collectors_ok: statuses.filter((status) => status.ok === true).length,\n      collectors_error: statuses.filter((status) => status.ok === false).length,\n      keyword_position: details.keyword.position ?? null,\n      details,\n    },\n  };\n});"
       },
       "id": "cbc83d1a-348e-42f4-8f8e-84a1ebe383e7",
       "name": "Combine Website Status",
@@ -556,6 +556,19 @@
       ],
       "id": "6377eec9-5153-4b75-93ec-d490e23ca345",
       "name": "Wait for Collector Results"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst websiteIds = new Set();\n\nfor (const { json } of items) {\n  const value = json.Website_ID;\n  if (!['string', 'number'].includes(typeof value) || !String(value).trim()) {\n    throw new Error('Active website inventory contains a missing or invalid Website_ID.');\n  }\n  const id = String(value).trim();\n  if (websiteIds.has(id)) {\n    throw new Error('Active website inventory contains a duplicate Website_ID.');\n  }\n  websiteIds.add(id);\n}\n\nreturn items;"
+      },
+      "id": "51d6a71b-a24a-4ca2-abae-b2dfbeeb8ea1",
+      "name": "Validate Active Website IDs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
     }
   ],
   "connections": {
@@ -722,7 +735,7 @@
       "main": [
         [
           {
-            "node": "Loop Over Websites",
+            "node": "Validate Active Website IDs",
             "type": "main",
             "index": 0
           }
@@ -741,6 +754,17 @@
         [
           {
             "node": "Combine Website Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Active Website IDs": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Websites",
             "type": "main",
             "index": 0
           }
