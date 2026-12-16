@@ -57,18 +57,19 @@ export function readEvaluation({
 
 function render(content, input) {
   if (!content.startsWith('=')) return content;
-  const expression = /\{\{\s*\$\("Lead Webhook \(HTTP\)"\)\.item\.json\.body\.([a-z]+)\s*\}\}/g;
+  const payload = String.raw`\$\("Lead Webhook \(HTTP\)"\)\.item\.json\.body\.`;
+  const plain = `${payload}([a-z]+)`;
+  const quotedMessage = String.raw`JSON\.stringify\(String\(${payload}message\s*\?\?\s*''\)\)`;
+  const expression = new RegExp(String.raw`\{\{\s*(?:${plain}|${quotedMessage})\s*\}\}`, 'g');
   const template = content.slice(1);
   if (/\{\{|\}\}/.test(template.replace(expression, ''))) {
     throw new Error('The workflow uses an unsupported prompt expression.');
   }
-  return template.replace(
-    expression,
-    (_, field) => {
-      if (!Object.hasOwn(input, field)) throw new Error(`Case is missing prompt input: ${field}`);
-      return input[field] === null ? '' : String(input[field]);
-    },
-  );
+  return template.replace(expression, (_, field) => {
+    if (field === undefined) return JSON.stringify(String(input.message ?? ''));
+    if (!Object.hasOwn(input, field)) throw new Error(`Case is missing prompt input: ${field}`);
+    return input[field] === null ? '' : String(input[field]);
+  });
 }
 
 export function prepare({ workflow, cases, metadata }) {

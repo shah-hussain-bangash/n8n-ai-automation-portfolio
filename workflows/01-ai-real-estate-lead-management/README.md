@@ -41,6 +41,8 @@ The archived native Odoo rehearsal covers the CRM slice before the model nodes. 
 
 ## Evaluate model responses
 
+The draft receives the original enquiry as a JSON string alongside the lead's name, area and budget. The instructions ask it to match the enquiry language and treat the quoted text as customer data. The approval rehearsal checks that native n8n preserves message text at the simulated model boundary.
+
 The [lead model evaluation](../../docs/evaluation/LEAD_MODEL_EVALUATION.md) provides prepared prompts, an English and Arabic case set, a scorer using the exported output guards, and a draft review rubric. Model inference and independent review require separate execution evidence.
 
 ## Node inventory

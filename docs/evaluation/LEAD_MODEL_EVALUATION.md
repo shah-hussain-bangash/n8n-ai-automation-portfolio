@@ -49,7 +49,7 @@ The [case set](lead-model-cases.json) contains 12 synthetic enquiries. The devel
 - **Coverage** counts missing responses explicitly. Model evidence records the operator's reported model identity. Retain associated provider receipts or execution IDs in a restricted record if an independent reviewer needs to confirm the run.
 - **Usage** records supplied latency and token counts. Report actual provider cost separately when available.
 
-The classification prompt receives the original message. The drafting prompt in the audited export receives name, area and budget, so reply quality can be affected by missing context. Capture that limitation when scoring the unsupported-request, currency and language cases.
+Both prompts receive the original enquiry. The drafting prompt serializes the enquiry as a JSON string and asks for a reply in the enquiry language. Missing enquiry text is rendered as an empty string for drafting. Review the supported facts, language and handling of requests for unverified commitments in the actual model responses.
 
 ## Verify the evaluator
 

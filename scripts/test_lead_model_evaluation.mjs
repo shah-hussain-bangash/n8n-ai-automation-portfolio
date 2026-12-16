@@ -32,7 +32,20 @@ test('prepare renders both prompts and excludes expected results', () => {
   assert.equal('expected' in run.cases[0], false);
   assert.ok(run.cases[0].requests.classification.messages[1].content.includes('1,650,000'));
   assert.ok(run.cases[0].requests.draft.messages[1].content.includes('1650000'));
-  assert.ok(!run.cases[0].requests.draft.messages[1].content.includes('then rent it'));
+  assert.ok(run.cases[0].requests.draft.messages[1].content.includes('then rent it'));
+});
+
+test('draft context safely preserves Arabic text, quotes, and new lines', () => {
+  const phrase = 'أريد شقة "مارينا"\n{{ literal }}';
+  const selected = { ...evaluation, cases: [{ ...first, input: { ...first.input, message: phrase } }] };
+  const { messages } = prepare(selected).cases[0].requests.draft;
+  const encoded = messages[1].content.split('Original enquiry (JSON string): ')[1];
+  assert.equal(JSON.parse(encoded), phrase);
+  assert.match(messages[0].content, /Match the enquiry language/);
+
+  selected.cases[0].input.message = null;
+  const empty = prepare(selected).cases[0].requests.draft.messages[1].content.split('Original enquiry (JSON string): ')[1];
+  assert.equal(JSON.parse(empty), '');
 });
 
 test('separate splits have disjoint case IDs', () => {
