@@ -102,4 +102,6 @@ python3 scripts/reconcile_rehearsal_delivery.py apply YOUR_DRAFT_ID
 
 Both commands check the current Mailpit inbox. Inspection leaves the ledger unchanged. Apply records acceptance only when one exact capture matches. Neither command sends mail or prints the draft body. Without a match, the delivery stays held.
 
+The [connected GitHub rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49800862137) passed 41 local checks and exercised all three commands against both the lost receipt and the interrupted sender. In each case, list showed the held draft, inspect left its state unchanged, and apply recorded the exact capture. The inbox count stayed unchanged during each reconciliation. [Archived command results](operator-reconciliation-native.json)
+
 If a sender reports a late outcome after the matching capture was reconciled, the observed acceptance is retained. A conflicting late receipt is rejected. The reconciliation covers the disposable Mailpit fixture. Staging still requires provider-specific evidence, a trusted identity provider and an authorized test recipient. See the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md).
