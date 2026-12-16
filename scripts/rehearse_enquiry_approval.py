@@ -8,6 +8,8 @@ from email.message import EmailMessage
 from email.parser import BytesParser
 from email.utils import formatdate
 import json
+from multiprocessing import get_context
+import os
 import smtplib
 import time
 from urllib.parse import quote
@@ -82,7 +84,17 @@ def observe_mailpit_receipt(draft, read_inbox=inbox):
     return expected_id
 
 
-def rehearse_mailpit_reconciliation(config, approvals, reviewer, payload):
+def interrupted_sender_worker(ledger_path, draft_id, reviewer, payload):
+    approvals = ApprovalLedger(Ledger(ledger_path), {reviewer}, {("email", "fixture-recipient")})
+
+    def send_then_exit(message):
+        send_to_mailpit(message)
+        os._exit(74)
+
+    deliver(approvals, draft_id, send_then_exit, **payload)
+
+
+def rehearse_mailpit_reconciliation(config, approvals, reviewer, payload, *, interrupted=False):
     request_id = str(uuid4())
     email = f"reconciliation-{uuid4().hex}@example.invalid"
     status, receipt = demo.api(config["form_port"], "/api/enquiry",
@@ -104,29 +116,48 @@ def rehearse_mailpit_reconciliation(config, approvals, reviewer, payload):
         send_to_mailpit(message)
         raise TimeoutError("Synthetic loss of receipt after local SMTP acceptance")
 
-    assert deliver(approvals, draft_id, lose_receipt, **payload) == "unknown"
-    assert approvals.read_draft(draft_id)["provider_receipt"] is None
-    assert approvals.reconcile_unknown(draft_id, lambda _: None) == "unknown"
+    initial_count = json.loads(inbox("messages"))["total"]
+    expected_hold = "claimed" if interrupted else "unknown"
+    if interrupted:
+        worker = get_context("spawn").Process(
+            target=interrupted_sender_worker,
+            args=(approvals.ledger.path, draft_id, reviewer, payload),
+        )
+        worker.start()
+        worker.join(timeout=20)
+        if worker.is_alive():
+            worker.terminate()
+            worker.join()
+            raise RuntimeError("Disposable interrupted sender timed out")
+        assert worker.exitcode == 74
+    else:
+        assert deliver(approvals, draft_id, lose_receipt, **payload) == expected_hold
+
+    reopened = ApprovalLedger(Ledger(approvals.ledger.path), {reviewer}, {("email", "fixture-recipient")})
+    held = reopened.read_draft(draft_id)
+    assert held["state"] == expected_hold and held["provider_receipt"] is None
+    assert reopened.reconcile_held(draft_id, lambda _: None) == expected_hold
     before = json.loads(inbox("messages"))["total"]
-    assert before == 2
-    assert approvals.reconcile_unknown(draft_id, observe_mailpit_receipt) == "accepted"
+    assert before == initial_count + 1
+    assert reopened.reconcile_held(draft_id, observe_mailpit_receipt) == "accepted"
     try:
-        deliver(approvals, draft_id, lose_receipt, **payload)
+        deliver(reopened, draft_id, lose_receipt, **payload)
     except ValueError:
         pass
     else:
         raise AssertionError("Reconciliation permitted a second delivery")
 
-    reopened = ApprovalLedger(Ledger(approvals.ledger.path), {reviewer}, {("email", "fixture-recipient")})
-    saved = reopened.read_draft(draft_id)
+    saved = ApprovalLedger(Ledger(approvals.ledger.path), {reviewer}, {("email", "fixture-recipient")}).read_draft(draft_id)
     after = json.loads(inbox("messages"))["total"]
     assert saved["crm_record_id"] == records[0]["id"] and saved["state"] == "accepted"
     assert saved["provider_receipt"] == f"<{draft_id}@example.invalid>"
-    assert before == after and attempts == [draft_id]
-    return {"lost_receipt_left_unknown": True, "missing_evidence_left_unknown": True,
+    assert before == after and attempts == ([] if interrupted else [draft_id])
+    return {"held_state_after_reopen": expected_hold, "missing_evidence_preserved_hold": True,
             "one_matching_capture_confirmed": True, "durable_outcome": saved["state"],
-            "attempts_for_held_draft": len(attempts), "mailpit_count_before_reconciliation": before,
-            "mailpit_count_after_reconciliation": after, "resend_blocked": True}
+            "captures_for_held_draft": before - initial_count, "mailpit_count_before_reconciliation": before,
+            "mailpit_count_after_reconciliation": after, "resend_blocked": True,
+            "sender_exited_before_finalization": interrupted}
+
 
 
 def main():
@@ -214,6 +245,7 @@ def main():
         assert json.loads(inbox("messages"))["total"] == 1
         assert observe_mailpit_receipt(draft) == decision["provider_receipt"]
     recovery = rehearse_mailpit_reconciliation(config, reopened, reviewer, payload) if args.mailpit else None
+    interruption = rehearse_mailpit_reconciliation(config, reopened, reviewer, payload, interrupted=True) if args.mailpit else None
     transport = "loopback SMTP to Mailpit" if args.mailpit else "in-process fixture transport"
     result = {"recorded_at": datetime.now(timezone.utc).isoformat(),
               "scope": f"Native n8n and Odoo intake, authenticated loopback reviewer fixture, {transport}",
@@ -225,6 +257,7 @@ def main():
               "mailpit_capture_count": 1 if args.mailpit else None,
               "mailpit_recipient_subject_and_body_verified": args.mailpit,
               "lost_receipt_reconciliation": recovery,
+              "interrupted_sender_reconciliation": interruption,
               "reviewer_authenticated": True, "reviewer_bound_by_server": True,
               "unauthenticated_preview_blocked": True, "wrong_preview_credential_blocked": True,
               "unknown_preview_not_found": True, "exact_pending_draft_preview_verified": True,

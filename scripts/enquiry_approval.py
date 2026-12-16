@@ -133,26 +133,30 @@ class ApprovalLedger:
                                  "WHERE draft_id=? AND state='claimed'",
                                  (state, receipt if accepted else None, draft_id)).rowcount
             if updated != 1:
+                saved = self.get_row(db, draft_id)
+                if saved["state"] == "accepted" and (not accepted or saved["provider_receipt"] == receipt):
+                    return "accepted"
                 raise RuntimeError("Delivery claim could not be finalized")
         return state
 
-
-    def reconcile_unknown(self, draft_id, observe):
+    def reconcile_held(self, draft_id, observe):
         """Record positive evidence for a held attempt without invoking the sender."""
         snapshot = self.read_draft(draft_id)
-        if snapshot["state"] != "unknown":
-            raise ValueError("Only an unknown delivery can be reconciled")
+        if snapshot["state"] not in ("claimed", "unknown"):
+            raise ValueError("Only a claimed or unknown delivery can be reconciled")
         receipt = observe(snapshot)
         if not isinstance(receipt, str) or not receipt.strip():
-            return "unknown"
+            return self.read_draft(draft_id)["state"]
         with self.ledger.connect() as db:
             updated = db.execute(
                 "UPDATE outreach_drafts SET state='accepted',provider_receipt=? "
-                "WHERE draft_id=? AND state='unknown' AND fingerprint=?",
+                "WHERE draft_id=? AND state IN ('claimed','unknown') AND fingerprint=?",
                 (receipt, draft_id, snapshot["fingerprint"]),
             ).rowcount
             if updated != 1:
-                raise ValueError("The held delivery changed during reconciliation")
+                saved = self.get_row(db, draft_id)
+                if saved["state"] != "accepted" or saved["provider_receipt"] != receipt:
+                    raise ValueError("The held delivery changed during reconciliation")
         return "accepted"
 
 
