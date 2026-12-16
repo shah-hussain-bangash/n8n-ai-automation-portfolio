@@ -723,22 +723,16 @@
     },
     {
       "parameters": {
-        "operation": "download",
-        "fileId": {
-          "__rl": true,
-          "value": "={{ $('Search files and folders').first().json.id }}",
-          "mode": "id"
-        },
-        "options": {}
+        "jsCode": "const reviewedImage = $('Download file').first()?.binary?.data;\n\nif (!reviewedImage || (!reviewedImage.id && !reviewedImage.data)) {\n  throw new Error('The reviewed image is unavailable. Request a new approval before publishing.');\n}\n\nreturn [{ json: $input.first().json, binary: { data: reviewedImage }, pairedItem: { item: 0 } }];"
       },
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         -528,
         832
       ],
       "id": "31b091f3-7a74-4c41-bcbd-a683d7204f90",
-      "name": "Download Approved Image"
+      "name": "Use Reviewed Image"
     },
     {
       "parameters": {
@@ -1251,7 +1245,7 @@
       "main": [
         [
           {
-            "node": "Download Approved Image",
+            "node": "Use Reviewed Image",
             "type": "main",
             "index": 0
           }
@@ -1324,7 +1318,7 @@
         ]
       ]
     },
-    "Download Approved Image": {
+    "Use Reviewed Image": {
       "main": [
         [
           {
