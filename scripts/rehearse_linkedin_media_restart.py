@@ -1,0 +1,259 @@
+"""Rehearse approved LinkedIn image reuse across an isolated n8n restart."""
+
+import argparse
+import base64
+from contextlib import contextmanager
+import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+from queue import Empty, Queue
+import shutil
+import socket
+import sqlite3
+import subprocess
+import tempfile
+from threading import Thread
+import time
+from urllib.error import URLError
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+
+from rehearse_uptime import run_n8n
+
+
+WORKFLOW_ID = "linkedin-media-restart"
+IMAGE = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aKJ0AAAAASUVORK5CYII="
+)
+
+
+@contextmanager
+def loopback_provider(events):
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path != "/image":
+                self.send_error(404)
+                return
+            events.put(("/image", None, None))
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Length", str(len(IMAGE)))
+            self.end_headers()
+            self.wfile.write(IMAGE)
+
+        def do_POST(self):
+            if self.path not in {"/review", "/publish", "/reject"}:
+                self.send_error(404)
+                return
+            payload = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            events.put((self.path, self.headers.get("X-Resume-URL"), payload))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"received":true}')
+
+        def log_message(self, *_):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}"
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+def make_fixture(source, provider):
+    exported = json.loads(source)
+    original = {node["name"]: node for node in exported["nodes"]}
+    if exported["active"] or original["If"].get("disabled"):
+        raise RuntimeError("Expected the inactive export and enabled approval gate.")
+
+    def node(name, kind, version, parameters):
+        return {
+            "id": name, "name": name, "type": f"n8n-nodes-base.{kind}",
+            "typeVersion": version, "position": [0, 0], "parameters": parameters,
+        }
+
+    def post(name, path, binary=False, include_resume=False):
+        parameters = {"method": "POST", "url": provider + path, "options": {"timeout": 5000}}
+        if binary:
+            parameters.update(sendBody=True, contentType="binaryData", inputDataFieldName="data")
+        if include_resume:
+            parameters.update(sendHeaders=True, headerParameters={"parameters": [
+                {"name": "X-Resume-URL", "value": "={{ $execution.resumeUrl }}"},
+            ]})
+        return node(name, "httpRequest", 4.2, parameters)
+
+    entry = node("Entry", "webhook", 2, {"path": WORKFLOW_ID, "responseMode": "onReceived"})
+    entry["webhookId"] = WORKFLOW_ID
+    waiting = node("Wait for fixture decision", "wait", 1.1, {
+        "resume": "webhook", "httpMethod": "GET", "responseMode": "onReceived", "options": {},
+    })
+    waiting["webhookId"] = WORKFLOW_ID + "-resume"
+    nodes = [
+        entry,
+        node("Download file", "httpRequest", 4.2, {
+            "url": provider + "/image",
+            "options": {"response": {"response": {"responseFormat": "file", "outputPropertyName": "data"}}},
+        }),
+        post("Review sink", "/review", binary=True, include_resume=True),
+        waiting,
+        node("Decode fixture decision", "code", 2, {
+            "jsCode": "return [{json: {data: {approved: $input.first().json.query.approved === 'yes'}}}];",
+        }),
+        original["If"], original["Use Reviewed Image"],
+        post("Publish sink", "/publish", binary=True), post("Reject sink", "/reject"),
+    ]
+    graph = {
+        "Entry": [["Download file"]], "Download file": [["Review sink"]],
+        "Review sink": [["Wait for fixture decision"]],
+        "Wait for fixture decision": [["Decode fixture decision"]],
+        "Decode fixture decision": [["If"]],
+        "If": [["Use Reviewed Image"], ["Reject sink"]],
+        "Use Reviewed Image": [["Publish sink"]],
+    }
+    connections = {
+        name: {"main": [[{"node": item, "type": "main", "index": 0} for item in output]
+                        for output in outputs]}
+        for name, outputs in graph.items()
+    }
+    return {"id": WORKFLOW_ID, "name": WORKFLOW_ID, "active": False, "nodes": nodes,
+            "connections": connections, "settings": {"executionOrder": "v1"}}
+
+
+def poll(check, description, timeout=30):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        try:
+            result = check()
+            if result:
+                return result
+        except (URLError, TimeoutError, sqlite3.OperationalError):
+            pass
+        time.sleep(0.25)
+    raise RuntimeError(f"Timed out waiting for {description}.")
+
+
+def get(url):
+    with urlopen(url, timeout=5) as response:
+        return response.status
+
+
+def get_event(events):
+    try:
+        return events.get(timeout=20)
+    except Empty as error:
+        raise RuntimeError("No expected loopback event was received.") from error
+
+
+@contextmanager
+def running(exe, env, address, directory, phase):
+    log_path = directory / f"{phase}.log"
+    with log_path.open("w") as log:
+        proc = subprocess.Popen([exe, "start"], env=env, stdout=log, stderr=subprocess.STDOUT)
+        try:
+            poll(lambda: proc.poll() is None and get(address + "/healthz/readiness") == 200,
+                 f"n8n readiness during {phase}", timeout=50)
+            yield proc.pid
+        except Exception as error:
+            raise RuntimeError(f"{phase}: {error}\n{log_path.read_text()[-5000:]}") from error
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
+
+
+def execution_status(database, execution_id, expected):
+    with sqlite3.connect(database) as connection:
+        row = connection.execute("SELECT status FROM execution_entity WHERE id = ?", (execution_id,)).fetchone()
+    return bool(row and row[0] == expected)
+
+
+def run(exe, source, directory, provider, events):
+    with socket.socket() as server, socket.socket() as broker:
+        server.bind(("127.0.0.1", 0))
+        broker.bind(("127.0.0.1", 0))
+        port, broker_port = server.getsockname()[1], broker.getsockname()[1]
+    address = f"http://127.0.0.1:{port}"
+    settings = {
+        "N8N_USER_FOLDER": str(directory), "N8N_PORT": str(port), "N8N_HOST": "127.0.0.1",
+        "N8N_LISTEN_ADDRESS": "127.0.0.1", "N8N_PROTOCOL": "http", "WEBHOOK_URL": address + "/",
+        "DB_TYPE": "sqlite", "N8N_DEFAULT_BINARY_DATA_MODE": "filesystem",
+        "N8N_BINARY_DATA_STORAGE_PATH": str(directory / "binary"),
+        "N8N_DIAGNOSTICS_ENABLED": "false", "N8N_VERSION_NOTIFICATIONS_ENABLED": "false",
+        "N8N_TEMPLATES_ENABLED": "false", "N8N_RUNNERS_ENABLED": "true",
+        "N8N_RUNNERS_BROKER_PORT": str(broker_port), "EXECUTIONS_DATA_PRUNE": "false",
+    }
+    env = {**os.environ, **settings}
+    fixture = directory / "fixture.json"
+    fixture.write_text(json.dumps([make_fixture(source, provider)]))
+    version = run_n8n(exe, env, "--version").strip().splitlines()[-1]
+    run_n8n(exe, env, "import:workflow", f"--input={fixture}")
+    run_n8n(exe, env, "publish:workflow", f"--id={WORKFLOW_ID}")
+
+    database = directory / ".n8n" / "database.sqlite"
+    observed = []
+    with running(exe, env, address, directory, "before-restart") as before:
+        for _ in range(2):
+            if get(address + "/webhook/" + WORKFLOW_ID) != 200:
+                raise RuntimeError("The disposable input webhook did not accept the test.")
+            if get_event(events)[0] != "/image":
+                raise RuntimeError("Expected one source download.")
+            event, resume, image = get_event(events)
+            if event != "/review" or image != IMAGE or not resume:
+                raise RuntimeError("The reviewer did not receive the expected image and callback.")
+            if not resume.startswith(address + "/webhook-waiting/"):
+                raise RuntimeError("Refusing a callback outside the disposable instance.")
+            execution_id = urlsplit(resume).path.rsplit("/", 1)[-1]
+            poll(lambda: execution_status(database, execution_id, "waiting"), "durable waiting execution")
+            observed.append((execution_id, resume, image))
+
+    with running(exe, env, address, directory, "after-restart") as after:
+        if before == after:
+            raise RuntimeError("Expected separate server processes.")
+        results = []
+        for (execution_id, resume, preview), decision, sink in zip(
+            observed, ("yes", "no"), ("/publish", "/reject"), strict=True
+        ):
+            if not execution_status(database, execution_id, "waiting"):
+                raise RuntimeError("The execution was not waiting after restart.")
+            get(resume + "?approved=" + decision)
+            event, _, payload = get_event(events)
+            if event != sink or (event == "/publish" and payload != preview):
+                raise RuntimeError("Unexpected branch, duplicate fetch, or changed image bytes.")
+            poll(lambda: execution_status(database, execution_id, "success"), "resumed successful execution")
+            results.append({"execution_id": execution_id, "decision": decision, "resumed": True,
+                            "sink": event, "preview_sha256": hashlib.sha256(preview).hexdigest(),
+                            "publication_sha256": hashlib.sha256(payload).hexdigest() if event == "/publish" else None})
+        if not events.empty():
+            raise RuntimeError("Unexpected extra provider request.")
+
+    return {"n8n_version": version, "source_sha256": hashlib.sha256(source).hexdigest(),
+            "binary_storage": "filesystem", "server_restarts": 1, "scenarios": results,
+            "scope": "Native n8n webhook, binary storage, Wait, approval IF and reviewed-image Code node. Providers were loopback fixtures."}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--n8n", default="n8n")
+    parser.add_argument("--workflow", type=Path, default=Path("workflows/22-social-media-post-automation/workflow.json"))
+    args = parser.parse_args()
+    exe = shutil.which(args.n8n)
+    if not exe:
+        parser.error("Install n8n or pass its executable using --n8n.")
+    events = Queue()
+    with tempfile.TemporaryDirectory(prefix="n8n-reviewed-media-") as temp, loopback_provider(events) as provider:
+        print(json.dumps(run(exe, args.workflow.read_bytes(), Path(temp), provider, events), indent=2))
+
+
+if __name__ == "__main__":
+    main()
