@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "record_type": "sanitized_github_actions_evidence",
+  "source": {
+    "tested_commit": "aaf568a33f8a38e515ac37b6ad09443797d0fbc5",
+    "workflow_run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971",
+    "job_log": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971/job/153338153178",
+    "checks": [
+      {
+        "name": "Website CRM integration rehearsal",
+        "conclusion": "success"
+      },
+      {
+        "name": "Isolated n8n execution",
+        "url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546858",
+        "conclusion": "success"
+      }
+    ],
+    "archive_notes": "The case names and results come from the successful CRM job log. The synthetic SMTP message identifier was omitted."
+  },
+  "enquiry_unit_tests": {
+    "passed": 27
+  },
+  "case_names": {
+    "website_to_native_odoo": [
+      "native-missing-email",
+      "gateway-non-synthetic-email",
+      "gateway-untrusted-origin",
+      "gateway-invalid-body-type",
+      "create",
+      "sequential-replay",
+      "missing-webhook-key"
+    ],
+    "gateway_delivery_and_recovery": [
+      "missing-request-id",
+      "eight-simultaneous-same-key",
+      "same-key-changed-payload",
+      "completed-result-after-process-reopen",
+      "controlled-response-loss-after-real-crm-write",
+      "independent-crm-marker-reconciliation",
+      "absence-does-not-clear-unknown"
+    ],
+    "local_elementor_payload_bridge": [
+      "six-fields-through-local-json-bridge",
+      "same-request-replay",
+      "changed-budget-same-key",
+      "unexpected-form"
+    ]
+  },
+  "smtp_approval": {
+    "recorded_at": "2026-12-16T10:21:38.208152+00:00",
+    "scope": "Native n8n and Odoo intake, simulated reviewer, loopback SMTP to Mailpit",
+    "crm_record_id": 5,
+    "crm_receipt_verified_by_independent_read": true,
+    "draft_fingerprint": "45c4c4fc7a32f91bd96e67a731c27e2f0d80f075733508b8228278fb96c8f055",
+    "draft_linked_to_crm_request": true,
+    "unapproved_send_blocked": true,
+    "changed_draft_send_blocked": true,
+    "replay_blocked": true,
+    "fixture_send_attempts": 1,
+    "durable_outcome": "accepted",
+    "mailpit_capture_count": 1,
+    "mailpit_recipient_subject_and_body_verified": true,
+    "reviewer_authenticated": false,
+    "live_delivery_verified": false
+  },
+  "staging": {
+    "website_form_connected": false,
+    "independent_reviewer_verified": false,
+    "external_provider_delivery_verified": false
+  }
+}
