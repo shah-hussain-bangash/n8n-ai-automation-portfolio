@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-16T07:14:58.003663+00:00",
+  "recorded_at": "2026-12-16T08:04:15.533765+00:00",
   "scope": "Local gateway durability with actual n8n/Odoo and explicitly injected transport loss",
   "cases": [
     {
@@ -9,14 +9,14 @@
     {
       "case": "eight-simultaneous-same-key",
       "http_codes": [
+        201,
+        409,
         409,
         201,
         409,
         409,
         409,
-        409,
-        409,
-        201
+        409
       ],
       "crm_records": 1,
       "ledger_delivery_attempts": 1

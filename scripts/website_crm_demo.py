@@ -16,6 +16,7 @@ import subprocess
 import time
 from uuid import uuid4
 from enquiry_delivery import Ledger, request_key, submit, reconcile
+from enquiry_fields import canonical, from_elementor
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / '.local-web-crm'
@@ -201,11 +202,11 @@ def forward(c, body):
 
 
 def valid(body):
-    if not isinstance(body, dict):
+    try:
+        canonical(body)
+        return True
+    except ValueError:
         return False
-    return all(isinstance(body.get(k), str) and 0 < len(body[k].strip()) <= limit
-               for k, limit in [('name', 100), ('email', 200), ('message', 2000)]) and (
-        body['email'].endswith('@example.invalid') and body['email'].count('@') == 1)
 
 
 def serve():
@@ -238,7 +239,7 @@ def serve():
                       'text/html; charset=utf-8')
 
         def do_POST(self):
-            if self.path != '/api/enquiry':
+            if self.path not in ('/api/enquiry', '/api/elementor-enquiry'):
                 return self.send(404, {'error': 'Not found'})
             expected = f'http://127.0.0.1:{c["form_port"]}'
             if (self.headers.get('Origin', expected) != expected or
@@ -249,6 +250,11 @@ def serve():
                 if not 0 < size <= 8192:
                     return self.send(413, {'error': 'Invalid body size'})
                 body = json.loads(self.rfile.read(size))
+                if self.path == '/api/elementor-enquiry':
+                    try:
+                        body = from_elementor(body)
+                    except ValueError as error:
+                        return self.send(400, {'error': str(error)})
                 if not valid(body):
                     return self.send(400, {'error': 'Use required fields and a synthetic @example.invalid email'})
                 code, result = submit(ledger, self.headers.get('Idempotency-Key'), body,
@@ -262,7 +268,7 @@ def serve():
 
 def rows(c, email):
     code, result = api(c['odoo_port'], '/json/2/crm.lead/search_read',
-                       {'domain': [['email_from', '=', email]], 'fields': ['id', 'description']},
+                       {'domain': [['email_from', '=', email]], 'fields': ['id', 'description', 'phone']},
                        {'Authorization': 'bearer ' + c['odoo_key'], 'X-Odoo-Database': c['db']})
     if code != 200:
         raise RuntimeError(f'Independent CRM read failed: HTTP {code}')

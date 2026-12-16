@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import sqlite3
 from uuid import UUID
+from enquiry_fields import canonical, crm_description
 
 
 def request_key(value):
@@ -20,8 +21,7 @@ def request_key(value):
 
 
 def normalized(body):
-    return {'name': body['name'].strip(), 'email': body['email'].strip().lower(),
-            'message': body['message'].strip(), 'phone': ''}
+    return canonical(body)
 
 
 def marker(key):
@@ -96,7 +96,10 @@ class Ledger:
 def submit(ledger, key, body, sender):
     if not request_key(key):
         return 400, {'error': 'A canonical UUID Idempotency-Key is required'}
-    body = normalized(body)
+    try:
+        body = normalized(body)
+    except ValueError as error:
+        return 400, {'error': str(error)}
     state, row = ledger.claim(key, body)
     if state == 'complete':
         return row['response_code'], {**json.loads(row['response_json']), 'replayed': True}
@@ -106,7 +109,7 @@ def submit(ledger, key, body, sender):
     # This claim is committed before calling a remote service. A crash leaves it
     # processing, never eligible for automatic retry, including after restart.
     try:
-        code, result = sender({**body, 'message': body['message'] + '\n' + marker(key)})
+        code, result = sender({**body, 'message': crm_description(body) + '\n' + marker(key)})
         if code in (200, 201) and isinstance(result, dict) and result.get('status') in ('created', 'updated'):
             response = {**result, 'request_id': key}
             ledger.finish(key, 'complete', code, response)
