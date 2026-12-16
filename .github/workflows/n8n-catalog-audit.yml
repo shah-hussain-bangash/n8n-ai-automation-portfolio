@@ -6,11 +6,15 @@ on:
     paths:
       - '.github/workflows/n8n-catalog-audit.yml'
       - 'scripts/audit_workflow_catalog.py'
+      - 'docs/evidence/2026-12-15/portfolio-verification.json'
+      - 'docs/REAL_ESTATE_LEAD_CASE_STUDY.md'
       - 'workflows/**/workflow.json'
   pull_request:
     paths:
       - '.github/workflows/n8n-catalog-audit.yml'
       - 'scripts/audit_workflow_catalog.py'
+      - 'docs/evidence/2026-12-15/portfolio-verification.json'
+      - 'docs/REAL_ESTATE_LEAD_CASE_STUDY.md'
       - 'workflows/**/workflow.json'
   workflow_dispatch:
 
