@@ -55,7 +55,7 @@ The rehearsal suite runs on n8n and Python with local service fixtures. Odoo Com
 
 ## Operating boundaries
 
-The exports are inactive. The three flagship systems still need connected end-to-end acceptance in dedicated test destinations. Priorities are CRM approval and delivery receipts, GA4-to-Sheets recovery verification, LinkedIn reconciliation after uncertain provider responses, and measured model evaluation. The pilot protocol defines how to measure handling time and duplicate rates. [CRM pilot and measurement](docs/REAL_ESTATE_LEAD_CASE_STUDY.md#connected-pilot-and-measurement)
+The exports are inactive. The three flagship systems still need connected end-to-end acceptance in dedicated test destinations. Priorities are CRM approval and delivery receipts, GA4-to-Sheets recovery verification, LinkedIn reconciliation after uncertain provider responses, and measured model evaluation. The pilot protocol defines how to measure handling time and duplicate rates. [CRM pilot and measurement](docs/REAL_ESTATE_LEAD_CASE_STUDY.md#connected-pilot-and-measurement) · [Operations and AI evaluation](docs/OPERATIONS_AND_AI_EVALUATION.md)
 
 ## Projects
 
