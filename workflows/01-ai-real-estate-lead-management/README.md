@@ -1,68 +1,63 @@
 # AI Real Estate Lead Management
 
-Webhook and manual intake, Odoo duplicate checks, AI classification and response drafting, Slack approval, email/WhatsApp outreach and follow-up.
+An n8n workflow that qualifies English and Arabic property enquiries, checks for duplicate Odoo leads, verifies proposed budget amounts, and routes initial outreach through a sales-manager approval.
 
-**Status** Inactive export. Archived fixtures verify the earlier intake and approval paths. The regression evidence below covers this revision’s model output guards.
+**Status** Inactive workflow export. A native n8n rehearsal passed 10 scenarios using synthetic enquiries and simulated CRM, model, approval and delivery services.
 
-## Architecture
+[Workflow export](workflow.json) · [Configuration](CONFIGURATION.md) · [Case study and video](../../docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Execution evidence](../../docs/evidence/2026-12-16/lead-arabic-compound-budget-review.md)
 
-Entry points: `Lead Webhook (HTTP)`, `Manual Entry (Backend Form)`
+## Workflow steps
 
-Integrations: Odoo, OpenAI, Slack, Brevo, WhatsApp Business, Power BI HTTP endpoint.
+1. **Validate intake.** The webhook checks for a name and email. Missing required fields stop the enquiry before CRM lookup.
+2. **Find or create the lead.** The Odoo lookup uses the enquiry email. An existing match takes the update path, and a new enquiry takes the create path.
+3. **Classify and verify.** The model proposes lead type, investment intent, location and budget. The workflow checks response types and compares a proposed numeric budget with an explicit AED amount from the enquiry. Supported written Arabic compounds must match in full. Unconfirmed currency, a mismatched amount or conflicting buyer intent can stop classification writeback.
+4. **Draft the initial follow-up.** The drafting request carries the original enquiry as a JSON string. The workflow validates both channel drafts and escapes email text before including it in HTML. An invalid or mismatched draft for an Arabic enquiry can use a fixed Arabic acknowledgement.
+5. **Request approval.** The initial email and WhatsApp route requires boolean `true` from Slack approval. Denial or a string approval value takes the review path.
+6. **Record the outcome.** The approved route calls email and WhatsApp, then updates the Odoo status. Follow-up scheduling and reporting are present in the export. Their provider behavior is outside the rehearsal below.
 
-## Setup
+A classification hold occurs after intake and before the AI classification write, draft and initial outreach. Inspect the reason in the n8n execution and review the existing intake record in Odoo. The reason codes distinguish `budget_currency_unconfirmed`, `budget_amount_unverified` and `buyer_intent_conflict`. Unsupported or ambiguous budget expressions can require a manual check.
 
-1. Import [workflow.json](workflow.json) into a compatible n8n installation. Verify that every node type and exported node version is supported.
-2. Create the service credentials and replace all values listed in [CONFIGURATION.md](CONFIGURATION.md), including any existing source placeholders.
-3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
-4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
+## Run the checks locally
 
-## Review before activation
+Use Node.js 24 and Python 3 from the repository root. The contract tests read the exported workflow. The rehearsal uses n8n 2.50.6 on your `PATH` and starts a temporary loopback fixture. It substitutes provider endpoints and bypasses Slack summary posts in the tested path, so no provider credentials are needed.
 
-- The manual form uses display labels while downstream expressions read the webhook body. Normalize the form payload before enabling this entry path.
-- The Power BI HTTP destination is a placeholder; configure a supported destination and verify its schema.
-- Confirm response and conversion checks query current CRM state before scheduling follow-ups.
+```bash
+node --test scripts/rehearse_lead_model_contract.mjs scripts/test_lead_model_evaluation.mjs scripts/test_local_lead_inference.mjs
+python3 scripts/rehearse_lead_approval.py
+```
 
-## Validation
+Use the installation command in [the CI definition](../../.github/workflows/n8n-rehearsals.yml) to reproduce the n8n version. The Python rehearsal prints per-scenario endpoint calls and a workflow SHA-256. Compare them with the [archived JSON](../../docs/evidence/2026-12-16/lead-arabic-compound-budget-n8n.json).
 
-39 nodes and 38 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+## What the evidence shows
 
-## Model output validation
+| Scenario | Result in the isolated rehearsal |
+| --- | --- |
+| New approved enquiry | Created one simulated CRM lead, saved classification, and reached email and WhatsApp after approval. |
+| Duplicate with denied or string-valued approval | Updated the existing lead and reached review without a delivery call. |
+| Missing email | Stopped before CRM lookup. |
+| Unconfirmed currency, conflicting intent, an unrelated AED fee or a mismatched amount | Held before classification writeback and drafting. An intake write could already have occurred. |
+| Arabic AED 1,750,000 and a proposed AED 750,000 for the same enquiry | The full amount reached simulated writeback. The partial amount stopped for review. |
 
-The classification node requires the expected fields and checks the budget and investment-interest types before sending data to Odoo. Use `null` for unknown numeric or boolean values. The draft gate requires non-empty text for both channels and escapes model-generated email text before adding it to HTML. A model response that fails validation stops the run before the next external action. In that case, the original lead may already exist in Odoo and can be reviewed through the n8n failure.
+The separate [Qwen evaluation](../../docs/evaluation/unseen-intent-2026-12-16/README.md) passed 1 of 12 fresh synthetic cases in its archived run. This assesses model output; the ten rehearsal cases assess workflow routing against controlled responses. The [archived budget replay](../../docs/evidence/2026-12-16/lead-arabic-compound-budget-review.md#archived-enquiry-replay) reduced review holds from six to four across 12 previously used cases. Two valid Arabic budgets cleared, while buyer-intent safeguards continued to hold other cases.
 
-Run `node --test scripts/rehearse_lead_model_contract.mjs` for the exported validation and graph checks, or `python3 scripts/rehearse_lead_approval.py` with n8n 2.50.6 for the loopback workflow rehearsal. [Local model contract test evidence](../../docs/evidence/2026-12-16/lead-model-contract.json)
+## Connect a test instance
 
-GitHub Actions ran the updated export in n8n 2.50.6. The original outputs are retained with the export fingerprint. [Intake report](../../docs/evidence/2026-12-16/lead-contract-intake-n8n.json) · [Approval report](../../docs/evidence/2026-12-16/lead-contract-approval-n8n.json) · [Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49728336349)
+1. Import [workflow.json](workflow.json) into an isolated n8n instance and check node compatibility.
+2. Complete [the configuration checklist](CONFIGURATION.md) with dedicated test accounts, resources and synthetic leads. Configure Odoo mappings, the Slack approver, and email and WhatsApp destinations for the test environment.
+3. Capture an n8n execution and the matching sandbox Odoo ID for a new enquiry. Replay the same email and verify it updates the same lead. Submit an incomplete enquiry and check that no CRM write occurs.
+4. Verify the approval and denial paths against test destinations and record provider receipts before activation. Confirm current CRM response and conversion state before scheduling any follow-up.
 
-The artifact from tested commit `995e7f7d822ea2b1e457590ea40cdb88d68e1f31` had SHA-256 `c7328918686cf61adda6ee0821ac0a277b6b2713751167fa94540de5b6d16e5d`. The ZIP digest was verified before copying the two reports.
+The manual form uses display labels while the downstream expressions read the webhook body. Normalize that payload before enabling the form. Configure and verify the Power BI destination separately. Connected Odoo, Slack, Brevo and WhatsApp runs and production outcomes remain open.
 
-The archived native Odoo rehearsal covers the CRM slice before the model nodes. Real model quality, live provider acceptance and the complete approval journey remain open.
+<details>
+<summary>Export inventory and earlier evidence</summary>
 
-## Evaluate model responses
-
-### Classification review before writeback
-
-The export stops at `Hold Classification for Review` when the lead has conflicting purchase or rental intent, or when the budget currency needs confirmation. A numeric classification budget needs one matching AED amount in a recognized budget clause. An unrelated service fee, an amount that differs from the proposed budget or multiple competing amounts triggers `budget_amount_unverified`. Unconfirmed or mixed currency triggers `budget_currency_unconfirmed`. The check recognizes common written scales and Arabic digits. It recognizes explicit Arabic compound amounts with descending million, thousand and unit groups, including common dual forms. Amounts with unrecognized wording, fractions or competing claims go to review. The checks examine recognized English and Arabic phrases. Unrecognized wording can still pass, so the checks are a review aid.
-
-Review the reason codes in the failed n8n execution. The intake lead may already exist in Odoo because lookup and intake creation or update precede classification. Review the original enquiry on that lead, confirm intent or currency, and correct the CRM entry manually. The held execution ends before AI classification writeback, drafting and delivery. It creates no separate review queue or notification.
-
-The native n8n rehearsal verified both hold reasons and the existing approval paths using loopback test services. [Execution evidence](../../docs/evidence/2026-12-16/lead-classification-review.md)
-
-The amount-matching rehearsal added two budget holds and confirmed that a matching AED budget still reached mock delivery after approval. [Budget amount evidence](../../docs/evidence/2026-12-16/lead-budget-amount-review.md)
-
-The next rehearsal verified whole written Arabic amounts without allowing a partial match to reach writeback. [Arabic compound budget evidence](../../docs/evidence/2026-12-16/lead-arabic-compound-budget-review.md)
-
-The draft receives the original enquiry as a JSON string alongside the lead's name, area and budget. The instructions ask it to match the enquiry language and treat the quoted text as customer data. The approval rehearsal checks that native n8n preserves message text at the simulated model boundary.
-
-The [lead model evaluation](../../docs/evaluation/LEAD_MODEL_EVALUATION.md) provides prepared prompts, an English and Arabic case set, a scorer using the exported output guards, and a draft review rubric. Model inference and independent review require separate execution evidence.
-
-The n8n 2.50.6 rehearsal verified the rendered enquiry in the three cases that reached the simulated draft endpoint. The missing-email case stopped before drafting. The archived JSON is the original lead approval report from the checksum-verified Actions artifact. [Execution report](../../docs/evidence/2026-12-16/lead-draft-context-n8n.json) · [GitHub Actions](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49738957075)
-
-## Node inventory
+The current export contains 42 nodes and 41 connections. The [original static validation snapshot](validation.json) describes an earlier export. [Earlier intake rehearsal](../../docs/evidence/2026-12-16/lead-contract-intake-n8n.json) · [Earlier draft context rehearsal](../../docs/evidence/2026-12-16/lead-draft-context-n8n.json) · [Model evaluation guide](../../docs/evaluation/LEAD_MODEL_EVALUATION.md)
 
 | Node | Type | Exported operation |
 | --- | --- | --- |
+| Sticky Note 026ab2ff | `n8n-nodes-base.stickyNote` | default |
+| Sticky Note a6d2f48d | `n8n-nodes-base.stickyNote` | default |
 | Lead Webhook (HTTP) | `n8n-nodes-base.webhook` | default |
 | Validate Required Fields | `n8n-nodes-base.if` | default |
 | Duplicate Lead Check (Odoo) | `n8n-nodes-base.odoo` | default |
@@ -72,10 +67,8 @@ The n8n 2.50.6 rehearsal verified the rendered enquiry in the three cases that r
 | Create New Lead in Odoo | `n8n-nodes-base.odoo` | create |
 | Invalid Lead - Missing Fields | `n8n-nodes-base.noOp` | default |
 | Manual Entry (Backend Form) | `n8n-nodes-base.formTrigger` | default |
-| Validate AI Classification | `n8n-nodes-base.code` | validate classification fields |
 | Save AI Data to Odoo Lead | `n8n-nodes-base.odoo` | update |
 | AI Draft Response (OpenAI / GPT) | `@n8n/n8n-nodes-langchain.openAi` | default |
-| Validate AI Draft | `n8n-nodes-base.code` | validate and format plain text |
 | Format Email (HTML/Text) | `n8n-nodes-base.set` | default |
 | Format WhatsApp Template | `n8n-nodes-base.set` | default |
 | Attach Brochure / Project Details | `n8n-nodes-base.set` | default |
@@ -100,6 +93,13 @@ The n8n 2.50.6 rehearsal verified the rendered enquiry in the three cases that r
 | End | `n8n-nodes-base.noOp` | default |
 | Continue Nurture Sequence | `n8n-nodes-base.noOp` | default |
 | Return to Sales Team for Review | `n8n-nodes-base.slack` | default |
+| Validate AI Classification | `n8n-nodes-base.code` | validate classification fields |
+| Validate AI Draft | `n8n-nodes-base.code` | validate and format plain text |
+| Assess Classification Writeback | `n8n-nodes-base.code` | evaluate budget and intent |
+| Classification Cleared for Writeback? | `n8n-nodes-base.if` | choose writeback or hold |
+| Hold Classification for Review | `n8n-nodes-base.stopAndError` | record review reason and stop |
+
+</details>
 
 ## Source
 
@@ -109,7 +109,7 @@ Prepared from the owner-supplied export `Real Estate Lead Management (AI).json`.
 
 These owner-supplied visuals are documentation references. Historical canvases may differ from the current export. Diagrams and dashboard concepts are not runtime validation or evidence that all depicted features are implemented.
 
-**Odoo CRM automation architecture — Design reference.** Broader target architecture; source adapters and Power BI reporting shown here are not all configured in the supplied exports.
+**Odoo CRM automation architecture.** This design reference shows the broader target architecture. Some source adapters and Power BI reporting still require configuration.
 
 ![Odoo CRM automation architecture](../../docs/images/lead-designs/odoo-crm-automation.png)
 

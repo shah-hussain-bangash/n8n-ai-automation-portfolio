@@ -1,6 +1,6 @@
 # Real estate lead automation case study
 
-A property enquiry can arrive twice, and a draft can reach an approval step without receiving a valid approval. This n8n workflow checks Odoo for an existing lead, drafts a follow-up, and routes delivery only after an explicit approval.
+A property enquiry can arrive twice, and a draft can reach an approval step without receiving a valid approval. This n8n workflow checks Odoo for an existing lead, drafts a follow-up, and routes initial delivery only after an explicit approval. The current export also verifies the proposed budget and can hold a classification before writeback.
 
 [Workflow and setup](../workflows/01-ai-real-estate-lead-management/README.md) · [Recorded approval JSON](../workflows/01-ai-real-estate-lead-management/approval-execution.json) · [Portfolio verification](evidence/2026-12-15/portfolio-verification.json)
 
@@ -15,7 +15,11 @@ A property enquiry can arrive twice, and a draft can reach an approval step with
 | 0:55–1:25 | Compare `replay-denied` with `replay-string-approval`. | The two replays use the existing CRM record. Both reach review without sending. The string `"true"` does not count as approval. |
 | 1:25–2:00 | Open the [rehearsal implementation](../scripts/rehearse_lead_approval.py) and the [hosted rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49518560435). | n8n executes the selected workflow nodes, with loopback services checking the CRM field mappings and routing. |
 
-## Recorded results
+## Latest workflow evidence
+
+The [ten-case rehearsal](evidence/2026-12-16/lead-arabic-compound-budget-review.md) adds budget and intent holds to the earlier approval tests. An Arabic AED 1,750,000 amount reached simulated writeback and drafting. A proposed AED 750,000 for the same enquiry stopped before writeback. A replay of 12 previously used enquiries reduced holds from six to four after the compound budget check was added. These checks used simulated integrations.
+
+## Earlier recorded results
 
 | Scenario | CRM creates | CRM updates to existing lead | Email requests | WhatsApp requests | Review requests |
 | --- | ---: | ---: | ---: | ---: | ---: |
