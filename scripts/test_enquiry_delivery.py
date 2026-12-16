@@ -38,7 +38,7 @@ class DeliveryTests(unittest.TestCase):
                 count.append(1)
             entered.set()
             self.assertTrue(release.wait(5))
-            return 201, {'status': 'created'}
+            return 201, {'status': 'created', 'crm_record_id': 42}
         with ThreadPoolExecutor(max_workers=8) as pool:
             first = pool.submit(submit, self.ledger, self.key, BODY, sender)
             self.assertTrue(entered.wait(5))
@@ -48,10 +48,12 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(first.result()[0], 201)
         self.assertEqual(outcomes, [409] * 7)
         self.assertEqual(len(count), 1)
-        self.assertTrue(submit(Ledger(self.path), self.key, BODY, self.unexpected)[1]['replayed'])
+        replay = submit(Ledger(self.path), self.key, BODY, self.unexpected)[1]
+        self.assertTrue(replay['replayed'])
+        self.assertEqual(replay['crm_record_id'], 42)
 
     def test_changed_payload_conflicts_without_send(self):
-        submit(self.ledger, self.key, BODY, lambda _body: (201, {'status': 'created'}))
+        submit(self.ledger, self.key, BODY, lambda _body: (201, {'status': 'created', 'crm_record_id': 42}))
         self.assertEqual(submit(self.ledger, self.key, {**BODY, 'message': 'Changed'}, self.unexpected)[0], 409)
 
     def test_different_key_same_normalized_email_is_held(self):
@@ -80,6 +82,26 @@ class DeliveryTests(unittest.TestCase):
         submit(self.ledger, self.key, BODY, lambda _body: (502, {}))
         matches = [{'id': i, 'description': marker(self.key)} for i in [1, 2]]
         self.assertEqual(reconcile(self.ledger, self.key, matches)['status'], 'unknown')
+
+    def test_success_without_valid_crm_id_is_held(self):
+        for fields in ({}, {'crm_record_id': None}, {'crm_record_id': True},
+                       {'crm_record_id': '42'}, {'crm_record_id': 0}):
+            with self.subTest(fields=fields):
+                key = str(uuid4())
+                body = {**BODY, 'email': f'{key}@example.invalid'}
+                code, result = submit(self.ledger, key, body, lambda _: (201, {'status': 'created', **fields}))
+                self.assertEqual((code, result['status']), (502, 'unknown'))
+                self.assertEqual(submit(self.ledger, key, body, self.unexpected)[0], 409)
+                invalid_record = {'id': fields.get('crm_record_id'), 'description': marker(key)}
+                self.assertEqual(reconcile(self.ledger, key, [invalid_record])['status'], 'unknown')
+
+    def test_legacy_completed_receipt_is_cached_without_resend(self):
+        self.ledger.claim(self.key, normalized(BODY))
+        self.ledger.finish(self.key, 'complete', 201, {'status': 'created', 'request_id': self.key})
+        code, receipt = submit(self.ledger, self.key, BODY, self.unexpected)
+        self.assertEqual(code, 201)
+        self.assertTrue(receipt['replayed'])
+        self.assertNotIn('crm_record_id', receipt)
 
     def test_process_exit_after_claim_does_not_allow_retry(self):
         code = "from enquiry_delivery import Ledger,normalized; import sys,json; Ledger(sys.argv[1]).claim(sys.argv[2],normalized(json.loads(sys.argv[3])))"
