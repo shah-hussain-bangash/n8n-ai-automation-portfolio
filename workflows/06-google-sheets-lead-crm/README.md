@@ -98,3 +98,20 @@ Related visuals:
 - [Lead intake and approval canvas](../../docs/images/workflow-screenshots/lead-intake-and-approval.jpeg) — User-supplied workflow screenshot. Partial historical canvas of intake, duplicate handling, drafting and approval; may differ from current exports.
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Lead webhook |
+| Control | Sales manager approval |
+| Expected output | Lead identity, activity and follow-up writes |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Seed one test lead with a stable Lead ID and submit matching webhook inputs with varied email casing. Approve one complete draft and verify the CRM, audit and manual call task tabs.
+3. Make the lead lookup ambiguous or fail a delivery channel. Verify that the workflow stops or records the individual provider result. Resolve row collisions before retrying a follow-up.
+
+### Evidence and reproduction
+
+- Compare the archived intake, outreach and follow-up cases. Concurrent sheet edits and connected provider receipts require an isolated test. [12/12 cases](../../docs/evidence/2026-12-15/google-sheets-lead-crm.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

@@ -53,3 +53,20 @@ The corrected export passed **8 of 8** isolated scenarios in n8n 2.50.6. The ori
 ## Source
 
 Prepared from the owner-supplied export `Send WhatsApp bulk template messages from Google Sheets or CSV via WOZTELL.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. The execution image summarizes the local test results.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Manual run or CSV form, Sheets recipients |
+| Control | Opt-in and eligibility checks |
+| Expected output | Accepted recipient requests |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Run the sheet path and upload a CSV with consented, opted-out, invalid and duplicate numbers. Only eligible normalized recipients should reach a WOZTELL test submission.
+3. Replay a list only after checking the provider's previous submissions. Duplicate filtering is scoped to one run, and sheet status writeback needs a configured stable row key.
+
+### Evidence and reproduction
+
+- The archived tests exercised CSV extraction and both send loops with simulated provider requests. Check form auth, template variables and delivery with consented test devices. [8/8 cases](../../docs/evidence/2026-12-15/whatsapp-template-campaigns.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

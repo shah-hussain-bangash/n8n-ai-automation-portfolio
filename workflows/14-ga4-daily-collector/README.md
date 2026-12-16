@@ -44,3 +44,24 @@ Integrations: Google Analytics 4, Google Sheets, Parent n8n workflow.
 ## Source
 
 Prepared from the owner-supplied export `WF-02 GA4 Daily Collector.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Subworkflow call with property and date |
+| Control | Scheduled parent |
+| Expected output | Sessions and user rows |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Call the collector with a test GA4 property, date and website ID. Confirm that sessions and active-user metrics retain the site and date association at the sheet boundary.
+3. Exercise a missing property value and check the returned status. Resolve access to the intended GA4 property before retrying an authorization failure.
+
+### Evidence and reproduction
+
+- Run the shared collector rehearsal. Validate connected permissions, quotas and the destination mapping separately. [Shared traffic suite](../../docs/evidence/2026-12-15/traffic-suite-integration.json).
+- Run these isolated rehearsals from the repository root with Python 3 and n8n 2.50.6 on `PATH`.
+
+  ```bash
+  python3 scripts/rehearse_collectors.py
+  ```

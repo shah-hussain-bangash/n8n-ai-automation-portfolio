@@ -137,3 +137,20 @@ Related visuals:
 - [SEO monitoring overview](../../docs/images/traffic-designs/seo-monitoring-overview.png) — Design reference. Proposed read-only SEO analysis and reporting architecture.
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Daily schedule and property data |
+| Control | Scheduled reporting |
+| Expected output | Site/date rows and summaries |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Start with one approved GA4 or Search Console property and one test sheet. Compare property, site and date between the upstream response, transformed rows and destination.
+3. Exercise empty, partial or reordered data. When a property fails, check authorization before rerunning. Disable notifications during an isolated Sheets-only test.
+
+### Evidence and reproduction
+
+- The archive verifies response association in fixture branches. The 320-row result covers one synthetic Search Console transformer. Connected permissions, quota and output throughput need separate evidence. [20 checks and 320 linked rows](../../docs/evidence/2026-12-15/multi-site-traffic-monitoring.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

@@ -33,3 +33,20 @@ The corrected workflow passed **12 of 12** isolated scenarios in n8n 2.50.6. The
 ## Source
 
 Prepared from the owner-supplied export `Whatsapp API Integration.json`. The FAQ and inventory tools are now read-only. The order writer moved to an explicit branch outside the agent.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Inbound WhatsApp message |
+| Control | Explicit order request before order write |
+| Expected output | Reply or order record |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Send a synthetic WhatsApp message from each of two test numbers. Verify the sender context and check that an order record appears only after an explicit request.
+3. Try an unrelated sender or a repeated order request. Check which response or write occurred before replaying an uncertain request.
+
+### Evidence and reproduction
+
+- Use the archived sender, order and replay cases as a baseline. Connected context isolation, consent and durable duplicate protection need verification. [12/12 cases](../../docs/evidence/2026-12-15/whatsapp-customer-service-agent.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

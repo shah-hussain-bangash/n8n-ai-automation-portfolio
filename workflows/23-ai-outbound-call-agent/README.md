@@ -58,3 +58,20 @@ These owner-supplied visuals are documentation references. Historical canvases m
 ![Outbound AI call architecture](../../docs/images/voice-designs/outbound-ai-call-design.jpeg)
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Eligible new sheet row |
+| Control | Eligibility gate |
+| Expected output | Call acceptance, status poll and writeback |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Use an eligible synthetic row, a test agent and a consented number. Correlate call acceptance, the conversation lookup and the final row state.
+3. Return an unconfirmed call or a conversation that remains in progress. Inspect the provider before retrying. The workflow checks the conversation once after its configured delay.
+
+### Evidence and reproduction
+
+- The archived run used a loopback ElevenLabs endpoint and a simulated sheet update. Live call timing and customer outcomes remain open. [9/9 cases](../../docs/evidence/2026-12-15/ai-outbound-call-agent.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

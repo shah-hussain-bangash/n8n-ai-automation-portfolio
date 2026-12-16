@@ -71,3 +71,20 @@ Integrations: EspoCRM REST API, OpenAI, Slack, Brevo, WhatsApp Business.
 ## Source
 
 Prepared from the owner-supplied export `EspoCRM Lead Managament Automation Complete.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Lead webhook |
+| Control | Sales manager approval |
+| Expected output | CRM write and approval-gated follow-up |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Submit a test lead and replay it with quotation marks in the description. Verify that the serialized payload stays valid and updates the same CRM record.
+3. Try a missing email and inspect the first rejected step. If the provider write is uncertain, look up the tested record before sending a second create request.
+
+### Evidence and reproduction
+
+- The five archived cases cover CRM intake and create/update through a simulated EspoCRM API. Treat AI, approval and outreach as separate checks. [5/5 cases](../../docs/evidence/2026-12-14/espocrm-export-regression.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

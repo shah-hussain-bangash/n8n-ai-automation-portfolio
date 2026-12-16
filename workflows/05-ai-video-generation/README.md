@@ -54,3 +54,20 @@ The corrected export passed **9 of 9** local tests in n8n 2.50.6. The original p
 ## Source
 
 Prepared from the owner-supplied export `Generate videos automatically with Veo3 Fast API, Google Drive & email notifications.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. The execution image summarizes the local test results.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Form with prompt |
+| Control | Form submission |
+| Expected output | Drive link sent after file confirmation |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Submit a synthetic prompt containing quotation marks. Confirm the task ID, bounded polling, expected media host, Drive file ID and notification to a test recipient.
+3. Return a cancellation, missing ID, untrusted media host or non-video payload. Check that no success notice is issued. After an uncertain upload look for the Drive file before rerunning.
+
+### Evidence and reproduction
+
+- The archived test used a local Veo stand-in and simulated Drive and SMTP. Video generation quality, connected form login and billing remain to be measured. [9/9 cases](../../docs/evidence/2026-12-15/ai-video-generation-and-delivery.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

@@ -2,7 +2,7 @@
 
 Webhook and manual intake, Odoo duplicate checks, AI classification and response drafting, Slack approval, email/WhatsApp outreach and follow-up.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Sanitized workflow export for configuration and review. Inactive by default. Archived intake and approval fixture results are linked below.
 
 ## Architecture
 
@@ -84,3 +84,26 @@ Related visuals:
 - [End-to-end lead management architecture](../../docs/images/lead-designs/end-to-end-lead-management.png) — Design reference. Diagram completion, production-readiness and benefit claims are source artwork labels, not validated publication results.
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Webhook or form with lead details |
+| Control | Sales manager approval before outreach |
+| Expected output | CRM record and channel requests |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Send a test webhook enquiry with name, email, budget, area and a short message. Compare the first Odoo opportunity ID with the ID returned for a replay. A duplicate should reuse that record.
+3. Submit a missing-email enquiry and deny a draft. The first stops before CRM, and denial blocks delivery. After an uncertain send, reconcile each provider receipt before replaying.
+
+### Evidence and reproduction
+
+- The archived approval report covers the four isolated routing cases. [Approval evidence](approval-execution.json).
+- Start with the [pilot test payload](../../docs/REAL_ESTATE_LEAD_CASE_STUDY.md#connected-pilot-and-measurement). The separate Odoo rehearsal covers three native CRM cases. [Draft PR #1](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/pull/1).
+- Run these isolated rehearsals from the repository root with Python 3 and n8n 2.50.6 on `PATH`.
+
+  ```bash
+  python3 scripts/rehearse_lead_intake.py
+  python3 scripts/rehearse_lead_approval.py
+  ```

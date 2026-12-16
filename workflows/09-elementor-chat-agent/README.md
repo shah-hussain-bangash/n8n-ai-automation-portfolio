@@ -32,3 +32,20 @@ The corrected workflow passed **12 of 12** local scenarios in n8n 2.50.6. The or
 ## Source
 
 Prepared from the owner-supplied export `Elementor Website Builder.json`. The model-driven workflow tool was replaced with an explicit, draft-only subworkflow call.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Chat prompt or screenshot |
+| Control | Explicit draft request required |
+| Expected output | Plan or Elementor draft |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Send a design brief and a supported screenshot to editor chat. Check the design plan, then send an explicit draft request and open the returned staging page ID.
+3. Try a blank or unsupported attachment and check that it stops before model work. If a draft call returns an uncertain result, inspect the existing page before retrying.
+
+### Evidence and reproduction
+
+- The archives exercise planning and draft execution with local endpoints. Verify connected vision quality and map the builder to a staging workflow. [12/12 cases](../../docs/evidence/2026-12-15/elementor-chat-agent.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

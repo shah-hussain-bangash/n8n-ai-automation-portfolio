@@ -43,3 +43,24 @@ Integrations: Google PageSpeed Insights, Google Sheets, Parent n8n workflow.
 ## Source
 
 Prepared from the owner-supplied export `WF-07 PageSpeed Monitor.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Subworkflow call with page URL |
+| Control | Scheduled parent |
+| Expected output | Performance rows |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Call PageSpeed for a test page and verify that the performance score and paint timings are attributed to the correct website and date.
+3. Provide a missing or invalid score. Verify the collector reports an issue and skips the performance write. Check quota or schema errors before retrying.
+
+### Evidence and reproduction
+
+- Run the shared collector rehearsal. Verify API access and the connected destination using one test domain. [Shared traffic suite](../../docs/evidence/2026-12-15/traffic-suite-integration.json).
+- Run these isolated rehearsals from the repository root with Python 3 and n8n 2.50.6 on `PATH`.
+
+  ```bash
+  python3 scripts/rehearse_collectors.py
+  ```

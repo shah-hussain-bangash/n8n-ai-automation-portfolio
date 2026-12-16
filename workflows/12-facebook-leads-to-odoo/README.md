@@ -29,3 +29,20 @@ The corrected workflow passed **12 of 12** isolated scenarios in n8n 2.50.6. The
 ## Source
 
 Prepared from the owner-supplied export `Real Estate Lead Pipeline → Odoo CRM.json`. The original segment desks are retained. Unmapped desks are recorded in the opportunity description.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Facebook lead event |
+| Control | Separate email and WhatsApp consent |
+| Expected output | Opportunity and permitted welcome requests |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Inject a synthetic Facebook lead with known field values. Verify the Odoo match and check the test WhatsApp and email paths independently using their corresponding consent fields.
+3. Try a replay and a lead with one consent field disabled. Verify lookup behavior and that the unconsented channel is skipped. Reconcile provider acceptance separately for each channel.
+
+### Evidence and reproduction
+
+- The archived runs cover mapping, lookup and consent with simulated providers. Verify the connected lead-form schema and CRM fields first. [12/12 cases](../../docs/evidence/2026-12-15/facebook-leads-to-odoo.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.
