@@ -55,7 +55,7 @@ A [standalone synthetic enquiry form](examples/website-enquiry/README.md) submit
 
 ![Actual local browser replay result using synthetic data](examples/website-enquiry/browser-updated.jpg)
 
-This is an isolated local demonstration, not a deployed website integration or a complete AI/approval/outreach journey. Direct-webhook concurrency, AI, human approvals and outbound message delivery remain separate acceptance work.
+The website form and CRM run in disposable local services. Direct-webhook concurrency, AI drafting quality, authenticated human approval and external delivery remain separate acceptance work.
 
 ### Durable request tracking and uncertain-delivery recovery
 
@@ -65,7 +65,13 @@ Eight controlled regression tests passed, together with seven real-service deliv
 
 [Recovery contract and limits](examples/website-enquiry/DELIVERY-RECOVERY.md) · [Delivery report](examples/website-enquiry/delivery-verification.json) · [Browser retry evidence](examples/website-enquiry/delivery-browser-verification.json)
 
-Protection is limited to workers sharing this single-host gateway ledger. Direct n8n calls bypass it. No exactly-once or distributed deployment guarantee is claimed; AI, approval and outbound delivery still need separate verification.
+Protection is limited to workers sharing this single-host gateway ledger. Direct n8n calls bypass it.
+
+### Verified in CI · Odoo lead to approved test email
+
+With a synthetic enquiry, n8n wrote to a disposable Odoo database and a separate read confirmed the CRM record ID. The approval ledger bound the draft text and recipient to that ID. GitHub Actions confirmed exactly one email in a disposable Mailpit inbox, matched its message ID, recipient, subject and body, and blocked unapproved, edited and replayed delivery attempts. The run also passed 27 enquiry unit tests. The reviewer was simulated. Authenticated staging approval and external delivery remain pending.
+
+[Archived JSON](docs/evidence/2026-12-16/website-crm-and-approval.json) · [CI run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971) · [Reproduce the workflow](examples/website-enquiry/APPROVAL-REHEARSAL.md)
 
 ## Getting started
 
@@ -98,7 +104,7 @@ python3 scripts/rehearse_collectors.py
 
 ### Remaining verification
 
-- Live credentials and downstream receipts require connected tests in dedicated test accounts. Archived screenshots, reports and CI results cover synthetic inputs and simulated providers.
+- Live credentials and downstream receipts require connected tests in dedicated test accounts. Archived screenshots, reports and CI results cover synthetic inputs in disposable services and simulated providers.
 - The [multi-site traffic export](workflows/24-multi-site-traffic-monitoring/README.md) passed 20 fixture checks, and one transformer matched 320 synthetic rows. Live throughput at that scale remains open.
 - See the [workflow catalog review](docs/WORKFLOW_CATALOG_RECONCILIATION.md) for the checklist used to evaluate additional exports.
 
