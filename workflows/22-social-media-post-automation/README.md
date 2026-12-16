@@ -19,9 +19,9 @@ Integrations: Google Sheets, Anthropic, Telegram, Google Drive, LinkedIn, Facebo
 
 ## Reviewed image and recovery
 
-The LinkedIn route reuses the same n8n binary item sent to Telegram for review. It does not fetch the Drive file again after approval. If the preview attachment is unavailable, the workflow stops before LinkedIn and requires a fresh approval. Preserve n8n binary data for the review period and verify resume behavior on a disposable instance before activation.
+The LinkedIn route reuses the same n8n binary item sent to Telegram for review. It does not fetch the Drive file again after approval. If the preview attachment is unavailable, the workflow stops before LinkedIn and requires a fresh approval. Preserve n8n binary data for the review period.
 
-Run `node --test scripts/check_linkedin_reviewed_media.mjs` from the repository root. The check exercises the exported Code node, inline and storage-backed data, missing data, and the approval-to-publisher connections. It runs in Node with fixture data. [Reviewed-media execution report](../../docs/evidence/2026-12-16/linkedin-reviewed-media.json). Real Telegram approval, n8n binary recovery after a restart, and LinkedIn delivery still require a connected test. The earlier eight native n8n fixture scenarios apply to the earlier export recorded in the evidence report.
+Run `node --test scripts/check_linkedin_reviewed_media.mjs` from the repository root. The check exercises the exported Code node, inline and storage-backed data, missing data, and the approval-to-publisher connections. It runs in Node with fixture data. [Reviewed-media execution report](../../docs/evidence/2026-12-16/linkedin-reviewed-media.json). Run `python3 scripts/rehearse_linkedin_media_restart.py` with n8n 2.50.6 on `PATH` to exercise restart recovery. It starts a disposable n8n server, waits for two executions, restarts it and submits synthetic decisions using the original callback URLs. The report compares reviewed and published image hashes and records the denial branch. The CI run retains this report in its execution evidence artifact. Live Telegram approval and LinkedIn delivery remain outside the rehearsal. The earlier eight native n8n fixture scenarios apply to the earlier export recorded in the evidence report.
 
 ## Review before activation
 
