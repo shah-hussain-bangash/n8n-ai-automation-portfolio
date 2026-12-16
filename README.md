@@ -8,7 +8,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 | ---: | ---: | ---: |
 | 24 | 24/24 | 23 cases across six workflows |
 
-[Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
+[Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Website-to-Odoo approval and recovery case study](examples/website-enquiry/CASE-STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Portfolio video
 
@@ -48,6 +48,34 @@ flowchart TD
 | Missing email | The workflow rejected the enquiry before calling an external service. |
 
 The [intake evidence](workflows/01-ai-real-estate-lead-management/intake-execution.json) and [approval evidence](workflows/01-ai-real-estate-lead-management/approval-execution.json) used synthetic enquiries and local stand-ins for the CRM, model, Slack, email and WhatsApp. For a connected demo, use the [configuration guide](workflows/01-ai-real-estate-lead-management/CONFIGURATION.md) with test accounts. Capture the n8n execution path, the Slack decision and the CRM result for the same enquiry, then replay it to check that the lead ID stays stable.
+
+### Verified execution · Native Odoo CRM
+
+The lead workflow's native Odoo nodes ran against a disposable Odoo Community 19 database. Three sequential cases verified missing-email rejection, creation of one CRM record and an update to the same record on replay. [Execution report](workflows/01-ai-real-estate-lead-management/odoo-crm-execution.json) · [Reproduction steps](workflows/01-ai-real-estate-lead-management/README.md#reproduce-the-native-odoo-crm-rehearsal)
+
+### Verified locally · Website form to native CRM
+
+A [standalone synthetic enquiry form](examples/website-enquiry/README.md) submits through an actual n8n production webhook to the exported native Odoo search/create/update nodes. Seven HTTP integration checks passed locally, including an independent CRM read after create and sequential replay. A separate browser submission returned `created`, then `updated`; the saved CRM description matched the replay.
+
+[Automated result](examples/website-enquiry/verification.json) · [Browser result](examples/website-enquiry/browser-verification.json) · [Reproduction instructions and limits](examples/website-enquiry/README.md)
+
+![Actual local browser replay result using synthetic data](examples/website-enquiry/browser-updated.jpg)
+
+This result covers the local intake path. The [approval and recovery case study](examples/website-enquiry/CASE-STUDY.md) documents separate disposable tests for authenticated review, exact-draft approval, and Mailpit recovery. Live website integration and external delivery remain open.
+
+### Durable request tracking and uncertain-delivery recovery
+
+The local gateway now commits a request claim before calling n8n. Completed requests return a cached response; changed payloads conflict, and processing or unknown deliveries hold the same normalized email. Browser retries retain their request ID across a page reload. Independent CRM marker reconciliation can confirm an uncertain write without resending it.
+
+Eight controlled regression tests passed, together with seven real-service delivery/recovery scenarios and the seven baseline HTTP checks. A separate browser check retained one request ID and one CRM record through repeated submission and reload. Fault injection is identified explicitly; it is not evidence of a real provider outage.
+
+[Recovery contract and limits](examples/website-enquiry/DELIVERY-RECOVERY.md) · [Delivery report](examples/website-enquiry/delivery-verification.json) · [Browser retry evidence](examples/website-enquiry/delivery-browser-verification.json)
+
+Protection is limited to workers sharing this single-host gateway ledger. Direct n8n calls bypass it. Distributed delivery remains outside the rehearsal.
+
+### Website-to-Odoo approval and recovery
+
+The [connected approval and recovery case study](examples/website-enquiry/CASE-STUDY.md) links six successful native CRM rehearsal runs. The latest run passed 41 local tests and verified the `list`, `inspect`, and `apply` recovery commands. Both held drafts had one matching Mailpit capture, and the inbox count stayed unchanged during reconciliation. Production reviewer identity and external delivery remain unverified. [Latest JSON report](examples/website-enquiry/operator-reconciliation-native.json)
 
 ## Getting started
 

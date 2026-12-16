@@ -1,0 +1,361 @@
+{
+  "id": "websiteCrmDemo",
+  "name": "LOCAL synthetic website CRM rehearsal",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-website-enquiry",
+        "options": {},
+        "responseMode": "responseNode",
+        "authentication": "headerAuth"
+      },
+      "id": "34c1925b-b854-4446-989f-99b2324312fb",
+      "name": "Lead Webhook (HTTP)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        192
+      ],
+      "webhookId": "ba803b0b-c1d2-4217-90e8-ce9985cc73d2",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "web-demo-hook",
+          "name": "web-demo-hook"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "has-name",
+              "leftValue": "={{ $json.body.name || $json[\"Full Name\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "has-email",
+              "leftValue": "={{ $json.body.email || $json.Email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "540acc67-0ef8-4a49-902e-7f119c5802bd",
+      "name": "Validate Required Fields",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "limit": 1,
+        "filters": {
+          "filter": [
+            {
+              "fieldName": "email_from",
+              "value": "={{ $json.body.email || $json.Email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "244ae1a6-e8f0-41a7-b257-aec6167da48c",
+      "name": "Duplicate Lead Check (Odoo)",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        448,
+        192
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "odooApiKeyApi": {
+          "id": "web-demo-odoo",
+          "name": "web-demo-odoo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dup",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "8fdb2f48-827f-44ea-9b34-7c6eb2f6cfd9",
+      "name": "Duplicate Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "update",
+        "opportunityId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "fieldsToSend": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $(\"Lead Webhook (HTTP)\").item.json.body.phone }}",
+            "description": "={{ $(\"Lead Webhook (HTTP)\").item.json.body.message }}"
+          }
+        }
+      },
+      "id": "fc436879-e232-4ef7-a59d-17ba78fd384e",
+      "name": "Update Existing Lead in Odoo",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        896,
+        96
+      ],
+      "credentials": {
+        "odooApiKeyApi": {
+          "id": "web-demo-odoo",
+          "name": "web-demo-odoo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "create",
+        "fieldsToSend": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ ($(\"Lead Webhook (HTTP)\").item.json.body.name || $json[\"Full Name\"]) + \" - Real Estate Lead\" }}",
+            "contact_name": "={{ $(\"Lead Webhook (HTTP)\").item.json.body.name }}",
+            "email_from": "={{ $(\"Lead Webhook (HTTP)\").item.json.body.email }}",
+            "phone": "={{ $(\"Lead Webhook (HTTP)\").item.json.body.phone }}",
+            "description": "={{ $(\"Lead Webhook (HTTP)\").item.json.body.message }}"
+          }
+        }
+      },
+      "id": "81c01d60-597b-405a-be9b-9ba21453d4af",
+      "name": "Create New Lead in Odoo",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        896,
+        288
+      ],
+      "credentials": {
+        "odooApiKeyApi": {
+          "id": "web-demo-odoo",
+          "name": "web-demo-odoo"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "8966ab9c-165a-4d44-88dd-43657375deb1",
+      "name": "Invalid Lead - Missing Fields",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        448,
+        384
+      ]
+    },
+    {
+      "id": "respond-created",
+      "name": "Respond created",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({status: \"created\", crm_record_id: $json.id}) }}",
+        "options": {
+          "responseCode": 201
+        }
+      }
+    },
+    {
+      "id": "respond-updated",
+      "name": "Respond updated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({status: \"updated\", crm_record_id: $json.id}) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "respond-invalid",
+      "name": "Respond invalid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1100,
+        400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"status\": \"invalid\"}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Lead Webhook (HTTP)": {
+      "main": [
+        [
+          {
+            "node": "Validate Required Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Required Fields": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Lead Check (Odoo)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Invalid Lead - Missing Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Lead Check (Odoo)": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Found?": {
+      "main": [
+        [
+          {
+            "node": "Update Existing Lead in Odoo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create New Lead in Odoo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Existing Lead in Odoo": {
+      "main": [
+        [
+          {
+            "node": "Respond updated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create New Lead in Odoo": {
+      "main": [
+        [
+          {
+            "node": "Respond created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invalid Lead - Missing Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

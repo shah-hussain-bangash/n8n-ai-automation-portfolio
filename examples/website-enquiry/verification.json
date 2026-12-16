@@ -1,0 +1,85 @@
+{
+  "recorded_at": "2026-12-16T08:04:14.680535+00:00",
+  "scope": "Local HTTP form gateway, real n8n webhook, native Odoo CRM, independent JSON-2 read",
+  "n8n_version": "2.50.6",
+  "odoo_image": "odoo:19.0",
+  "cases": [
+    {
+      "case": "native-missing-email",
+      "http": 400,
+      "matching_records": 0
+    },
+    {
+      "case": "gateway-non-synthetic-email",
+      "http": 400,
+      "matching_records": 0
+    },
+    {
+      "case": "gateway-untrusted-origin",
+      "http": 403,
+      "matching_records": 0
+    },
+    {
+      "case": "gateway-invalid-body-type",
+      "http": 400,
+      "matching_records": 0
+    },
+    {
+      "case": "create",
+      "http": 201,
+      "matching_records": 1,
+      "record_id": 1,
+      "response": {
+        "status": "created",
+        "request_id": "06265958-b486-49f7-b8a8-a38c4120c7aa"
+      }
+    },
+    {
+      "case": "sequential-replay",
+      "http": 200,
+      "matching_records": 1,
+      "record_id": 1,
+      "response": {
+        "status": "updated",
+        "request_id": "1e60b960-8e27-4a7d-9e8d-a26eeb5b7549"
+      }
+    },
+    {
+      "case": "missing-webhook-key",
+      "http": 403
+    }
+  ],
+  "source_workflow_sha256": "b66f9871049402e840a6d83997a6854940b1eb5be43bd755d44f46a6292021f3",
+  "odoo_version": {
+    "version_info": [
+      19,
+      0,
+      0,
+      "final",
+      0,
+      ""
+    ],
+    "version": "19.0-20261215"
+  },
+  "images": {
+    "n8n": [
+      "docker.n8n.io/n8nio/n8n@sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df"
+    ],
+    "odoo": [
+      "odoo@sha256:cf790ba0f279cfc6bbbd2dd1400219170ca8592ddd15be1978bd9319e0e501ab"
+    ],
+    "postgres": [
+      "postgres@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+    ]
+  },
+  "replay_preserved_record_id": true,
+  "excluded": [
+    "live websites",
+    "cloud n8n",
+    "AI",
+    "human approval",
+    "outbound messaging",
+    "direct-webhook concurrent duplicate prevention",
+    "production readiness"
+  ]
+}

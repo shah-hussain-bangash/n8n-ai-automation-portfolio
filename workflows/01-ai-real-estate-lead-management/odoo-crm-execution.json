@@ -1,0 +1,24 @@
+{
+  "scope": "native n8n Odoo CRM nodes and disposable loopback Odoo",
+  "n8n_version": "2.50.6",
+  "odoo_version": "19.0",
+  "workflow_sha256": "78f01ec45529f919a76b5ed9627fab24dc063b69ac832e7efc42c75418b147a6",
+  "cases": [
+    {
+      "case": "missing-email",
+      "route": "Invalid Lead - Missing Fields",
+      "matching_records": 0
+    },
+    {
+      "case": "new-lead",
+      "route": "Create New Lead in Odoo",
+      "matching_records": 1
+    },
+    {
+      "case": "replay",
+      "route": "Update Existing Lead in Odoo",
+      "matching_records": 1
+    }
+  ],
+  "replay_preserved_record_id": true
+}
