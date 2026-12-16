@@ -31,9 +31,11 @@ def main():
     records = demo.rows(c, lead['email'])
     assert all(code in (201, 409) for code, _ in replies) and any(code == 201 for code, _ in replies)
     assert len(records) == 1 and marker(key) in records[0]['description']
+    record_id = records[0]['id']
+    assert all(value['crm_record_id'] == record_id for code, value in replies if code == 201)
     assert ledger.get(key)['attempts'] == 1
     results.append({'case': 'eight-simultaneous-same-key', 'http_codes': [code for code, _ in replies],
-                    'crm_records': 1, 'ledger_delivery_attempts': 1})
+                    'crm_records': 1, 'crm_record_id': record_id, 'ledger_delivery_attempts': 1})
     assert post(key, {**lead, 'message': 'Conflicting changed payload'})[0] == 409
     assert 'Conflicting' not in demo.rows(c, lead['email'])[0]['description']
     results.append({'case': 'same-key-changed-payload', 'http': 409, 'crm_unchanged': True})
@@ -41,8 +43,8 @@ def main():
     code = "from enquiry_delivery import Ledger,submit; import sys,json; forbidden=lambda _: (_ for _ in ()).throw(RuntimeError('Unexpected resend')); print(json.dumps(submit(Ledger(sys.argv[1]),sys.argv[2],json.loads(sys.argv[3]),forbidden)))"
     replay = json.loads(subprocess.check_output([sys.executable, '-c', code, str(ledger.path), key,
                                                json.dumps(lead)], cwd=Path(__file__).parent, text=True))
-    assert replay[0] == 201 and replay[1]['replayed']
-    results.append({'case': 'completed-result-after-process-reopen', 'http': replay[0], 'transport_called': False})
+    assert replay[0] == 201 and replay[1]['replayed'] and replay[1]['crm_record_id'] == record_id
+    results.append({'case': 'completed-result-after-process-reopen', 'http': replay[0], 'crm_record_id': record_id, 'transport_called': False})
 
     lost_lead, lost_key = body('lost-response'), str(uuid4())
     def lose_after_commit(payload):
