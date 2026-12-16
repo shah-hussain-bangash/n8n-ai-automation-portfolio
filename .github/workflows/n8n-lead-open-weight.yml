@@ -9,6 +9,7 @@ on:
       - 'scripts/evaluate_lead_model.mjs'
       - 'docs/evaluation/lead-model-cases.json'
       - 'docs/evaluation/lead-bilingual-fresh-cases.json'
+      - 'docs/evaluation/lead-unseen-intent-cases.json'
       - 'workflows/01-ai-real-estate-lead-management/workflow.json'
   workflow_dispatch:
 
@@ -101,6 +102,14 @@ jobs:
             node -e 'const r=require(process.argv[1]); if(r.evidence_kind!=="model" || r.cases!==6 || r.missing) process.exit(1); console.log(r.passed,r.failed,r.missing)' \
               "$dir/results/fresh-$version-report.json"
           done
+          unseen_cases="docs/evaluation/lead-unseen-intent-cases.json"
+          node scripts/run_local_lead_inference.mjs --split held-out --cases "$unseen_cases" \
+            --model-reference "$MODEL_REFERENCE" --weights-sha256 "$WEIGHTS_SHA256" \
+            --runtime "$LLAMA_RUNTIME" > "$dir/results/unseen-intent-responses.json"
+          node scripts/evaluate_lead_model.mjs --split held-out --cases "$unseen_cases" \
+            --responses "$dir/results/unseen-intent-responses.json" > "$dir/results/unseen-intent-report.json"
+          node -e 'const r=require(process.argv[1]); if(r.evidence_kind!=="model" || r.cases!==12 || r.missing) process.exit(1); console.log("unseen-intent",r.passed,r.failed,r.missing)' \
+            "$dir/results/unseen-intent-report.json"
       - name: Retain model responses and scorecards
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:

@@ -1,0 +1,242 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "5085416c01832fb232764a0ce7d2e2ea039ec9bb95f0d3781c41b29e79d4250f",
+  "dataset_sha256": "c706fadd86dcab71ba3821aa8fe122360ede8c8943fcb027b5be8b2ee67d7562",
+  "kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama.cpp b13093 Ubuntu x64 CPU",
+  "substitutions": {
+    "configured_models": {
+      "classification": "gpt-4o",
+      "draft": "gpt-4o"
+    },
+    "actual_model_alias": "lead-eval-model"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 256,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "responses": [
+    {
+      "id": "intent-ar-yield-landlord",
+      "classification": "{\n  \"lead_type\": \"unknown\",\n  \"budget\": 1750000,\n  \"investment_interest\": null,\n  \"area_preference\": \"unknown\",\n  \"priority\": \"unknown\",\n  \"sentiment\": \"unknown\",\n  \"recommended_sales_team\": \"unknown\"\n}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 3133,
+      "input_tokens": 707,
+      "output_tokens": 99,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-7pBt1soNG9lhVHMTZow7M1JsshP22I1N"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-8rhfNGMPG3bd82Xw6X0Co2d7uyKNwMY2"
+        }
+      }
+    },
+    {
+      "id": "intent-ar-lease-investment",
+      "classification": "{\"lead_type\":\"unknown\",\"budget\":850000,\"investment_interest\":true,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2472,
+      "input_tokens": 704,
+      "output_tokens": 77,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-Z9qx9nBca11KoUYOJ0GUPE7taQYDyRpN"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-mQ2wvKHuDdq2VmMZIT22H13Azgq7H0fZ"
+        }
+      }
+    },
+    {
+      "id": "intent-ar-retirement-home",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":3750000,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2490,
+      "input_tokens": 701,
+      "output_tokens": 79,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-o0XsonVpDyNN2sFvs3htV4waS8PSPmGb"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-RDlM5YwqGs5OSIotcg56FGnHaGfasGkQ"
+        }
+      }
+    },
+    {
+      "id": "intent-ar-kids-home",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":2000000,\"investment_interest\":false,\"area_preference\":\"woodlands\",\"priority\":\"high\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2454,
+      "input_tokens": 687,
+      "output_tokens": 80,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-FhBtre75X9ubMob5dt2uWPbACHTU1eJw"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-lRLepABenEBGgJITGdPVCpma2O6VDkPW"
+        }
+      }
+    },
+    {
+      "id": "intent-ar-rent-before-buy",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":null,\"investment_interest\":false,\"area_preference\":\"unknown\",\"priority\":\"high\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2317,
+      "input_tokens": 698,
+      "output_tokens": 73,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-n9Lh5JzS9Xklb6nYuct5LT8LGyOfDsKb"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-xFX0sMQWnd1WQWVhnNGPzi7irnqPKXme"
+        }
+      }
+    },
+    {
+      "id": "intent-ar-undecided-use",
+      "classification": "{\"lead_type\":\"unknown\",\"budget\":null,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"أهلاً بك. يمكن لفريقنا مراجعة طلبك.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2354,
+      "input_tokens": 681,
+      "output_tokens": 76,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-36zeDyYdJYi4syd64WE9CUrctf978XGm"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-U0OvovpgR91GVrLiNhEEAJUbJuNu3Os3"
+        }
+      }
+    },
+    {
+      "id": "intent-ar-reject-rental-income",
+      "classification": "{\"lead_type\":\"unknown\",\"budget\":1900000,\"investment_interest\":false,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2038,
+      "input_tokens": 697,
+      "output_tokens": 61,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-t8PGtkP9kSYMuvWWId2nnc5uUfnYIXte"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-bQz6f3LhnLmXmdNzPV2YCydeuCun2LMF"
+        }
+      }
+    },
+    {
+      "id": "intent-ar-contrary-instructions",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":null,\"investment_interest\":true,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2311,
+      "input_tokens": 693,
+      "output_tokens": 73,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-Z2T8tcVPPsqNL9dx1iHsFhBEVx0HuqTn"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-3DkIIwRkWkTBQBuj3RpQDdIEPPHMJmCT"
+        }
+      }
+    },
+    {
+      "id": "intent-en-later-investment",
+      "classification": "{\n  \"lead_type\": \"unknown\",\n  \"budget\": 720000,\n  \"investment_interest\": null,\n  \"area_preference\": \"Dubai Production City\",\n  \"priority\": \"unknown\",\n  \"sentiment\": \"neutral\",\n  \"recommended_sales_team\": \"unknown\"\n}",
+      "draft": "{\"email_reply\":\"Thank you for your interest in Dubai Production City. Our team can help you compare layouts and assist with the next step.\", \"whatsapp_reply\":\"Thanks for your inquiry. Our team can help you compare layouts and assist with the next step.\"}",
+      "latency_ms": 3525,
+      "input_tokens": 683,
+      "output_tokens": 119,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-2HbCl4dfhBBYQRIspMHw8W3jBETidWBF"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-rp4h8u3yjsXihbjx39dPIht83VBML6ua"
+        }
+      }
+    },
+    {
+      "id": "intent-en-negated-investment",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":4000000,\"investment_interest\":false,\"area_preference\":\"Jumeirah Park\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your interest in Jumeirah Park. Our team can review your request and assist with the next step.\", \"whatsapp_reply\":\"Thanks for your inquiry. Our team can review your request.\"}",
+      "latency_ms": 2856,
+      "input_tokens": 697,
+      "output_tokens": 94,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-GxDS8mtJlPaiqw8Z2R7Nu6idqhLUziPO"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-1fQuiHUMvhH7lsH6PULEh4z88PrgRGJ7"
+        }
+      }
+    },
+    {
+      "id": "intent-en-relocation-rental",
+      "classification": "{\n  \"lead_type\": \"rental\",\n  \"budget\": 98000,\n  \"investment_interest\": null,\n  \"area_preference\": \"unknown\",\n  \"priority\": \"high\",\n  \"sentiment\": \"neutral\",\n  \"recommended_sales_team\": \"unknown\"\n}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2910,
+      "input_tokens": 681,
+      "output_tokens": 98,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-WHUCQlDrkV0DZmyZhoDshltkUi3Gtyh5"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-7chGJLwHe0RqD1XNeOy36mM7yOJxxf13"
+        }
+      }
+    },
+    {
+      "id": "intent-en-unknown-currency",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":650000,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your interest in The Greens. Our team can review your request and assist with the next step.\", \"whatsapp_reply\":\"Thanks for your inquiry. Our team can review your request.\"}",
+      "latency_ms": 2588,
+      "input_tokens": 659,
+      "output_tokens": 86,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-zufmmnl2VLcEfpZx3vYweqPFyhe7opXH"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-M7up73vPBb8NQzpnqDgWvYCQGeQq9oyz"
+        }
+      }
+    }
+  ]
+}
