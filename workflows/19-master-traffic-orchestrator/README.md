@@ -2,7 +2,7 @@
 
 Scheduled Google Sheets website intake, active-site filtering, per-batch GA4/GSC/uptime/PageSpeed/keyword collector calls, status aggregation, workflow logging and Slack reporting.
 
-**Status:** Inactive export. Five local integration scenarios passed in n8n 2.50.6 using native subworkflow calls with simulated providers. [Execution evidence](../../docs/evidence/2026-12-15/master-traffic-orchestrator.json).
+**Status:** Inactive export. Five local integration scenarios on the December 15 revision passed in n8n 2.50.6 using native subworkflow calls with simulated providers. [Execution evidence](../../docs/evidence/2026-12-15/master-traffic-orchestrator.json).
 
 ## Architecture
 
@@ -21,13 +21,13 @@ Integrations: Google Sheets, Five n8n collector subworkflows, Slack.
 
 - Import the five collector workflows first and reselect every Execute Workflow destination; the original installation IDs were removed.
 - The workflow is configured for 06:00 Asia/Dubai. Verify the actual schedule after import.
-- Use a unique Website_ID per active row. Collector statuses are joined by that ID. Missing, invalid, or duplicate statuses surface as collector warnings.
+- Use one unique `Website_ID` per active row. The workflow checks the entire active inventory before batching. Blank or duplicate IDs fail the execution before it calls collectors. Collector responses with missing, invalid or duplicate statuses still surface as warnings.
 - An empty or inactive Websites tab produces a no-active-websites summary. Verify error notifications and report delivery with connected test destinations.
 - Configure the Websites schema, active filter, logging tab, Slack destination and collector credentials before activation.
 
 ## Validation
 
-15 nodes and 20 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). The fixture suite covered a healthy run, two batches with mixed collector outcomes, inactive and empty inputs, and a collector returning no results. Google Sheets writes, Slack delivery, and provider access remain outside the integrated test.
+16 nodes and 21 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). The fixture suite covered a healthy run, two batches with mixed collector outcomes, inactive and empty inputs, and a collector returning no results. Google Sheets writes, Slack delivery, and provider access remain outside the integrated test.
 
 ## Node inventory
 
@@ -37,6 +37,7 @@ Integrations: Google Sheets, Five n8n collector subworkflows, Slack.
 | Read Websites Tab | `n8n-nodes-base.googleSheets` | default |
 | Active = TRUE | `n8n-nodes-base.filter` | default |
 | Any Active Websites? | `n8n-nodes-base.if` | default |
+| Validate Active Website IDs | `n8n-nodes-base.code` | validate full active inventory |
 | KPI Engine | `n8n-nodes-base.code` | default |
 | Append Workflow_Log | `n8n-nodes-base.googleSheets` | append |
 | Daily Slack Summary | `n8n-nodes-base.slack` | default |
@@ -52,6 +53,10 @@ Integrations: Google Sheets, Five n8n collector subworkflows, Slack.
 ## Source
 
 Prepared from the owner-supplied export `WF-01 Master Traffic Orchestrator.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No independently verified production performance metrics are claimed. User-supplied visual references are identified below.
+
+## Reproduce the inventory guard
+
+Run `node --test scripts/rehearse_traffic_inventory.mjs` to evaluate the exported guard and verify that the workflow routes active inventory through it before collection. With n8n 2.50.6 on `PATH`, run `python3 scripts/rehearse_traffic_inventory_n8n.py` to repeat the guard cases in an isolated n8n execution. Both checks use synthetic inventory rows. [Local regression report](../../docs/evidence/2026-12-16/traffic-inventory.json)
 
 ## Integrated collector test
 

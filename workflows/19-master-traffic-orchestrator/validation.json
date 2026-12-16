@@ -1,11 +1,11 @@
 {
   "workflow": "Master Traffic Orchestrator",
-  "nodes": 15,
-  "connections": 20,
+  "nodes": 16,
+  "connections": 21,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 28,
-  "validation": "Static graph checks and five local native subworkflow reporting scenarios with simulated providers."
+  "validation": "The December 15 native fixtures cover the earlier revision. This revision adds an isolated inventory preflight regression suite."
 }

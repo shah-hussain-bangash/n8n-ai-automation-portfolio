@@ -556,6 +556,19 @@
       ],
       "id": "6377eec9-5153-4b75-93ec-d490e23ca345",
       "name": "Wait for Collector Results"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst websiteIds = new Set();\n\nfor (const { json } of items) {\n  const value = json.Website_ID;\n  if (!['string', 'number'].includes(typeof value) || !String(value).trim()) {\n    throw new Error('Active website inventory contains a missing or invalid Website_ID.');\n  }\n  const id = String(value).trim();\n  if (websiteIds.has(id)) {\n    throw new Error('Active website inventory contains a duplicate Website_ID.');\n  }\n  websiteIds.add(id);\n}\n\nreturn items;"
+      },
+      "id": "51d6a71b-a24a-4ca2-abae-b2dfbeeb8ea1",
+      "name": "Validate Active Website IDs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
     }
   ],
   "connections": {
@@ -722,7 +735,7 @@
       "main": [
         [
           {
-            "node": "Loop Over Websites",
+            "node": "Validate Active Website IDs",
             "type": "main",
             "index": 0
           }
@@ -741,6 +754,17 @@
         [
           {
             "node": "Combine Website Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Active Website IDs": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Websites",
             "type": "main",
             "index": 0
           }

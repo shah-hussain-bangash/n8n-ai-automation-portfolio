@@ -1,0 +1,17 @@
+{
+  "tested_date": "2026-12-16",
+  "workflow_path": "workflows/19-master-traffic-orchestrator/workflow.json",
+  "workflow_sha256": "e057f4b4f3c511dfcd3195c2f32449bf23ff812206857838ba985a0ef717899f",
+  "test_path": "scripts/rehearse_traffic_inventory.mjs",
+  "test_sha256": "7775db28ff5e23ed21232c9f529a685d71797188e482b31540f286c2f3d2217c",
+  "node_version": "v24.24.0",
+  "scope": "Exported Code JavaScript and graph placement with synthetic inventory. Native n8n and external providers are not part of this report.",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    "active inventory is validated before batches and empty inventory still reports",
+    "unique rows spanning multiple batches continue unchanged",
+    "duplicate IDs across batch boundaries are rejected",
+    "empty and invalid IDs are rejected"
+  ]
+}
