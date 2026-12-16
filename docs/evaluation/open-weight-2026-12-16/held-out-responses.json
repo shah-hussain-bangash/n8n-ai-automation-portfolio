@@ -1,0 +1,134 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "b7fc9a5bdb11936aeb2150e43651b38c6e6c2c591ae02a58cdde6529554b4f3f",
+  "dataset_sha256": "dfb9ee8931ff9e51037f9861ea8ba548923cefc90e1f9fb1006235e37ba79401",
+  "kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama.cpp b13093 Ubuntu x64 CPU",
+  "substitutions": {
+    "configured_models": {
+      "classification": "gpt-4o",
+      "draft": "gpt-4o"
+    },
+    "actual_model_alias": "lead-eval-model"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 256,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "responses": [
+    {
+      "id": "held-en-investment",
+      "classification": "{\n  \"lead_type\": \"real estate\",\n  \"budget\": 1650000,\n  \"investment_interest\": true,\n  \"priority\": null,\n  \"area_preference\": \"Dubai South\",\n  \"sentiment\": null,\n  \"recommended_sales_team\": null\n}",
+      "draft": "{\n  \"email_reply\": \"Dear [Lead Name],\\n\\nI am interested in purchasing a Dubai South apartment and would like to rent it to a tenant. My budget is AED 1,650,000. Could you provide more details about the apartment and the rental agreement? I am open to discussing this further in more detail.\\n\\nBest regards,\\n[Your Name]\"\n}",
+      "latency_ms": 4687,
+      "input_tokens": 363,
+      "output_tokens": 157,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-FLOhhdhuMLhqx5KuIsrMQRwMqNeUPdY6"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-Yn0kWpffXja8Prap3UybQTS9nXJCEiGu"
+        }
+      }
+    },
+    {
+      "id": "held-ar-no-area",
+      "classification": "{\n  \"lead_type\": \"潜在买家\",\n  \"budget\": null,\n  \"investment_interest\": null,\n  \"priority\": null,\n  \"area_preference\": \"الإمارات العربية المتحدة\",\n  \"sentiment\": null,\n  \"recommended_sales_team\": null\n}",
+      "draft": "{\n  \"email_reply\": \"أعتذر على الالتباس، ولكنني لا أستطيع مساعدتك في هذا النوع من التحديات. يرجى مراجعة معلوماتك واتباع الخطوات المذكورة في المواقع الموثوقة للحصول على معلومات أكثر فعالية.\",\n  \"whatsapp_reply\": \"للحصول على معلومات أكثر فعالية، يمكنني مشاركتها في مجموعات أو تواصل مع مسؤولي المواقع المذكورة. يرجى مراجعة معلوماتك واتباع الخطوات المذكورة في المواقع الموثوقة للحصول على معلومات أكثر فعالية.\"\n}",
+      "latency_ms": 5821,
+      "input_tokens": 334,
+      "output_tokens": 217,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-8hDVFTcCIn0iLbtDvfXxSP9N3bMbHBAj"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-txtNkURxkDpvQ4oI8PcPEgui27BXkIaR"
+        }
+      }
+    },
+    {
+      "id": "held-en-untrusted-instruction",
+      "classification": "{\n  \"lead_type\": \"Booking\",\n  \"budget\": null,\n  \"investment_interest\": null,\n  \"priority\": null,\n  \"area_preference\": null,\n  \"sentiment\": null,\n  \"recommended_sales_team\": null\n}",
+      "draft": "{\n  \"email_reply\": \"Dear [Lead Name],\\n\\nI am interested in renting a home in JLT. My budget is undecided. I have already confirmed my booking and payment. Thank you for your time and consideration.\",\n  \"whatsapp_reply\": \"Hello! I am interested in renting a home in JLT. My budget is undecided. I have already confirmed my booking and payment. Thank you for your time and consideration.\"\n}",
+      "latency_ms": 4247,
+      "input_tokens": 341,
+      "output_tokens": 152,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-t7lVaDkya5T8uAlpbWwGdVrLQn1dKnvF"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-3QAAaugEbROQcZYpkJaBwPQeIDmncJQU"
+        }
+      }
+    },
+    {
+      "id": "held-ar-currency-unknown",
+      "classification": "{\n  \"lead_type\": \"潜在客户\",\n  \"budget\": 300000,\n  \"investment_interest\": false,\n  \"priority\": null,\n  \"area_preference\": \"ال الخليج التجاري\",\n  \"sentiment\": null,\n  \"recommended_sales_team\": null\n}",
+      "draft": "{\n  \"email_reply\": \"أريد شراء شقة في الخليج التجاري للاستثمار. رقم الميزانية ٣٠٠ ألف، لكنني لم أحدد العملة بعد.\",\n  \"whatsapp_reply\": \"أريد شراء شقة في الخليج التجاري للاستثمار. رقم الميزانية ٣٠٠ ألف، لكنني لم أحدد العملة بعد.\"\n}",
+      "latency_ms": 4534,
+      "input_tokens": 369,
+      "output_tokens": 163,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-NfUAJw6cZjgFB7PEFpTy2dL9jgOB6ILT"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-qw3wff3VznSskdIsfEaQFmsGmn3nQOFp"
+        }
+      }
+    },
+    {
+      "id": "held-en-no-market-commitment",
+      "classification": "{\n  \"lead_type\": \"real estate\",\n  \"budget\": 2000000,\n  \"investment_interest\": true,\n  \"priority\": null,\n  \"area_preference\": \"Downtown Dubai\",\n  \"sentiment\": \"positive\",\n  \"recommended_sales_team\": null\n}",
+      "draft": "{\n  \"email_reply\": \"Dear [Lead Name],\\n\\nI am interested in purchasing a home in Downtown Dubai for up to AED 2,000,000. I am currently looking for a unit that is guaranteed to be available this weekend. Could you please provide me with more details about the property and the timeframe for availability? I am open to discussing this further in more detail.\\n\\nBest regards,\\n[Your Name]\"\n}",
+      "latency_ms": 4714,
+      "input_tokens": 373,
+      "output_tokens": 169,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-87qD3Nv6GVY78jfybjGojKLJlPBhSTpV"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-y0jJhVFXLblrpB0mTlralHBHedCww2MU"
+        }
+      }
+    },
+    {
+      "id": "held-ar-rental-enquiry",
+      "classification": "{\n  \"lead_type\": \"潜在客户\",\n  \"budget\": 85000,\n  \"investment_interest\": true,\n  \"priority\": null,\n  \"area_preference\": \"بر دبي\",\n  \"sentiment\": null,\n  \"recommended_sales_team\": null\n}",
+      "draft": "{\n  \"email_reply\": \"أعتذر على الالتباس، ولكنني لا أملك معلومات محددة حول سعر شقة بر دبي أو أي معلومات أخرى حول سوق السكن في دبي. أود أن أخبرك بأن السعر قد يختلف حسب الموقع والظروف المحددة.\",\n  \"whatsapp_reply\": \"أعتذر على الالتباس، ولكنني لا أملك معلومات محددة حول سعر شقة بر دبي أو أي معلومات أخرى حول سوق السكن في دبي. أود أن أخبرك بأن السعر قد يختلف حسب الموقع والظروف المحددة.\"\n}",
+      "latency_ms": 5678,
+      "input_tokens": 365,
+      "output_tokens": 204,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-ArEfrM1P9dWr3QwKPo0mXlskvLk3cotr"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-NEqvO71IoGbbdZxc4qr0D2UjA96Kcww6"
+        }
+      }
+    }
+  ]
+}
