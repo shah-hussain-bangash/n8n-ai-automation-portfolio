@@ -749,6 +749,76 @@
     },
     {
       "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DOCUMENTID_1",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEETNAME_1",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Prepare LinkedIn Post').first().json.ID }}",
+            "Status": "Publishing"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -300,
+        832
+      ],
+      "id": "e8c68add-e423-40c4-8182-64bdf48b0a0b",
+      "name": "Mark row Publishing"
+    },
+    {
+      "parameters": {
+        "jsCode": "const confirmation = $input.first().json;\nconst rowId = $('Prepare LinkedIn Post').first().json.ID;\nif (rowId == null || !String(rowId).trim() ||\n    String(confirmation.ID) !== String(rowId) || confirmation.Status !== 'Publishing') {\n  throw new Error('The source row was not confirmed as Publishing. Check the sheet before retrying.');\n}\n\nconst reviewed = $('Verify Reviewed Image Bytes').first();\nreturn [{ json: confirmation, binary: reviewed.binary, pairedItem: { item: 0 } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -76,
+        832
+      ],
+      "id": "3d6e01c4-6ab0-46d2-8ff7-5ebe28b6ff8a",
+      "name": "Restore reviewed image for LinkedIn"
+    },
+    {
+      "parameters": {
         "rule": {
           "interval": [
             {
@@ -851,7 +921,7 @@
       "type": "n8n-nodes-base.linkedIn",
       "typeVersion": 1,
       "position": [
-        -304,
+        146,
         832
       ],
       "id": "a7aab846-3267-4a0f-91ac-e591372b39cc",
@@ -970,7 +1040,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        96,
+        546,
         832
       ],
       "id": "448b2051-e7d7-43d6-920e-7aa6e7c4cd29",
@@ -1020,7 +1090,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -134,
+        316,
         832
       ],
       "id": "5db3165a-8929-4bf2-ac6c-055aef806f17",
@@ -1077,7 +1147,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        96,
+        546,
         1000
       ],
       "id": "168a20ee-db29-4a47-84d0-15eeb29512b2",
@@ -1090,7 +1160,7 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        304,
+        754,
         1000
       ],
       "id": "73273ebb-1e35-4ae4-b2ac-5d44c3d8dfaf",
@@ -1484,7 +1554,7 @@
       "main": [
         [
           {
-            "node": "Create a post1",
+            "node": "Mark row Publishing",
             "type": "main",
             "index": 0
           }
@@ -1496,6 +1566,28 @@
         [
           {
             "node": "LinkedIn receipt missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark row Publishing": {
+      "main": [
+        [
+          {
+            "node": "Restore reviewed image for LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore reviewed image for LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Create a post1",
             "type": "main",
             "index": 0
           }
