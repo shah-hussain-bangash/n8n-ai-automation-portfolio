@@ -36,6 +36,7 @@ if (fields.some(field => typeof item[field] !== 'string' || !item[field])) {{
 const id = item.Website_ID;
 if (key === 'ga4' && id === 'site-21') throw new Error('Synthetic collector crash');
 if (key === 'keyword' && id === 'site-11') return [];
+if (key === 'uptime' && id === 'site-30') return [{{ json: {{ Website_ID: 'site-31', status: 'Down', ok: true }} }}];
 const status = {{ Website_ID: id, ok: true }};
 if (key === 'gsc' && id === 'site-01') status.message = 'Fixture has no search rows';
 if (key === 'gsc' && id === 'site-02') Object.assign(status, {{ ok: false, message: 'Fixture provider quota error' }});
@@ -160,6 +161,17 @@ def check_execution(raw, case, expected_batches, expected, log_failure=False,
             raise RuntimeError("A sibling site inherited the thrown child error.")
         if "Synthetic" in message:
             raise RuntimeError("The outgoing summary included raw child error details.")
+    elif case == "mismatched-identity":
+        by_id = {row["Website_ID"]: row for batch in batches for row in batch}
+        first, neighbor = by_id["site-30"], by_id["site-31"]
+        if first["details"]["uptime"] != {
+            "ok": False, "message": "Collector returned a missing or mismatched website ID",
+        } or first["uptime_status"] != "Unknown":
+            raise RuntimeError("The foreign uptime response was accepted for the source website.")
+        if neighbor["uptime_status"] != "Up" or neighbor["collectors_error"]:
+            raise RuntimeError("The mismatched response contaminated the neighboring website.")
+        if alerts != [("site-30", "Collector")] or "Collector issues: Uptime" not in message:
+            raise RuntimeError(f"Wrong mismatched-identity alert: {alerts}")
     elif alerts or "No alerts." not in message:
         raise RuntimeError(f"{case}: unexpected alerts")
     return {"case": case, "website_ids_by_batch": actual_batches, **observed,
@@ -180,8 +192,11 @@ def controller_cases():
     ]
 
 
-def run_controller(exe, exported, collectors, check=check_execution):
+def run_controller(exe, exported, collectors, check=check_execution, *, include_identity_fixture=False):
     cases = controller_cases()
+    if include_identity_fixture:
+        cases.append(("mismatched-identity", [website(30), website(31)], [["site-30", "site-31"]],
+                      (2, 0, 1, 1, "Issues detected"), False))
     controllers = [fixture_controller(exported, case, rows, fail) for case, rows, _, _, fail in cases]
     results = []
     with tempfile.TemporaryDirectory(prefix="n8n-traffic-controller-") as folder:
@@ -214,7 +229,7 @@ def main():
         fixture_subworkflow(identifier, key, list(nodes[collector]["parameters"]["workflowInputs"]["value"]))
         for collector, (identifier, key) in COLLECTORS.items()
     ]
-    version, results = run_controller(exe, exported, collectors)
+    version, results = run_controller(exe, exported, collectors, include_identity_fixture=True)
     print(json.dumps({"n8n_version": version, "workflow_sha256": hashlib.sha256(source).hexdigest(),
                       "scope": "Native controller and Execute Workflow calls to five synthetic collectors. Sheets and Slack are capture nodes.",
                       "cases": results}, indent=2))
