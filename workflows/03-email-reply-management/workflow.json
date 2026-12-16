@@ -70,7 +70,7 @@
           ]
         },
         "options": {
-          "returnFirstMatch": true
+          "returnFirstMatch": false
         }
       },
       "id": "31a61b84-7a20-4b36-b2a1-183d77e4444a",
@@ -81,7 +81,8 @@
         672,
         768
       ],
-      "alwaysOutputData": true
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -609,12 +610,14 @@
       "position": [
         1312,
         672
-      ]
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const value = $json.output?.[0]?.content?.find(part => part?.text != null)?.text;\nlet result = value;\nif (typeof value === 'string') {\n  try { result = JSON.parse(value); } catch { result = null; }\n}\nconst ai = result && typeof result === 'object' && !Array.isArray(result) ? result : {};\nconst intents = new Set(['Interested', 'Meeting Requested', 'Question Asked', 'Not Interested', 'Callback Needed']);\nconst intent = typeof ai.intent === 'string' ? ai.intent.trim() : '';\nconst recognized = intents.has(intent);\n\nreturn { json: {\n  Intent: recognized ? intent : 'Needs Review',\n  Summary: typeof ai.summary === 'string' ? ai.summary : '',\n  Confidence: Number.isFinite(ai.confidence) ? Math.max(0, Math.min(100, ai.confidence)) : 0,\n  RecommendedAction: recognized && typeof ai.recommendedAction === 'string'\n    ? ai.recommendedAction : 'Review the original reply before changing the lead status.',\n  Sentiment: ['Positive', 'Neutral', 'Negative'].includes(ai.sentiment) ? ai.sentiment : 'Neutral',\n  Priority: ['High', 'Medium', 'Low'].includes(ai.priority) ? ai.priority : 'Medium',\n  MeetingRequested: ai.meetingRequested === 'Yes' ? 'Yes' : 'No',\n  CallbackRequested: ai.callbackRequested === 'Yes' ? 'Yes' : 'No',\n  CallbackDate: typeof ai.callbackDate === 'string' ? ai.callbackDate : '',\n  CallbackTime: typeof ai.callbackTime === 'string' ? ai.callbackTime : '',\n} };"
+        "jsCode": "const value = $json.output?.[0]?.content?.find(part => part?.text != null)?.text;\nlet result = value;\nif (typeof value === 'string') {\n  try { result = JSON.parse(value); } catch { result = null; }\n}\nconst ai = result && typeof result === 'object' && !Array.isArray(result) ? result : {};\nconst intents = new Set(['Interested', 'Meeting Requested', 'Question Asked', 'Not Interested', 'Callback Needed']);\nconst intent = typeof ai.intent === 'string' ? ai.intent.trim() : '';\nconst confidence = ai.confidence;\nconst confidenceValid = Number.isFinite(confidence) && confidence >= 0 && confidence <= 100;\nconst canRoute = !$json.error && intents.has(intent) && confidenceValid && confidence >= 80;\n\nreturn { json: {\n  Intent: canRoute ? intent : 'Needs Review',\n  Summary: typeof ai.summary === 'string' ? ai.summary : '',\n  Confidence: confidenceValid ? confidence : 0,\n  RecommendedAction: canRoute && typeof ai.recommendedAction === 'string'\n    ? ai.recommendedAction : 'Review the original reply before changing the lead status.',\n  Sentiment: ['Positive', 'Neutral', 'Negative'].includes(ai.sentiment) ? ai.sentiment : 'Neutral',\n  Priority: ['High', 'Medium', 'Low'].includes(ai.priority) ? ai.priority : 'Medium',\n  MeetingRequested: ai.meetingRequested === 'Yes' ? 'Yes' : 'No',\n  CallbackRequested: ai.callbackRequested === 'Yes' ? 'Yes' : 'No',\n  CallbackDate: typeof ai.callbackDate === 'string' ? ai.callbackDate : '',\n  CallbackTime: typeof ai.callbackTime === 'string' ? ai.callbackTime : '',\n} };"
       },
       "id": "e087c136-84be-42c6-8c6d-140f70ce2b5c",
       "name": "Parse AI Response",
@@ -3086,7 +3089,7 @@
           "mode": "id",
           "value": "REPLACE_WITH_CHANNELID_3"
         },
-        "text": "=⚠️ *Lead Not Found*\nAn email reply was received from an unknown sender.\n*From:* {{ $('Extract Details').item.json.senderName }} <{{ $('Extract Details').item.json.senderEmail }}>\n*Subject:* {{ $('Extract Details').item.json.subject }}",
+        "text": "=⚠️ *Email reply needs CRM review*\n{{ $json.lookupIssue || 'The reply did not contain a usable sender email.' }}",
         "otherOptions": {}
       },
       "id": "48cbe64c-a7fc-48d2-ab89-fbbc3d47afe1",
@@ -3155,6 +3158,19 @@
         },
         "options": {}
       }
+    },
+    {
+      "id": "efb3d29e-27f5-4dfe-8331-992360f79433",
+      "name": "Validate Lead Lookup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        560
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nconst replies = $('Extract Details').all();\nconst row = rows[0]?.json;\nconst issue = replies.length !== 1 ? 'Multiple replies need individual review.'\n  : rows.length !== 1 ? 'Multiple rows matched the sender.'\n  : row?.error ? 'The CRM lookup failed.'\n  : !String(row?.['Lead ID'] ?? '').trim() ? 'No lead ID matched the sender.'\n  : String(row.Email ?? '').trim().toLowerCase() !== replies[0].json.senderEmail\n    ? 'The returned row email did not match the sender.' : '';\nif (issue) return [{ json: { lookupIssue: issue } }];\nreturn rows;"
+      }
     }
   ],
   "connections": {
@@ -3191,7 +3207,7 @@
       "main": [
         [
           {
-            "node": "IF (Lead Found?)",
+            "node": "Validate Lead Lookup",
             "type": "main",
             "index": 0
           }
@@ -3405,6 +3421,17 @@
         [
           {
             "node": "Slack Alert - Lead Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Lead Lookup": {
+      "main": [
+        [
+          {
+            "node": "IF (Lead Found?)",
             "type": "main",
             "index": 0
           }

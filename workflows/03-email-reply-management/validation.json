@@ -1,11 +1,11 @@
 {
   "workflow": "AI Email Reply Management",
-  "nodes": 27,
-  "connections": 26,
+  "nodes": 28,
+  "connections": 27,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 121,
-  "validation": "Static JSON and graph checks plus eleven local routing scenarios with synthetic messages and simulated integrations."
+  "validation": "Static graph and scope review. December 15 provider fixtures apply to the earlier revision. This revision adds a native lookup and classification confidence rehearsal."
 }
