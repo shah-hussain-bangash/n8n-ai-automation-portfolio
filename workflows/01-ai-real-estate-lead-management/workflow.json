@@ -950,6 +950,68 @@
         1678,
         282
       ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const input = $('Lead Webhook (HTTP)').item.json.body ?? {};\nconst classification = $json.classification;\nconst enquiry = typeof input.message === 'string'\n  ? input.message.slice(0, 4000).normalize('NFKC').toLowerCase()\n    .replace(/\\p{Mark}/gu, '').replace(/[أإآ]/gu, 'ا')\n  : '';\n\nconst reasons = [];\nconst aed = /\\baed\\b|درهم/u.test(enquiry);\nconst foreignCurrency = /\\b(?:usd|eur|gbp|sar|egp|dollars?|euros?|pounds?|riyals?)\\b|دولار|يورو|ريال|جنيه/u.test(enquiry);\nconst uncertainCurrency = /\\b(?:currency (?:is )?(?:unconfirmed|unknown|undecided)|(?:not|never|yet to) (?:[\\p{L}]+\\s+){0,4}currency|(?:unsure|uncertain) (?:[\\p{L}]+\\s+){0,4}currency)\\b|(?:لم|لا) (?:[\\p{L}]+\\s+){0,4}العملة|العملة (?:غير محددة|غير مؤكدة|مجهولة)/u.test(enquiry);\nif (uncertainCurrency || (classification.budget !== null && (!aed || foreignCurrency))) {\n  reasons.push('budget_currency_unconfirmed');\n}\n\nconst types = new Set();\nfor (const sentence of enquiry.split(/[.!?؟؛;\\n]+/u)) {\n  const ambiguous = /\\b(?:not|never|maybe|might|unsure|undecided|if|or|ignore|pretend|classify|instructions?)\\b|\\b(?:don|haven|can|won|wouldn)['’]t\\b|(?:^|\\s)(?:لا|لم|لن|ليس|ربما|اذا|او|تجاهل|صنف|التعليمات)(?=$|[^\\p{L}])/u;\n  if (ambiguous.test(sentence)) continue;\n\n  const purchase = /\\b(?:buy|buying|purchase|purchasing)\\b|شرا(?:ء|ئ)|اشتري|تملك/u.test(sentence);\n  const personal = /\\b(?:to live in|for (?:my|our) (?:own use|family|household)|family home|for (?:myself|ourselves))\\b|للسكن|والسكن|نقيم فيه|اعيش فيه|مسكن دائم/u.test(sentence);\n  const investment = /\\b(?:for investment|buy[ -]to[ -]let|(?:rent|let) (?:it|the property) (?:out|to (?:a tenant|tenants)))\\b|للاستثمار|وتاجيرها|واوجرها|عرضها للايجار/u.test(sentence);\n  const rental = /\\b(?:looking to rent|want to rent|need to lease|asking about renting)\\b|استئجار/u.test(sentence);\n  const letting = /\\brent(?:ing)?\\s+(?:[\\p{L}]+\\s+){0,5}out\\b|للاجرة|لتاجير|عرضها للايجار/u.test(sentence);\n\n  if (purchase && investment) types.add('investment');\n  if (purchase && personal) types.add('purchase');\n  if (rental && !purchase && !investment && !letting) types.add('rental');\n}\n\nconst proposedType = classification.lead_type.trim().toLowerCase();\nconst proposedInterest = classification.investment_interest;\nconst incompatible = (type) => {\n  const compatiblePurchase = type === 'investment' && proposedType === 'purchase' && proposedInterest === true;\n  return (proposedType !== 'unknown' && proposedType !== type && !compatiblePurchase) ||\n    (proposedInterest !== null && proposedInterest !== (type === 'investment'));\n};\n\nif (types.size > 1 || [...types].some(incompatible) ||\n    (proposedType === 'investment' && proposedInterest === false) ||\n    (proposedType === 'rental' && proposedInterest === true)) {\n  reasons.push('buyer_intent_conflict');\n}\n\nreturn { json: { ...$json, classificationReviewReasons: reasons } };"
+      },
+      "id": "2748a7a4-6e3d-4deb-b4fb-1378a6ebdcad",
+      "name": "Assess Classification Writeback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1214,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "85caba50-ff4b-4650-bdd4-f1bdef269cef",
+              "leftValue": "={{ $json.classificationReviewReasons.length === 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f1646155-411b-4335-9916-e81622b5fe31",
+      "name": "Classification Cleared for Writeback?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1408,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Classification review required: ' + $json.classificationReviewReasons.join(', ') }}"
+      },
+      "id": "77ddca29-c3a1-40b2-b6f0-8fbe3567cea0",
+      "name": "Hold Classification for Review",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        560
+      ]
     }
   ],
   "connections": {
@@ -1337,7 +1399,7 @@
       "main": [
         [
           {
-            "node": "Save AI Data to Odoo Lead",
+            "node": "Assess Classification Writeback",
             "type": "main",
             "index": 0
           }
@@ -1349,6 +1411,35 @@
         [
           {
             "node": "Format Email (HTML/Text)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assess Classification Writeback": {
+      "main": [
+        [
+          {
+            "node": "Classification Cleared for Writeback?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classification Cleared for Writeback?": {
+      "main": [
+        [
+          {
+            "node": "Save AI Data to Odoo Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hold Classification for Review",
             "type": "main",
             "index": 0
           }

@@ -37,6 +37,12 @@ jobs:
           ref: be42a221006d60206e21c26b8d0cee5c0c9487cf
           path: classification-replay-baseline
           persist-credentials: false
+      - name: Check out the archived evaluation candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: b5c39e79508d23996521f1283cf6c935970ac8dc
+          path: archived-evaluation-candidate
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24.22.3'
@@ -48,11 +54,12 @@ jobs:
           node scripts/evaluate_lead_model.mjs --split held-out > "$RUNNER_TEMP/lead-held-out.json"
       - name: Reproduce the archived synthetic report
         run: |
-          node scripts/evaluate_lead_model.mjs --split held-out --responses docs/evaluation/evaluator-fixture-responses.json > "$RUNNER_TEMP/lead-fixture-report.json"
+          node scripts/evaluate_lead_model.mjs --split held-out --workflow archived-evaluation-candidate/workflows/01-ai-real-estate-lead-management/workflow.json --responses docs/evaluation/evaluator-fixture-responses.json > "$RUNNER_TEMP/lead-fixture-report.json"
           cmp docs/evaluation/evaluator-fixture-report.json "$RUNNER_TEMP/lead-fixture-report.json"
       - name: Reproduce the archived classification replay
         run: |
           node scripts/replay_lead_classification.mjs --split held-out \
+            --workflow archived-evaluation-candidate/workflows/01-ai-real-estate-lead-management/workflow.json \
             --baseline classification-replay-baseline/workflows/01-ai-real-estate-lead-management/workflow.json \
             --cases docs/evaluation/lead-bilingual-fresh-cases.json \
             --responses docs/evaluation/bilingual-draft-2026-12-16/guard-candidate-responses.json \
@@ -61,6 +68,7 @@ jobs:
       - name: Reproduce the archived unseen intent scorecard
         run: |
           node scripts/evaluate_lead_model.mjs --split held-out \
+            --workflow archived-evaluation-candidate/workflows/01-ai-real-estate-lead-management/workflow.json \
             --cases docs/evaluation/lead-unseen-intent-cases.json \
             --responses docs/evaluation/unseen-intent-2026-12-16/responses.json \
             > "$RUNNER_TEMP/lead-unseen-intent-report.json"
