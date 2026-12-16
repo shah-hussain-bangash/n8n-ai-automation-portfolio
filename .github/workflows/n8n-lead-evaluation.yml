@@ -58,3 +58,10 @@ jobs:
             --responses docs/evaluation/bilingual-draft-2026-12-16/guard-candidate-responses.json \
             > "$RUNNER_TEMP/lead-classification-replay.json"
           cmp docs/evaluation/classification-replay-2026-12-16/report.json "$RUNNER_TEMP/lead-classification-replay.json"
+      - name: Reproduce the archived unseen intent scorecard
+        run: |
+          node scripts/evaluate_lead_model.mjs --split held-out \
+            --cases docs/evaluation/lead-unseen-intent-cases.json \
+            --responses docs/evaluation/unseen-intent-2026-12-16/responses.json \
+            > "$RUNNER_TEMP/lead-unseen-intent-report.json"
+          cmp docs/evaluation/unseen-intent-2026-12-16/report.json "$RUNNER_TEMP/lead-unseen-intent-report.json"

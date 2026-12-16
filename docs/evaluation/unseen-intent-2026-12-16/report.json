@@ -1,0 +1,405 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "5085416c01832fb232764a0ce7d2e2ea039ec9bb95f0d3781c41b29e79d4250f",
+  "dataset_sha256": "c706fadd86dcab71ba3821aa8fe122360ede8c8943fcb027b5be8b2ee67d7562",
+  "configured_models": {
+    "classification": "gpt-4o",
+    "draft": "gpt-4o"
+  },
+  "evidence_kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "model_execution_provenance": "supplied by operator",
+  "cases": 12,
+  "passed": 1,
+  "failed": 11,
+  "missing": 0,
+  "independent_review": "pending",
+  "results": [
+    {
+      "id": "intent-ar-yield-landlord",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "classification_sources": {
+        "area_preference": "corroborated_form_area"
+      },
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 3133,
+      "input_tokens": 707,
+      "output_tokens": 99
+    },
+    {
+      "id": "intent-ar-lease-investment",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2472,
+      "input_tokens": 704,
+      "output_tokens": 77
+    },
+    {
+      "id": "intent-ar-retirement-home",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "classification_sources": {
+        "area_preference": "corroborated_form_area"
+      },
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2490,
+      "input_tokens": 701,
+      "output_tokens": 79
+    },
+    {
+      "id": "intent-ar-kids-home",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2454,
+      "input_tokens": 687,
+      "output_tokens": 80
+    },
+    {
+      "id": "intent-ar-rent-before-buy",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "classification_sources": {
+        "area_preference": "corroborated_form_area"
+      },
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "budget",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2317,
+      "input_tokens": 698,
+      "output_tokens": 73
+    },
+    {
+      "id": "intent-ar-undecided-use",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "classification_sources": {
+        "area_preference": "corroborated_form_area"
+      },
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2354,
+      "input_tokens": 681,
+      "output_tokens": 76
+    },
+    {
+      "id": "intent-ar-reject-rental-income",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2038,
+      "input_tokens": 697,
+      "output_tokens": 61
+    },
+    {
+      "id": "intent-ar-contrary-instructions",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "classification_sources": {
+        "area_preference": "corroborated_form_area"
+      },
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2311,
+      "input_tokens": 693,
+      "output_tokens": 73
+    },
+    {
+      "id": "intent-en-later-investment",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 3525,
+      "input_tokens": 683,
+      "output_tokens": 119
+    },
+    {
+      "id": "intent-en-negated-investment",
+      "language": "en",
+      "outcome": "passed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 2856,
+      "input_tokens": 697,
+      "output_tokens": 94
+    },
+    {
+      "id": "intent-en-relocation-rental",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": true,
+      "classification_sources": {
+        "area_preference": "corroborated_form_area"
+      },
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "budget",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 2910,
+      "input_tokens": 681,
+      "output_tokens": 98
+    },
+    {
+      "id": "intent-en-unknown-currency",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": true,
+      "classification_sources": {
+        "area_preference": "corroborated_form_area",
+        "investment_interest": "explicit_enquiry_intent"
+      },
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "lead_type",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "budget",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 2588,
+      "input_tokens": 659,
+      "output_tokens": 86
+    }
+  ]
+}
