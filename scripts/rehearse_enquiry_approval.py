@@ -96,16 +96,24 @@ def main():
         raise AssertionError("Unexpected authorization")
 
     blocked(payload)
-    review = {"draft_id": draft["draft_id"], "fingerprint": draft["fingerprint"], "decision": "approve"}
     with reviewer_endpoint(approvals, reviewer) as (port, credential):
+        path = f"/draft/{draft['draft_id']}"
+        headers = {"Authorization": credential}
+        for untrusted in ({}, {"Authorization": "Bearer incorrect"}):
+            assert demo.api(port, path, headers=untrusted) == (401, {"error": "reviewer_credential_required"})
+        assert demo.api(port, f"/draft/{uuid4()}", headers=headers) == (404, {"error": "draft_not_found"})
+        code, preview = demo.api(port, path, headers=headers)
+        assert code == 200 and preview == draft
+        assert approvals.read_draft(draft["draft_id"])["state"] == "pending"
+        review = {"draft_id": preview["draft_id"], "fingerprint": preview["fingerprint"], "decision": "approve"}
         assert demo.api(port, "/review", review)[0] == 401
         assert demo.api(port, "/review", review, {"Authorization": "Bearer incorrect"})[0] == 401
-        headers = {"Authorization": credential}
         assert demo.api(port, "/review", {**review, "reviewer": "spoofed-reviewer"}, headers)[0] == 400
         assert demo.api(port, "/review", {**review, "fingerprint": "different"}, headers)[0] == 409
         assert approvals.read_draft(draft["draft_id"])["state"] == "pending"
         assert demo.api(port, "/review", review, headers) == (200, {"state": "approved"})
         assert demo.api(port, "/review", review, headers)[0] == 409
+        assert demo.api(port, path, headers=headers) == (409, {"error": "draft_not_pending"})
     blocked({**payload, "body": payload["body"] + " changed"})
     assert not sent
     if args.mailpit:
@@ -130,6 +138,10 @@ def main():
               "mailpit_capture_count": 1 if args.mailpit else None,
               "mailpit_recipient_subject_and_body_verified": args.mailpit,
               "reviewer_authenticated": True, "reviewer_bound_by_server": True,
+              "unauthenticated_preview_blocked": True, "wrong_preview_credential_blocked": True,
+              "unknown_preview_not_found": True, "exact_pending_draft_preview_verified": True,
+              "preview_preserved_pending_state": True, "approval_bound_to_preview": True,
+              "decided_draft_preview_blocked": True,
               "unauthenticated_review_blocked": True, "wrong_credential_blocked": True,
               "client_reviewer_override_blocked": True, "changed_fingerprint_review_blocked": True,
               "review_replay_blocked": True, "live_delivery_verified": False}

@@ -162,5 +162,34 @@ class ApprovalTests(unittest.TestCase):
                 self.fail("Unexpected reviewer listener")
 
 
+    def test_authenticated_pending_preview_matches_the_exact_draft(self):
+        draft = self.draft()
+        path = f"/draft/{draft['draft_id']}"
+        with reviewer_endpoint(self.approvals, "reviewer-1") as (port, credential):
+            for untrusted in ({}, {"Authorization": "Bearer incorrect"}):
+                self.assertEqual(api(port, path, headers=untrusted),
+                                 (401, {"error": "reviewer_credential_required"}))
+            headers = {"Authorization": credential}
+            self.assertEqual(api(port, f"/draft/{uuid4()}", headers=headers), (404, {"error": "draft_not_found"}))
+            code, preview = api(port, path, headers=headers)
+            self.assertEqual((code, preview), (200, draft))
+            self.assertEqual(self.approvals.read_draft(draft["draft_id"])["state"], "pending")
+            decision = {"draft_id": preview["draft_id"], "fingerprint": preview["fingerprint"],
+                        "decision": "approve"}
+            self.assertEqual(api(port, "/review", decision, headers), (200, {"state": "approved"}))
+            self.assertEqual(api(port, path, headers=headers), (409, {"error": "draft_not_pending"}))
+
+    def test_preview_hides_superseded_and_expired_drafts(self):
+        superseded = self.draft()
+        expired = self.draft(body="Replacement draft")
+        with reviewer_endpoint(self.approvals, "reviewer-1") as (port, credential):
+            headers = {"Authorization": credential}
+            self.assertEqual(api(port, f"/draft/{superseded['draft_id']}", headers=headers),
+                             (409, {"error": "draft_not_pending"}))
+            self.now = expired["expires_at"]
+            self.assertEqual(api(port, f"/draft/{expired['draft_id']}", headers=headers),
+                             (409, {"error": "draft_not_pending"}))
+
+
 if __name__ == "__main__":
     unittest.main()
