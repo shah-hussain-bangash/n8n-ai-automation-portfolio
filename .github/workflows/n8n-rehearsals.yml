@@ -6,11 +6,13 @@ on:
     paths:
       - '.github/workflows/n8n-rehearsals.yml'
       - 'scripts/rehearse_*.py'
+      - 'scripts/rehearse_reviewed_publishing.mjs'
       - 'workflows/**/workflow.json'
   pull_request:
     paths:
       - '.github/workflows/n8n-rehearsals.yml'
       - 'scripts/rehearse_*.py'
+      - 'scripts/rehearse_reviewed_publishing.mjs'
       - 'workflows/**/workflow.json'
   workflow_dispatch:
 
@@ -40,6 +42,7 @@ jobs:
           python3 scripts/rehearse_lead_intake.py > "$RUNNER_TEMP/n8n-evidence/lead-intake.json"
           python3 scripts/rehearse_lead_approval.py > "$RUNNER_TEMP/n8n-evidence/lead-approval.json"
           python3 scripts/rehearse_collectors.py > "$RUNNER_TEMP/n8n-evidence/collectors.json"
+          node --test scripts/rehearse_reviewed_publishing.mjs > "$RUNNER_TEMP/n8n-evidence/reviewed-publishing.tap"
       - name: Retain execution evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:

@@ -7,5 +7,5 @@
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 62,
-  "validation": "Static JSON and graph inspection. The LinkedIn branch was also exercised in local n8n with simulated providers."
+  "validation": "Static JSON and graph inspection. The archived n8n execution report covers the December 15 revision. The reviewed-media regression suite covers this revision using the exported JavaScript and workflow wiring with simulated data."
 }

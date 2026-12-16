@@ -1,0 +1,19 @@
+{
+  "tested_date": "2026-12-16",
+  "workflow_path": "workflows/22-social-media-post-automation/workflow.json",
+  "workflow_sha256": "56bae7da7c1fdd6f78afbf23c46e271c9f311a3802fe8e3f38c8ad3f0a4757b6",
+  "test_path": "scripts/rehearse_reviewed_publishing.mjs",
+  "test_sha256": "4878b0db58c8872439547e17d8e667175c0dbfab8579a4d2a53306ceda746e29",
+  "node_version": "v24.24.0",
+  "command": "node --test --test-reporter=tap scripts/rehearse_reviewed_publishing.mjs",
+  "scope": "Exported Code node JavaScript, approval and receipt expressions, and workflow graph using synthetic fixtures. No n8n runtime, waits, external providers, or production acceptance in this check.",
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    "the same loaded image goes to preview and publisher, with approval in between",
+    "approval requires an explicit boolean true",
+    "the post receives the preview binary, including a persisted storage reference",
+    "missing or unusable preview media stops before publication",
+    "only a successful LinkedIn post reference permits Posted status"
+  ]
+}
