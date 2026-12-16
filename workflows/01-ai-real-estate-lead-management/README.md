@@ -49,6 +49,8 @@ Review the reason codes in the failed n8n execution. The intake lead may already
 
 The native n8n rehearsal verified both hold reasons and the existing approval paths using loopback test services. [Execution evidence](../../docs/evidence/2026-12-16/lead-classification-review.md)
 
+The amount-matching rehearsal added two budget holds and confirmed that a matching AED budget still reached mock delivery after approval. [Budget amount evidence](../../docs/evidence/2026-12-16/lead-budget-amount-review.md)
+
 The draft receives the original enquiry as a JSON string alongside the lead's name, area and budget. The instructions ask it to match the enquiry language and treat the quoted text as customer data. The approval rehearsal checks that native n8n preserves message text at the simulated model boundary.
 
 The [lead model evaluation](../../docs/evaluation/LEAD_MODEL_EVALUATION.md) provides prepared prompts, an English and Arabic case set, a scorer using the exported output guards, and a draft review rubric. Model inference and independent review require separate execution evidence.
