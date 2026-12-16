@@ -1,0 +1,55 @@
+{
+  "scope": "Native n8n routing and Code nodes with synthetic messages and simulated Gemini, Sheets, WhatsApp",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "6dac772f29ca0e0ab0f5a59f2dc895e141a926a7e31a0a0f0e21fe2b9ba779de",
+  "cases": [
+    {
+      "case": "two-senders",
+      "reply_count": 2,
+      "simulated_write_reached": false,
+      "sender_keys_matched": true
+    },
+    {
+      "case": "wrong-business",
+      "reply_count": 0,
+      "simulated_write_reached": false,
+      "sender_keys_matched": true
+    },
+    {
+      "case": "matching-write",
+      "reply_count": 1,
+      "simulated_write_reached": true,
+      "sender_keys_matched": true
+    },
+    {
+      "case": "replayed-order",
+      "reply_count": 0,
+      "simulated_write_reached": false,
+      "sender_keys_matched": true
+    },
+    {
+      "case": "different-sender",
+      "reply_count": 1,
+      "simulated_write_reached": true,
+      "sender_keys_matched": true
+    },
+    {
+      "case": "different-sku",
+      "reply_count": 1,
+      "simulated_write_reached": true,
+      "sender_keys_matched": true
+    },
+    {
+      "case": "different-quantity",
+      "reply_count": 1,
+      "simulated_write_reached": true,
+      "sender_keys_matched": true
+    },
+    {
+      "case": "ambiguous-write",
+      "reply_count": 1,
+      "simulated_write_reached": true,
+      "sender_keys_matched": true
+    }
+  ]
+}

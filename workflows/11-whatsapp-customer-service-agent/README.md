@@ -22,9 +22,23 @@ Routes inbound WhatsApp text to a Gemini agent for FAQ and stock questions. Expl
 
 An order acknowledgement confirms a request for review. Fulfillment, stock reservations, and payments are handled separately.
 
+## Reproduce message routing and order receipts
+
+Before acknowledging an order request, the workflow verifies that the Sheets response contains one row with the same message ID, sender, SKU, quantity and pending status. If the response is ambiguous or does not match, the workflow asks the customer to check with the team.
+
+With n8n 2.50.6 and Python 3 installed, run this command from the repository root.
+
+```bash
+python3 scripts/rehearse_whatsapp_order_receipts.py
+```
+
+The rehearsal uses n8n's native flow and Code nodes with synthetic WhatsApp events and stand-ins for Gemini, Sheets and WhatsApp delivery. It checks the keys passed to the FAQ branch, replay suppression and which acknowledgements reach the send boundary. Concurrent Sheets writes, provider delivery and live Gemini memory behavior remain separate connected checks.
+
+Eight cases passed on n8n 2.50.6 at commit `56ffc5e3d1c6c632997c81bec31f1cd8674db36e`. The exact JSON was copied from the Actions artifact after verifying its SHA-256 checksum. [Execution report](../../docs/evidence/2026-12-16/whatsapp-order-receipts-native.json) · [GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49735285443)
+
 ## Validation
 
-The corrected workflow passed **12 of 12** isolated scenarios in n8n 2.50.6. The original passed **1 of 12** on the same checks. Cases included multiple senders, wrong business number, delivery status, media, malformed input, duplicate and replayed order messages, stock shortage, and a failed order write.
+The December 15 revision passed **12 of 12** isolated scenarios in n8n 2.50.6. The original passed **1 of 12** on the same checks. Cases included multiple senders, wrong business number, delivery status, media, malformed input, duplicate and replayed order messages, stock shortage, and a failed order write.
 
 ![Twelve isolated execution results for the WhatsApp Customer Service Agent](../../docs/images/execution-evidence/whatsapp-customer-service-agent.png)
 

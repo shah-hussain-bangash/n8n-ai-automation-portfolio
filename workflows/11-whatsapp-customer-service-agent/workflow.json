@@ -562,7 +562,7 @@
         40
       ],
       "parameters": {
-        "jsCode": "const recorded = $input.first().json;\nconst request = $('Parse Order Request').last().json;\nconst confirmed = !recorded.error && recorded.message_id === request.id && recorded.status === 'pending_review';\nreturn [{json:{reply:confirmed\n  ? 'Your request for '+request.quantity+' × '+request.sku+' was recorded for review. Our team will confirm fulfillment.'\n  : 'I could not confirm that your order request was saved. Please ask our team to check.'}}];"
+        "jsCode": "const rows = $input.all();\nconst recorded = rows[0]?.json;\nconst request = $('Parse Order Request').last().json;\nconst quantity = recorded?.quantity;\nconst validQuantity = typeof quantity === 'number' ||\n  (typeof quantity === 'string' && /^[0-9]+$/.test(quantity.trim()));\nconst confirmed = rows.length === 1 && recorded && !recorded.error\n  && recorded.message_id === request.id && String(recorded.sender) === request.from\n  && recorded.sku === request.sku && validQuantity && Number(quantity) === request.quantity\n  && recorded.status === 'pending_review';\nreturn [{json:{reply:confirmed\n  ? 'Your request for '+request.quantity+' × '+request.sku+' was recorded for review. Our team will confirm fulfillment.'\n  : 'I could not confirm that your order request was saved. Please ask our team to check.'}}];"
       }
     },
     {
