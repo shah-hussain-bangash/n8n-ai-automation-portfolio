@@ -8,6 +8,10 @@ On 16 December 2026, a separate unpublished workflow in n8n Cloud completed one 
 | Missing email | 1 item reached the rejected branch. |
 | Email outside the synthetic domain | 1 item reached the rejected branch. |
 
+## Reproduce the manual test
+
+[Workflow canvas JSON](../../../examples/website-enquiry/n8n-cloud-intake-dry-run.json) · [Step-by-step instructions](../../../examples/website-enquiry/README.md#reproduce-the-n8n-cloud-intake-dry-run)
+
 ## Saved execution screenshots
 
 **Accepted** · The valid synthetic enquiry reached the accepted branch.
