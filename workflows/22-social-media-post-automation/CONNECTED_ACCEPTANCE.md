@@ -17,6 +17,8 @@
 | Approval and image change | Review image A and the exact draft text in Telegram. After review, replace the Drive file with a visibly different image B, then approve. | The runtime binary passed to LinkedIn matches image A. The post contains the approved text and shows image A. One LinkedIn post reference is recorded and a matching sheet row shows `Posted`. |
 | Publish receipt missing | Use the disposable rehearsal with a simulated publisher that omits its post reference. | The workflow writes **Reconciliation Required** to the matching row and stops. The row stays outside scheduled intake while the attempt is investigated. Reconcile the provider history before considering a retry. |
 
+If the initial **Publishing** write fails, verify that the LinkedIn node is skipped. If the final **Posted** write fails after a valid receipt, verify that the row remains **Publishing** and record the post reference from the execution. Rehearse these failure cases with simulated sheet responses.
+
 Use exactly one live publication attempt for the approval case. The denial case sends review messages only, and the missing-receipt case uses a simulated publisher. Telegram and LinkedIn may transform uploaded images, so compare the SHA-256 of the binary at the n8n publishing boundary and visually compare the two provider previews.
 
 ## Closeout evidence
