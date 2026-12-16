@@ -1,6 +1,7 @@
 """Verify the exact-draft approval contract without sending to a provider."""
 
 from concurrent.futures import ThreadPoolExecutor
+from email.message import EmailMessage
 import json
 from pathlib import Path
 import tempfile
@@ -12,6 +13,7 @@ from enquiry_delivery import Ledger, submit
 from enquiry_reviewer import reviewer_endpoint
 from enquiry_review_console import review_in_console
 from website_crm_demo import api
+from rehearse_enquiry_approval import RECIPIENT, SENDER, observe_mailpit_receipt
 
 
 DRAFT = {"subject": "Synthetic offer", "body": "Synthetic bilingual offer\nعقار تجريبي",
@@ -237,6 +239,65 @@ class ApprovalTests(unittest.TestCase):
         self.assertNotIn("\x1b", presented[0])
         self.assertNotIn("\u202e", presented[0])
         self.assertEqual(self.approvals.read_draft(draft["draft_id"])["state"], "superseded")
+
+
+    def test_reconcile_unknown_records_positive_proof_without_a_second_send(self):
+        draft = self.draft()
+        self.approve(draft)
+        with self.assertRaisesRegex(ValueError, "Only an unknown"):
+            self.approvals.reconcile_unknown(draft["draft_id"], lambda _: self.fail("Unexpected observer"))
+
+        def lose_receipt(message):
+            self.sends.append(message)
+            return None
+
+        self.assertEqual(deliver(self.approvals, draft["draft_id"], lose_receipt, **DRAFT), "unknown")
+        self.assertEqual(self.approvals.reconcile_unknown(draft["draft_id"], lambda _: None), "unknown")
+        self.assertIsNone(self.reopen().read_draft(draft["draft_id"])["provider_receipt"])
+        observed = []
+
+        def observe(snapshot):
+            observed.append(snapshot["fingerprint"])
+            return "<fixture-proof@example.invalid>"
+
+        self.assertEqual(self.approvals.reconcile_unknown(draft["draft_id"], observe), "accepted")
+        self.assertEqual(observed, [draft["fingerprint"]])
+        saved = self.reopen().read_draft(draft["draft_id"])
+        self.assertEqual((saved["state"], saved["provider_receipt"]), ("accepted", "<fixture-proof@example.invalid>"))
+        with self.assertRaises(ValueError):
+            deliver(self.reopen(), draft["draft_id"], self.sender, **DRAFT)
+        self.assertEqual(len(self.sends), 1)
+
+    def test_mailpit_observer_requires_one_complete_matching_capture(self):
+        draft = {"draft_id": str(uuid4()), **DRAFT, "recipient_alias": "fixture-recipient"}
+        expected = f"<{draft['draft_id']}@example.invalid>"
+
+        def message(**changes):
+            values = {"Message-ID": expected, "From": SENDER, "To": RECIPIENT,
+                      "Subject": draft["subject"], "body": draft["body"], **changes}
+            item = EmailMessage()
+            item.set_content(values.pop("body"))
+            for header, value in values.items():
+                item[header] = value
+            return item.as_bytes()
+
+        def reader(entries, total=None):
+            def read(path):
+                if path == "messages":
+                    return json.dumps({"total": len(entries) if total is None else total,
+                                       "messages": [{"ID": key} for key in entries]}).encode()
+                return entries[path.split("/")[1]]
+            return read
+
+        other = message(**{"Message-ID": "<other@example.invalid>"})
+        self.assertEqual(observe_mailpit_receipt(draft, reader({"wrong": other, "right": message()})), expected)
+        self.assertIsNone(observe_mailpit_receipt(draft, reader({})))
+        self.assertIsNone(observe_mailpit_receipt(draft, reader({"right": message()}, total=2)))
+        self.assertIsNone(observe_mailpit_receipt(draft, reader({"one": message(), "two": message()})))
+        for changes in ({"body": "Wrong text"}, {"Subject": "Wrong title"},
+                        {"To": "wrong@example.invalid"}, {"From": "wrong@example.invalid"}):
+            with self.subTest(changes=changes):
+                self.assertIsNone(observe_mailpit_receipt(draft, reader({"right": message(**changes)})))
 
 
 if __name__ == "__main__":
