@@ -90,3 +90,20 @@ Related visuals:
 - [Azure traffic reference architecture](../../docs/images/traffic-designs/azure-traffic-reference.png) — Design reference. Alternative Python/Azure/Power BI design; not an n8n workflow export or verified Azure deployment.
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Dubai-time schedule and Sheets inventory |
+| Control | Scheduled reporting |
+| Expected output | Per-site results, alerts and summary |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Import and map collectors 14–18 before using the parent. Feed an inventory with two batches and confirm the per-site statuses and rollup against the intended date.
+3. Try an empty inventory or a collector returning no results. Confirm the summary distinguishes empty input and collector issues. Keep website IDs unique before connecting the parent.
+
+### Evidence and reproduction
+
+- The archive covers native subworkflow calls with simulated providers. A new connected run needs configured subworkflow IDs and test destinations. [Shared traffic suite](../../docs/evidence/2026-12-15/traffic-suite-integration.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

@@ -29,3 +29,20 @@ The corrected workflow passed **12 of 12** local scenarios in n8n 2.50.6. The or
 ## Source
 
 Prepared from the owner-supplied export `WordPress Elementor Builder.json`. The disconnected page lookup is retained as a staging diagnostic.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Subworkflow inputs with page/layout |
+| Control | Caller supplies final status |
+| Expected output | Draft/save receipt and page status |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Call the workflow with a valid layout and draft status using a staging WordPress credential. Inspect the new page and compare its ID with the Elementor layout receipt.
+3. Return a layout error or a mismatched page receipt. Inspect the existing page ID or intended slug before retrying after a timeout.
+
+### Evidence and reproduction
+
+- The archived run used native subworkflow and HTTP nodes against a stand-in. Establish compatibility with the installed staging plugin and endpoint. [12/12 cases](../../docs/evidence/2026-12-15/wordpress-elementor-subworkflow.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

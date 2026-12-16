@@ -108,3 +108,20 @@ Related visuals:
 - [Google Sheets to Power BI data flow](../../docs/images/lead-designs/sheets-to-power-bi-flow.png) — Design reference. Proposed push/synchronization flow, not proof of a live reporting connection.
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Lead webhook or new sheet row |
+| Control | Sales manager approval |
+| Expected output | Lead activity, request receipts and report data |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Use the webhook path with a synthetic lead and approve a complete draft. Check each submission receipt, the lead status and the audit row. Exercise the spreadsheet call branch separately with a consented test number.
+3. Reject approval or return an incomplete draft. Simulate one channel failure and compare the per-channel states. Reconcile any accepted channel before resubmitting.
+
+### Evidence and reproduction
+
+- The nine archived cases cover webhook outreach. The reporting destination, call path and follow-up stop policy each need a separate connected rehearsal. [9/9 cases](../../docs/evidence/2026-12-15/lead-outreach-reporting.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

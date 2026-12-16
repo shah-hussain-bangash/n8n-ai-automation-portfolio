@@ -83,3 +83,20 @@ Related visuals:
 - [Property recommendation architecture](../../docs/images/agent-designs/property-recommendation-system.png) — Design reference. Proposed recommendation, follow-up and reporting capabilities; percentage and benefit claims are not validated measurements.
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Lead webhook |
+| Control | Human approval and draft validation |
+| Expected output | Odoo opportunity and outreach receipts |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Submit a synthetic property enquiry to a disposable CRM. Compare the created opportunity with a duplicate replay. A duplicate preserves the original ID and stops before automated outreach.
+3. Test an ambiguous Odoo lookup, a denied approval and a phone without WhatsApp opt-in. Check the relevant branch and correlate any accepted channel response before retrying.
+
+### Evidence and reproduction
+
+- Native Odoo nodes used a local endpoint. Model, approval and messaging fixtures were simulated. [12/12 cases](../../docs/evidence/2026-12-15/real-estate-lead-agent.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

@@ -90,3 +90,20 @@ Related visuals:
 - [Multi-platform social publishing architecture](../../docs/images/social-designs/multi-platform-social-design.png) — Design reference. Proposed multi-site and multi-platform scope, not evidence that every platform is implemented or tested.
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Schedule, topic row and Drive image |
+| Control | Telegram approval |
+| Expected output | Post reference and Posted writeback |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Use a pending topic row, a synthetic draft and its review image. Approve in a test review chat and verify that a valid LinkedIn post reference precedes the Posted write.
+3. Reject or simulate a missing receipt and inspect the resulting row. Check LinkedIn for an existing post before retrying. Verify the exact displayed image after a resumed approval.
+
+### Evidence and reproduction
+
+- The archived test covers the LinkedIn branch. The Meta paths, connected binaries and concurrent schedules require further verification. [8/8 cases](../../docs/evidence/2026-12-15/social-media-post-automation.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

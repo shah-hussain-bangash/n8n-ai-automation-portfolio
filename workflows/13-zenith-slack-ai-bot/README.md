@@ -28,3 +28,20 @@ The corrected workflow passed **12 of 12** isolated scenarios in n8n 2.50.6. The
 ## Source
 
 Prepared from the owner-supplied export `Zenith AI Bot.json`. The workspace help prompt is retained in scope, with no connected workspace search tool.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | Slack event plus thread context |
+| Control | Workspace access required |
+| Expected output | Thread reply and provider result |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Send a message in a test Slack thread. Verify the reply points to the originating thread and compare a similar request in a different conversation.
+3. Replay the event and try a non-user message. Inspect any previously accepted Slack reply before retrying a timed-out submission.
+
+### Evidence and reproduction
+
+- The archived run covers threading and memory behavior with synthetic events. Connected Slack authorization and real Gemini response quality remain open. [12/12 cases](../../docs/evidence/2026-12-15/zenith-slack-ai-bot.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

@@ -1,0 +1,73 @@
+name: Verify workflow READMEs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/workflow-readme-check.yml'
+      - 'workflows/**/README.md'
+      - 'workflows/**/CONFIGURATION.md'
+      - 'workflows/**/workflow.json'
+      - 'docs/evidence/**'
+  pull_request:
+    paths:
+      - '.github/workflows/workflow-readme-check.yml'
+      - 'workflows/**/README.md'
+      - 'workflows/**/CONFIGURATION.md'
+      - 'workflows/**/workflow.json'
+      - 'docs/evidence/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Validate operator instructions and local links
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          from urllib.parse import urlsplit
+
+          root = Path.cwd()
+          exports = sorted((root / "workflows").glob("*/workflow.json"))
+          if not exports:
+              raise SystemExit("No workflow exports found")
+          failures = []
+          for export in exports:
+              readme = export.with_name("README.md")
+              text = readme.read_text(encoding="utf-8") if readme.exists() else ""
+              marker = "## Operator verification"
+              if text.count(marker) != 1:
+                  failures.append(f"{readme.relative_to(root)} requires one operator verification section")
+                  continue
+              section = text.split(marker, 1)[1].split("\n## ", 1)[0]
+              requirements = (
+                  "| Input |", "| Control |", "| Expected output |",
+                  "1. ", "\n2. ", "\n3. ", "### Evidence and reproduction",
+                  "](workflow.json)", "](CONFIGURATION.md)",
+              )
+              for item in requirements:
+                  if item not in section:
+                      failures.append(f"{readme.relative_to(root)} is missing {item.strip()}")
+              if not re.search(r"\]\([^)]*\.json\)", section.split("### Evidence and reproduction")[-1]):
+                  failures.append(f"{readme.relative_to(root)} has no linked JSON evidence")
+              for link in re.findall(r"\]\(([^)]+)\)", section):
+                  parsed = urlsplit(link)
+                  if parsed.scheme or not parsed.path:
+                      continue
+                  target = (readme.parent / parsed.path).resolve()
+                  if not target.is_relative_to(root) or not target.is_file():
+                      failures.append(f"{readme.relative_to(root)} references missing file {link}")
+          if failures:
+              raise SystemExit("\n".join(failures))
+          print(f"Verified operator sections and local links for {len(exports)} workflows")
+          PY

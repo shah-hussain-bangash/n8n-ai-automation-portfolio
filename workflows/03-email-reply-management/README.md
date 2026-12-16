@@ -62,3 +62,20 @@ Integrations: IMAP mailbox, Google Sheets, OpenAI, Slack.
 ## Source
 
 Prepared from the owner-supplied export `Email Reply Automation (Outlook + Google Sheets).json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | IMAP message |
+| Control | Human confirmation for meeting requests |
+| Expected output | Routed follow-up and lead status |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Deliver a synthetic reply from a sender already present in the CRM sheet. Check the intent, selected row, audit status and sales confirmation request for a meeting.
+3. Send a new enquiry and a reply with malformed intent output. Confirm the malformed reply gets reviewed with the existing lead status preserved. Verify the linked thread before resuming a delayed notification.
+
+### Evidence and reproduction
+
+- The archived cases used synthetic IMAP messages, model output and sink responses. Recheck mailbox and notification credentials on test accounts. [11/11 cases](../../docs/evidence/2026-12-15/ai-email-reply-management.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.

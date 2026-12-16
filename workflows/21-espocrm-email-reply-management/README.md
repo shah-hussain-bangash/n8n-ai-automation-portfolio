@@ -87,3 +87,20 @@ Integrations: IMAP mailbox, EspoCRM REST API, OpenAI, Slack, Google Calendar.
 ## Source
 
 Prepared from the owner-supplied export `Customer Email Reply Management - EspoCRM.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+
+## Operator verification
+
+| Field | Workflow contract |
+| --- | --- |
+| Input | IMAP message |
+| Control | Confirm unresolved meeting times |
+| Expected output | Routed reply or calendar action |
+
+1. Import the inactive [workflow export](workflow.json). Configure the named credentials and test destinations using the [configuration guide](CONFIGURATION.md).
+2. Send a synthetic reply from a known test lead. Exercise a meeting request with a valid future Dubai date and time, then check the selected action and test record.
+3. Try an ambiguous meeting time and verify it routes to confirmation. Reconcile calendar events and CRM activities before replaying an uncertain response.
+
+### Evidence and reproduction
+
+- The archived run covers intent routing and date validation with simulated providers. Verify mailbox, CRM schema and calendar permissions on test accounts. [10/10 cases](../../docs/evidence/2026-12-15/espocrm-email-reply-management.json).
+- To reproduce the workflow's behavior, import the export into an isolated n8n instance and run the checks above with test credentials and destinations. Start with the saved inputs and observed outcomes in the archived report.
