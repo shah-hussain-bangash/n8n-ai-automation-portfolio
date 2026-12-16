@@ -63,6 +63,17 @@ The 16 December 2026 local run passed all seven HTTP checks. [Browser evidence](
 - This form is a local test entry point, not a deployed ChatGPT Site or production enquiry service.
 - AI classification, approvals, outbound email/WhatsApp, Power BI, live cloud credentials, customer adoption and business impact are excluded.
 
+## Reproduce the n8n Cloud intake dry run
+
+Use an empty workflow in a test n8n workspace.
+
+1. Open the [workflow canvas JSON](n8n-cloud-intake-dry-run.json) and copy the complete raw JSON.
+2. Click an empty area of the new workflow canvas and paste the JSON. Confirm the canvas contains **Manual test only** and the detached Odoo nodes show **Deactivated**.
+3. Choose **Execute workflow** in the editor. Inspect **Valid synthetic enquiry** and **Rejected by fixture guard** in the execution logs.
+4. Verify one accepted item named `valid` and two rejected items named `missing_email` and `non_fixture_domain`.
+
+The canvas copy contains the three synthetic inputs and the recorded branch logic. Manual execution reaches only validation and result nodes. The reproduction uses no Odoo account, public webhook, or messaging provider. [Saved cloud run and screenshots](../../docs/evidence/2026-12-16/n8n-cloud-intake-dry-run.md)
+
 ## Before a live pilot
 
 The [six-field Elementor JSON bridge](ELEMENTOR-BRIDGE.md) extends the local gateway for the selected WordPress form. It retains phone, exact AED budget and Arabic area preference, with a separate native-CRM verification report. It is not installed on WordPress or connected to the public site.
