@@ -6,7 +6,7 @@ All **24 workflow exports** passed structural validation and matched the SHA-256
 
 | ID | Workflow | Recorded evidence | Scope |
 | --- | --- | --- | --- |
-| 01 | [AI Real Estate Lead Management](../../workflows/01-ai-real-estate-lead-management/README.md) | [4 approval cases](../../workflows/01-ai-real-estate-lead-management/approval-execution.json) | Lead intake, Odoo create/update, approval and outreach routing. |
+| 01 | [AI Real Estate Lead Management](../../workflows/01-ai-real-estate-lead-management/README.md) | [10 isolated scenarios](2026-12-16/lead-arabic-compound-budget-review.md) | Lead intake, simulated Odoo writes, budget and intent holds, approval and outreach routing. |
 | 02 | [Lead Management, Outreach and Reporting](../../workflows/02-lead-management-and-reporting/README.md) | [9/9 cases](2026-12-15/lead-outreach-reporting.json) | Explicit approval, provider receipts and outreach status. |
 | 03 | [AI Email Reply Management](../../workflows/03-email-reply-management/README.md) | [11/11 cases](2026-12-15/ai-email-reply-management.json) | Reply classification, callback and meeting routing. |
 | 04 | [WhatsApp Template Campaigns](../../workflows/04-whatsapp-template-campaigns/README.md) | [8/8 cases](2026-12-15/whatsapp-template-campaigns.json) | CSV and Sheets eligibility, opt-in and recipient deduplication. |

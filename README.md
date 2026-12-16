@@ -4,7 +4,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 [![Isolated n8n execution](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml/badge.svg?branch=main)](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml)
 
-| Importable exports | Structural checks and evidence fingerprints | Latest recorded repeatable suite |
+| Importable exports | Structural checks and evidence fingerprints | Archived portfolio suite |
 | ---: | ---: | ---: |
 | 24 | 24/24 | 23 cases across six workflows |
 
@@ -22,26 +22,22 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 ## End-to-end walkthrough
 
-The [AI Real Estate Lead Management project](workflows/01-ai-real-estate-lead-management/README.md) receives a property enquiry, checks Odoo for an existing lead, classifies the enquiry and drafts a follow-up, then requests Slack approval before delivery.
+The [AI Real Estate Lead Management project](workflows/01-ai-real-estate-lead-management/README.md) qualifies a property enquiry, checks for an existing Odoo lead, and verifies the proposed budget before writing the classification. Sales-manager approval controls the initial outreach.
 
 ```mermaid
 flowchart TD
-    Intake["Property enquiry"] --> Validate{"Required fields present?"}
-    Validate -->|Yes| CRM["Find, create or update Odoo lead"]
-    Validate -->|No| Reject["Reject intake"]
-    CRM --> Draft["Classify enquiry and draft follow-up"]
-    Draft --> Approval{"Slack approval is true?"}
-    Approval -->|Yes| Deliver["Route to email and WhatsApp"]
-    Approval -->|No| Review["Keep in review"]
+    Intake["Property enquiry"] --> Required{"Required fields present?"}
+    Required -->|Yes| CRM["Find, create or update Odoo lead"]
+    Required -->|No| Reject["Reject intake"]
+    CRM --> Check{"Classification cleared?"}
+    Check -->|Yes| Draft["Write classification and prepare drafts"]
+    Check -->|No| Hold["Hold before classification writeback"]
+    Draft --> Approval{"Slack approval is boolean true?"}
+    Approval -->|Yes| Deliver["Send initial email and WhatsApp"]
+    Approval -->|No| Review["Route to sales review"]
 ```
 
-| Scenario | Recorded result |
-| --- | --- |
-| New approved enquiry | The workflow created one CRM record and reached both delivery endpoints. |
-| Duplicate enquiry with approval denied or returned as text | The two replays updated the same CRM record and reached neither delivery endpoint. |
-| Missing email | The workflow rejected the enquiry before calling an external service. |
-
-The [intake evidence](workflows/01-ai-real-estate-lead-management/intake-execution.json) and [approval evidence](workflows/01-ai-real-estate-lead-management/approval-execution.json) used synthetic enquiries and local stand-ins for the CRM, model, Slack, email and WhatsApp. For a connected demo, use the [configuration guide](workflows/01-ai-real-estate-lead-management/CONFIGURATION.md) with test accounts. Capture the n8n execution path, the Slack decision and the CRM result for the same enquiry, then replay it to check that the lead ID stays stable.
+The [ten-case n8n rehearsal](docs/evidence/2026-12-16/lead-arabic-compound-budget-review.md) verified a new enquiry, duplicate handling, approval and denial, the missing-email stop, and budget and intent holds. It used synthetic enquiries and simulated CRM, model, Slack approval, email and WhatsApp. The [project README](workflows/01-ai-real-estate-lead-management/README.md#run-the-checks-locally) gives the reproduction commands and the remaining connected checks.
 
 ## Getting started
 
