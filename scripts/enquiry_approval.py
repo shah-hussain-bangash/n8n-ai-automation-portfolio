@@ -137,6 +137,25 @@ class ApprovalLedger:
         return state
 
 
+    def reconcile_unknown(self, draft_id, observe):
+        """Record positive evidence for a held attempt without invoking the sender."""
+        snapshot = self.read_draft(draft_id)
+        if snapshot["state"] != "unknown":
+            raise ValueError("Only an unknown delivery can be reconciled")
+        receipt = observe(snapshot)
+        if not isinstance(receipt, str) or not receipt.strip():
+            return "unknown"
+        with self.ledger.connect() as db:
+            updated = db.execute(
+                "UPDATE outreach_drafts SET state='accepted',provider_receipt=? "
+                "WHERE draft_id=? AND state='unknown' AND fingerprint=?",
+                (receipt, draft_id, snapshot["fingerprint"]),
+            ).rowcount
+            if updated != 1:
+                raise ValueError("The held delivery changed during reconciliation")
+        return "accepted"
+
+
 def deliver(approvals, draft_id, sender, **outgoing):
     """Claim an approved draft before calling the supplied transport."""
     descriptor = approvals.claim(draft_id, **outgoing)

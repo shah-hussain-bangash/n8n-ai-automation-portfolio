@@ -13,7 +13,9 @@ This local rehearsal uses the same SQLite ledger as the website enquiry gateway.
 | Edited text, channel or recipient | Require a fresh draft and decision |
 | Concurrent delivery attempts | Claim the approved draft once, before calling the transport |
 | Transport receipt present | Record accepted and retain the reference |
-| Timeout or missing receipt | Hold as unknown for reconciliation |
+| Timeout or missing receipt | Hold as unknown without resending |
+| One exact Mailpit capture for an unknown attempt | Record local acceptance from the observed message ID |
+| Missing, wrong or duplicate capture | Keep the attempt unknown |
 
 The review endpoint binds to loopback and starts with a fresh bearer credential for one allowlisted reviewer fixture. The server derives the recorded reviewer identity from that credential. The reviewer reads `GET /draft/<draft-id>` first. It returns the request ID, Odoo record ID, subject, exact body, channel, recipient alias, expiry and fingerprint. The response excludes the reviewer identity and transport receipt and uses `Cache-Control: no-store`. The decision request body contains only the draft ID, its fingerprint and the decision. The credential stays in memory and is excluded from logs and artifacts. Mailpit mode verifies local SMTP capture for a fixed synthetic email address.
 
@@ -64,8 +66,14 @@ python3 scripts/rehearse_enquiry_approval.py --mailpit
 docker rm -f approval-mailpit
 ```
 
-GitHub Actions uses this SMTP mode. The rehearsal checks the inbox is empty after blocked attempts and reads back exactly one captured message after the approved attempt and a blocked replay. It compares the message ID, recipient, subject and body over the Mailpit API. Both endpoints bind to loopback. The email uses `example.invalid` addresses and the container has no relay configured. Start a fresh inbox for each run.
+GitHub Actions uses this SMTP mode. The rehearsal checks the inbox is empty after blocked attempts and reads back exactly one captured message after the approved attempt and a blocked replay. It compares the message ID, recipient, subject and body over the Mailpit API. Both endpoints bind to loopback. The email uses `example.invalid` addresses and the container has no relay configured. Start a fresh inbox for each run. The same run then stages a separate synthetic enquiry for the lost-receipt test below.
 
 The rehearsal independently reads the test record in Odoo, stages a synthetic message for that exact record ID, and exercises authenticated preview and approval over HTTP. It checks the preview against the stored draft and submits the returned fingerprint for approval. It checks for missing and incorrect credentials, a forged reviewer field, a changed fingerprint and a replayed decision. After approval, it checks that edited delivery and replay are blocked. The CI artifact records the draft fingerprint, CRM ID, reviewer checks and delivery outcome.
 
-A claimed or unknown attempt stays held. The rehearsal does not retry automatically or release it on expiry. The current identity is a synthetic reviewer authenticated on loopback. Staging requires a trusted identity provider and an authorized test recipient. Verify provider receipts and reconciliation using the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md).
+## Lost SMTP receipt
+
+The second Mailpit scenario records a fresh Odoo receipt, approves an exact draft, and sends it once to the disposable inbox. The rehearsal then simulates losing the local SMTP receipt before it is saved. The ledger records `unknown`, and replay of the approval cannot send again.
+
+Reconciliation reads the complete disposable inbox and requires one capture with the draft's deterministic Message-ID, exact sender, recipient, subject, and plain-text body. It records that observed ID in the existing approval ledger, without calling the sender. Missing, partial, conflicting or duplicate evidence leaves the hold in place. The rehearsal compares inbox counts before and after reconciliation and reopens SQLite to verify the accepted state.
+
+The reconciliation covers the local Mailpit fixture. A claim interrupted before an unknown state is saved remains held for operator review. Staging still requires a trusted identity provider, an authorized test recipient, and provider-specific evidence. See the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md).
