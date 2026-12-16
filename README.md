@@ -12,6 +12,8 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 ## Portfolio video
 
+[![Watch the AI Automation Projects portfolio walkthrough on YouTube](docs/images/portfolio-video-thumbnail.jpg)](https://youtu.be/Gh3Ifq2hQuM)
+
 [Watch the AI Automation Projects portfolio walkthrough on YouTube](https://youtu.be/Gh3Ifq2hQuM)
 
 ## Engineering showcase
