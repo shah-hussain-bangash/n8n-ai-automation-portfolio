@@ -49,7 +49,7 @@ class FieldTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             ledger = Ledger(Path(folder) / 'requests.sqlite')
             key, lead = str(uuid4()), from_elementor(FORM)
-            submit(ledger, key, lead, lambda _: (201, {'status': 'created'}))
+            submit(ledger, key, lead, lambda _: (201, {'status': 'created', 'crm_record_id': 42}))
             def forbidden(_):
                 self.fail('Changed metadata was resent')
             for field, value in [('phone', '+0015550101001'), ('budget_amount', '1000000.26'),
