@@ -749,6 +749,71 @@
     },
     {
       "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "WITH claim AS (\n    INSERT INTO public.linkedin_publish_claim (queue_key, source_id, execution_id)\n    SELECT $1::text, $2::text, $3::text\n    WHERE $1::text <> 'REPLACE_WITH_LINKEDIN_QUEUE_KEY'\n      AND NULLIF(btrim($1::text), '') IS NOT NULL\n      AND NULLIF(btrim($2::text), '') IS NOT NULL\n    ON CONFLICT (queue_key, source_id) DO NOTHING\n    RETURNING source_id\n)\nSELECT EXISTS (SELECT 1 FROM claim) AS acquired;",
+        "options": {
+          "queryReplacement": "={{ ['REPLACE_WITH_LINKEDIN_QUEUE_KEY', $('Prepare LinkedIn Post').first().json.ID ?? null, String($execution.id)] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        -300,
+        832
+      ],
+      "id": "51bcaa81-743b-4cc9-b0e5-4f5daec55c06",
+      "name": "Acquire LinkedIn publication claim"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a75ad0ef-45a1-4417-baea-539aef1afaa7",
+              "leftValue": "={{ $json.acquired === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -76,
+        832
+      ],
+      "id": "277ac377-a64f-420d-a4e5-2cd213bcb081",
+      "name": "LinkedIn publication claim acquired?"
+    },
+    {
+      "parameters": {
+        "errorMessage": "LinkedIn publication claim was not acquired. Check the queue configuration or reconcile the previous claim before retrying."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        148,
+        1040
+      ],
+      "id": "5c5c5432-4902-44a7-aa79-d4dec2f5cef7",
+      "name": "LinkedIn publication claim unavailable"
+    },
+    {
+      "parameters": {
         "operation": "update",
         "documentId": {
           "__rl": true,
@@ -798,7 +863,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -300,
+        148,
         832
       ],
       "id": "e8c68add-e423-40c4-8182-64bdf48b0a0b",
@@ -811,7 +876,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -76,
+        372,
         832
       ],
       "id": "3d6e01c4-6ab0-46d2-8ff7-5ebe28b6ff8a",
@@ -921,7 +986,7 @@
       "type": "n8n-nodes-base.linkedIn",
       "typeVersion": 1,
       "position": [
-        146,
+        594,
         832
       ],
       "id": "a7aab846-3267-4a0f-91ac-e591372b39cc",
@@ -1040,7 +1105,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        546,
+        994,
         832
       ],
       "id": "448b2051-e7d7-43d6-920e-7aa6e7c4cd29",
@@ -1090,7 +1155,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        316,
+        764,
         832
       ],
       "id": "5db3165a-8929-4bf2-ac6c-055aef806f17",
@@ -1147,7 +1212,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        546,
+        994,
         1000
       ],
       "id": "168a20ee-db29-4a47-84d0-15eeb29512b2",
@@ -1160,7 +1225,7 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        754,
+        1202,
         1000
       ],
       "id": "73273ebb-1e35-4ae4-b2ac-5d44c3d8dfaf",
@@ -1554,7 +1619,7 @@
       "main": [
         [
           {
-            "node": "Mark row Publishing",
+            "node": "Acquire LinkedIn publication claim",
             "type": "main",
             "index": 0
           }
@@ -1588,6 +1653,35 @@
         [
           {
             "node": "Create a post1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acquire LinkedIn publication claim": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn publication claim acquired?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn publication claim acquired?": {
+      "main": [
+        [
+          {
+            "node": "Mark row Publishing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "LinkedIn publication claim unavailable",
             "type": "main",
             "index": 0
           }
