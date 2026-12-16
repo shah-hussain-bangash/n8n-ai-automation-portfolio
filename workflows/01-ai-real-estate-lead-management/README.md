@@ -29,6 +29,8 @@ The [static validation report](validation.json) covers JSON parsing, unique node
 
 ### Reproduce the native Odoo CRM rehearsal
 
+For a browser entry point and actual published webhook, use the [website enquiry rehearsal](../../examples/website-enquiry/README.md). It adds a protected webhook identifier and HTTP response nodes to a separate seven-node CRM slice; it does not activate this complete production export or its outbound nodes.
+
 On 5 December 2026, n8n 2.50.6 ran three sequential cases against a disposable Odoo Community 19.0 database. The missing-email case stopped before lookup, the new enquiry created one CRM record and replay updated that same record. [Recorded execution](odoo-crm-execution.json)
 
 ![Odoo CRM showing the synthetic enquiry with the description updated by the replay](odoo-crm-replay.png)

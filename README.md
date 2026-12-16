@@ -40,6 +40,16 @@ Reproduce with `python3 scripts/rehearse_lead_approval.py`. This exercises routi
 
 The lead workflow's native Odoo nodes ran against a disposable Odoo Community 19 database. Three sequential cases verified missing-email rejection, creation of one CRM record and an update to the same record on replay. [Execution report](workflows/01-ai-real-estate-lead-management/odoo-crm-execution.json) · [Reproduction steps](workflows/01-ai-real-estate-lead-management/README.md#reproduce-the-native-odoo-crm-rehearsal)
 
+### Verified locally · Website form to native CRM
+
+A [standalone synthetic enquiry form](examples/website-enquiry/README.md) submits through an actual n8n production webhook to the exported native Odoo search/create/update nodes. Seven HTTP integration checks passed locally, including an independent CRM read after create and sequential replay. A separate browser submission returned `created`, then `updated`; the saved CRM description matched the replay.
+
+[Automated result](examples/website-enquiry/verification.json) · [Browser result](examples/website-enquiry/browser-verification.json) · [Reproduction instructions and limits](examples/website-enquiry/README.md)
+
+![Actual local browser replay result using synthetic data](examples/website-enquiry/browser-updated.jpg)
+
+This is an isolated local demonstration, not a deployed website integration or a complete AI/approval/outreach journey. Concurrent duplicate prevention, AI, human approvals and outbound message delivery remain separate acceptance work.
+
 ### First walkthrough · Real estate lead intake
 
 Start with the webhook path using a synthetic Dubai property enquiry, a test Odoo workspace, and a test Slack channel. Check the workflow’s [configuration and review items](workflows/01-ai-real-estate-lead-management/CONFIGURATION.md) before running it. During the first walkthrough, keep outbound email and WhatsApp delivery disabled or route them to test destinations.

@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-16T06:52:07.097434+00:00",
+  "browser_create_response": "created",
+  "browser_replay_response": "updated",
+  "independent_crm_records": [
+    {
+      "id": 2,
+      "description": "<p>Updated synthetic enquiry from browser replay</p>"
+    }
+  ],
+  "synthetic_email": "browser-portfolio-20261216@example.invalid",
+  "screenshots": {
+    "browser-created.jpg": "b0e55d14fde9909dce4b4ec9f41c732fc8e660519e458463541fc49c19fe523f",
+    "browser-updated.jpg": "5213d2f64d485bdf372dbd8c418e78c9c6773717ec9b53197027704d3a627146"
+  }
+}

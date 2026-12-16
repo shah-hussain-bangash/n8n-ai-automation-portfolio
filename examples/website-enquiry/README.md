@@ -1,0 +1,64 @@
+# Website enquiry to native Odoo CRM
+
+A local integration rehearsal that extends workflow 01 with a real browser form and a published n8n webhook. The CRM nodes are copied from the exported workflow, not replaced with simulated HTTP services. Production exports and live websites are unchanged.
+
+```mermaid
+flowchart LR
+    Browser[Local synthetic enquiry form] --> Gateway[Loopback Python gateway]
+    Gateway -->|server-held webhook key| Webhook[n8n production webhook]
+    Webhook --> Validate[Required-field check]
+    Validate --> Search[Native Odoo lead search]
+    Search --> New[Native create]
+    Search --> Existing[Native update]
+    New --> Reply[HTTP response]
+    Existing --> Reply
+    Check[Independent verification] -->|JSON-2 search_read| Odoo[(Disposable Odoo CRM)]
+    New --> Odoo
+    Existing --> Odoo
+```
+
+## Run locally
+
+Requirements: Python 3.11+, Docker Compose, free loopback ports 18769/18778/18779. First initialization downloads Odoo 19.0, n8n 2.50.6 and PostgreSQL 16 images and may take several minutes. Docker must be available. The script allocates an unused /28 within 10.245.232.0/24; check local routing suitability if your environment uses that range.
+
+From the repository root:
+
+```text
+python scripts/website_crm_demo.py prepare
+python scripts/website_crm_demo.py serve
+```
+
+Open http://127.0.0.1:18779/. Submit only invented names and an `@example.invalid` email. Submit again with the same email and a changed message to exercise sequential update. The response describes the n8n route; CRM persistence is checked independently by the next command.
+
+In another terminal:
+
+```text
+python scripts/website_crm_demo.py verify
+```
+
+The seven automated checks cover missing email in the actual n8n webhook, rejection of a non-synthetic email, an untrusted origin and an invalid body type at the gateway, CRM create, sequential replay with the same record ID, and rejection of a missing webhook key. Results are written to `verification.json`; a failed check must not be reported as passed. Running verification creates synthetic CRM records in this disposable database.
+
+Stop the form server with Ctrl+C, then remove this rehearsal's containers, dedicated network, volumes and local credentials:
+
+```text
+python scripts/website_crm_demo.py down
+```
+
+Only resources belonging to the generated `portfolio-web-crm-*` project are removed. Existing services and databases are not used. If preparation fails, run `down` before retrying. Do not commit `.local-web-crm/`; it holds generated disposable credentials. On a shared Windows machine restrict access to the checkout: Python's file mode does not establish a Windows ACL.
+
+## What the evidence means
+
+The 16 December 2026 local run passed all seven HTTP checks. [Browser evidence](browser-verification.json) records a separate create and replay, followed by an independent CRM read. [Created](browser-created.jpg) and [updated](browser-updated.jpg) are actual browser captures. Browser and automated cases use different synthetic records and must not be presented as one execution.
+
+[workflow.json](workflow.json) is the generated, inactive CRM-only workflow for review. The script regenerates it from the original export during setup, adding a webhook identifier required by n8n registration, header authentication and explicit HTTP responses. The original export is unchanged. A clean database startup is verified separately; initial failures and their corrections are recorded in [RUN-NOTES.md](RUN-NOTES.md).
+
+- Actual HTTP ingress, n8n execution and Odoo CRM persistence can be verified locally.
+- The server permits synthetic email addresses only; its credential never enters the HTML.
+- A successful sequential replay is **not** proof of concurrent duplicate prevention or exactly-once delivery. The original search/create pattern has a race under simultaneous requests.
+- An ambiguous timeout requires a CRM check before retrying. No automatic retry is implemented.
+- This form is a local test entry point, not a deployed ChatGPT Site or production enquiry service.
+- AI classification, approvals, outbound email/WhatsApp, Power BI, live cloud credentials, customer adoption and business impact are excluded.
+
+## Before a live pilot
+
+Choose an authorized site and staging CRM, define retention and consent, add durable request IDs with atomic deduplication, rate limiting and abuse controls, document ownership and recovery, and verify approval and outbound delivery separately with approved test recipients. Keep every production claim tied to its own observed evidence.
