@@ -29,7 +29,7 @@ python scripts/website_crm_demo.py prepare
 python scripts/website_crm_demo.py serve
 ```
 
-Open http://127.0.0.1:18779/. Submit only invented names and an `@example.invalid` email. Submit again with the same email and a changed message to exercise sequential update. The response describes the n8n route; CRM persistence is checked independently by the next command.
+Open http://127.0.0.1:18779/. Submit only invented names and an `@example.invalid` email. Submit again with the same email and a changed message to exercise sequential update. A new success response carries the Odoo `crm_record_id` returned by the native create or update node. The verification command checks it against an independent CRM read. An unchanged replay reuses the same ID from the ledger.
 
 In another terminal:
 
