@@ -76,4 +76,6 @@ The second Mailpit scenario records a fresh Odoo receipt, approves an exact draf
 
 Reconciliation reads the complete disposable inbox and requires one capture with the draft's deterministic Message-ID, exact sender, recipient, subject, and plain-text body. It records that observed ID in the existing approval ledger, without calling the sender. Missing, partial, conflicting or duplicate evidence leaves the hold in place. The rehearsal compares inbox counts before and after reconciliation and reopens SQLite to verify the accepted state.
 
+The [connected GitHub rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49792580526) passed 36 local checks. The held draft had one send attempt, and the disposable inbox contained two messages before and after reconciliation: one from the earlier approval scenario and one from the lost-receipt scenario. SQLite retained the reconciled acceptance after reopening. [Archived evidence](lost-smtp-receipt-native.json)
+
 The reconciliation covers the local Mailpit fixture. A claim interrupted before an unknown state is saved remains held for operator review. Staging still requires a trusted identity provider, an authorized test recipient, and provider-specific evidence. See the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md).
