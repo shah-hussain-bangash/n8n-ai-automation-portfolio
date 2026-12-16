@@ -89,3 +89,21 @@ test('unreadable and empty stored files stop before the publisher', async () => 
   }), /reviewed image could not be read/);
   await assert.rejects(verifyReviewedBytes({}, async () => Buffer.alloc(0)), /reviewed image is empty/);
 });
+
+test('sheet writeback requires a LinkedIn share or ugcPost receipt', () => {
+  const gate = 'LinkedIn post receipt valid?';
+  assert.deepEqual(next(gate), ['Update row in sheet1']);
+  assert.deepEqual(next(gate, 1), ['LinkedIn receipt missing']);
+  const expression = node(gate).parameters.conditions.conditions[0].leftValue.slice(3, -2);
+  const evaluate = (urn) => runInNewContext(expression, { $json: { urn } });
+
+  for (const urn of ['urn:li:share:6844785523593134080', 'urn:li:ugcPost:68447855235931240']) {
+    assert.equal(evaluate(urn), true, urn);
+  }
+  for (const urn of [
+    undefined, null, 42, '', 'urn:li:person:123', 'urn:li:image:123',
+    'urn:li:share:0', 'urn:li:share:abc', 'urn:li:share:42?query=1', 'urn:li:share:42\n',
+  ]) {
+    assert.equal(evaluate(urn), false, JSON.stringify(urn));
+  }
+});
