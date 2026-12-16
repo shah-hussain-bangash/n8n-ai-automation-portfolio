@@ -103,10 +103,13 @@ def make_workflow(source):
         ('Invalid Lead - Missing Fields', 'invalid', 400),
     ]):
         name = f'Respond {status}'
+        body = json.dumps({'status': status}) if status == 'invalid' else (
+            "={{ JSON.stringify({status: " + json.dumps(status) + ", crm_record_id: $json.id}) }}"
+        )
         nodes.append({'id': f'respond-{status}', 'name': name,
                       'type': 'n8n-nodes-base.respondToWebhook', 'typeVersion': 1.4,
                       'position': [1100, index * 200], 'parameters': {
-                          'respondWith': 'json', 'responseBody': json.dumps({'status': status}),
+                          'respondWith': 'json', 'responseBody': body,
                           'options': {'responseCode': code}}})
         connections[terminal] = {'main': [[{'node': name, 'type': 'main', 'index': 0}]]}
     return {'id': 'websiteCrmDemo', 'name': 'LOCAL synthetic website CRM rehearsal',
@@ -304,6 +307,7 @@ def verify():
         assert code == expected and len(current) == 1 and message in current[0]['description']
         assert lead_id is None or lead_id == current[0]['id']
         lead_id = current[0]['id']
+        assert type(result.get('crm_record_id')) is int and result['crm_record_id'] == lead_id
         observed.append({'case': label, 'http': code, 'matching_records': len(current),
                          'record_id': lead_id, 'response': result})
     code, _ = api(c['n8n_port'], '/webhook/portfolio-website-enquiry', lead)
