@@ -11,7 +11,7 @@ This local rehearsal uses the same SQLite ledger as the website enquiry gateway.
 | Transport receipt present | Record accepted and retain the reference |
 | Timeout or missing receipt | Hold as unknown for reconciliation |
 
-The rehearsal accepts test recipient aliases only. Reviewers are fixture identities checked against a local allowlist. The code does not authenticate an actual Slack reviewer, resolve an alias to a real contact, or connect to a messaging provider. An accepted fixture receipt records a simulated provider acknowledgment. It does not prove delivery.
+The rehearsal accepts test recipient aliases only. A local allowlist checks reviewer fixture identities. Mailpit mode verifies local SMTP capture for a fixed synthetic email address. Authenticated reviewer access and delivery through an external provider remain staging checks.
 
 ## Reproduce
 
@@ -27,6 +27,19 @@ With the [disposable n8n and Odoo services running](README.md), run:
 python3 scripts/rehearse_enquiry_approval.py
 ```
 
-The connected-to-CRM rehearsal independently reads the test record in Odoo, stages a synthetic message for that exact ID and then calls an in-process fixture transport once. It verifies that attempts before approval, after changing the text and after replay are blocked. The CI artifact contains the result and draft fingerprint.
+To verify the email at the SMTP boundary, start a fresh disposable Mailpit inbox with Docker:
+
+```bash
+docker run --detach --rm --name approval-mailpit \
+  -p 127.0.0.1:18125:1025 -p 127.0.0.1:18825:8025 axllent/mailpit:v1.27.4
+curl --fail --retry 15 --retry-connrefused --retry-delay 1 \
+  http://127.0.0.1:18825/api/v1/messages
+python3 scripts/rehearse_enquiry_approval.py --mailpit
+docker rm -f approval-mailpit
+```
+
+GitHub Actions uses this SMTP mode. The rehearsal checks the inbox is empty after blocked attempts and reads back exactly one captured message after the approved attempt and a blocked replay. It compares the message ID, recipient, subject and body over the Mailpit API. Both endpoints bind to loopback. The email uses `example.invalid` addresses and the container has no relay configured. Start a fresh inbox for each run.
+
+The default in-process rehearsal independently reads the test record in Odoo, stages a synthetic message for that exact ID and then calls an in-process fixture transport once. It verifies that attempts before approval, after changing the text and after replay are blocked. The CI artifact contains the result and draft fingerprint.
 
 A claimed or unknown attempt stays held. The rehearsal does not retry automatically or release it on expiry. Before adapting this for staging, connect a trusted reviewer identity, configure test recipients on the server, and verify the provider receipt and reconciliation process in the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md).
