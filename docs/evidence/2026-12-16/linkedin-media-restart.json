@@ -1,0 +1,40 @@
+{
+  "n8n_version": "2.50.6",
+  "source_sha256": "e8db34ffa2808ec2fe1c7ad627b232e9f6ef28eeb625b9e1e66ee469b4a06fc0",
+  "binary_storage": "filesystem",
+  "server_restarts": 1,
+  "scenarios": [
+    {
+      "execution_id": "1",
+      "decision": "yes",
+      "resumed": true,
+      "sink": "/publish",
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d"
+    },
+    {
+      "execution_id": "2",
+      "decision": "no",
+      "resumed": true,
+      "sink": "/reject",
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": null
+    }
+  ],
+  "scope": "Native n8n webhook, binary storage, Wait, approval IF and reviewed-image Code node. Providers were loopback fixtures.",
+  "provenance": {
+    "observed_on": "2026-12-16",
+    "ci_head_sha": "fb08b35bac176b582c3946c2d036d81d4800f8e9",
+    "run_id": 49732116109,
+    "job_id": 153200426346,
+    "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49732116109",
+    "artifact_name": "isolated-n8n-execution",
+    "artifact_file": "linkedin-media-restart.json",
+    "reproduce": "python3 scripts/rehearse_linkedin_media_restart.py"
+  },
+  "pending": [
+    "Live Telegram approval",
+    "Live LinkedIn post reference and verification",
+    "Concurrent delivery and duplicate recovery"
+  ]
+}
