@@ -7,6 +7,7 @@ on:
       - '.github/workflows/n8n-lead-evaluation.yml'
       - 'scripts/evaluate_lead_model.mjs'
       - 'scripts/test_lead_model_evaluation.mjs'
+      - 'scripts/replay_lead_classification.mjs'
       - 'docs/evaluation/**'
       - 'workflows/01-ai-real-estate-lead-management/workflow.json'
   pull_request:
@@ -14,6 +15,7 @@ on:
       - '.github/workflows/n8n-lead-evaluation.yml'
       - 'scripts/evaluate_lead_model.mjs'
       - 'scripts/test_lead_model_evaluation.mjs'
+      - 'scripts/replay_lead_classification.mjs'
       - 'docs/evaluation/**'
       - 'workflows/01-ai-real-estate-lead-management/workflow.json'
   workflow_dispatch:
@@ -29,6 +31,12 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+      - name: Check out the classification replay baseline
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: be42a221006d60206e21c26b8d0cee5c0c9487cf
+          path: classification-replay-baseline
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24.22.3'
@@ -42,3 +50,11 @@ jobs:
         run: |
           node scripts/evaluate_lead_model.mjs --split held-out --responses docs/evaluation/evaluator-fixture-responses.json > "$RUNNER_TEMP/lead-fixture-report.json"
           cmp docs/evaluation/evaluator-fixture-report.json "$RUNNER_TEMP/lead-fixture-report.json"
+      - name: Reproduce the archived classification replay
+        run: |
+          node scripts/replay_lead_classification.mjs --split held-out \
+            --baseline classification-replay-baseline/workflows/01-ai-real-estate-lead-management/workflow.json \
+            --cases docs/evaluation/lead-bilingual-fresh-cases.json \
+            --responses docs/evaluation/bilingual-draft-2026-12-16/guard-candidate-responses.json \
+            > "$RUNNER_TEMP/lead-classification-replay.json"
+          cmp docs/evaluation/classification-replay-2026-12-16/report.json "$RUNNER_TEMP/lead-classification-replay.json"

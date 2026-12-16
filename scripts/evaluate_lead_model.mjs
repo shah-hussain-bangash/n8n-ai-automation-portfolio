@@ -148,6 +148,7 @@ export function grade({ workflow, cases, metadata }, submission) {
       id: item.id, language: item.language,
       outcome: classification && draft && facts.every(fact => fact.passed) ? 'passed' : 'failed',
       classification_contract: Boolean(classification),
+      ...(classification?.classificationSources ? { classification_sources: classification.classificationSources } : {}),
       draft_contract: Boolean(draft),
       ...(draft?.draftSource ? { draft_source: draft.draftSource } : {}),
       classification_facts: facts,
