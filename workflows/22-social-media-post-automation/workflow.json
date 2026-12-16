@@ -723,22 +723,16 @@
     },
     {
       "parameters": {
-        "operation": "download",
-        "fileId": {
-          "__rl": true,
-          "value": "={{ $('Search files and folders').first().json.id }}",
-          "mode": "id"
-        },
-        "options": {}
+        "jsCode": "const reviewedImage = $('Download file').first().binary?.data;\n\nif (!reviewedImage || typeof reviewedImage.data !== 'string' || !reviewedImage.data) {\n  throw new Error('The reviewed image is unavailable. Start a new review before publishing.');\n}\n\nreturn [{ json: $input.first().json, binary: { data: reviewedImage } }];"
       },
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         -528,
         832
       ],
       "id": "31b091f3-7a74-4c41-bcbd-a683d7204f90",
-      "name": "Download Approved Image"
+      "name": "Restore Reviewed Image"
     },
     {
       "parameters": {
@@ -996,7 +990,7 @@
           "conditions": [
             {
               "id": "87511d75-af14-4d34-aa21-733598b27137",
-              "leftValue": "={{ typeof $json.urn === 'string' && /^urn:li:[^:\\s]+:[^\\s]+$/.test($json.urn) }}",
+              "leftValue": "={{ !$json.error && typeof $json.urn === 'string' && /^urn:li:(share|ugcPost):[0-9]+$/.test($json.urn) }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -1251,7 +1245,7 @@
       "main": [
         [
           {
-            "node": "Download Approved Image",
+            "node": "Restore Reviewed Image",
             "type": "main",
             "index": 0
           }
@@ -1318,17 +1312,6 @@
         [
           {
             "node": "Send a photo message",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Download Approved Image": {
-      "main": [
-        [
-          {
-            "node": "Create a post1",
             "type": "main",
             "index": 0
           }
@@ -1402,6 +1385,17 @@
         [
           {
             "node": "LinkedIn receipt missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Reviewed Image": {
+      "main": [
+        [
+          {
+            "node": "Create a post1",
             "type": "main",
             "index": 0
           }
