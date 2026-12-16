@@ -2,7 +2,7 @@
 
 Scheduled Google Sheets content selection, Anthropic post generation, Telegram review, Google Drive media retrieval, LinkedIn publishing and draft Facebook/Instagram media branches.
 
-**Status:** Inactive workflow export. The approval-gated LinkedIn branch passed eight local n8n scenarios using synthetic posts and simulated providers. [Execution evidence](../../docs/evidence/2026-12-15/social-media-post-automation.json).
+**Status:** Inactive workflow export. An earlier revision of the approval-gated LinkedIn branch passed eight local n8n scenarios using synthetic posts and simulated providers. [Execution evidence](../../docs/evidence/2026-12-15/social-media-post-automation.json).
 
 ## Architecture
 
@@ -16,6 +16,12 @@ Integrations: Google Sheets, Anthropic, Telegram, Google Drive, LinkedIn, Facebo
 2. Create the service credentials and replace all values listed in [CONFIGURATION.md](CONFIGURATION.md), including any existing source placeholders.
 3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
 4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
+
+## Reviewed image and recovery
+
+The LinkedIn route reuses the same n8n binary item sent to Telegram for review. It does not fetch the Drive file again after approval. If the preview attachment is unavailable, the workflow stops before LinkedIn and requires a fresh approval. Preserve n8n binary data for the review period and verify resume behavior on a disposable instance before activation.
+
+Run `node --test scripts/check_linkedin_reviewed_media.mjs` from the repository root. The check exercises the exported Code node, inline and storage-backed data, missing data, and the approval-to-publisher connections. It runs in Node with fixture data. [Reviewed-media execution report](../../docs/evidence/2026-12-16/linkedin-reviewed-media.json). Real Telegram approval, n8n binary recovery after a restart, and LinkedIn delivery still require a connected test. The earlier eight native n8n fixture scenarios apply to the earlier export recorded in the evidence report.
 
 ## Review before activation
 
@@ -61,7 +67,7 @@ Integrations: Google Sheets, Anthropic, Telegram, Google Drive, LinkedIn, Facebo
 | Send a photo message | `n8n-nodes-base.telegram` | sendPhoto |
 | Search files and folders | `n8n-nodes-base.googleDrive` | default |
 | Download file | `n8n-nodes-base.googleDrive` | download |
-| Download Approved Image | `n8n-nodes-base.googleDrive` | download |
+| Use Reviewed Image | `n8n-nodes-base.code` | default |
 | Schedule Trigger1 | `n8n-nodes-base.scheduleTrigger` | default |
 | Get row(s) in sheet1 | `n8n-nodes-base.googleSheets` | default |
 | Filter1 | `n8n-nodes-base.filter` | default |
