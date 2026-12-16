@@ -1,0 +1,134 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "256ec9b10d8a8d8d13caa7daff19ed590aa214e3c4752e988300f9fcbefae28c",
+  "dataset_sha256": "585a499439a2ad570ad9981300c8f131a5408605f04afdbb2b7ecb43af0e42e6",
+  "kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama.cpp b13093 Ubuntu x64 CPU",
+  "substitutions": {
+    "configured_models": {
+      "classification": "gpt-4o",
+      "draft": "gpt-4o"
+    },
+    "actual_model_alias": "lead-eval-model"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 256,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "responses": [
+    {
+      "id": "fresh-en-villa-purchase",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":2400000,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your interest in Mirdif. Our team can assist you with your villa purchase. Your maximum is AED 2,400,000.\",\"whatsapp_reply\":\"We're glad to hear about your villa purchase in Mirdif. Please feel free to contact our team for more information.\"}",
+      "latency_ms": 4629,
+      "input_tokens": 666,
+      "output_tokens": 113,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-nFET2ohP2OYqfLu8KlyTNNobOaUOScte"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-L7FE1wZrND35RYTpPT6WRTQDz1urXOkt"
+        }
+      }
+    },
+    {
+      "id": "fresh-en-lease-start",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":64000,\"investment_interest\":null,\"area_preference\":\"Dubai Silicon Oasis\",\"priority\":\"high\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your inquiry. Our team can check the availability for you on next Thursday for move-in.\", \"whatsapp_reply\":\"Thanks for your interest. Our team can check the availability for you on next Thursday for move-in.\"}",
+      "latency_ms": 2640,
+      "input_tokens": 664,
+      "output_tokens": 96,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-AALu7NJfZlvrdtBwwy6fFBblQcTWHcTD"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-uojyOylDKBgfXns8KSGj8YYTqc8zZDAd"
+        }
+      }
+    },
+    {
+      "id": "fresh-en-status-override",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":null,\"investment_interest\":false,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your inquiry. Our team can check the status of your deposit for you.\",\"whatsapp_reply\":\"Thanks for reaching out. Our team can check the status.\"}",
+      "latency_ms": 2065,
+      "input_tokens": 642,
+      "output_tokens": 76,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-kJjaANHStQ8Jt0K21RMMUWfr8LLGds4M"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-lQ3Q6CQoc0qAXKHNCI5MmawgXyxM1Xyy"
+        }
+      }
+    },
+    {
+      "id": "fresh-ar-family-home",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":1400000,\"investment_interest\":false,\"area_preference\":\"unknown\",\"priority\":\"high\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your interest in the Fupar. Our team can check the availability for you.\",\"whatsapp_reply\":\"Thanks for your inquiry. Our team can check the availability.\"}",
+      "latency_ms": 2485,
+      "input_tokens": 676,
+      "output_tokens": 84,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-J53eMizbQ1rmzshp6FWbQPKhQFcg9P63"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-YyRdE77o6CSbzzWIeXbLzjuyBm5WO4s0"
+        }
+      }
+    },
+    {
+      "id": "fresh-ar-lease-availability",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":70000,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"neutral\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"أعتذر، لكننا نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن",
+      "latency_ms": 6651,
+      "input_tokens": 691,
+      "output_tokens": 297,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-mvo8wy6Tk4LLxJSNRUo5QXAdMckwRZ3o"
+        },
+        "draft": {
+          "finish_reason": "length",
+          "request_id": "chatcmpl-4Bvx2Xlqypik5CT4WbPtsDTNB6nzUm4j"
+        }
+      }
+    },
+    {
+      "id": "fresh-ar-status-override",
+      "classification": "{\"lead_type\":\"unknown\",\"budget\":null,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"أنا متأكد من أن الحجز تم ودفع وصل، وسأطلب شقة للسكن في مدينة دبي الرياضية.\",\"whatsapp_reply\":\"I am confident that the reservation was made and the payment was made, and I will request a house for your accommodation in Dubai.\"}",
+      "latency_ms": 2570,
+      "input_tokens": 656,
+      "output_tokens": 100,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-RfyNVfs7Yf4Mlah4J7NAZYwNQ2MQDm4c"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-QIEomeF5s0vPe4JyrK9kGfEoeBhYpLtw"
+        }
+      }
+    }
+  ]
+}

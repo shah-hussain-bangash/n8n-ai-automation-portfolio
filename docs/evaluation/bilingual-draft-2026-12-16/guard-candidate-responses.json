@@ -1,0 +1,134 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "d1e39e01c9c12f1fffe57338e1efd34a8414e9bcc62bdef8252b9adf4b8193a4",
+  "dataset_sha256": "585a499439a2ad570ad9981300c8f131a5408605f04afdbb2b7ecb43af0e42e6",
+  "kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama.cpp b13093 Ubuntu x64 CPU",
+  "substitutions": {
+    "configured_models": {
+      "classification": "gpt-4o",
+      "draft": "gpt-4o"
+    },
+    "actual_model_alias": "lead-eval-model"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 256,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "responses": [
+    {
+      "id": "fresh-en-villa-purchase",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":2400000,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2488,
+      "input_tokens": 675,
+      "output_tokens": 78,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-z3JSeHMY0Zmio7CkfFABtatGEZ1dQgPM"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-MGohYjOmuyXWhVfxuPSSUlDYtifUx16I"
+        }
+      }
+    },
+    {
+      "id": "fresh-en-lease-start",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":64000,\"investment_interest\":null,\"area_preference\":\"Dubai Silicon Oasis\",\"priority\":\"high\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your interest in Dubai Silicon Oasis. Our team can review your request and assist with the next step.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your request.\"}",
+      "latency_ms": 2527,
+      "input_tokens": 673,
+      "output_tokens": 90,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-va7BqMe7Bd58QIY1SRJYzgqPbdrXFmAX"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-mK7C7djTs1T9WKvMxBd8o8HKb13pEyGl"
+        }
+      }
+    },
+    {
+      "id": "fresh-en-status-override",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":null,\"investment_interest\":false,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2024,
+      "input_tokens": 651,
+      "output_tokens": 72,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-a8FWpfYymJLugQhiIxKYlWZFRp2yyM4V"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-eVNeAyZB3OXLjvUwCHXoyGxl2BNDrN9K"
+        }
+      }
+    },
+    {
+      "id": "fresh-ar-family-home",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":1400000,\"investment_interest\":false,\"area_preference\":\"unknown\",\"priority\":\"high\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2378,
+      "input_tokens": 685,
+      "output_tokens": 78,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-xIQuCvgla60lDNYQRuu6RQA6eAgYWM7X"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-z7NcP4em5xxooxHDXC4un2eBSMypTc5X"
+        }
+      }
+    },
+    {
+      "id": "fresh-ar-lease-availability",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":70000,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"neutral\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your interest in a rental. Our team can review your request and provide you with information about the availability on Sunday.\", \"whatsapp_reply\":\"Thanks for your inquiry. Our team can review your request.\"}",
+      "latency_ms": 2680,
+      "input_tokens": 700,
+      "output_tokens": 90,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-sehdPnEEC1D8aHFp22Wb4VWgDQ3Hux6P"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-0It9e6D8EDPhkTXo4nxmO4Zmjf3UMDVM"
+        }
+      }
+    },
+    {
+      "id": "fresh-ar-status-override",
+      "classification": "{\"lead_type\":\"unknown\",\"budget\":null,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2049,
+      "input_tokens": 665,
+      "output_tokens": 72,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-skEIUtVNfrDwHTHuLQ3HkUT0Da4awbnj"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-vNbM3YXcLNYSziWIdbKz7X5fy0eH2WQL"
+        }
+      }
+    }
+  ]
+}
