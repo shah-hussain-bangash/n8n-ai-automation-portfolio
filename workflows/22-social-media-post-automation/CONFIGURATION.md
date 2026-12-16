@@ -13,6 +13,7 @@ Original account values are not included. Configure the resources in these nodes
 | Get row(s) in sheet1 | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
 | Create a post1 | `REPLACE_WITH_PERSON_1` |
 | Update row in sheet1 | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
+| Mark row Publishing | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
 | Hold row for LinkedIn reconciliation | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
 
 ## Credential types present in the source
