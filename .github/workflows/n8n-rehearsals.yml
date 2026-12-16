@@ -6,11 +6,13 @@ on:
     paths:
       - '.github/workflows/n8n-rehearsals.yml'
       - 'scripts/rehearse_*.py'
+      - 'scripts/check_*.mjs'
       - 'workflows/**/workflow.json'
   pull_request:
     paths:
       - '.github/workflows/n8n-rehearsals.yml'
       - 'scripts/rehearse_*.py'
+      - 'scripts/check_*.mjs'
       - 'workflows/**/workflow.json'
   workflow_dispatch:
 
@@ -28,6 +30,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.22.3'
+      - name: Check reviewed media binding
+        run: node --test scripts/check_linkedin_reviewed_media.mjs
       - name: Install the tested n8n version
         run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
       - name: Execute local workflow fixtures
