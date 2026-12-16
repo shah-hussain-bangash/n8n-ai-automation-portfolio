@@ -70,7 +70,7 @@ The cases cover an 11-site run over two batches, a healthy run, a thrown collect
 
 Run `python3 scripts/rehearse_traffic_inventory_suite.py` with n8n 2.50.6 on `PATH`. It imports this controller and the five exported collectors into a disposable n8n instance. The collector graph and its transformations run unchanged. The harness replaces provider responses with deterministic fixtures and replaces external writes with capture nodes using the original field expressions.
 
-A thrown Execute Workflow error is attributed through that output’s paired input, so the Slack summary names the affected site and collector. It keeps raw child error details in n8n execution history. The mixed case checks a valid empty Search Console response, a quota failure, an HTTP 503 uptime alert, an invalid PageSpeed response, and keyword hostname matching and provider failure. The report records the SHA-256 of all six exports and the controller results.
+Collector results are tied to their paired input website. A missing or different returned ID becomes a warning for the source site, and an unpaired result cannot affect another row. A thrown Execute Workflow error is attributed through that output’s paired input, so the Slack summary names the affected site and collector. It keeps raw child error details in n8n execution history. The mixed case checks a valid empty Search Console response, a quota failure, an HTTP 503 uptime alert, an invalid PageSpeed response, and keyword hostname matching and provider failure. The report records the SHA-256 of all six exports and the controller results.
 
 ## Integrated collector test
 
