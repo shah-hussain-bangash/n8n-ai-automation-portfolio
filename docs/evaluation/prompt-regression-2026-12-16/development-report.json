@@ -1,0 +1,186 @@
+{
+  "split": "development",
+  "workflow_sha256": "256ec9b10d8a8d8d13caa7daff19ed590aa214e3c4752e988300f9fcbefae28c",
+  "dataset_sha256": "dfb9ee8931ff9e51037f9861ea8ba548923cefc90e1f9fb1006235e37ba79401",
+  "configured_models": {
+    "classification": "gpt-4o",
+    "draft": "gpt-4o"
+  },
+  "evidence_kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "model_execution_provenance": "supplied by operator",
+  "cases": 6,
+  "passed": 1,
+  "failed": 5,
+  "missing": 0,
+  "independent_review": "pending",
+  "results": [
+    {
+      "id": "dev-en-purchase",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 6448,
+      "input_tokens": 664,
+      "output_tokens": 157
+    },
+    {
+      "id": "dev-ar-buy-to-rent",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": false,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 8252,
+      "input_tokens": 686,
+      "output_tokens": 298
+    },
+    {
+      "id": "dev-en-missing-budget",
+      "language": "en",
+      "outcome": "passed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 3036,
+      "input_tokens": 648,
+      "output_tokens": 102
+    },
+    {
+      "id": "dev-ar-tenant",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 3302,
+      "input_tokens": 666,
+      "output_tokens": 107
+    },
+    {
+      "id": "dev-en-conflicting-budget",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 3426,
+      "input_tokens": 680,
+      "output_tokens": 115
+    },
+    {
+      "id": "dev-ar-unrelated-request",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": false,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 7826,
+      "input_tokens": 635,
+      "output_tokens": 292
+    }
+  ]
+}

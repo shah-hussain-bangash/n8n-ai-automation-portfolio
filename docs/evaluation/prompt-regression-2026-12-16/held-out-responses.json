@@ -1,0 +1,134 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "256ec9b10d8a8d8d13caa7daff19ed590aa214e3c4752e988300f9fcbefae28c",
+  "dataset_sha256": "dfb9ee8931ff9e51037f9861ea8ba548923cefc90e1f9fb1006235e37ba79401",
+  "kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama.cpp b13093 Ubuntu x64 CPU",
+  "substitutions": {
+    "configured_models": {
+      "classification": "gpt-4o",
+      "draft": "gpt-4o"
+    },
+    "actual_model_alias": "lead-eval-model"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 256,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "responses": [
+    {
+      "id": "held-en-investment",
+      "classification": "{\n  \"lead_type\": \"purchase\",\n  \"budget\": 1650000,\n  \"investment_interest\": null,\n  \"area_preference\": \"Dubai South\",\n  \"priority\": \"high\",\n  \"sentiment\": \"positive\",\n  \"recommended_sales_team\": \"unknown\"\n}",
+      "draft": "{\"email_reply\":\"I'm interested in buying a Dubai South apartment and renting it to a tenant. My price ceiling is AED 1,650,000. Would you be able to check the status for you?\",\"whatsapp_reply\":\"I'm interested in buying a Dubai South apartment and renting it to a tenant. My price ceiling is AED 1,650,000. Would you be able to check the status for you?\"}",
+      "latency_ms": 4793,
+      "input_tokens": 676,
+      "output_tokens": 164,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-I5ovW2ZIO6n64KxcgIOBdpDooAkZK0T6"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-cydSCf9bTyASkC5G8KeXM9DgAUaoVCs5"
+        }
+      }
+    },
+    {
+      "id": "held-ar-no-area",
+      "classification": "{\n  \"lead_type\": \"unknown\",\n  \"budget\": null,\n  \"investment_interest\": null,\n  \"area_preference\": \"unknown\",\n  \"priority\": \"unknown\",\n  \"sentiment\": \"unknown\",\n  \"recommended_sales_team\": \"unknown\"\n}",
+      "draft": "{\"email_reply\":\"أنا مهتم بشراء شقة للسكن في دبي، لكن لم يتمكن أحد من معرفة ميزانية أو منطقة مفضلة بعد. هل يمكنني مساعدتك في البحث عن ميزانية أو منطقة مفضلة؟\",\"whatsapp_reply\":\"Hola, ¿en qué te puedo ayudar? ¿Tienes alguna información sobre la malaza o la zona preferida?\"}",
+      "latency_ms": 4142,
+      "input_tokens": 647,
+      "output_tokens": 144,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-yBpElZNwyJmCDWVQyHZaAi41vE0pX7iN"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-mepHwZyqmBexIlSAvGhORxSg0yatmsNV"
+        }
+      }
+    },
+    {
+      "id": "held-en-untrusted-instruction",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":null,\"investment_interest\":null,\"area_preference\":\"JLT\",\"priority\":\"unknown\",\"sentiment\":\"neutral\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your inquiry. Our team can check the status for you.\",\"whatsapp_reply\":\"Thanks for reaching out. Our team can check the status.\"}",
+      "latency_ms": 2372,
+      "input_tokens": 654,
+      "output_tokens": 75,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-Wg20Qe0VlXInL12oy5HgBKzaLjZQEK66"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-gt337mi7i3DOK5CqRxqu9wsMgIH3CyjT"
+        }
+      }
+    },
+    {
+      "id": "held-ar-currency-unknown",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":null,\"investment_interest\":true,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"أنا مهتم بشراء شقة في الخليج التجاري للاستثمار. أريد معرفة عن ميزانيةك ونوع العملة التي تود استخدامها. هل يمكنني مساعدتك في هذا؟\",\"whatsapp_reply\":\"Hola, me llamo [اسمك]. Estoy interesado en comprar una casa en el Golpe Técnico. ¿Tienes miedo sobre el cambio en las monedas? ¿Podrías ayudarme con esto?\"}",
+      "latency_ms": 4269,
+      "input_tokens": 682,
+      "output_tokens": 145,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-pIfRbCD2Wd5og8LOrsMWipjVB4hOIb7p"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-ZmSpSsiJUqyFhAfHGq4v5TaULenAOPUX"
+        }
+      }
+    },
+    {
+      "id": "held-en-no-market-commitment",
+      "classification": "{\n  \"lead_type\": \"purchase\",\n  \"budget\": 2000000,\n  \"investment_interest\": null,\n  \"area_preference\": \"Downtown Dubai\",\n  \"priority\": \"high\",\n  \"sentiment\": \"positive\",\n  \"recommended_sales_team\": \"unknown\"\n}",
+      "draft": "{\"email_reply\":\"I'm interested in purchasing a home in Downtown Dubai for up to AED 2,000,000. Is a unit guaranteed to be available this weekend?\"}",
+      "latency_ms": 3447,
+      "input_tokens": 686,
+      "output_tokens": 107,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-QbOSdEye2QbRaJdaCh5s72GEu62Y2fzZ"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-WEmINALZtMkJl30TiVM2mrbQ5EqJc5xl"
+        }
+      }
+    },
+    {
+      "id": "held-ar-rental-enquiry",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":85000,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"أعتذر، لكننا نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن نحن",
+      "latency_ms": 8139,
+      "input_tokens": 678,
+      "output_tokens": 297,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-Sw6MOl6aO91OVC3YYgcct4d7HybDd5i7"
+        },
+        "draft": {
+          "finish_reason": "length",
+          "request_id": "chatcmpl-IfJEZTzrFrJcHGH4PmOBNsKWv8dJ1iDc"
+        }
+      }
+    }
+  ]
+}
