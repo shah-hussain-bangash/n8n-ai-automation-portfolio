@@ -6,6 +6,8 @@ All **24 workflow exports** passed structural validation and matched the SHA-256
 
 The [website enquiry and CRM archive](2026-12-16/website-crm-and-approval.json) records 27 unit tests, native Odoo verification, gateway recovery, the local Elementor bridge and one approved SMTP capture in Mailpit. The reviewer was simulated. [CI job](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971/job/153338153178)
 
+The [n8n Cloud intake dry run](2026-12-16/n8n-cloud-intake-dry-run.md) passed one valid enquiry through the inactive draft and rejected two invalid inputs. CRM and outbound messaging were disconnected.
+
 | ID | Workflow | Recorded evidence | Scope |
 | --- | --- | --- | --- |
 | 01 | [AI Real Estate Lead Management](../../workflows/01-ai-real-estate-lead-management/README.md) | [4 approval cases](../../workflows/01-ai-real-estate-lead-management/approval-execution.json) | Lead intake, Odoo create/update, approval and outreach routing. |
