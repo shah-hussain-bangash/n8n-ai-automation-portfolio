@@ -41,9 +41,9 @@ Import a CRM-only workflow copy and retain the synthetic-data restriction for in
 
 Controlled fault tests must stay within the approved test environment. Label deliberate faults as injected tests. Do not count historical local/CI results as staging results.
 
-## Phase B · Approval contract to implement and verify
+## Phase B · Approval contract and connected verification
 
-The full export includes Slack approval routing, and existing fixtures check its boolean decision. That alone does **not** establish a request-bound approval for this connected staging journey. Implement and review this contract before enabling any outbound adapter:
+The full export includes Slack approval routing, and existing fixtures check its boolean decision. That alone does **not** establish a request-bound approval for this connected staging journey. The [local approval rehearsal](../examples/website-enquiry/APPROVAL-REHEARSAL.md) evaluates this contract with fixture reviewers and transport. Before enabling any outbound adapter, integrate and verify the contract with the real staging reviewer and approved test destination:
 
 - Save an immutable draft version linked to the request ID and CRM record ID.
 - Bind the approval to the exact draft fingerprint, channel and recipient alias, reviewer identity and expiry time.
