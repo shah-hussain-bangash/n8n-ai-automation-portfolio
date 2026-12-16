@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'scripts/website_crm_demo.py'
+      - 'scripts/enquiry_delivery.py'
+      - 'scripts/test_enquiry_delivery.py'
+      - 'scripts/rehearse_request_delivery.py'
       - 'examples/website-enquiry/**'
       - 'workflows/01-ai-real-estate-lead-management/workflow.json'
       - '.github/workflows/website-crm.yml'
@@ -17,6 +20,8 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+      - name: Check durable request decisions
+        run: python3 -m unittest discover -s scripts -p test_enquiry_delivery.py -v
       - name: Initialize disposable services
         run: python3 scripts/website_crm_demo.py prepare
       - name: Verify website HTTP to native CRM path
@@ -31,11 +36,14 @@ jobs:
             sleep 1
           done
           python3 scripts/website_crm_demo.py verify
+          python3 scripts/rehearse_request_delivery.py
       - name: Retain sanitized result
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: website-crm-result
-          path: examples/website-enquiry/verification.json
+          path: |
+            examples/website-enquiry/verification.json
+            examples/website-enquiry/delivery-verification.json
           if-no-files-found: error
           retention-days: 7
       - name: Remove disposable services

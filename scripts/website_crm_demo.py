@@ -14,6 +14,8 @@ from pathlib import Path
 import secrets
 import subprocess
 import time
+from uuid import uuid4
+from enquiry_delivery import Ledger, request_key, submit, reconcile
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / '.local-web-crm'
@@ -208,6 +210,7 @@ def valid(body):
 
 def serve():
     c = config()
+    ledger = Ledger(STATE / 'requests.sqlite')
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_args):
             pass
@@ -222,6 +225,13 @@ def serve():
             self.wfile.write(data)
 
         def do_GET(self):
+            if self.headers.get('Host') != f'127.0.0.1:{c["form_port"]}':
+                return self.send(403, {'error': 'Host rejected'})
+            if self.path.startswith('/api/requests/'):
+                key = self.path.removeprefix('/api/requests/')
+                row = ledger.get(key) if request_key(key) else None
+                return self.send(200 if row else 404,
+                                 {'request_id': key, 'status': row['state']} if row else {'error': 'Not found'})
             if self.path != '/':
                 return self.send(404, {'error': 'Not found'})
             self.send(200, (ROOT / 'examples/website-enquiry/index.html').read_bytes(),
@@ -241,7 +251,8 @@ def serve():
                 body = json.loads(self.rfile.read(size))
                 if not valid(body):
                     return self.send(400, {'error': 'Use required fields and a synthetic @example.invalid email'})
-                code, result = forward(c, {**body, 'phone': ''})
+                code, result = submit(ledger, self.headers.get('Idempotency-Key'), body,
+                                      lambda payload: forward(c, payload))
                 self.send(code, result)
             except (ValueError, OSError, TimeoutError):
                 self.send(502, {'error': 'Delivery unconfirmed; inspect CRM before retrying'})
@@ -259,6 +270,8 @@ def rows(c, email):
 
 
 def verify():
+    output = ROOT / 'examples/website-enquiry/verification.json'
+    output.unlink(missing_ok=True)
     c = config()
     email = 'demo-' + secrets.token_hex(6) + '@example.invalid'
     lead = {'name': 'Synthetic Enquiry', 'email': email, 'message': 'Initial synthetic enquiry', 'phone': ''}
@@ -279,7 +292,8 @@ def verify():
     lead_id = None
     for label, message, expected in [('create', 'Initial synthetic enquiry', 201),
                                       ('sequential-replay', 'Updated synthetic enquiry', 200)]:
-        code, result = api(c['form_port'], '/api/enquiry', {**lead, 'message': message})
+        code, result = api(c['form_port'], '/api/enquiry', {**lead, 'message': message},
+                           {'Idempotency-Key': str(uuid4())})
         current = rows(c, email)
         assert code == expected and len(current) == 1 and message in current[0]['description']
         assert lead_id is None or lead_id == current[0]['id']
@@ -299,9 +313,8 @@ def verify():
                                              ('odoo', 'odoo:19.0'), ('postgres', 'postgres:16-alpine')]},
               'replay_preserved_record_id': True,
               'excluded': ['live websites', 'cloud n8n', 'AI', 'human approval', 'outbound messaging',
-                           'concurrent duplicate prevention', 'production readiness']}
-    output = ROOT / 'examples/website-enquiry/verification.json'
-    output.write_text(json.dumps(result, indent=2) + '\n')
+                           'direct-webhook concurrent duplicate prevention', 'production readiness']}
+    output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps(result, indent=2))
 
 
@@ -313,13 +326,29 @@ def down():
         compose(c, 'down', '--volumes', '--remove-orphans')
     elif run('docker', 'ps', '-aq', '--filter', 'label=com.docker.compose.project=' + c['project']).strip():
         raise RuntimeError('Containers exist but compose file is missing; inspect before cleanup.')
-    for name in ('state.json', 'compose.json'):
+    for name in ('state.json', 'compose.json', 'requests.sqlite', 'requests.sqlite-wal', 'requests.sqlite-shm'):
         (STATE / name).unlink(missing_ok=True)
     STATE.rmdir()
     print('Removed only this disposable rehearsal project and its volumes.')
 
 
+def reconcile_delivery(key):
+    if not request_key(key):
+        raise ValueError('Provide a canonical request UUID')
+    c = config()
+    ledger = Ledger(STATE / 'requests.sqlite')
+    row = ledger.get(key)
+    if not row or row['state'] != 'unknown':
+        raise ValueError('Request must exist and be unknown; processing requests remain held for investigation')
+    print(json.dumps(reconcile(ledger, key, rows(c, row['email'])), indent=2))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['prepare', 'serve', 'verify', 'down'])
-    globals()[parser.parse_args().command]()
+    parser.add_argument('command', choices=['prepare', 'serve', 'verify', 'down', 'reconcile'])
+    parser.add_argument('--request-id')
+    args = parser.parse_args()
+    if args.command == 'reconcile':
+        reconcile_delivery(args.request_id)
+    else:
+        globals()[args.command]()

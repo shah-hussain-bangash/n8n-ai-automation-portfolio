@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-16T06:54:19.252318+00:00",
+  "recorded_at": "2026-12-16T07:14:56.629984+00:00",
   "scope": "Local HTTP form gateway, real n8n webhook, native Odoo CRM, independent JSON-2 read",
   "n8n_version": "2.50.6",
   "odoo_image": "odoo:19.0",
@@ -30,7 +30,8 @@
       "matching_records": 1,
       "record_id": 1,
       "response": {
-        "status": "created"
+        "status": "created",
+        "request_id": "c8d4d28e-8fda-4c20-9565-cd32ec640adb"
       }
     },
     {
@@ -39,7 +40,8 @@
       "matching_records": 1,
       "record_id": 1,
       "response": {
-        "status": "updated"
+        "status": "updated",
+        "request_id": "525238e4-9cb6-4f5f-b79c-c93c9420c231"
       }
     },
     {
@@ -77,7 +79,7 @@
     "AI",
     "human approval",
     "outbound messaging",
-    "concurrent duplicate prevention",
+    "direct-webhook concurrent duplicate prevention",
     "production readiness"
   ]
 }

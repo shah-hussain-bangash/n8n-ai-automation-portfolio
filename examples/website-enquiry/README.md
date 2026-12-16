@@ -6,6 +6,7 @@ A local integration rehearsal that extends workflow 01 with a real browser form 
 flowchart LR
     Browser[Local synthetic enquiry form] --> Gateway[Loopback Python gateway]
     Gateway -->|server-held webhook key| Webhook[n8n production webhook]
+    Gateway --> Ledger[(Durable SQLite request ledger)]
     Webhook --> Validate[Required-field check]
     Validate --> Search[Native Odoo lead search]
     Search --> New[Native create]
@@ -34,9 +35,12 @@ In another terminal:
 
 ```text
 python scripts/website_crm_demo.py verify
+python scripts/rehearse_request_delivery.py
 ```
 
 The seven automated checks cover missing email in the actual n8n webhook, rejection of a non-synthetic email, an untrusted origin and an invalid body type at the gateway, CRM create, sequential replay with the same record ID, and rejection of a missing webhook key. Results are written to `verification.json`; a failed check must not be reported as passed. Running verification creates synthetic CRM records in this disposable database.
+
+The gateway requires a UUID `Idempotency-Key`; the browser supplies it automatically. Repeated unchanged submissions reuse the key and return a cached response. Changed content gets a new key; reusing an old key with different content returns HTTP 409. The [delivery rehearsal](delivery-verification.json) adds seven concurrency, process-reopen and controlled-loss scenarios. [Read the recovery contract](DELIVERY-RECOVERY.md) before retrying any unconfirmed request.
 
 Stop the form server with Ctrl+C, then remove this rehearsal's containers, dedicated network, volumes and local credentials:
 
@@ -54,11 +58,11 @@ The 16 December 2026 local run passed all seven HTTP checks. [Browser evidence](
 
 - Actual HTTP ingress, n8n execution and Odoo CRM persistence can be verified locally.
 - The server permits synthetic email addresses only; its credential never enters the HTML.
-- A successful sequential replay is **not** proof of concurrent duplicate prevention or exactly-once delivery. The original search/create pattern has a race under simultaneous requests.
-- An ambiguous timeout requires a CRM check before retrying. No automatic retry is implemented.
+- The local gateway ledger coordinates repeated requests and holds unresolved email identities. This depends on a single shared SQLite database; the original direct-webhook search/create path still has a race under simultaneous requests.
+- An ambiguous timeout is held without automatic resend. Independent reconciliation requires exactly one CRM record bearing that request's marker. A processing claim left by a crashed process remains held for investigation.
 - This form is a local test entry point, not a deployed ChatGPT Site or production enquiry service.
 - AI classification, approvals, outbound email/WhatsApp, Power BI, live cloud credentials, customer adoption and business impact are excluded.
 
 ## Before a live pilot
 
-Choose an authorized site and staging CRM, define retention and consent, add durable request IDs with atomic deduplication, rate limiting and abuse controls, document ownership and recovery, and verify approval and outbound delivery separately with approved test recipients. Keep every production claim tied to its own observed evidence.
+Choose an authorized site and staging CRM, define retention and consent, validate request coordination for the intended deployment topology, add rate limiting and abuse controls, document ownership and recovery, and verify approval and outbound delivery separately with approved test recipients. Keep every production claim tied to its own observed evidence.

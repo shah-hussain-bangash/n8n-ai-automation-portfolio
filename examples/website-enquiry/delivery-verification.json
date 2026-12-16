@@ -1,0 +1,59 @@
+{
+  "recorded_at": "2026-12-16T07:14:58.003663+00:00",
+  "scope": "Local gateway durability with actual n8n/Odoo and explicitly injected transport loss",
+  "cases": [
+    {
+      "case": "missing-request-id",
+      "http": 400
+    },
+    {
+      "case": "eight-simultaneous-same-key",
+      "http_codes": [
+        409,
+        201,
+        409,
+        409,
+        409,
+        409,
+        409,
+        201
+      ],
+      "crm_records": 1,
+      "ledger_delivery_attempts": 1
+    },
+    {
+      "case": "same-key-changed-payload",
+      "http": 409,
+      "crm_unchanged": true
+    },
+    {
+      "case": "completed-result-after-process-reopen",
+      "http": 201,
+      "transport_called": false
+    },
+    {
+      "case": "controlled-response-loss-after-real-crm-write",
+      "http": 502,
+      "crm_records": 1,
+      "same_and_new_key_retry_blocked": true
+    },
+    {
+      "case": "independent-crm-marker-reconciliation",
+      "http": 200,
+      "cached_record_id": 3,
+      "transport_called_on_replay": false
+    },
+    {
+      "case": "absence-does-not-clear-unknown",
+      "crm_records": 0,
+      "automatic_retry": false
+    }
+  ],
+  "limits": [
+    "single-host SQLite coordinator",
+    "direct webhook bypass not protected",
+    "processing after crash requires investigation",
+    "no exactly-once distributed transaction guarantee",
+    "no live website or outbound delivery"
+  ]
+}

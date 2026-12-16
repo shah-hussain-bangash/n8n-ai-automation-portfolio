@@ -16,4 +16,12 @@ After correcting setup, the final script was run from an empty database and all 
 
 The n8n image reports a missing Python task runner and internal-runner deprecation notices. This workflow does not use Code/Python nodes; this rehearsal does not validate a production task-runner deployment.
 
-Sequential search/create/update is demonstrated. Atomic concurrent deduplication, ambiguous-delivery reconciliation, production hosting, retention controls and the broader AI/approval workflow remain open.
+At the first milestone, sequential search/create/update was demonstrated; concurrency, uncertain-delivery recovery and production acceptance remained open. The bounded gateway extension below addresses part of that remaining work.
+
+## Subsequent gateway durability milestone
+
+The gateway extension passed eight controlled regression tests, seven baseline HTTP checks and seven delivery/recovery scenarios locally. Eight simultaneous same-key requests produced one CRM record and one ledger delivery attempt. A controlled timeout after a real CRM write held both the original key and a new key for that email; an independent marker read reconciled persistence without another delivery. A deliberately injected timeout before sending left an empty CRM read unresolved. A separate process reopened a completed request and returned the cached result without invoking transport.
+
+Browser submission, repeat submission and page reload retained one request ID. The independent CRM read found one marked record and the ledger recorded one attempt. See `delivery-browser-verification.json` and `browser-durable-replay.jpg`. These are separate from the earlier browser captures.
+
+The new gateway ledger addresses concurrency and uncertain outcomes within its single-host scope. The original direct n8n webhook is unchanged and bypasses that protection. Processing claims left by a crashed worker remain held; no automatic expiry or forced retry is implemented. All disposable services and the local ledger were removed after verification.

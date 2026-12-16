@@ -55,7 +55,17 @@ A [standalone synthetic enquiry form](examples/website-enquiry/README.md) submit
 
 ![Actual local browser replay result using synthetic data](examples/website-enquiry/browser-updated.jpg)
 
-This is an isolated local demonstration, not a deployed website integration or a complete AI/approval/outreach journey. Concurrent duplicate prevention, AI, human approvals and outbound message delivery remain separate acceptance work.
+This is an isolated local demonstration, not a deployed website integration or a complete AI/approval/outreach journey. Direct-webhook concurrency, AI, human approvals and outbound message delivery remain separate acceptance work.
+
+### Durable request tracking and uncertain-delivery recovery
+
+The local gateway now commits a request claim before calling n8n. Completed requests return a cached response; changed payloads conflict, and processing or unknown deliveries hold the same normalized email. Browser retries retain their request ID across a page reload. Independent CRM marker reconciliation can confirm an uncertain write without resending it.
+
+Eight controlled regression tests passed, together with seven real-service delivery/recovery scenarios and the seven baseline HTTP checks. A separate browser check retained one request ID and one CRM record through repeated submission and reload. Fault injection is identified explicitly; it is not evidence of a real provider outage.
+
+[Recovery contract and limits](examples/website-enquiry/DELIVERY-RECOVERY.md) · [Delivery report](examples/website-enquiry/delivery-verification.json) · [Browser retry evidence](examples/website-enquiry/delivery-browser-verification.json)
+
+Protection is limited to workers sharing this single-host gateway ledger. Direct n8n calls bypass it. No exactly-once or distributed deployment guarantee is claimed; AI, approval and outbound delivery still need separate verification.
 
 ## Getting started
 
