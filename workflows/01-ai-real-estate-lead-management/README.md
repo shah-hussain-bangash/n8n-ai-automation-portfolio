@@ -43,11 +43,13 @@ The archived native Odoo rehearsal covers the CRM slice before the model nodes. 
 
 ### Classification review before writeback
 
-The export stops at `Hold Classification for Review` when the lead has conflicting purchase or rental intent, or when the budget currency needs confirmation. A numeric classification budget needs AED evidence in the enquiry. The checks examine recognized English and Arabic phrases. Unrecognized wording can still pass, so the checks are a review aid.
+The export stops at `Hold Classification for Review` when the lead has conflicting purchase or rental intent, or when the budget currency needs confirmation. A numeric classification budget needs one matching AED amount in a recognized budget clause. An unrelated service fee, an amount that differs from the proposed budget or multiple competing amounts triggers `budget_amount_unverified`. Unconfirmed or mixed currency triggers `budget_currency_unconfirmed`. The check recognizes common written scales and Arabic digits. Compound amounts and wording it cannot match go to review. The checks examine recognized English and Arabic phrases. Unrecognized wording can still pass, so the checks are a review aid.
 
 Review the reason codes in the failed n8n execution. The intake lead may already exist in Odoo because lookup and intake creation or update precede classification. Review the original enquiry on that lead, confirm intent or currency, and correct the CRM entry manually. The held execution ends before AI classification writeback, drafting and delivery. It creates no separate review queue or notification.
 
 The native n8n rehearsal verified both hold reasons and the existing approval paths using loopback test services. [Execution evidence](../../docs/evidence/2026-12-16/lead-classification-review.md)
+
+The amount-matching rehearsal added two budget holds and confirmed that a matching AED budget still reached mock delivery after approval. [Budget amount evidence](../../docs/evidence/2026-12-16/lead-budget-amount-review.md)
 
 The draft receives the original enquiry as a JSON string alongside the lead's name, area and budget. The instructions ask it to match the enquiry language and treat the quoted text as customer data. The approval rehearsal checks that native n8n preserves message text at the simulated model boundary.
 

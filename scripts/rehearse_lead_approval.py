@@ -212,8 +212,12 @@ def main():
             ("missing-email", {**LEAD, "email": ""}, True, None, [], None, None),
             ("unconfirmed-currency", {**LEAD, "message": "My budget is 650,000 and I have not confirmed the currency."},
              True, "/update", [], 650000, "budget_currency_unconfirmed"),
-            ("conflicting-intent", {**LEAD, "message": "أرغب في شراء شقة في دبي وتأجيرها للاستثمار. الميزانية درهم."},
+            ("conflicting-intent", {**LEAD, "message": "أرغب في شراء شقة في دبي وتأجيرها للاستثمار. الميزانية مليون درهم."},
              True, "/update", [], LEAD["budget"], "buyer_intent_conflict"),
+            ("unrelated-aed-fee", {**LEAD, "message": "My purchase budget is 650,000. The application fee is AED 500."},
+             True, "/update", [], 650000, "budget_amount_unverified"),
+            ("different-aed-amount", {**LEAD, "message": "سقف الشراء ٧٥٠ ألف درهم."},
+             True, "/update", [], 800000, "budget_amount_unverified"),
         ]
         for name, lead, approval, write, terminal, classified_budget, hold_reason in cases:
             state["approval"] = approval
