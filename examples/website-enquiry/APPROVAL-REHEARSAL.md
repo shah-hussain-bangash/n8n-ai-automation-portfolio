@@ -84,4 +84,24 @@ The third scenario starts a separate worker. It claims the approved draft, submi
 
 The [connected GitHub rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49795730019) passed 38 local checks and verified this path against the disposable services. The interrupted worker left a durable claim, empty evidence left it held, and one matching capture resolved it. The inbox contained three messages before and after reconciliation, including one in the interrupted scenario. The [archived result](interrupted-sender-native.json) records the held and final states.
 
+### Reconcile from the terminal
+
+With the same disposable n8n, Odoo and Mailpit services running and an empty Mailpit inbox, leave the interrupted-sender scenario on hold:
+
+```bash
+python3 scripts/rehearse_enquiry_approval.py --mailpit --hold-interrupted
+python3 scripts/reconcile_rehearsal_delivery.py list
+```
+
+Copy the held draft ID from the list or rehearsal output. Run the read-only check before applying the result:
+
+```bash
+python3 scripts/reconcile_rehearsal_delivery.py inspect YOUR_DRAFT_ID
+python3 scripts/reconcile_rehearsal_delivery.py apply YOUR_DRAFT_ID
+```
+
+Both commands check the current Mailpit inbox. Inspection leaves the ledger unchanged. Apply records acceptance only when one exact capture matches. Neither command sends mail or prints the draft body. Without a match, the delivery stays held.
+
+The [connected GitHub rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49800862137) passed 41 local checks and exercised all three commands against both the lost receipt and the interrupted sender. In each case, list showed the held draft, inspect left its state unchanged, and apply recorded the exact capture. The inbox count stayed unchanged during each reconciliation. [Archived command results](operator-reconciliation-native.json)
+
 If a sender reports a late outcome after the matching capture was reconciled, the observed acceptance is retained. A conflicting late receipt is rejected. The reconciliation covers the disposable Mailpit fixture. Staging still requires provider-specific evidence, a trusted identity provider and an authorized test recipient. See the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md).

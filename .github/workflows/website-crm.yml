@@ -14,6 +14,8 @@ on:
       - 'scripts/enquiry_review_console.py'
       - 'scripts/test_enquiry_approval.py'
       - 'scripts/rehearse_enquiry_approval.py'
+      - 'scripts/enquiry_mailpit_evidence.py'
+      - 'scripts/reconcile_rehearsal_delivery.py'
       - 'examples/website-enquiry/**'
       - 'workflows/01-ai-real-estate-lead-management/workflow.json'
       - '.github/workflows/website-crm.yml'

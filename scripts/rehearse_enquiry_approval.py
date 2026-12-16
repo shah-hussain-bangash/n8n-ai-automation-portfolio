@@ -5,33 +5,26 @@ from contextlib import closing
 from datetime import datetime, timezone
 from email import policy
 from email.message import EmailMessage
-from email.parser import BytesParser
 from email.utils import formatdate
 import json
 from multiprocessing import get_context
 import os
+from pathlib import Path
 import smtplib
+import subprocess
+import sys
 import time
-from urllib.parse import quote
-from urllib.request import ProxyHandler, build_opener
 from uuid import uuid4
 
 from enquiry_approval import ApprovalLedger, deliver
 from enquiry_delivery import Ledger
+from enquiry_mailpit_evidence import RECIPIENT, SENDER, inbox, observe_mailpit_receipt
 from enquiry_reviewer import reviewer_endpoint
 from enquiry_review_console import review_in_console
 import website_crm_demo as demo
 
 
 MAILPIT_SMTP_PORT = 18125
-MAILPIT_API = "http://127.0.0.1:18825/api/v1"
-SENDER = "enquiry-rehearsal@example.invalid"
-RECIPIENT = "approved-rehearsal@example.invalid"
-
-
-def inbox(path):
-    with build_opener(ProxyHandler({})).open(f"{MAILPIT_API}/{path}", timeout=5) as response:
-        return response.read()
 
 
 def send_to_mailpit(draft):
@@ -50,40 +43,6 @@ def send_to_mailpit(draft):
     return message_id
 
 
-def observe_mailpit_receipt(draft, read_inbox=inbox):
-    if (draft["channel"], draft["recipient_alias"]) != ("email", "fixture-recipient"):
-        return None
-    expected_id = f"<{draft['draft_id']}@example.invalid>"
-    listing = json.loads(read_inbox("messages"))
-    entries = listing["messages"]
-    if listing["total"] != len(entries):
-        return None
-
-    matches = []
-    for entry in entries:
-        capture_id = quote(entry["ID"], safe="")
-        captured = BytesParser(policy=policy.default).parsebytes(read_inbox(f"message/{capture_id}/raw"))
-        if expected_id in captured.get_all("Message-ID", []):
-            matches.append(captured)
-    if len(matches) != 1:
-        return None
-
-    captured = matches[0]
-    body = draft["body"].replace("\r\n", "\n").replace("\r", "\n")
-    if not body.endswith("\n"):
-        body += "\n"
-    if captured.get_all("Message-ID") != [expected_id] or captured.get_all("Subject") != [draft["subject"]] \
-            or captured.get_content_type() != "text/plain" or captured.is_multipart():
-        return None
-    for header, address in (("From", SENDER), ("To", RECIPIENT)):
-        headers = captured.get_all(header, [])
-        if len(headers) != 1 or [item.addr_spec for item in headers[0].addresses] != [address]:
-            return None
-    if captured.get_content().replace("\r\n", "\n") != body:
-        return None
-    return expected_id
-
-
 def interrupted_sender_worker(ledger_path, draft_id, reviewer, payload):
     approvals = ApprovalLedger(Ledger(ledger_path), {reviewer}, {("email", "fixture-recipient")})
 
@@ -94,7 +53,7 @@ def interrupted_sender_worker(ledger_path, draft_id, reviewer, payload):
     deliver(approvals, draft_id, send_then_exit, **payload)
 
 
-def rehearse_mailpit_reconciliation(config, approvals, reviewer, payload, *, interrupted=False):
+def rehearse_mailpit_reconciliation(config, approvals, reviewer, payload, *, interrupted=False, leave_held=False):
     request_id = str(uuid4())
     email = f"reconciliation-{uuid4().hex}@example.invalid"
     status, receipt = demo.api(config["form_port"], "/api/enquiry",
@@ -139,7 +98,24 @@ def rehearse_mailpit_reconciliation(config, approvals, reviewer, payload, *, int
     assert reopened.reconcile_held(draft_id, lambda _: None) == expected_hold
     before = json.loads(inbox("messages"))["total"]
     assert before == initial_count + 1
-    assert reopened.reconcile_held(draft_id, observe_mailpit_receipt) == "accepted"
+    command = Path(__file__).with_name("reconcile_rehearsal_delivery.py")
+
+    def operator(*arguments):
+        outcome = subprocess.run([sys.executable, str(command), *arguments], check=True,
+                                 capture_output=True, text=True, timeout=20)
+        return json.loads(outcome.stdout)
+
+    held_rows = operator("list")
+    assert {"draft_id": draft_id, "crm_record_id": records[0]["id"], "state": expected_hold} in held_rows
+    preview = operator("inspect", draft_id)
+    assert preview["evidence"] == "exact_capture" and preview["state_after"] == expected_hold
+    assert reopened.read_draft(draft_id)["state"] == expected_hold
+    if leave_held:
+        return {"draft_id": draft_id, "durable_outcome": expected_hold,
+                "mailpit_count_after_inspection": json.loads(inbox("messages"))["total"],
+                "operator_applied_observed_receipt": False}
+    outcome = operator("apply", draft_id)
+    assert outcome["evidence"] == "exact_capture" and outcome["state_after"] == "accepted"
     try:
         deliver(reopened, draft_id, lose_receipt, **payload)
     except ValueError:
@@ -156,7 +132,9 @@ def rehearse_mailpit_reconciliation(config, approvals, reviewer, payload, *, int
             "one_matching_capture_confirmed": True, "durable_outcome": saved["state"],
             "captures_for_held_draft": before - initial_count, "mailpit_count_before_reconciliation": before,
             "mailpit_count_after_reconciliation": after, "resend_blocked": True,
-            "sender_exited_before_finalization": interrupted}
+            "sender_exited_before_finalization": interrupted,
+            "operator_listed_held_draft": True, "operator_inspection_preserved_hold": True,
+            "operator_applied_observed_receipt": True}
 
 
 
@@ -164,7 +142,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mailpit", action="store_true", help="Use a fresh loopback Mailpit inbox")
     parser.add_argument("--interactive", action="store_true", help="Show the synthetic draft and ask for a decision")
+    parser.add_argument("--hold-interrupted", action="store_true",
+                        help="Leave the final Mailpit rehearsal draft held for manual reconciliation")
     args = parser.parse_args()
+    if args.hold_interrupted and not args.mailpit:
+        parser.error("--hold-interrupted requires --mailpit")
     output = demo.ROOT / "examples/website-enquiry/approval-verification.json"
     output.unlink(missing_ok=True)
     if args.mailpit:
@@ -245,7 +227,11 @@ def main():
         assert json.loads(inbox("messages"))["total"] == 1
         assert observe_mailpit_receipt(draft) == decision["provider_receipt"]
     recovery = rehearse_mailpit_reconciliation(config, reopened, reviewer, payload) if args.mailpit else None
-    interruption = rehearse_mailpit_reconciliation(config, reopened, reviewer, payload, interrupted=True) if args.mailpit else None
+    interruption = None
+    if args.mailpit:
+        interruption = rehearse_mailpit_reconciliation(
+            config, reopened, reviewer, payload, interrupted=True, leave_held=args.hold_interrupted,
+        )
     transport = "loopback SMTP to Mailpit" if args.mailpit else "in-process fixture transport"
     result = {"recorded_at": datetime.now(timezone.utc).isoformat(),
               "scope": f"Native n8n and Odoo intake, authenticated loopback reviewer fixture, {transport}",
