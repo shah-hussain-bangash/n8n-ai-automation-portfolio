@@ -60,6 +60,24 @@ Post JSON to the Webhook node's **Test URL** while n8n is listening for a test e
 
 Compare manual and automated handling of the same synthetic cases. Use separate test datasets so neither path inherits records from the other. Record hands-on time and elapsed time separately. Report the sample size and median time for each path. Record manual actions, duplicate records and rejected incomplete enquiries as counts. Time savings and live provider outcomes require an observed connected pilot.
 
+### Pilot design
+
+Use one designated sales operations participant and one workflow owner. Record both roles, the sandbox owner, the tested workflow fingerprint, n8n and Odoo versions, and the evaluation start and end dates before running. Use only synthetic enquiries in a disposable CRM. Keep the workflow copy inactive and its path ending at the CRM write.
+
+Use a single scheduled 60-minute test session. Prepare four synthetic leads. For each lead, compare a create, a replay with a changed description, and an incomplete submission across the manual and automated paths, using separate datasets. Alternate which path runs first. The manual baseline is the participant checking for the email in Odoo and applying the same create, update or reject rules by hand. Record any intervention required to complete the automated path.
+
+| Measure | Record for each case |
+| --- | --- |
+| Correlation | Case ID, path, workflow fingerprint, n8n execution reference for automated cases, and sanitized CRM record reference. |
+| Completion | Expected branch ran, the matching CRM count was correct, and the description matched the input. Rejection is complete when there is no CRM write. |
+| Errors | Count incorrect branches, duplicate records, incorrect fields and cases requiring manual correction. |
+| Time | Record elapsed seconds from input to verified outcome and active operator seconds, including corrections. |
+| Cost | Record incremental n8n and Odoo test costs and any metered usage. Model and messaging calls are outside this CRM-only pilot. |
+
+Report the actual case count per path, completion and error counts, median elapsed and hands-on time, correction minutes, and incremental cost. Preserve the case log and one sanitized create/replay pair before the sandbox is reset. The workflow owner should stop the session if a case writes to the wrong destination or produces a duplicate. Preserve the failed execution for review, restore the disposable sandbox from its pre-test snapshot or reset it, and rerun the case on the last verified workflow revision.
+
+Pilot status is pending a named participant, sandbox access and a scheduled test session.
+
 ## SEO monitoring recovery verification
 
 The [multi-site traffic workflow](../workflows/24-multi-site-traffic-monitoring/README.md) has [isolated evidence](evidence/2026-12-15/multi-site-traffic-monitoring.json) for 20 checks and a 320-row synthetic association test. For a connected recovery check, verify GA4 property access first. Then use one authorized test property and a dedicated Google Sheets destination in an inactive workflow copy with notifications disabled. Compare the GA4 result in the n8n execution with the rows written by the same run.

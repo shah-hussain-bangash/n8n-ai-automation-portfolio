@@ -1,0 +1,177 @@
+{
+  "scope": "Static export structure and historical fingerprint comparison",
+  "exports": 24,
+  "structure_failures": 0,
+  "archived_fingerprint_matches": 24,
+  "removed_baseline_paths": [],
+  "workflows": [
+    {
+      "path": "workflows/01-ai-real-estate-lead-management/workflow.json",
+      "sha256": "78f01ec45529f919a76b5ed9627fab24dc063b69ac832e7efc42c75418b147a6",
+      "name": "Real Estate Lead Management (AI)",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/02-lead-management-and-reporting/workflow.json",
+      "sha256": "8fb973e38b9a1a77643cc3539073013d1ce8308cb279169fa6bf461c3952795b",
+      "name": "Final Lead Management Automation With Power BI",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/03-email-reply-management/workflow.json",
+      "sha256": "00a2f66a3e2b35d0784fce19b75606e8df1a62011a5fc62a2043fa45287c5c54",
+      "name": "Email Reply Automation (Outlook + Google Sheets)",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/04-whatsapp-template-campaigns/workflow.json",
+      "sha256": "1108f40c0888425f8063cc1a4f9239c04fc6dde14a78cb3eb90b40d0fd8f640b",
+      "name": "Send WhatsApp bulk template messages from Google Sheets or CSV via WOZTELL",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/05-ai-video-generation/workflow.json",
+      "sha256": "cc9e8839a508daf20f91da3125e4fe4956311401e24d26e934c896547919563f",
+      "name": "Generate videos automatically with Veo3 Fast API, Google Drive & email notifications",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/06-google-sheets-lead-crm/workflow.json",
+      "sha256": "1d08c88957653a42c2e52245aaeb1ac6a2c615a9e7b86dc3a5cd4987b696356e",
+      "name": "Complete Lead Management Automation (Google Sheets CRM)",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/07-real-estate-lead-agent/workflow.json",
+      "sha256": "1a3278375cd5d880f628d2d5a5ea1bb76ec19551fbcce55add196ded56112b05",
+      "name": "Real Estate Lead Automation",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/08-wordpress-elementor-subworkflow/workflow.json",
+      "sha256": "4b78befb64716342b8ffa357acf7de616180aa84bbf9a7a556ab8179cbf9d990",
+      "name": "WordPress Elementor Builder",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/09-elementor-chat-agent/workflow.json",
+      "sha256": "04cb7674488b7220d455bc4d55bb29cc75a31b9d198fba213c101bca34662e5a",
+      "name": "Elementor Website Builder",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/10-ai-post-generator-publisher/workflow.json",
+      "sha256": "f5b303f655620708bbbb52bcc5d77c97e3e90b20c4a1e1c6267d56e662c11716",
+      "name": "Post Generator & Publisher (Test - LLG)",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/11-whatsapp-customer-service-agent/workflow.json",
+      "sha256": "2468bc4615ba73675a20252bd44ca1c1fdd5742eff6c84419ff40345e6fa39a4",
+      "name": "Whatsapp API Integration",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/12-facebook-leads-to-odoo/workflow.json",
+      "sha256": "279a89fd305928e57bf21e96defe738621922deaefcc17a80ba1873c40d9b288",
+      "name": "Real Estate Lead Pipeline \u2192 Odoo CRM",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/13-zenith-slack-ai-bot/workflow.json",
+      "sha256": "427c363a992ff52aa3d0794e59164d80f19eb73e81c7ffee6d286493b7c47d27",
+      "name": "Zenith AI Bot",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/14-ga4-daily-collector/workflow.json",
+      "sha256": "fd567948fb7c5a26309571283cdcd5d2098c89b6cfcc932806644d15d59fbe36",
+      "name": "WF-02 GA4 Daily Collector",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/15-gsc-daily-collector/workflow.json",
+      "sha256": "cc01ccbc256ceb5097c676f30d96a2fe133fea14c53de53e4daed79672da19a9",
+      "name": "WF-04 GSC Daily Collector",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/16-uptime-monitor/workflow.json",
+      "sha256": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+      "name": "WF-06 Uptime Monitor",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/17-pagespeed-monitor/workflow.json",
+      "sha256": "12ada8344c242be5513ed37af36438bdd4c6fa1be562a6b2713ed8611b5d1d04",
+      "name": "WF-07 PageSpeed Monitor",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/18-keyword-ranking/workflow.json",
+      "sha256": "95f38d2da59c6164c6f56d689ed56379403844b9ff7f7c8991952d448655ef42",
+      "name": "WF-08 Keyword Ranking",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/19-master-traffic-orchestrator/workflow.json",
+      "sha256": "978cf432c518c27d04ff5d655353767fce6142c603dd0899c0e409f32be7372e",
+      "name": "WF-01 Master Traffic Orchestrator",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/20-espocrm-lead-management/workflow.json",
+      "sha256": "63515bff42b515744d7566a22dee1c4bbccf86bcadc8a3b43a289ec8658fbd34",
+      "name": "EspoCRM Lead Managament Automation Complete",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/21-espocrm-email-reply-management/workflow.json",
+      "sha256": "74ce012689c13c7510283040ade1b2125dffe5ee48cd8d5559f97c917346159d",
+      "name": "Customer Email Reply Management - EspoCRM",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/22-social-media-post-automation/workflow.json",
+      "sha256": "9d7aeeaa468b697cbf64e36fb604ae6602c7a41633f0cd7f56bc928b1903069b",
+      "name": "Social Media Post Automation",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/23-ai-outbound-call-agent/workflow.json",
+      "sha256": "52214fa3474d0b5c24cbb27d2f1d65dd526592d551e51460cd25f8fe9a0b78ff",
+      "name": "AI Outbound Call Agent (ElevenLabs + Twilio)",
+      "problems": [],
+      "archived_fingerprint": "match"
+    },
+    {
+      "path": "workflows/24-multi-site-traffic-monitoring/workflow.json",
+      "sha256": "8a5a267abcadb496f17541633ba7fb29a952d2c47a569d58a36e3c7179c19c2d",
+      "name": "SEO Monitoring Pipeline (GSC \u2192 Sheets \u2192 Slack)",
+      "problems": [],
+      "archived_fingerprint": "match"
+    }
+  ]
+}

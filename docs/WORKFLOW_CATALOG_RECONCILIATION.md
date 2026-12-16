@@ -31,9 +31,11 @@ Reviewed 15 December 2026. The 24 repository exports were inspected as JSON, not
 | 23 | AI Outbound Call Agent (ElevenLabs + Twilio) | 11 | Yes |
 | 24 | SEO Monitoring Pipeline (GSC → Sheets → Slack) | 85 | Yes |
 
-## Expansion review
+## Second-page review
 
-22 existing export names match the visible source inventory; two are not on the first page. Additional source workflows require individual review before they can be classified as new, duplicates, subworkflows or obsolete drafts. Priority areas: SEO audit orchestration, lead routing, approved communications, CRM reporting and backup. Private workspace names, credentials, and operational statistics are intentionally omitted from the expansion list.
+The two exports absent from page one appeared on page two. The 24 exported names therefore all had candidate matches in the two inspected inventory pages. The Social Media Post Automation cloud editor still displayed an image download after the approval step. The corresponding repository correction is tracked in [PR #2](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/pull/2).
+
+Cloud identifiers, exact deployed revisions, publication status per revision and outstanding dependencies require authorized source snapshots to reconcile. Additional workflows remain unclassified until their definitions and references are reviewed. [Repository capability matrix](WORKFLOW_CAPABILITY_MATRIX.md)
 
 ## Acceptance checklist for each addition
 
@@ -44,4 +46,4 @@ Reviewed 15 December 2026. The 24 repository exports were inspected as JSON, not
 - Exercise success, failure, duplicate and approval paths as relevant; do not contact live recipients.
 - Capture genuine execution output and label simulated integrations; link evidence from the project and portfolio index.
 
-No new source exports or live execution results are claimed by this inventory review. The second source inventory page and individual cloud workflow definitions were not accessible through the read-only browser interface.
+The inventory review used read-only navigation. No cloud export was changed or executed.
