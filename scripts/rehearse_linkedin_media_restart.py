@@ -49,14 +49,18 @@ def loopback_provider(events):
             self.wfile.write(IMAGE)
 
         def do_POST(self):
-            if self.path not in {"/review", "/publish", "/reject", "/writeback"}:
+            if self.path not in {"/review", "/publish", "/reject", "/writeback", "/reconcile"}:
                 self.send_error(404)
                 return
             payload = self.rfile.read(int(self.headers.get("Content-Length", "0")))
             events.put((self.path, self.headers.get("X-Resume-URL"), payload))
-            receipt = RECEIPTS.get(self.headers.get("X-Rehearsal-Case")) if self.path == "/publish" else None
+            scenario = self.headers.get("X-Rehearsal-Case")
+            receipt = RECEIPTS.get(scenario) if self.path == "/publish" else None
             result = {"urn": receipt} if receipt else {"received": True}
-            self.send_response(201 if self.path == "/publish" else 200)
+            status = 201 if self.path == "/publish" else 200
+            if self.path == "/publish" and scenario == "publisher-error":
+                status, result = 503, {"error": "Synthetic publisher failure"}
+            self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
             self.wfile.write(json.dumps(result).encode())
@@ -106,6 +110,10 @@ def make_fixture(source, provider):
         "resume": "webhook", "httpMethod": "POST", "responseMode": "onReceived", "options": {},
     })
     waiting["webhookId"] = WORKFLOW_ID + "-resume"
+    publisher = post("Create a post1", "/publish", binary=True, headers=(
+        ("X-Rehearsal-Case", "={{ $('Entry').first().json.query.scenario }}"),
+    ))
+    publisher["onError"] = original["Create a post1"]["onError"]
     nodes = [
         entry,
         node("Download file", "httpRequest", 4.2, {
@@ -117,27 +125,31 @@ def make_fixture(source, provider):
         node("Decode fixture decision", "code", 2, {
             "jsCode": "return [{json: {data: {approved: $input.first().json.body.approved === true}}}];",
         }),
-        original["If"], original["Use Reviewed Image"], original["Verify Reviewed Image Bytes"],
-        post("Create a post1", "/publish", binary=True, headers=(
-            ("X-Rehearsal-Case", "={{ $('Entry').first().json.query.scenario }}"),
-        )),
+        node("Prepare LinkedIn Post", "code", 2, {
+            "jsCode": "return [{json: {ID: 'fixture-' + $('Entry').first().json.query.scenario, data: $input.first().json.data}}];",
+        }),
+        original["If"], original["Use Reviewed Image"], original["Verify Reviewed Image Bytes"], publisher,
         original["LinkedIn post receipt valid?"], original["LinkedIn receipt missing"],
         post("Writeback sink", "/writeback", fields={
             key: original["Update row in sheet1"]["parameters"]["columns"]["value"][key]
-            for key in ("Status", "LinkedIn URL")
+            for key in ("ID", "Status", "LinkedIn URL")
         }),
+        post("Reconciliation sink", "/reconcile",
+             fields=original["Hold row for LinkedIn reconciliation"]["parameters"]["columns"]["value"]),
         post("Reject sink", "/reject"),
     ]
     graph = {
         "Entry": [["Download file"]], "Download file": [["Review sink"]],
         "Review sink": [["Wait for fixture decision"]],
         "Wait for fixture decision": [["Decode fixture decision"]],
-        "Decode fixture decision": [["If"]],
+        "Decode fixture decision": [["Prepare LinkedIn Post"]],
+        "Prepare LinkedIn Post": [["If"]],
         "If": [["Use Reviewed Image"], ["Reject sink"]],
         "Use Reviewed Image": [["Verify Reviewed Image Bytes"]],
         "Verify Reviewed Image Bytes": [["Create a post1"]],
-        "Create a post1": [["LinkedIn post receipt valid?"]],
-        "LinkedIn post receipt valid?": [["Writeback sink"], ["LinkedIn receipt missing"]],
+        "Create a post1": [["LinkedIn post receipt valid?"], ["Reconciliation sink"]],
+        "LinkedIn post receipt valid?": [["Writeback sink"], ["Reconciliation sink"]],
+        "Reconciliation sink": [["LinkedIn receipt missing"]],
     }
     connections = {
         name: {"main": [[{"node": item, "type": "main", "index": 0} for item in output]
@@ -249,7 +261,9 @@ def run(exe, source, directory, provider, events):
     database = directory / ".n8n" / "database.sqlite"
     observed = []
     with running(exe, env, address, directory, "before-restart") as before:
-        for scenario in ("approve", "approve-ugc", "deny", "missing-file", "wrong-receipt", "missing-receipt"):
+        for scenario in (
+            "approve", "approve-ugc", "deny", "missing-file", "wrong-receipt", "missing-receipt", "publisher-error"
+        ):
             previous_images = stored_images(directory) if scenario == "missing-file" else set()
             poll(lambda: trigger(address, scenario), "registered fixture webhook", timeout=25)
             if get_event(events)[0] != "/image":
@@ -298,15 +312,20 @@ def run(exe, source, directory, provider, events):
                 if event != "/publish" or payload != preview:
                     raise RuntimeError("The publisher did not receive the reviewed image.")
                 result.update(sink=event, publication_sha256=hashlib.sha256(payload).hexdigest())
-                if scenario in {"wrong-receipt", "missing-receipt"}:
+                if scenario in {"wrong-receipt", "missing-receipt", "publisher-error"}:
+                    hold, _, fields = get_event(events)
+                    expected = {"ID": f"fixture-{scenario}", "Status": "Reconciliation Required"}
+                    if hold != "/reconcile" or json.loads(fields) != expected:
+                        raise RuntimeError("The uncertain publication did not hold the matching source row.")
                     poll(lambda: execution_status(database, execution_id, "error"), "uncertain publication")
                     if "LinkedIn returned no valid post reference" not in execution_error(database, execution_id):
                         raise RuntimeError("The receipt guard did not record the uncertain publication.")
-                    result.update(writeback=False, blocked_at="LinkedIn receipt missing")
+                    result.update(writeback=False, blocked_at="LinkedIn receipt missing", reconciliation=expected)
                 else:
                     writeback, _, fields = get_event(events)
                     if writeback != "/writeback" or json.loads(fields) != {
-                        "Status": "Posted", "LinkedIn URL": f"https://www.linkedin.com/feed/update/{RECEIPTS[scenario]}/",
+                        "ID": f"fixture-{scenario}", "Status": "Posted",
+                        "LinkedIn URL": f"https://www.linkedin.com/feed/update/{RECEIPTS[scenario]}/",
                     }:
                         raise RuntimeError("The status or post reference was mapped incorrectly.")
                     poll(lambda: execution_status(database, execution_id, "success"), "successful writeback")
