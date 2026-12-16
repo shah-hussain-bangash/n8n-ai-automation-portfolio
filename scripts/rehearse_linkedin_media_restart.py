@@ -16,7 +16,7 @@ import subprocess
 import tempfile
 from threading import Thread
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
@@ -89,7 +89,7 @@ def make_fixture(source, provider):
             ]})
         return node(name, "httpRequest", 4.2, parameters)
 
-    entry = node("Entry", "webhook", 2, {"path": WORKFLOW_ID, "responseMode": "onReceived"})
+    entry = node("Entry", "webhook", 2, {"httpMethod": "GET", "path": WORKFLOW_ID, "responseMode": "onReceived"})
     entry["webhookId"] = WORKFLOW_ID
     waiting = node("Wait for fixture decision", "wait", 1.1, {
         "resume": "webhook", "httpMethod": "GET", "responseMode": "onReceived", "options": {},
@@ -144,6 +144,15 @@ def get(url):
         return response.status
 
 
+def trigger(address):
+    try:
+        return get(address + "/webhook/" + WORKFLOW_ID) == 200
+    except HTTPError as error:
+        if error.code == 404:
+            return False
+        raise RuntimeError(f"Fixture webhook returned {error.code}: {error.read().decode()}") from error
+
+
 def get_event(events):
     try:
         return events.get(timeout=20)
@@ -186,14 +195,16 @@ def run(exe, source, directory, provider, events):
     address = f"http://127.0.0.1:{port}"
     settings = {
         "N8N_USER_FOLDER": str(directory), "N8N_PORT": str(port), "N8N_HOST": "127.0.0.1",
-        "N8N_LISTEN_ADDRESS": "127.0.0.1", "N8N_PROTOCOL": "http", "WEBHOOK_URL": address + "/",
+        "N8N_LISTEN_ADDRESS": "127.0.0.1", "N8N_PROTOCOL": "http", "N8N_WEBHOOK_URL": address + "/",
         "DB_TYPE": "sqlite", "N8N_DEFAULT_BINARY_DATA_MODE": "filesystem",
-        "N8N_BINARY_DATA_STORAGE_PATH": str(directory / "binary"),
+        "N8N_USE_WORKFLOW_PUBLICATION_SERVICE": "false",
+        "N8N_STORAGE_PATH": str(directory / "binary"),
         "N8N_DIAGNOSTICS_ENABLED": "false", "N8N_VERSION_NOTIFICATIONS_ENABLED": "false",
-        "N8N_TEMPLATES_ENABLED": "false", "N8N_RUNNERS_ENABLED": "true",
+        "N8N_TEMPLATES_ENABLED": "false",
         "N8N_RUNNERS_BROKER_PORT": str(broker_port), "EXECUTIONS_DATA_PRUNE": "false",
     }
-    env = {**os.environ, **settings}
+    env = {key: os.environ[key] for key in ("PATH", "SystemRoot", "TMP", "TEMP") if key in os.environ}
+    env.update(settings)
     fixture = directory / "fixture.json"
     fixture.write_text(json.dumps([make_fixture(source, provider)]))
     version = run_n8n(exe, env, "--version").strip().splitlines()[-1]
@@ -204,8 +215,7 @@ def run(exe, source, directory, provider, events):
     observed = []
     with running(exe, env, address, directory, "before-restart") as before:
         for _ in range(2):
-            if get(address + "/webhook/" + WORKFLOW_ID) != 200:
-                raise RuntimeError("The disposable input webhook did not accept the test.")
+            poll(lambda: trigger(address), "registered fixture webhook", timeout=25)
             if get_event(events)[0] != "/image":
                 raise RuntimeError("Expected one source download.")
             event, resume, image = get_event(events)
