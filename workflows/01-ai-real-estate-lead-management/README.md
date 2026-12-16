@@ -2,7 +2,7 @@
 
 Webhook and manual intake, Odoo duplicate checks, AI classification and response drafting, Slack approval, email/WhatsApp outreach and follow-up.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status** Inactive export. Archived fixtures verify the earlier intake and approval paths. The regression evidence below covers this revision’s model output guards.
 
 ## Architecture
 
@@ -25,7 +25,15 @@ Integrations: Odoo, OpenAI, Slack, Brevo, WhatsApp Business, Power BI HTTP endpo
 
 ## Validation
 
-37 nodes and 36 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+39 nodes and 38 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+
+## Model output validation
+
+The classification node requires the expected fields and checks the budget and investment-interest types before sending data to Odoo. Use `null` for unknown numeric or boolean values. The draft gate requires non-empty text for both channels and escapes model-generated email text before adding it to HTML. A model response that fails validation stops the run before the next external action. In that case, the original lead may already exist in Odoo and can be reviewed through the n8n failure.
+
+Run `node --test scripts/rehearse_lead_model_contract.mjs` for the exported validation and graph checks, or `python3 scripts/rehearse_lead_approval.py` with n8n 2.50.6 for the loopback workflow rehearsal. [Local model contract test evidence](../../docs/evidence/2026-12-16/lead-model-contract.json)
+
+The archived native Odoo rehearsal covers the CRM slice before the model nodes. Real model quality, live provider acceptance and the complete approval journey remain open.
 
 ## Node inventory
 
@@ -40,8 +48,10 @@ Integrations: Odoo, OpenAI, Slack, Brevo, WhatsApp Business, Power BI HTTP endpo
 | Create New Lead in Odoo | `n8n-nodes-base.odoo` | create |
 | Invalid Lead - Missing Fields | `n8n-nodes-base.noOp` | default |
 | Manual Entry (Backend Form) | `n8n-nodes-base.formTrigger` | default |
+| Validate AI Classification | `n8n-nodes-base.code` | validate classification fields |
 | Save AI Data to Odoo Lead | `n8n-nodes-base.odoo` | update |
 | AI Draft Response (OpenAI / GPT) | `@n8n/n8n-nodes-langchain.openAi` | default |
+| Validate AI Draft | `n8n-nodes-base.code` | validate and format plain text |
 | Format Email (HTML/Text) | `n8n-nodes-base.set` | default |
 | Format WhatsApp Template | `n8n-nodes-base.set` | default |
 | Attach Brochure / Project Details | `n8n-nodes-base.set` | default |
