@@ -19,9 +19,9 @@ Integrations: Google Sheets, Anthropic, Telegram, Google Drive, LinkedIn, Facebo
 
 ## Reviewed image and recovery
 
-The LinkedIn route reuses the same n8n binary item sent to Telegram for review. It does not fetch the Drive file again after approval. If the preview attachment is unavailable, the workflow stops before LinkedIn and requires a fresh approval. Preserve n8n binary data for the review period.
+The LinkedIn route reuses the same n8n binary item sent to Telegram for review. It does not fetch the Drive file again after approval. Immediately before publication, the workflow reads the stored image bytes. If the preview attachment is unavailable or empty, the workflow stops before LinkedIn and requires a fresh approval. Preserve n8n binary data for the review period.
 
-Run `node --test scripts/check_linkedin_reviewed_media.mjs` from the repository root. The check exercises the exported Code node, inline and storage-backed data, missing data, and the approval-to-publisher connections. It runs in Node with fixture data. [Reviewed-media execution report](../../docs/evidence/2026-12-16/linkedin-reviewed-media.json). Run `python3 scripts/rehearse_linkedin_media_restart.py` with n8n 2.50.6 on `PATH` to exercise restart recovery. It starts a disposable n8n server, waits for two executions, restarts it and submits synthetic decisions using the original callback URLs. The report compares reviewed and published image hashes and records the denial branch. The [archived restart report](../../docs/evidence/2026-12-16/linkedin-media-restart.json) records that both cases resumed and the approved image hashes matched. The [connected acceptance plan](CONNECTED_ACCEPTANCE.md) covers live Telegram review and LinkedIn delivery. The earlier eight native n8n fixture scenarios apply to the earlier export recorded in the evidence report.
+Run `node --test scripts/check_linkedin_reviewed_media.mjs` from the repository root. The check exercises the exported Code node, inline and storage-backed data, missing data, and the approval-to-publisher connections. It runs in Node with fixture data. [Reviewed-media execution report](../../docs/evidence/2026-12-16/linkedin-reviewed-media.json). Run `python3 scripts/rehearse_linkedin_media_restart.py` with n8n 2.50.6 on `PATH` to exercise restart recovery. It starts a disposable n8n server, waits for three executions, restarts it and submits synthetic decisions using the original callback URLs. The report compares reviewed and published image hashes and records both the denial branch and an approved run with its stored image withheld. The [earlier archived restart report](../../docs/evidence/2026-12-16/linkedin-media-restart.json) records that both cases resumed and the approved image hashes matched. The [connected acceptance plan](CONNECTED_ACCEPTANCE.md) covers live Telegram review and LinkedIn delivery. The earlier eight native n8n fixture scenarios apply to the earlier export recorded in the evidence report.
 
 ## Review before activation
 
@@ -33,7 +33,7 @@ Run `node --test scripts/check_linkedin_reviewed_media.mjs` from the repository 
 
 ## Validation
 
-38 nodes and 35 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). The local run covered pending-row selection, final AI text extraction, approval handling, simulated publish results, and the sheet status mapping. Connected provider behavior, overlapping schedules, and the draft Facebook and Instagram branches remain to be tested.
+39 nodes and 36 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). The local run covered pending-row selection, final AI text extraction, approval handling, simulated publish results, and the sheet status mapping. Connected provider behavior, overlapping schedules, and the draft Facebook and Instagram branches remain to be tested.
 
 ## Node inventory
 
@@ -68,6 +68,7 @@ Run `node --test scripts/check_linkedin_reviewed_media.mjs` from the repository 
 | Search files and folders | `n8n-nodes-base.googleDrive` | default |
 | Download file | `n8n-nodes-base.googleDrive` | download |
 | Use Reviewed Image | `n8n-nodes-base.code` | default |
+| Verify Reviewed Image Bytes | `n8n-nodes-base.code` | default |
 | Schedule Trigger1 | `n8n-nodes-base.scheduleTrigger` | default |
 | Get row(s) in sheet1 | `n8n-nodes-base.googleSheets` | default |
 | Filter1 | `n8n-nodes-base.filter` | default |
