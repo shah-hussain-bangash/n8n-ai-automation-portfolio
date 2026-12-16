@@ -45,6 +45,8 @@ The draft receives the original enquiry as a JSON string alongside the lead's na
 
 The [lead model evaluation](../../docs/evaluation/LEAD_MODEL_EVALUATION.md) provides prepared prompts, an English and Arabic case set, a scorer using the exported output guards, and a draft review rubric. Model inference and independent review require separate execution evidence.
 
+The n8n 2.50.6 rehearsal verified the rendered enquiry in the three cases that reached the simulated draft endpoint. The missing-email case stopped before drafting. The archived JSON is the original lead approval report from the checksum-verified Actions artifact. [Execution report](../../docs/evidence/2026-12-16/lead-draft-context-n8n.json) · [GitHub Actions](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49738957075)
+
 ## Node inventory
 
 | Node | Type | Exported operation |
