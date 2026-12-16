@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,6 +20,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
 from rehearse_uptime import run_n8n
 
@@ -29,6 +31,8 @@ RECEIPTS = {
     "approve-ugc": "urn:li:ugcPost:68447855235931240",
     "wrong-receipt": "urn:li:person:123",
     "writeback-error": "urn:li:share:6844785523593134080",
+    "overlap-a": "urn:li:share:901",
+    "overlap-b": "urn:li:share:901",
 }
 IMAGE = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aKJ0AAAAASUVORK5CYII="
@@ -87,7 +91,7 @@ def loopback_provider(events, rows):
             worker.join()
 
 
-def make_fixture(source, provider):
+def make_fixture(source, provider, queue):
     exported = json.loads(source)
     original = {node["name"]: node for node in exported["nodes"]}
     if exported["active"] or original["If"].get("disabled"):
@@ -123,6 +127,11 @@ def make_fixture(source, provider):
         ("X-Rehearsal-Case", "={{ $('Entry').first().json.query.scenario }}"),
     ))
     publisher["onError"] = original["Create a post1"]["onError"]
+    claim = original["Acquire LinkedIn publication claim"]
+    claim["parameters"]["options"]["queryReplacement"] = (
+        claim["parameters"]["options"]["queryReplacement"].replace("REPLACE_WITH_LINKEDIN_QUEUE_KEY", queue)
+    )
+    claim["credentials"] = {"postgres": {"id": "linkedinFixturePg", "name": "LinkedIn fixture database"}}
     nodes = [
         entry,
         node("Download file", "httpRequest", 4.2, {
@@ -135,9 +144,12 @@ def make_fixture(source, provider):
             "jsCode": "return [{json: {data: {approved: $input.first().json.body.approved === true}}}];",
         }),
         node("Prepare LinkedIn Post", "code", 2, {
-            "jsCode": "return [{json: {ID: 'fixture-' + $('Entry').first().json.query.scenario, data: $input.first().json.data}}];",
+            "jsCode": "const scenario = $('Entry').first().json.query.scenario; "
+                      "const id = scenario.startsWith('overlap-') ? 'overlap' : scenario; "
+                      "return [{json: {ID: 'fixture-' + id, data: $input.first().json.data}}];",
         }),
-        original["If"], original["Use Reviewed Image"], original["Verify Reviewed Image Bytes"],
+        original["If"], original["Use Reviewed Image"], original["Verify Reviewed Image Bytes"], claim,
+        original["LinkedIn publication claim acquired?"], original["LinkedIn publication claim unavailable"],
         post("Mark row Publishing", "/claim", fields=original["Mark row Publishing"]["parameters"]["columns"]["value"]),
         original["Restore reviewed image for LinkedIn"], publisher,
         original["LinkedIn post receipt valid?"], original["LinkedIn receipt missing"],
@@ -157,7 +169,9 @@ def make_fixture(source, provider):
         "Prepare LinkedIn Post": [["If"]],
         "If": [["Use Reviewed Image"], ["Reject sink"]],
         "Use Reviewed Image": [["Verify Reviewed Image Bytes"]],
-        "Verify Reviewed Image Bytes": [["Mark row Publishing"]],
+        "Verify Reviewed Image Bytes": [["Acquire LinkedIn publication claim"]],
+        "Acquire LinkedIn publication claim": [["LinkedIn publication claim acquired?"]],
+        "LinkedIn publication claim acquired?": [["Mark row Publishing"], ["LinkedIn publication claim unavailable"]],
         "Mark row Publishing": [["Restore reviewed image for LinkedIn"]],
         "Restore reviewed image for LinkedIn": [["Create a post1"]],
         "Create a post1": [["LinkedIn post receipt valid?"], ["Reconciliation sink"]],
@@ -247,7 +261,19 @@ def execution_error(database, execution_id):
     return row[0] if row else ""
 
 
-def run(exe, source, directory, provider, events, rows):
+def postgres(sql, *, queue=None):
+    env = {**os.environ, "PGHOST": "127.0.0.1", "PGPORT": os.environ.get("LINKEDIN_TEST_PG_PORT", "5432"),
+           "PGUSER": "linkedin_fixture", "PGDATABASE": "linkedin_fixture",
+           "PGPASSWORD": os.environ["LINKEDIN_TEST_PG_PASSWORD"], "PGSSLMODE": "disable",
+           "PGCONNECT_TIMEOUT": "5"}
+    command = ["psql", "-X", "-A", "-t", "-v", "ON_ERROR_STOP=1"]
+    if queue:
+        command.extend(["-v", f"queue={queue}"])
+    result = subprocess.run(command, env=env, input=sql, text=True, capture_output=True, check=True, timeout=15)
+    return result.stdout.strip()
+
+
+def run(exe, source, directory, provider, events, rows, schema):
     with socket.socket() as server, socket.socket() as broker:
         server.bind(("127.0.0.1", 0))
         broker.bind(("127.0.0.1", 0))
@@ -265,8 +291,20 @@ def run(exe, source, directory, provider, events, rows):
     }
     env = {key: os.environ[key] for key in ("PATH", "SystemRoot", "TMP", "TEMP") if key in os.environ}
     env.update(settings)
+    queue = f"linkedin-fixture-{uuid4().hex}"
+    postgres(schema)
+    credentials = directory / "postgres-fixture.json"
+    credentials.write_text(json.dumps([{
+        "id": "linkedinFixturePg", "name": "LinkedIn fixture database", "type": "postgres",
+        "data": {"host": "127.0.0.1", "port": int(os.environ.get("LINKEDIN_TEST_PG_PORT", "5432")),
+                 "database": "linkedin_fixture", "user": "linkedin_fixture",
+                 "password": os.environ["LINKEDIN_TEST_PG_PASSWORD"], "ssl": "disable"},
+    }]))
+    credentials.chmod(0o600)
+    run_n8n(exe, env, "import:credentials", f"--input={credentials}")
+    credentials.unlink()
     fixture = directory / "fixture.json"
-    fixture.write_text(json.dumps([make_fixture(source, provider)]))
+    fixture.write_text(json.dumps([make_fixture(source, provider, queue)]))
     version = run_n8n(exe, env, "--version").strip().splitlines()[-1]
     run_n8n(exe, env, "import:workflow", f"--input={fixture}")
     run_n8n(exe, env, "publish:workflow", f"--id={WORKFLOW_ID}")
@@ -276,9 +314,10 @@ def run(exe, source, directory, provider, events, rows):
     with running(exe, env, address, directory, "before-restart") as before:
         for scenario in (
             "approve", "approve-ugc", "deny", "missing-file", "wrong-receipt", "missing-receipt",
-            "publisher-error", "claim-error", "writeback-error"
+            "publisher-error", "claim-error", "writeback-error", "overlap-a", "overlap-b"
         ):
-            rows[f"fixture-{scenario}"] = "Pending"
+            row_id = "fixture-overlap" if scenario.startswith("overlap-") else f"fixture-{scenario}"
+            rows[row_id] = "Pending"
             previous_images = stored_images(directory) if scenario == "missing-file" else set()
             poll(lambda: trigger(address, scenario), "registered fixture webhook", timeout=25)
             if get_event(events)[0] != "/image":
@@ -301,7 +340,7 @@ def run(exe, source, directory, provider, events, rows):
         if before == after:
             raise RuntimeError("Expected separate server processes.")
         results = []
-        for execution_id, resume, preview, scenario in observed:
+        for execution_id, resume, preview, scenario in observed[:-2]:
             decision = "no" if scenario == "deny" else "yes"
             if not execution_status(database, execution_id, "waiting"):
                 raise RuntimeError("The execution was not waiting after restart.")
@@ -375,12 +414,38 @@ def run(exe, source, directory, provider, events, rows):
                 raise RuntimeError(f"Unexpected stored row status after {scenario}: {row_status}")
             result["row_status"] = row_status
             results.append(result)
-        if not events.empty():
-            raise RuntimeError("Unexpected extra provider request.")
+        competing = observed[-2:]
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            responses = list(executor.map(lambda item: get(Request(
+                item[1], data=b'{"approved":true}', headers={"Content-Type": "application/json"}, method="POST"
+            )), competing))
+        if responses != [200, 200]:
+            raise RuntimeError("The two competing approvals did not resume.")
+        expected = ["/claim", "/publish", "/writeback"]
+        delivered = [get_event(events) for _ in expected]
+        if [event[0] for event in delivered] != expected or delivered[1][2] != IMAGE:
+            raise RuntimeError("The competing approvals did not produce one reviewed publication.")
+        if json.loads(delivered[0][2]) != {"ID": "fixture-overlap", "Status": "Publishing"} or rows["fixture-overlap"] != "Posted":
+            raise RuntimeError("Competing approvals did not update the shared row exactly once.")
+        winner = postgres(
+            "SELECT execution_id FROM public.linkedin_publish_claim "
+            "WHERE queue_key = :'queue' AND source_id = 'fixture-overlap';",
+            queue=queue,
+        )
+        ids = {item[0] for item in competing}
+        if winner not in ids:
+            raise RuntimeError("The database did not persist exactly one winning execution ID.")
+        loser = next(iter(ids - {winner}))
+        poll(lambda: execution_status(database, winner, "success"), "winning publication")
+        poll(lambda: execution_status(database, loser, "error"), "blocked overlapping execution")
+        if "LinkedIn publication claim was not acquired" not in execution_error(database, loser) or not events.empty():
+            raise RuntimeError("The competing execution did not stop before any provider call.")
 
     return {"n8n_version": version, "source_sha256": hashlib.sha256(source).hexdigest(),
             "binary_storage": "filesystem", "server_restarts": 1, "scenarios": results,
-            "scope": "Native n8n restart, approval, reviewed media, receipt validation and writeback mapping. Providers were loopback fixtures."}
+            "overlap": {"attempts": 2, "persisted_claims": 1, "publish_requests": 1,
+                        "winning_execution": winner, "blocked_execution": loser, "row_status": "Posted"},
+            "scope": "Native n8n and PostgreSQL. Telegram, LinkedIn and Sheets were loopback fixtures."}
 
 
 def main():
@@ -391,9 +456,12 @@ def main():
     exe = shutil.which(args.n8n)
     if not exe:
         parser.error("Install n8n or pass its executable using --n8n.")
+    if not shutil.which("psql") or not os.environ.get("LINKEDIN_TEST_PG_PASSWORD"):
+        parser.error("Install psql and supply the disposable localhost PostgreSQL fixture password.")
+    schema = args.workflow.with_name("publish-claims.sql").read_text()
     events, rows = Queue(), {}
     with tempfile.TemporaryDirectory(prefix="n8n-reviewed-media-") as temp, loopback_provider(events, rows) as provider:
-        print(json.dumps(run(exe, args.workflow.read_bytes(), Path(temp), provider, events, rows), indent=2))
+        print(json.dumps(run(exe, args.workflow.read_bytes(), Path(temp), provider, events, rows, schema), indent=2))
 
 
 if __name__ == "__main__":
