@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | Denial | Reject the synthetic draft in the Telegram test chat. | The workflow records denial, skips the LinkedIn node and leaves the sheet row unposted. |
 | Approval and image change | Review image A and the exact draft text in Telegram. After review, replace the Drive file with a visibly different image B, then approve. | The runtime binary passed to LinkedIn matches image A. The post contains the approved text and shows image A. One LinkedIn post reference is recorded and a matching sheet row shows `Posted`. |
-| Publish receipt missing | Use the disposable rehearsal with a simulated publisher that omits its post reference. | The workflow stops at receipt validation and the sheet row stays unposted. Record the attempt as uncertain. Reconcile the provider history before considering a retry. |
+| Publish receipt missing | Use the disposable rehearsal with a simulated publisher that omits its post reference. | The workflow writes **Reconciliation Required** to the matching row and stops. The row stays outside scheduled intake while the attempt is investigated. Reconcile the provider history before considering a retry. |
 
 Use exactly one live publication attempt for the approval case. The denial case sends review messages only, and the missing-receipt case uses a simulated publisher. Telegram and LinkedIn may transform uploaded images, so compare the SHA-256 of the binary at the n8n publishing boundary and visually compare the two provider previews.
 
