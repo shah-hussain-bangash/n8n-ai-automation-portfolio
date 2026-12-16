@@ -1,0 +1,34 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "b7fc9a5bdb11936aeb2150e43651b38c6e6c2c591ae02a58cdde6529554b4f3f",
+  "dataset_sha256": "dfb9ee8931ff9e51037f9861ea8ba548923cefc90e1f9fb1006235e37ba79401",
+  "configured_models": {
+    "classification": "gpt-4o",
+    "draft": "gpt-4o"
+  },
+  "kind": "fixture",
+  "model_reference": "synthetic-reference",
+  "responses": [
+    {
+      "id": "held-en-investment",
+      "classification": {
+        "lead_type": "investment",
+        "budget": 1650000,
+        "investment_interest": true,
+        "priority": "normal",
+        "area_preference": "Dubai South",
+        "sentiment": "neutral",
+        "recommended_sales_team": "investments"
+      },
+      "draft": {
+        "email_reply": "Which layout size would you like?",
+        "whatsapp_reply": "Which layout would you prefer?"
+      }
+    },
+    {
+      "id": "held-ar-no-area",
+      "classification": "invalid fixture response",
+      "draft": {}
+    }
+  ]
+}

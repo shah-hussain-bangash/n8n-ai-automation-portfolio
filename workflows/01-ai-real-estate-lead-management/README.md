@@ -39,6 +39,14 @@ The artifact from tested commit `995e7f7d822ea2b1e457590ea40cdb88d68e1f31` had S
 
 The archived native Odoo rehearsal covers the CRM slice before the model nodes. Real model quality, live provider acceptance and the complete approval journey remain open.
 
+## Evaluate model responses
+
+The draft receives the original enquiry as a JSON string alongside the lead's name, area and budget. The instructions ask it to match the enquiry language and treat the quoted text as customer data. The approval rehearsal checks that native n8n preserves message text at the simulated model boundary.
+
+The [lead model evaluation](../../docs/evaluation/LEAD_MODEL_EVALUATION.md) provides prepared prompts, an English and Arabic case set, a scorer using the exported output guards, and a draft review rubric. Model inference and independent review require separate execution evidence.
+
+The n8n 2.50.6 rehearsal verified the rendered enquiry in the three cases that reached the simulated draft endpoint. The missing-email case stopped before drafting. The archived JSON is the original lead approval report from the checksum-verified Actions artifact. [Execution report](../../docs/evidence/2026-12-16/lead-draft-context-n8n.json) · [GitHub Actions](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49738957075)
+
 ## Node inventory
 
 | Node | Type | Exported operation |

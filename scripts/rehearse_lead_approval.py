@@ -79,6 +79,8 @@ def fixture(state):
                                   priority="normal", area_preference=LEAD["area"], sentiment="neutral",
                                   recommended_sales_team="fixture-team")
                 case "/draft":
+                    prefix, separator, enquiry = body["prompt"].rpartition("\nOriginal enquiry (JSON string): ")
+                    assert prefix and separator and json.loads(enquiry) == state["expected_enquiry"]
                     return output(email_reply="Synthetic email", whatsapp_reply="Synthetic WhatsApp")
                 case "/approval":
                     return {"data": {"approved": state["approval"]}}
@@ -149,8 +151,11 @@ def make_workflow(source, origin, lead):
     wa = nodes["Send WhatsApp (Approved Template)"]["parameters"]
     replace_http("Send WhatsApp (Approved Template)", "/whatsapp",
                  {"recipient": wa["recipientPhoneNumber"], "text": wa["textBody"]})
+    draft_node = "AI Draft Response (OpenAI / GPT)"
+    draft_prompt = nodes[draft_node]["parameters"]["responses"]["values"][1]["content"]
+    replace_http(draft_node, "/draft", {"prompt": draft_prompt})
     for name, route in (
-        ("AI Classification (OpenAI / GPT)", "/classify"), ("AI Draft Response (OpenAI / GPT)", "/draft"),
+        ("AI Classification (OpenAI / GPT)", "/classify"),
         ("Human Approval (Sales Manager)", "/approval"), ("Return to Sales Team for Review", "/review"),
     ):
         replace_http(name, route)
@@ -198,12 +203,14 @@ def main():
         case_file = Path(directory) / "workflow.json"
         cases = [
             ("new-approved", LEAD, True, "/create", ["/email", "/whatsapp", "/contacted"]),
-            ("replay-denied", LEAD, False, "/update", ["/review"]),
-            ("replay-string-approval", LEAD, "true", "/update", ["/review"]),
+            ("replay-denied", {**LEAD, "message": 'أرغب في شقة "مارينا"\nهل يمكنكم المساعدة؟'}, False, "/update", ["/review"]),
+            ("replay-string-approval", {key: value for key, value in LEAD.items() if key != "message"},
+             "true", "/update", ["/review"]),
             ("missing-email", {**LEAD, "email": ""}, True, None, []),
         ]
         for name, lead, approval, write, terminal in cases:
             state["approval"] = approval
+            state["expected_enquiry"] = lead.get("message", "")
             before = len(state["calls"])
             workflow = make_workflow(source, origin, lead)
             workflow["id"] = f"lead-approval-{name}"
@@ -215,7 +222,9 @@ def main():
                                                 "/draft", "/approval", *terminal]
             if observed != expected:
                 raise RuntimeError(f"{name} expected {expected}, observed {observed}")
-            observations.append({"scenario": name, "fixture_calls": observed})
+            observations.append({
+                "scenario": name, "fixture_calls": observed, "draft_context_verified": "/draft" in observed,
+            })
     counts = Counter(state["calls"])
     if counts["/create"] != 1 or counts["/email"] != 1 or counts["/whatsapp"] != 1:
         raise RuntimeError("Expected one lead and one approved delivery on each channel.")
