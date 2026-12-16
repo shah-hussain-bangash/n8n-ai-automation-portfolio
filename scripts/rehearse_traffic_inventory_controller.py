@@ -34,6 +34,7 @@ if (fields.some(field => typeof item[field] !== 'string' || !item[field])) {{
   throw new Error('Controller did not map the fixture inputs for ' + key);
 }}
 const id = item.Website_ID;
+if (key === 'ga4' && id === 'site-21') throw new Error('Synthetic collector crash');
 if (key === 'keyword' && id === 'site-11') return [];
 const status = {{ Website_ID: id, ok: true }};
 if (key === 'gsc' && id === 'site-01') status.message = 'Fixture has no search rows';
@@ -148,6 +149,17 @@ def check_execution(raw, case, expected_batches, expected, log_failure=False,
             raise RuntimeError("The controller confused valid no-data and provider errors.")
         if by_id["site-11"]["details"]["keyword"]["message"] != keyword_error:
             raise RuntimeError("Missing keyword status did not remain associated with site-11.")
+    elif case == "collector-crash":
+        if alerts != [("site-21", "Collector")] or "Collector issues: GA4" not in message:
+            raise RuntimeError(f"Thrown child error was not attributed once to the GA4 site: {alerts}")
+        by_id = {row["Website_ID"]: row for batch in batches for row in batch}
+        ga4 = by_id["site-21"]["details"]["ga4"]
+        if ga4 != {"ok": False, "message": "Collector execution failed; see the n8n execution details"}:
+            raise RuntimeError(f"The child crash was lost or forwarded unsanitized: {ga4}")
+        if by_id["site-20"]["collectors_error"] or by_id["site-22"]["collectors_error"]:
+            raise RuntimeError("A sibling site inherited the thrown child error.")
+        if "Synthetic" in message:
+            raise RuntimeError("The outgoing summary included raw child error details.")
     elif alerts or "No alerts." not in message:
         raise RuntimeError(f"{case}: unexpected alerts")
     return {"case": case, "website_ids_by_batch": actual_batches, **observed,
@@ -161,6 +173,8 @@ def controller_cases():
         ("healthy", [website(1)], [["site-01"]], (1, 0, 0, 0, "Healthy"), False),
         ("mixed-two-batches", [*(website(row) for row in range(1, 12)), website(12, False)],
          [[f"site-{row:02}" for row in range(1, 11)], ["site-11"]], (11, 1, 2, 3, "Issues detected"), False),
+        ("collector-crash", [website(20), website(21), website(22)], [["site-20", "site-21", "site-22"]],
+         (3, 0, 1, 1, "Issues detected"), False),
         ("inactive", [website(1, False)], [], (0, 0, 0, 0, "No active websites"), False),
         ("log-failure", [website(1)], [["site-01"]], (1, 0, 0, 0, "Healthy"), True),
     ]
