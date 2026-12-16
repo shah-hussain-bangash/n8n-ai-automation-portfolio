@@ -106,7 +106,7 @@ def make_fixture(source, provider):
         node("Decode fixture decision", "code", 2, {
             "jsCode": "return [{json: {data: {approved: $input.first().json.body.approved === true}}}];",
         }),
-        original["If"], original["Use Reviewed Image"],
+        original["If"], original["Use Reviewed Image"], original["Verify Reviewed Image Bytes"],
         post("Publish sink", "/publish", binary=True), post("Reject sink", "/reject"),
     ]
     graph = {
@@ -115,7 +115,8 @@ def make_fixture(source, provider):
         "Wait for fixture decision": [["Decode fixture decision"]],
         "Decode fixture decision": [["If"]],
         "If": [["Use Reviewed Image"], ["Reject sink"]],
-        "Use Reviewed Image": [["Publish sink"]],
+        "Use Reviewed Image": [["Verify Reviewed Image Bytes"]],
+        "Verify Reviewed Image Bytes": [["Publish sink"]],
     }
     connections = {
         name: {"main": [[{"node": item, "type": "main", "index": 0} for item in output]
@@ -187,6 +188,19 @@ def execution_status(database, execution_id, expected):
     return bool(row and row[0] == expected)
 
 
+def stored_images(directory):
+    return {
+        path for path in directory.rglob("*")
+        if path.is_file() and path.stat().st_size == len(IMAGE) and path.read_bytes() == IMAGE
+    }
+
+
+def execution_error(database, execution_id):
+    with sqlite3.connect(database) as connection:
+        row = connection.execute("SELECT data FROM execution_data WHERE executionId = ?", (execution_id,)).fetchone()
+    return row[0] if row else ""
+
+
 def run(exe, source, directory, provider, events):
     with socket.socket() as server, socket.socket() as broker:
         server.bind(("127.0.0.1", 0))
@@ -214,7 +228,8 @@ def run(exe, source, directory, provider, events):
     database = directory / ".n8n" / "database.sqlite"
     observed = []
     with running(exe, env, address, directory, "before-restart") as before:
-        for _ in range(2):
+        for scenario in ("approve", "deny", "missing-file"):
+            previous_images = stored_images(directory) if scenario == "missing-file" else set()
             poll(lambda: trigger(address), "registered fixture webhook", timeout=25)
             if get_event(events)[0] != "/image":
                 raise RuntimeError("Expected one source download.")
@@ -225,27 +240,42 @@ def run(exe, source, directory, provider, events):
                 raise RuntimeError("Refusing a callback outside the disposable instance.")
             execution_id = urlsplit(resume).path.rsplit("/", 1)[-1]
             poll(lambda: execution_status(database, execution_id, "waiting"), "durable waiting execution")
-            observed.append((execution_id, resume, image))
+            observed.append((execution_id, resume, image, scenario))
+            if scenario == "missing-file":
+                new_images = stored_images(directory) - previous_images
+                if len(new_images) != 1:
+                    raise RuntimeError(f"Expected one newly stored fixture image, found {len(new_images)}.")
+                next(iter(new_images)).rename(directory / "withheld-test-image.png")
 
     with running(exe, env, address, directory, "after-restart") as after:
         if before == after:
             raise RuntimeError("Expected separate server processes.")
         results = []
-        for (execution_id, resume, preview), decision, sink in zip(
-            observed, ("yes", "no"), ("/publish", "/reject"), strict=True
-        ):
+        for execution_id, resume, preview, scenario in observed:
+            decision = "no" if scenario == "deny" else "yes"
             if not execution_status(database, execution_id, "waiting"):
                 raise RuntimeError("The execution was not waiting after restart.")
             callback = Request(resume, data=json.dumps({"approved": decision == "yes"}).encode(),
                                headers={"Content-Type": "application/json"}, method="POST")
             get(callback)
-            event, _, payload = get_event(events)
-            if event != sink or (event == "/publish" and payload != preview):
-                raise RuntimeError("Unexpected branch, duplicate fetch, or changed image bytes.")
-            poll(lambda: execution_status(database, execution_id, "success"), "resumed successful execution")
-            results.append({"execution_id": execution_id, "decision": decision, "resumed": True,
-                            "sink": event, "preview_sha256": hashlib.sha256(preview).hexdigest(),
-                            "publication_sha256": hashlib.sha256(payload).hexdigest() if event == "/publish" else None})
+            result = {"execution_id": execution_id, "scenario": scenario, "decision": decision, "resumed": True,
+                      "preview_sha256": hashlib.sha256(preview).hexdigest(), "publication_sha256": None}
+            if scenario == "missing-file":
+                poll(lambda: execution_status(database, execution_id, "error"), "missing image failure")
+                error = execution_error(database, execution_id)
+                if "The reviewed image could not be read." not in error or "Verify Reviewed Image Bytes" not in error:
+                    raise RuntimeError("The guard did not report the unavailable reviewed image.")
+                result.update(sink=None, blocked_at="Verify Reviewed Image Bytes")
+            else:
+                sink = "/publish" if scenario == "approve" else "/reject"
+                event, _, payload = get_event(events)
+                if event != sink or (event == "/publish" and payload != preview):
+                    raise RuntimeError("Unexpected branch, duplicate fetch, or changed image bytes.")
+                poll(lambda: execution_status(database, execution_id, "success"), "resumed successful execution")
+                result["sink"] = event
+                if event == "/publish":
+                    result["publication_sha256"] = hashlib.sha256(payload).hexdigest()
+            results.append(result)
         if not events.empty():
             raise RuntimeError("Unexpected extra provider request.")
 
