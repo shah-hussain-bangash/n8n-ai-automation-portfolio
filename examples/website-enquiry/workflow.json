@@ -221,7 +221,7 @@
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "{\"status\": \"created\"}",
+        "responseBody": "={{ JSON.stringify({status: \"created\", crm_record_id: $json.id}) }}",
         "options": {
           "responseCode": 201
         }
@@ -238,7 +238,7 @@
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "{\"status\": \"updated\"}",
+        "responseBody": "={{ JSON.stringify({status: \"updated\", crm_record_id: $json.id}) }}",
         "options": {
           "responseCode": 200
         }
