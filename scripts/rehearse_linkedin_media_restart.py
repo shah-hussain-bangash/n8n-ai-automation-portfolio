@@ -28,6 +28,7 @@ RECEIPTS = {
     "approve": "urn:li:share:6844785523593134080",
     "approve-ugc": "urn:li:ugcPost:68447855235931240",
     "wrong-receipt": "urn:li:person:123",
+    "writeback-error": "urn:li:share:6844785523593134080",
 }
 IMAGE = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aKJ0AAAAASUVORK5CYII="
@@ -35,7 +36,7 @@ IMAGE = base64.b64decode(
 
 
 @contextmanager
-def loopback_provider(events):
+def loopback_provider(events, rows):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path != "/image":
@@ -49,7 +50,7 @@ def loopback_provider(events):
             self.wfile.write(IMAGE)
 
         def do_POST(self):
-            if self.path not in {"/review", "/publish", "/reject", "/writeback", "/reconcile"}:
+            if self.path not in {"/review", "/publish", "/reject", "/writeback", "/reconcile", "/claim"}:
                 self.send_error(404)
                 return
             payload = self.rfile.read(int(self.headers.get("Content-Length", "0")))
@@ -60,6 +61,14 @@ def loopback_provider(events):
             status = 201 if self.path == "/publish" else 200
             if self.path == "/publish" and scenario == "publisher-error":
                 status, result = 503, {"error": "Synthetic publisher failure"}
+            if self.path in {"/claim", "/writeback", "/reconcile"}:
+                fields = json.loads(payload)
+                expected_failures = {("/claim", "fixture-claim-error"), ("/writeback", "fixture-writeback-error")}
+                if (self.path, fields["ID"]) in expected_failures:
+                    status, result = 503, {"error": "Synthetic Sheets write failure"}
+                else:
+                    rows[fields["ID"]] = fields["Status"]
+                    result = fields
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
@@ -128,7 +137,9 @@ def make_fixture(source, provider):
         node("Prepare LinkedIn Post", "code", 2, {
             "jsCode": "return [{json: {ID: 'fixture-' + $('Entry').first().json.query.scenario, data: $input.first().json.data}}];",
         }),
-        original["If"], original["Use Reviewed Image"], original["Verify Reviewed Image Bytes"], publisher,
+        original["If"], original["Use Reviewed Image"], original["Verify Reviewed Image Bytes"],
+        post("Mark row Publishing", "/claim", fields=original["Mark row Publishing"]["parameters"]["columns"]["value"]),
+        original["Restore reviewed image for LinkedIn"], publisher,
         original["LinkedIn post receipt valid?"], original["LinkedIn receipt missing"],
         post("Writeback sink", "/writeback", fields={
             key: original["Update row in sheet1"]["parameters"]["columns"]["value"][key]
@@ -146,7 +157,9 @@ def make_fixture(source, provider):
         "Prepare LinkedIn Post": [["If"]],
         "If": [["Use Reviewed Image"], ["Reject sink"]],
         "Use Reviewed Image": [["Verify Reviewed Image Bytes"]],
-        "Verify Reviewed Image Bytes": [["Create a post1"]],
+        "Verify Reviewed Image Bytes": [["Mark row Publishing"]],
+        "Mark row Publishing": [["Restore reviewed image for LinkedIn"]],
+        "Restore reviewed image for LinkedIn": [["Create a post1"]],
         "Create a post1": [["LinkedIn post receipt valid?"], ["Reconciliation sink"]],
         "LinkedIn post receipt valid?": [["Writeback sink"], ["Reconciliation sink"]],
         "Reconciliation sink": [["LinkedIn receipt missing"]],
@@ -234,7 +247,7 @@ def execution_error(database, execution_id):
     return row[0] if row else ""
 
 
-def run(exe, source, directory, provider, events):
+def run(exe, source, directory, provider, events, rows):
     with socket.socket() as server, socket.socket() as broker:
         server.bind(("127.0.0.1", 0))
         broker.bind(("127.0.0.1", 0))
@@ -262,8 +275,10 @@ def run(exe, source, directory, provider, events):
     observed = []
     with running(exe, env, address, directory, "before-restart") as before:
         for scenario in (
-            "approve", "approve-ugc", "deny", "missing-file", "wrong-receipt", "missing-receipt", "publisher-error"
+            "approve", "approve-ugc", "deny", "missing-file", "wrong-receipt", "missing-receipt",
+            "publisher-error", "claim-error", "writeback-error"
         ):
+            rows[f"fixture-{scenario}"] = "Pending"
             previous_images = stored_images(directory) if scenario == "missing-file" else set()
             poll(lambda: trigger(address, scenario), "registered fixture webhook", timeout=25)
             if get_event(events)[0] != "/image":
@@ -307,7 +322,18 @@ def run(exe, source, directory, provider, events):
                     raise RuntimeError("A denied draft reached an unexpected endpoint.")
                 poll(lambda: execution_status(database, execution_id, "success"), "denial execution")
                 result.update(sink=event, writeback=False)
+            elif scenario == "claim-error":
+                event, _, fields = get_event(events)
+                if event != "/claim" or json.loads(fields) != {"ID": f"fixture-{scenario}", "Status": "Publishing"}:
+                    raise RuntimeError("The failed Sheets reservation did not match the source row.")
+                poll(lambda: execution_status(database, execution_id, "error"), "reservation failure")
+                if "Mark row Publishing" not in execution_error(database, execution_id):
+                    raise RuntimeError("The failed execution did not stop at the reservation.")
+                result.update(sink=None, blocked_at="Mark row Publishing", writeback=False)
             else:
+                reserved, _, fields = get_event(events)
+                if reserved != "/claim" or json.loads(fields) != {"ID": f"fixture-{scenario}", "Status": "Publishing"}:
+                    raise RuntimeError("Missing or incorrect pre-publish reservation.")
                 event, _, payload = get_event(events)
                 if event != "/publish" or payload != preview:
                     raise RuntimeError("The publisher did not receive the reviewed image.")
@@ -328,10 +354,26 @@ def run(exe, source, directory, provider, events):
                         "LinkedIn URL": f"https://www.linkedin.com/feed/update/{RECEIPTS[scenario]}/",
                     }:
                         raise RuntimeError("The status or post reference was mapped incorrectly.")
-                    poll(lambda: execution_status(database, execution_id, "success"), "successful writeback")
-                    result.update(writeback=True, post_urn=RECEIPTS[scenario])
+                    if scenario == "writeback-error":
+                        poll(lambda: execution_status(database, execution_id, "error"), "final writeback failure")
+                        error = execution_error(database, execution_id)
+                        if "Writeback sink" not in error or RECEIPTS[scenario] not in error:
+                            raise RuntimeError("The error record did not preserve the publication receipt.")
+                        result.update(writeback=False, post_urn=RECEIPTS[scenario], blocked_at="Writeback sink")
+                    else:
+                        poll(lambda: execution_status(database, execution_id, "success"), "successful writeback")
+                        result.update(writeback=True, post_urn=RECEIPTS[scenario])
             if not events.empty():
                 raise RuntimeError(f"Unexpected extra provider request after {scenario}.")
+            expected_states = {
+                "approve": "Posted", "approve-ugc": "Posted",
+                "wrong-receipt": "Reconciliation Required", "missing-receipt": "Reconciliation Required",
+                "publisher-error": "Reconciliation Required", "writeback-error": "Publishing",
+            }
+            row_status = rows[f"fixture-{scenario}"]
+            if row_status != expected_states.get(scenario, "Pending"):
+                raise RuntimeError(f"Unexpected stored row status after {scenario}: {row_status}")
+            result["row_status"] = row_status
             results.append(result)
         if not events.empty():
             raise RuntimeError("Unexpected extra provider request.")
@@ -349,9 +391,9 @@ def main():
     exe = shutil.which(args.n8n)
     if not exe:
         parser.error("Install n8n or pass its executable using --n8n.")
-    events = Queue()
-    with tempfile.TemporaryDirectory(prefix="n8n-reviewed-media-") as temp, loopback_provider(events) as provider:
-        print(json.dumps(run(exe, args.workflow.read_bytes(), Path(temp), provider, events), indent=2))
+    events, rows = Queue(), {}
+    with tempfile.TemporaryDirectory(prefix="n8n-reviewed-media-") as temp, loopback_provider(events, rows) as provider:
+        print(json.dumps(run(exe, args.workflow.read_bytes(), Path(temp), provider, events, rows), indent=2))
 
 
 if __name__ == "__main__":
