@@ -1,0 +1,63 @@
+{
+  "scope": "Native n8n HTTP and routing nodes, loopback provider and media, simulated Drive and email, waits bypassed",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "50f48d04628048e1de9869572f630b66e3beea1c4882bcef2df6eee13deb2b13",
+  "cases": [
+    {
+      "case": "queued-then-ready",
+      "route": "Send an email : Video Link",
+      "status_checks": 2,
+      "media_requests": 1,
+      "simulated_upload_reached": true
+    },
+    {
+      "case": "creation-without-id",
+      "route": "Send Email: API Error - Task ID Missing",
+      "status_checks": 0,
+      "media_requests": 0,
+      "simulated_upload_reached": false
+    },
+    {
+      "case": "completed-without-id",
+      "route": "Send Email: API Error - Task Failed",
+      "status_checks": 1,
+      "media_requests": 0,
+      "simulated_upload_reached": false
+    },
+    {
+      "case": "different-task",
+      "route": "Send Email: API Error - Task Failed",
+      "status_checks": 1,
+      "media_requests": 0,
+      "simulated_upload_reached": false
+    },
+    {
+      "case": "pending-limit",
+      "route": "Send Email: API Error - Task Failed",
+      "status_checks": 5,
+      "media_requests": 0,
+      "simulated_upload_reached": false
+    },
+    {
+      "case": "canceled",
+      "route": "Send Email: API Error - Task Failed",
+      "status_checks": 1,
+      "media_requests": 0,
+      "simulated_upload_reached": false
+    },
+    {
+      "case": "invalid-media",
+      "route": "Send Email: API Error - Task Failed",
+      "status_checks": 1,
+      "media_requests": 1,
+      "simulated_upload_reached": false
+    },
+    {
+      "case": "upload-without-id",
+      "route": "Send Email: API Error - Task Failed",
+      "status_checks": 1,
+      "media_requests": 1,
+      "simulated_upload_reached": true
+    }
+  ]
+}

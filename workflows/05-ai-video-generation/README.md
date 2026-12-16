@@ -43,6 +43,8 @@ python3 scripts/rehearse_video_delivery.py
 
 The rehearsal covers queued completion, missing and mismatched task IDs, the five-check limit, cancellation, invalid media and an upload without a Drive ID. It runs native n8n HTTP and routing nodes against a local fixture. It bypasses waits and substitutes for Drive and email. Provider compatibility, billing and live delivery require an approved test account.
 
+All eight cases passed on n8n 2.50.6 at commit `43db7467843f539e63d429050bf6928ea76eb985`. The retained report is the original JSON from the successful run. The Actions artifact SHA-256 was verified before extraction. [Execution report](../../docs/evidence/2026-12-16/video-delivery-native.json) · [GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49731681539)
+
 ## Node inventory
 
 | Node | Type | Exported operation |
