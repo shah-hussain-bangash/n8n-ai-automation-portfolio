@@ -68,5 +68,23 @@
     "website_form_connected": false,
     "independent_reviewer_verified": false,
     "external_provider_delivery_verified": false
+  },
+  "acknowledgement_loss_rehearsal": {
+    "tested_commit": "2af5070e371108b6125957c6342a3d76c52d3d9c",
+    "workflow_run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49803495208",
+    "job_log": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49803495208/job/153441419797",
+    "recorded_at": "2026-12-16T13:08:32.682704+00:00",
+    "scope": "Native n8n and Odoo intake, simulated reviewer, loopback SMTP to Mailpit",
+    "unit_tests_passed": 27,
+    "observed_result": {
+      "injection": "after SMTP acceptance and before recording the acknowledgement",
+      "crm_record_id": 6,
+      "durable_outcome": "unknown",
+      "ledger_receipt_recorded": false,
+      "matching_inbox_captures": 1,
+      "replay_blocked_after_reopen": true,
+      "smtp_attempts": 1
+    },
+    "live_delivery_verified": false
   }
 }
