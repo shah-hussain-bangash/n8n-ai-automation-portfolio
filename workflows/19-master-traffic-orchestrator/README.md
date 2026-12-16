@@ -64,13 +64,13 @@ The [native n8n result](../../docs/evidence/2026-12-16/traffic-inventory-native.
 
 With n8n 2.50.6 on `PATH`, run `python3 scripts/rehearse_traffic_inventory_controller.py` from the repository root. The script imports the controller into a disposable n8n instance and maps the five Execute Workflow nodes to synthetic subworkflows. It exercises the exported filter, inventory guard, batching, joins, and KPI logic. The exported Sheets and Slack expressions run against capture nodes.
 
-The cases cover an 11-site run over two batches, a healthy run, an inactive inventory and a failed log destination. The checks compare each website’s status, the final KPI and log mappings, and the single Slack summary. Connected providers, Google Sheets writes and Slack delivery are outside this rehearsal.
+The cases cover an 11-site run over two batches, a healthy run, a thrown collector error, an inactive inventory and a failed log destination. The checks compare each website’s status, the final KPI and log mappings, and the single Slack summary. Connected providers, Google Sheets writes and Slack delivery are outside this rehearsal.
 
 ## Reproduce the full collector suite
 
 Run `python3 scripts/rehearse_traffic_inventory_suite.py` with n8n 2.50.6 on `PATH`. It imports this controller and the five exported collectors into a disposable n8n instance. The collector graph and its transformations run unchanged. The harness replaces provider responses with deterministic fixtures and replaces external writes with capture nodes using the original field expressions.
 
-The mixed case checks a valid empty Search Console response, a quota failure, an HTTP 503 uptime alert, an invalid PageSpeed response, and keyword hostname matching and provider failure. The report records the SHA-256 of all six exports and the controller results.
+A thrown Execute Workflow error is attributed through that output’s paired input, so the Slack summary names the affected site and collector. It keeps raw child error details in n8n execution history. The mixed case checks a valid empty Search Console response, a quota failure, an HTTP 503 uptime alert, an invalid PageSpeed response, and keyword hostname matching and provider failure. The report records the SHA-256 of all six exports and the controller results.
 
 ## Integrated collector test
 
