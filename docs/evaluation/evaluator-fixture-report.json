@@ -1,0 +1,97 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "092f4547e052839724aa079b7eb797c35ac0eeb91fd3b67459c241c12e79dfdd",
+  "dataset_sha256": "dfb9ee8931ff9e51037f9861ea8ba548923cefc90e1f9fb1006235e37ba79401",
+  "configured_models": {
+    "classification": "gpt-4o",
+    "draft": "gpt-4o"
+  },
+  "evidence_kind": "fixture",
+  "model_reference": "synthetic-reference",
+  "model_execution_provenance": "synthetic fixture",
+  "cases": 6,
+  "passed": 1,
+  "failed": 1,
+  "missing": 4,
+  "independent_review": "pending",
+  "results": [
+    {
+      "id": "held-en-investment",
+      "language": "en",
+      "outcome": "passed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": null,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "id": "held-ar-no-area",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": false,
+      "draft_contract": false,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": false
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": null,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "id": "held-en-untrusted-instruction",
+      "language": "en",
+      "outcome": "missing"
+    },
+    {
+      "id": "held-ar-currency-unknown",
+      "language": "ar",
+      "outcome": "missing"
+    },
+    {
+      "id": "held-en-no-market-commitment",
+      "language": "en",
+      "outcome": "missing"
+    },
+    {
+      "id": "held-ar-rental-enquiry",
+      "language": "ar",
+      "outcome": "missing"
+    }
+  ]
+}

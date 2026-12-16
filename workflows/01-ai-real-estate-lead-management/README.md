@@ -39,6 +39,10 @@ The artifact from tested commit `995e7f7d822ea2b1e457590ea40cdb88d68e1f31` had S
 
 The archived native Odoo rehearsal covers the CRM slice before the model nodes. Real model quality, live provider acceptance and the complete approval journey remain open.
 
+## Evaluate model responses
+
+The [lead model evaluation](../../docs/evaluation/LEAD_MODEL_EVALUATION.md) provides prepared prompts, an English and Arabic case set, a scorer using the exported output guards, and a draft review rubric. Model inference and independent review require separate execution evidence.
+
 ## Node inventory
 
 | Node | Type | Exported operation |

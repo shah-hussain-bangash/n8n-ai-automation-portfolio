@@ -1,0 +1,44 @@
+name: Lead model evaluator fixtures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n8n-lead-evaluation.yml'
+      - 'scripts/evaluate_lead_model.mjs'
+      - 'scripts/test_lead_model_evaluation.mjs'
+      - 'docs/evaluation/**'
+      - 'workflows/01-ai-real-estate-lead-management/workflow.json'
+  pull_request:
+    paths:
+      - '.github/workflows/n8n-lead-evaluation.yml'
+      - 'scripts/evaluate_lead_model.mjs'
+      - 'scripts/test_lead_model_evaluation.mjs'
+      - 'docs/evaluation/**'
+      - 'workflows/01-ai-real-estate-lead-management/workflow.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate-fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Run evaluator regression cases
+        run: node --test scripts/test_lead_model_evaluation.mjs
+      - name: Verify request manifest generation
+        run: |
+          node scripts/evaluate_lead_model.mjs --split development > "$RUNNER_TEMP/lead-development.json"
+          node scripts/evaluate_lead_model.mjs --split held-out > "$RUNNER_TEMP/lead-held-out.json"
+      - name: Reproduce the archived synthetic report
+        run: |
+          node scripts/evaluate_lead_model.mjs --split held-out --responses docs/evaluation/evaluator-fixture-responses.json > "$RUNNER_TEMP/lead-fixture-report.json"
+          cmp docs/evaluation/evaluator-fixture-report.json "$RUNNER_TEMP/lead-fixture-report.json"
