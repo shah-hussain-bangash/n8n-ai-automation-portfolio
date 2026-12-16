@@ -30,6 +30,14 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_enquiry_*.py' -v
       - name: Initialize disposable services
         run: python3 scripts/website_crm_demo.py prepare
+      - name: Start disposable SMTP inbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --detach --rm --name approval-mailpit \
+            -p 127.0.0.1:18125:1025 -p 127.0.0.1:18825:8025 axllent/mailpit:v1.27.4
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:18825/api/v1/messages > /dev/null
       - name: Verify website HTTP to native CRM path
         shell: bash
         run: |
@@ -44,7 +52,7 @@ jobs:
           python3 scripts/website_crm_demo.py verify
           python3 scripts/rehearse_request_delivery.py
           python3 scripts/rehearse_elementor_fields.py
-          python3 scripts/rehearse_enquiry_approval.py
+          python3 scripts/rehearse_enquiry_approval.py --mailpit
       - name: Retain sanitized result
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
@@ -56,6 +64,9 @@ jobs:
             examples/website-enquiry/approval-verification.json
           if-no-files-found: error
           retention-days: 7
+      - name: Remove disposable SMTP inbox
+        if: always()
+        run: docker rm -f approval-mailpit || true
       - name: Remove disposable services
         if: always()
         run: python3 scripts/website_crm_demo.py down
