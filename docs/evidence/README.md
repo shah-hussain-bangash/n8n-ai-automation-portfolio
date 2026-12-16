@@ -1,6 +1,6 @@
 # Workflow execution evidence
 
-All **24 workflow exports** passed structural validation and matched the SHA-256 fingerprints recorded in their execution evidence. Projects **14–19** share one five-scenario integration report. The checks used synthetic data and simulated integrations. Live accounts and production delivery still require connected testing.
+The 15 December 2026 portfolio audit verified **24 workflow exports** against its recorded SHA-256 fingerprints. Later reports identify the exact revision they cover. Projects **14–19** share one five-scenario integration report. Most provider endpoints were simulated. The separate lead gateway proof ran against disposable Odoo and the LinkedIn overlap rehearsal used disposable PostgreSQL. Live account delivery still requires connected testing.
 
 ![Portfolio verification results across 24 workflow exports and the current n8n rehearsal suite](../images/execution-evidence/portfolio-verification.png)
 
@@ -27,7 +27,7 @@ All **24 workflow exports** passed structural validation and matched the SHA-256
 | 19 | [Master Traffic Orchestrator](../../workflows/19-master-traffic-orchestrator/README.md) | [Shared traffic suite](2026-12-15/traffic-suite-integration.json) | Collector invocation, batching and the Slack summary. |
 | 20 | [EspoCRM Lead Management](../../workflows/20-espocrm-lead-management/README.md) | [5/5 cases](2026-12-14/espocrm-export-regression.json) | CRM creation and update, including quotation-mark replay. |
 | 21 | [EspoCRM Email Reply Management](../../workflows/21-espocrm-email-reply-management/README.md) | [10/10 cases](2026-12-15/espocrm-email-reply-management.json) | Reply routing and Dubai meeting-time validation. |
-| 22 | [Social Media Post Automation](../../workflows/22-social-media-post-automation/README.md) | [8/8 earlier fixture cases](2026-12-15/social-media-post-automation.json) · [2/2 restart cases](2026-12-16/linkedin-media-restart.json) | The fixtures covered approval, publication and writeback. A native n8n restart rehearsal also verified approval, denial and reviewed-image persistence with simulated providers. |
+| 22 | [Social Media Post Automation](../../workflows/22-social-media-post-automation/README.md) | [Earlier fixtures](2026-12-15/social-media-post-automation.json) · [PostgreSQL overlap rehearsal](2026-12-16/linkedin-overlap-rehearsal.json) | Nine restart scenarios and two overlapping approvals tested the current branch export. Two approvals for one row made one simulated publish request. |
 | 23 | [AI Outbound Call Agent](../../workflows/23-ai-outbound-call-agent/README.md) | [9/9 cases](2026-12-15/ai-outbound-call-agent.json) | Outbound call eligibility and completion gating. |
 | 24 | [Multi-site Traffic Monitoring](../../workflows/24-multi-site-traffic-monitoring/README.md) | [20 checks and 320 linked rows](2026-12-15/multi-site-traffic-monitoring.json) | Ordered and reordered metrics plus a 320-row association check. |
 
@@ -39,7 +39,7 @@ All **24 workflow exports** passed structural validation and matched the SHA-256
 
 The [two-minute walkthrough](../REAL_ESTATE_LEAD_CASE_STUDY.md) shows the recorded approval scenarios, how to reproduce them and how to measure a connected pilot. In [GitHub Actions run #27](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49518560435), the fixture execution and evidence upload steps passed. The [archived run outputs](2026-12-15/github-actions-run-27/README.md) include the original JSON for intake, approval, uptime and analytics collectors, with SHA-256 checksums.
 
-## Latest repeatable checks
+## Repeatable baseline checks
 
 The December 15 audit reran **23 cases across six workflows** using n8n 2.50.6. Project 01 has separate intake and approval suites. The uptime and four analytics collector scripts cover Projects 14–18. The records in the table provide the execution context for the rest of the portfolio.
 
