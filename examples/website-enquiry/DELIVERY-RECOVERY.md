@@ -11,7 +11,7 @@ The gateway normalizes the email, stores a payload fingerprint, and commits a pr
 | Observed state | Result | Remote submission |
 | --- | --- | --- |
 | New key, no email hold | Claim committed, then contact n8n | One attempt |
-| Completed key, same payload | Cached response, `replayed: true` | None |
+| Completed key, same payload | Cached response, `replayed: true`, and the original CRM ID when present | None |
 | Same key, changed payload | HTTP 409 conflict | None |
 | Processing key or held email | HTTP 409, inspect state | None |
 | Unknown delivery | HTTP 502 initially; subsequent attempts are held | No automatic resend |
@@ -59,3 +59,5 @@ The report is written only after every check passes. The baseline and durability
 - Live Site connection, real approval and outbound delivery remain unverified.
 
 Use the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md) for the next connected phase. It separates existing local evidence from the still-required staging targets, request-bound approval implementation and actual test delivery receipts.
+
+A new success receipt requires a positive integer `crm_record_id`. A success response missing that identifier leaves the request unknown and held for independent CRM-marker reconciliation. Completed ledger entries saved before this contract still replay their original result without sending a new write. Independently verify their CRM record before using it for approval or delivery.
