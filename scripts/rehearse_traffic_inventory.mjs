@@ -46,7 +46,7 @@ test('empty and invalid IDs are rejected', () => {
 
 test('a paired child error identifies its own website without exposing provider details', () => {
   const sites = ['first', 'second', 'third'].map(Website_ID => ({ json: { Website_ID } }));
-  const ok = sites.map(item => ({ json: { ...item.json, ok: true } }));
+  const ok = sites.map((item, index) => ({ json: { ...item.json, ok: true }, pairedItem: { item: index } }));
   const ga4 = [ok[2], { json: { error: 'mock private provider details' }, pairedItem: { item: 1 } }, ok[0]];
   const code = name => workflow.nodes.find(node => node.name === name).parameters.jsCode;
   const joined = runInNewContext(`(() => { ${code('Combine Website Status')} })()`, {
@@ -66,4 +66,26 @@ test('a paired child error identifies its own website without exposing provider 
   assert.equal(summary.json.alerts[0].Website_ID, 'second');
   assert.equal(summary.json.alerts[0].message, 'Collector issues: GA4');
   assert.doesNotMatch(JSON.stringify(joined), /mock private provider details/);
+});
+
+test('a mismatched result stays on its paired source and cannot replace a neighboring status', () => {
+  const sites = [{ json: { Website_ID: 'source' } }, { json: { Website_ID: 'neighbor' } }];
+  const healthy = sites.map((item, index) => ({
+    json: { ...item.json, ok: true, status: 'Up' }, pairedItem: { item: index },
+  }));
+  const uptime = [
+    { json: { Website_ID: 'neighbor', ok: true, status: 'Down' }, pairedItem: { item: 0 } },
+    healthy[1],
+    { json: { Website_ID: 'neighbor', ok: true, status: 'Down' } },
+  ];
+  const code = workflow.nodes.find(node => node.name === 'Combine Website Status').parameters.jsCode;
+  const [source, neighbor] = runInNewContext(`(() => { ${code} })()`, {
+    $runIndex: 0,
+    $: name => ({ all: () => name === 'Loop Over Websites' ? sites : name === 'WF-06 Uptime' ? uptime : healthy }),
+  });
+  assert.equal(source.json.uptime_status, 'Unknown');
+  assert.equal(source.json.details.uptime.ok, false);
+  assert.match(source.json.details.uptime.message, /mismatched website ID/);
+  assert.equal(neighbor.json.uptime_status, 'Up');
+  assert.equal(neighbor.json.collectors_error, 0);
 });
