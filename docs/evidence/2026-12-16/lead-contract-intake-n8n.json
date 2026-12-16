@@ -1,0 +1,23 @@
+{
+  "n8n_version": "2.50.6",
+  "source_sha256": "092f4547e052839724aa079b7eb797c35ac0eeb91fd3b67459c241c12e79dfdd",
+  "environment": "local n8n with synthetic enquiries",
+  "scope": "required-field validation and routing to a no-op stand-in for the CRM boundary",
+  "observations": [
+    {
+      "scenario": "complete",
+      "rejected": false,
+      "reached_crm_boundary": true
+    },
+    {
+      "scenario": "missing-email",
+      "rejected": true,
+      "reached_crm_boundary": false
+    },
+    {
+      "scenario": "missing-name",
+      "rejected": true,
+      "reached_crm_boundary": false
+    }
+  ]
+}

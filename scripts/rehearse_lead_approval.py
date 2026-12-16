@@ -22,9 +22,11 @@ CHAIN = {
     "Duplicate Found?": ["Update Existing Lead in Odoo", "Create New Lead in Odoo"],
     "Update Existing Lead in Odoo": ["AI Classification (OpenAI / GPT)"],
     "Create New Lead in Odoo": ["AI Classification (OpenAI / GPT)"],
-    "AI Classification (OpenAI / GPT)": ["Save AI Data to Odoo Lead"],
+    "AI Classification (OpenAI / GPT)": ["Validate AI Classification"],
+    "Validate AI Classification": ["Save AI Data to Odoo Lead"],
     "Save AI Data to Odoo Lead": ["AI Draft Response (OpenAI / GPT)"],
-    "AI Draft Response (OpenAI / GPT)": ["Format Email (HTML/Text)"],
+    "AI Draft Response (OpenAI / GPT)": ["Validate AI Draft"],
+    "Validate AI Draft": ["Format Email (HTML/Text)"],
     "Format Email (HTML/Text)": ["Format WhatsApp Template"],
     "Format WhatsApp Template": ["Human Approval (Sales Manager)"],
     "Human Approval (Sales Manager)": ["Approved?"],
@@ -163,7 +165,7 @@ def make_workflow(source, origin, lead):
                  "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [-600, 0], "parameters": {}})
     for node in kept:
         if node.get("credentials") or node["type"] not in {
-            "n8n-nodes-base.if", "n8n-nodes-base.set", "n8n-nodes-base.noOp",
+            "n8n-nodes-base.if", "n8n-nodes-base.set", "n8n-nodes-base.noOp", "n8n-nodes-base.code",
             "n8n-nodes-base.httpRequest", "n8n-nodes-base.manualTrigger",
         }:
             raise RuntimeError(f"Unexpected fixture node: {node['name']}")

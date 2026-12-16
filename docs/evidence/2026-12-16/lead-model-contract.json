@@ -1,0 +1,18 @@
+{
+  "tested_date": "2026-12-16",
+  "workflow_path": "workflows/01-ai-real-estate-lead-management/workflow.json",
+  "workflow_sha256": "092f4547e052839724aa079b7eb797c35ac0eeb91fd3b67459c241c12e79dfdd",
+  "test_path": "scripts/rehearse_lead_model_contract.mjs",
+  "test_sha256": "e707c242a52ac7c002e71a73ecea1f705b0da1a458df3bf07d79a1f09598c18a",
+  "node_version": "v24.24.0",
+  "scope": "Exported JavaScript and workflow graph with synthetic model responses. No real model inference, n8n, CRM or delivery calls in this report.",
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    "both model outputs are validated before downstream actions",
+    "valid classifications preserve typed values and explicit unknowns",
+    "invalid classification output is rejected before CRM classification writeback",
+    "a bilingual plain-text draft retains text and escapes email markup",
+    "missing or empty draft channels are rejected before approval"
+  ]
+}

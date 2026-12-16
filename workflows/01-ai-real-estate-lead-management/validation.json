@@ -1,7 +1,7 @@
 {
   "workflow": "AI Real Estate Lead Management",
-  "nodes": 37,
-  "connections": 36,
+  "nodes": 39,
+  "connections": 38,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],

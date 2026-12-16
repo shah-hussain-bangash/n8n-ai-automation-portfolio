@@ -1,0 +1,32 @@
+name: n8n lead model output contract
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n8n-model-contract.yml'
+      - 'scripts/rehearse_lead_model_contract.mjs'
+      - 'workflows/01-ai-real-estate-lead-management/workflow.json'
+  pull_request:
+    paths:
+      - '.github/workflows/n8n-model-contract.yml'
+      - 'scripts/rehearse_lead_model_contract.mjs'
+      - 'workflows/01-ai-real-estate-lead-management/workflow.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  model-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Validate synthetic model responses
+        run: node --test scripts/rehearse_lead_model_contract.mjs
