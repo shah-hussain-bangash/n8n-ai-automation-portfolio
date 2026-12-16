@@ -24,6 +24,11 @@ from rehearse_uptime import run_n8n
 
 
 WORKFLOW_ID = "linkedin-media-restart"
+RECEIPTS = {
+    "approve": "urn:li:share:6844785523593134080",
+    "approve-ugc": "urn:li:ugcPost:68447855235931240",
+    "wrong-receipt": "urn:li:person:123",
+}
 IMAGE = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aKJ0AAAAASUVORK5CYII="
 )
@@ -44,15 +49,17 @@ def loopback_provider(events):
             self.wfile.write(IMAGE)
 
         def do_POST(self):
-            if self.path not in {"/review", "/publish", "/reject"}:
+            if self.path not in {"/review", "/publish", "/reject", "/writeback"}:
                 self.send_error(404)
                 return
             payload = self.rfile.read(int(self.headers.get("Content-Length", "0")))
             events.put((self.path, self.headers.get("X-Resume-URL"), payload))
-            self.send_response(200)
+            receipt = RECEIPTS.get(self.headers.get("X-Rehearsal-Case")) if self.path == "/publish" else None
+            result = {"urn": receipt} if receipt else {"received": True}
+            self.send_response(201 if self.path == "/publish" else 200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
-            self.wfile.write(b'{"received":true}')
+            self.wfile.write(json.dumps(result).encode())
 
         def log_message(self, *_):
             pass
@@ -79,13 +86,17 @@ def make_fixture(source, provider):
             "typeVersion": version, "position": [0, 0], "parameters": parameters,
         }
 
-    def post(name, path, binary=False, include_resume=False):
+    def post(name, path, binary=False, headers=(), fields=None):
         parameters = {"method": "POST", "url": provider + path, "options": {"timeout": 5000}}
         if binary:
             parameters.update(sendBody=True, contentType="binaryData", inputDataFieldName="data")
-        if include_resume:
+        if headers:
             parameters.update(sendHeaders=True, headerParameters={"parameters": [
-                {"name": "X-Resume-URL", "value": "={{ $execution.resumeUrl }}"},
+                {"name": key, "value": value} for key, value in headers
+            ]})
+        if fields:
+            parameters.update(sendBody=True, bodyParameters={"parameters": [
+                {"name": key, "value": value} for key, value in fields.items()
             ]})
         return node(name, "httpRequest", 4.2, parameters)
 
@@ -101,13 +112,21 @@ def make_fixture(source, provider):
             "url": provider + "/image",
             "options": {"response": {"response": {"responseFormat": "file", "outputPropertyName": "data"}}},
         }),
-        post("Review sink", "/review", binary=True, include_resume=True),
+        post("Review sink", "/review", binary=True, headers=(("X-Resume-URL", "={{ $execution.resumeUrl }}"),)),
         waiting,
         node("Decode fixture decision", "code", 2, {
             "jsCode": "return [{json: {data: {approved: $input.first().json.body.approved === true}}}];",
         }),
         original["If"], original["Use Reviewed Image"], original["Verify Reviewed Image Bytes"],
-        post("Publish sink", "/publish", binary=True), post("Reject sink", "/reject"),
+        post("Create a post1", "/publish", binary=True, headers=(
+            ("X-Rehearsal-Case", "={{ $('Entry').first().json.query.scenario }}"),
+        )),
+        original["LinkedIn post receipt valid?"], original["LinkedIn receipt missing"],
+        post("Writeback sink", "/writeback", fields={
+            key: original["Update row in sheet1"]["parameters"]["columns"]["value"][key]
+            for key in ("Status", "LinkedIn URL")
+        }),
+        post("Reject sink", "/reject"),
     ]
     graph = {
         "Entry": [["Download file"]], "Download file": [["Review sink"]],
@@ -116,7 +135,9 @@ def make_fixture(source, provider):
         "Decode fixture decision": [["If"]],
         "If": [["Use Reviewed Image"], ["Reject sink"]],
         "Use Reviewed Image": [["Verify Reviewed Image Bytes"]],
-        "Verify Reviewed Image Bytes": [["Publish sink"]],
+        "Verify Reviewed Image Bytes": [["Create a post1"]],
+        "Create a post1": [["LinkedIn post receipt valid?"]],
+        "LinkedIn post receipt valid?": [["Writeback sink"], ["LinkedIn receipt missing"]],
     }
     connections = {
         name: {"main": [[{"node": item, "type": "main", "index": 0} for item in output]
@@ -145,9 +166,9 @@ def get(url):
         return response.status
 
 
-def trigger(address):
+def trigger(address, scenario):
     try:
-        return get(address + "/webhook/" + WORKFLOW_ID) == 200
+        return get(address + "/webhook/" + WORKFLOW_ID + "?scenario=" + scenario) == 200
     except HTTPError as error:
         if error.code == 404:
             return False
@@ -228,9 +249,9 @@ def run(exe, source, directory, provider, events):
     database = directory / ".n8n" / "database.sqlite"
     observed = []
     with running(exe, env, address, directory, "before-restart") as before:
-        for scenario in ("approve", "deny", "missing-file"):
+        for scenario in ("approve", "approve-ugc", "deny", "missing-file", "wrong-receipt", "missing-receipt"):
             previous_images = stored_images(directory) if scenario == "missing-file" else set()
-            poll(lambda: trigger(address), "registered fixture webhook", timeout=25)
+            poll(lambda: trigger(address, scenario), "registered fixture webhook", timeout=25)
             if get_event(events)[0] != "/image":
                 raise RuntimeError("Expected one source download.")
             event, resume, image = get_event(events)
@@ -266,22 +287,39 @@ def run(exe, source, directory, provider, events):
                 if "The reviewed image could not be read." not in error or "Verify Reviewed Image Bytes" not in error:
                     raise RuntimeError("The guard did not report the unavailable reviewed image.")
                 result.update(sink=None, blocked_at="Verify Reviewed Image Bytes")
+            elif scenario == "deny":
+                event, _, _ = get_event(events)
+                if event != "/reject":
+                    raise RuntimeError("A denied draft reached an unexpected endpoint.")
+                poll(lambda: execution_status(database, execution_id, "success"), "denial execution")
+                result.update(sink=event, writeback=False)
             else:
-                sink = "/publish" if scenario == "approve" else "/reject"
                 event, _, payload = get_event(events)
-                if event != sink or (event == "/publish" and payload != preview):
-                    raise RuntimeError("Unexpected branch, duplicate fetch, or changed image bytes.")
-                poll(lambda: execution_status(database, execution_id, "success"), "resumed successful execution")
-                result["sink"] = event
-                if event == "/publish":
-                    result["publication_sha256"] = hashlib.sha256(payload).hexdigest()
+                if event != "/publish" or payload != preview:
+                    raise RuntimeError("The publisher did not receive the reviewed image.")
+                result.update(sink=event, publication_sha256=hashlib.sha256(payload).hexdigest())
+                if scenario in {"wrong-receipt", "missing-receipt"}:
+                    poll(lambda: execution_status(database, execution_id, "error"), "uncertain publication")
+                    if "LinkedIn returned no valid post reference" not in execution_error(database, execution_id):
+                        raise RuntimeError("The receipt guard did not record the uncertain publication.")
+                    result.update(writeback=False, blocked_at="LinkedIn receipt missing")
+                else:
+                    writeback, _, fields = get_event(events)
+                    if writeback != "/writeback" or json.loads(fields) != {
+                        "Status": "Posted", "LinkedIn URL": f"https://www.linkedin.com/feed/update/{RECEIPTS[scenario]}/",
+                    }:
+                        raise RuntimeError("The status or post reference was mapped incorrectly.")
+                    poll(lambda: execution_status(database, execution_id, "success"), "successful writeback")
+                    result.update(writeback=True, post_urn=RECEIPTS[scenario])
+            if not events.empty():
+                raise RuntimeError(f"Unexpected extra provider request after {scenario}.")
             results.append(result)
         if not events.empty():
             raise RuntimeError("Unexpected extra provider request.")
 
     return {"n8n_version": version, "source_sha256": hashlib.sha256(source).hexdigest(),
             "binary_storage": "filesystem", "server_restarts": 1, "scenarios": results,
-            "scope": "Native n8n webhook, binary storage, Wait, approval IF and reviewed-image Code node. Providers were loopback fixtures."}
+            "scope": "Native n8n restart, approval, reviewed media, receipt validation and writeback mapping. Providers were loopback fixtures."}
 
 
 def main():
