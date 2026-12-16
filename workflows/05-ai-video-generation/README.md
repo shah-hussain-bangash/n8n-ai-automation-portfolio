@@ -25,11 +25,25 @@ Integrations: RapidAPI Veo provider, Google Drive, SMTP email.
 
 ## Validation
 
-The corrected export passed **9 of 9** local tests in n8n 2.50.6. The original passed **1 of 9**. The checks covered prompt serialization, missing task IDs, queued and canceled tasks, a five-check polling limit, provider errors, an unapproved output host, a non-video response, and a missing Drive file ID.
+The December 15 export passed **9 of 9** local tests in n8n 2.50.6. The original passed **1 of 9**. The checks covered prompt serialization, missing task IDs, queued and canceled tasks, a five-check polling limit, provider errors, an unapproved output host, a non-video response, and a missing Drive file ID.
 
 ![Nine local execution results for AI Video Generation and Delivery](../../docs/images/execution-evidence/ai-video-generation-and-delivery.png)
 
 [Execution evidence](../../docs/evidence/2026-12-15/ai-video-generation-and-delivery.json) · [Structural validation](validation.json). The tests used a loopback API with simulated Drive and SMTP. Form sign-in, real wait intervals, provider billing, and live video delivery are outside the verified scope.
+
+## Reproduce the provider routing
+
+A completed prediction must identify the task created by the workflow before the media download can start. A missing or different task ID goes to the failure notification path. The downloadable media still requires the configured HTTPS hostname, and a successful notification still requires a valid Drive file ID.
+
+Run the current export using n8n 2.50.6 on `PATH` from the repository root.
+
+```bash
+python3 scripts/rehearse_video_delivery.py
+```
+
+The rehearsal covers queued completion, missing and mismatched task IDs, the five-check limit, cancellation, invalid media and an upload without a Drive ID. It runs native n8n HTTP and routing nodes against a local fixture. It bypasses waits and substitutes for Drive and email. Provider compatibility, billing and live delivery require an approved test account.
+
+All eight cases passed on n8n 2.50.6 at commit `43db7467843f539e63d429050bf6928ea76eb985`. The retained report is the original JSON from the successful run. The Actions artifact SHA-256 was verified before extraction. [Execution report](../../docs/evidence/2026-12-16/video-delivery-native.json) · [GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49731681539)
 
 ## Node inventory
 
