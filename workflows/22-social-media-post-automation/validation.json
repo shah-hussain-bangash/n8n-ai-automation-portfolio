@@ -1,7 +1,7 @@
 {
   "workflow": "Social Media Post Automation",
-  "nodes": 42,
-  "connections": 40,
+  "nodes": 45,
+  "connections": 43,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
