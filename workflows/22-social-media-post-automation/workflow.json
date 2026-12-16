@@ -1003,7 +1003,7 @@
           "conditions": [
             {
               "id": "87511d75-af14-4d34-aa21-733598b27137",
-              "leftValue": "={{ typeof $json.urn === 'string' && /^urn:li:[^:\\s]+:[^\\s]+$/.test($json.urn) }}",
+              "leftValue": "={{ typeof $json.urn === 'string' && /^urn:li:(?:share|ugcPost):[1-9][0-9]*$/.test($json.urn) && $json.urn === $json.urn.trim() }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
