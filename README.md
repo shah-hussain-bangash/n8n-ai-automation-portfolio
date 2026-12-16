@@ -10,6 +10,10 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
+## Portfolio video
+
+[Watch the AI Automation Projects portfolio walkthrough on YouTube](https://youtu.be/Gh3Ifq2hQuM)
+
 ## Engineering showcase
 
 | CRM & AI lead operations | Website intelligence |
