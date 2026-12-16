@@ -4,14 +4,22 @@ This local rehearsal uses the same SQLite ledger as the website enquiry gateway.
 
 | Decision or outcome | Local behavior |
 | --- | --- |
-| Unauthorized reviewer or mismatched fingerprint | Refuse the decision |
+| Missing or incorrect reviewer credential | Refuse the decision with HTTP 401 |
+| Reviewer identity supplied in the request body | Refuse the request with HTTP 400 |
+| Mismatched fingerprint or replayed decision | Refuse the decision with HTTP 409 |
 | Rejected, expired or superseded draft | Refuse delivery |
 | Edited text, channel or recipient | Require a fresh draft and decision |
 | Concurrent delivery attempts | Claim the approved draft once, before calling the transport |
 | Transport receipt present | Record accepted and retain the reference |
 | Timeout or missing receipt | Hold as unknown for reconciliation |
 
-The rehearsal accepts test recipient aliases only. A local allowlist checks reviewer fixture identities. Mailpit mode verifies local SMTP capture for a fixed synthetic email address. Authenticated reviewer access and delivery through an external provider remain staging checks.
+The review endpoint binds to loopback and starts with a fresh bearer credential for one allowlisted reviewer fixture. The server derives the recorded reviewer identity from that credential. The request body contains only the draft ID, its fingerprint and the decision. The credential stays in memory and is excluded from logs and artifacts. Mailpit mode verifies local SMTP capture for a fixed synthetic email address.
+
+## Recorded rehearsal
+
+The [verified Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49774195963) passed 29 local checks and the disposable service journey. n8n returned the same Odoo record ID that a separate CRM read found. The loopback endpoint rejected missing and incorrect credentials, a forged reviewer field, a changed fingerprint and a repeated decision. One message reached Mailpit for the approved draft. The rehearsal verified the captured recipient, subject and body and read the accepted state after reopening the ledger. [Archived JSON result](authenticated-reviewer-native.json)
+
+The reviewer and recipient were synthetic. Production identity, deployed staging and external provider delivery remain to be verified.
 
 ## Reproduce
 
@@ -40,6 +48,6 @@ docker rm -f approval-mailpit
 
 GitHub Actions uses this SMTP mode. The rehearsal checks the inbox is empty after blocked attempts and reads back exactly one captured message after the approved attempt and a blocked replay. It compares the message ID, recipient, subject and body over the Mailpit API. Both endpoints bind to loopback. The email uses `example.invalid` addresses and the container has no relay configured. Start a fresh inbox for each run.
 
-The default in-process rehearsal independently reads the test record in Odoo, stages a synthetic message for that exact ID and then calls an in-process fixture transport once. It verifies that attempts before approval, after changing the text and after replay are blocked. The CI artifact contains the result and draft fingerprint.
+The rehearsal independently reads the test record in Odoo, stages a synthetic message for that exact record ID and exercises authenticated approval over HTTP. It checks for missing and incorrect credentials, a forged reviewer field, a changed fingerprint and a replayed decision. After approval, it checks that edited delivery and replay are blocked. The CI artifact records the draft fingerprint, CRM ID, reviewer checks and delivery outcome.
 
-A claimed or unknown attempt stays held. The rehearsal does not retry automatically or release it on expiry. Before adapting this for staging, connect a trusted reviewer identity, configure test recipients on the server, and verify the provider receipt and reconciliation process in the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md).
+A claimed or unknown attempt stays held. The rehearsal does not retry automatically or release it on expiry. The current identity is a synthetic reviewer authenticated on loopback. Staging requires a trusted identity provider and an authorized test recipient. Verify provider receipts and reconciliation using the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md).

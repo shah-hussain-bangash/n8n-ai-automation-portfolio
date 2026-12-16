@@ -16,6 +16,7 @@ from uuid import uuid4
 
 from enquiry_approval import ApprovalLedger, deliver
 from enquiry_delivery import Ledger
+from enquiry_reviewer import reviewer_endpoint
 import website_crm_demo as demo
 
 
@@ -75,7 +76,8 @@ def main():
     records = demo.rows(config, email)
     assert code == 201 and len(records) == 1 and receipt["crm_record_id"] == records[0]["id"]
     ledger = Ledger(demo.STATE / "requests.sqlite")
-    approvals = ApprovalLedger(ledger, {"local-fixture-reviewer"}, {("email", "fixture-recipient")})
+    reviewer = "local-fixture-reviewer"
+    approvals = ApprovalLedger(ledger, {reviewer}, {("email", "fixture-recipient")})
     payload = {"channel": "email", "recipient_alias": "fixture-recipient",
                "subject": "Synthetic enquiry", "body": "Synthetic follow-up for the recorded request."}
     draft = approvals.stage(request_id, int(time.time()) + 300, **payload)
@@ -94,7 +96,16 @@ def main():
         raise AssertionError("Unexpected authorization")
 
     blocked(payload)
-    approvals.review(draft["draft_id"], draft["fingerprint"], "local-fixture-reviewer", "approve")
+    review = {"draft_id": draft["draft_id"], "fingerprint": draft["fingerprint"], "decision": "approve"}
+    with reviewer_endpoint(approvals, reviewer) as (port, credential):
+        assert demo.api(port, "/review", review)[0] == 401
+        assert demo.api(port, "/review", review, {"Authorization": "Bearer incorrect"})[0] == 401
+        headers = {"Authorization": credential}
+        assert demo.api(port, "/review", {**review, "reviewer": "spoofed-reviewer"}, headers)[0] == 400
+        assert demo.api(port, "/review", {**review, "fingerprint": "different"}, headers)[0] == 409
+        assert approvals.read_draft(draft["draft_id"])["state"] == "pending"
+        assert demo.api(port, "/review", review, headers) == (200, {"state": "approved"})
+        assert demo.api(port, "/review", review, headers)[0] == 409
     blocked({**payload, "body": payload["body"] + " changed"})
     assert not sent
     if args.mailpit:
@@ -104,13 +115,13 @@ def main():
     assert len(sent) == 1 and sent[0]["crm_record_id"] == records[0]["id"]
     reopened = ApprovalLedger(Ledger(ledger.path), {"local-fixture-reviewer"}, {("email", "fixture-recipient")})
     decision = reopened.read_draft(draft["draft_id"])
-    assert decision["state"] == "accepted"
+    assert decision["state"] == "accepted" and decision["reviewer"] == reviewer
     if args.mailpit:
         assert decision["provider_receipt"] == f"<{draft['draft_id']}@example.invalid>"
         verify_mailpit_capture(draft, decision["provider_receipt"])
     transport = "loopback SMTP to Mailpit" if args.mailpit else "in-process fixture transport"
     result = {"recorded_at": datetime.now(timezone.utc).isoformat(),
-              "scope": f"Native n8n and Odoo intake, simulated reviewer, {transport}",
+              "scope": f"Native n8n and Odoo intake, authenticated loopback reviewer fixture, {transport}",
               "crm_record_id": records[0]["id"], "crm_receipt_verified_by_independent_read": True,
               "draft_fingerprint": draft["fingerprint"], "draft_linked_to_crm_request": True,
               "unapproved_send_blocked": True, "changed_draft_send_blocked": True,
@@ -118,7 +129,10 @@ def main():
               "durable_outcome": decision["state"], "fixture_provider_reference": decision["provider_receipt"],
               "mailpit_capture_count": 1 if args.mailpit else None,
               "mailpit_recipient_subject_and_body_verified": args.mailpit,
-              "reviewer_authenticated": False, "live_delivery_verified": False}
+              "reviewer_authenticated": True, "reviewer_bound_by_server": True,
+              "unauthenticated_review_blocked": True, "wrong_credential_blocked": True,
+              "client_reviewer_override_blocked": True, "changed_fingerprint_review_blocked": True,
+              "review_replay_blocked": True, "live_delivery_verified": False}
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 

@@ -10,6 +10,7 @@ on:
       - 'scripts/test_enquiry_fields.py'
       - 'scripts/rehearse_elementor_fields.py'
       - 'scripts/enquiry_approval.py'
+      - 'scripts/enquiry_reviewer.py'
       - 'scripts/test_enquiry_approval.py'
       - 'scripts/rehearse_enquiry_approval.py'
       - 'examples/website-enquiry/**'
