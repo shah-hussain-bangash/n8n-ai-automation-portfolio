@@ -1,30 +1,13 @@
 # Configuration
 
-Original account values are not included. Configure the resources in these nodes after import. Numbered placeholders distinguish original resource values; use the same replacement wherever a placeholder repeats. Do not treat placeholders as usable credentials.
-
-| Node | Public placeholder |
+| Integration | Setup |
 | --- | --- |
-| Get row(s) in sheet | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
-| Send message and wait for response | `REPLACE_WITH_CHATID_1` |
-| Create a post | `REPLACE_WITH_ORGANIZATION_1` |
-| HTTP Request2 | `REPLACE_WITH_API_KEY_1` |
-| Searching in Unsplash | `REPLACE_WITH_API_KEY_1` |
-| Send a text message | `REPLACE_WITH_CHATID_1` |
+| Google Sheets | Replace `REPLACE_WITH_DOCUMENTID_1` and `REPLACE_WITH_SHEETNAME_1` wherever they appear. Attach Google Sheets credentials to the topic read and both update nodes. |
+| Gemini | Attach the Gemini credential and select a supported text model. |
+| Telegram | Replace `REPLACE_WITH_CHATID_1` in the approval and notification nodes. Use a review chat with authorized approvers. |
+| Unsplash | Configure the same Header Auth credential on **Searching in Unsplash** and **HTTP Request2**. Set the header name to `Authorization` and the value to `Client-ID <access-key>`. |
+| LinkedIn | Set `REPLACE_WITH_ORGANIZATION_1` to the destination organization ID and attach credentials authorized to publish for it. **Create a post** uses the binary `data` field for the approved photo. |
 
-## Credential types present in the source
+The topics tab needs `id`, `topic`, `status`, `pillar`, `source_notes`, and `linkedin_urn` headers. Give each topic a unique non-empty ID as plain text. Use `not_used` for eligible topics. The workflow writes `publishing` and `used` to the same status column. Keep only one publishing run active at a time.
 
-`googlePalmApi`, `googleSheetsOAuth2Api`, `linkedInOAuth2Api`, `telegramApi`
-
-This is an inventory of exported credential types, not an exhaustive list of required connections. Nodes with empty configuration may require additional credentials.
-
-## Existing source placeholders
-
-No legacy placeholder markers detected.
-
-## Google Sheets mapped columns
-
-No explicit column mappings exported.
-
-## Public-export preparation
-
-Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.
+[Unsplash API guidelines](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines) · [LinkedIn node documentation](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.linkedin/)

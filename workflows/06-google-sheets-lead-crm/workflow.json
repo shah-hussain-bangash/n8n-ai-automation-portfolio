@@ -21,95 +21,18 @@
         "conditions": {
           "options": {
             "caseSensitive": true,
-            "leftValue": "",
             "typeValidation": "strict",
-            "version": 3
+            "version": 3,
+            "leftValue": ""
           },
           "conditions": [
             {
-              "id": "name",
-              "leftValue": "={{ $json.body.Name }}",
-              "rightValue": "",
+              "id": "f43a6bbf-4eec-44f6-ac72-7abb66305e5c",
+              "leftValue": "={{ ['Name','Email','Message','Phone','Budget','Area Preference','Date','Time','Page URL'].every(key =>\n  typeof $json.body?.[key] === 'string' && $json.body[key].trim().length > 0\n) && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.Email.trim()) }}",
+              "rightValue": true,
               "operator": {
-                "type": "string",
-                "operation": "notEmpty"
-              }
-            },
-            {
-              "id": "email",
-              "leftValue": "={{ $json.body.Email }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty"
-              }
-            },
-            {
-              "id": "phone",
-              "leftValue": "={{ $json.body.Message }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty"
-              }
-            },
-            {
-              "id": "25350401-cfc3-4acf-9b9c-4cebcecd7d66",
-              "leftValue": "={{ $json.body.Phone }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
-                "singleValue": true
-              }
-            },
-            {
-              "id": "dc9464d2-beaf-4e29-baa1-b234a1caa3f2",
-              "leftValue": "={{ $json.body.Budget }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
-                "singleValue": true
-              }
-            },
-            {
-              "id": "419980e6-bfae-4cb1-bb9a-4571827007c8",
-              "leftValue": "={{ $json.body['Area Preference'] }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
-                "singleValue": true
-              }
-            },
-            {
-              "id": "0d54f62c-bd34-4183-b44d-c4f0a278de79",
-              "leftValue": "={{ $json.body.Date }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
-                "singleValue": true
-              }
-            },
-            {
-              "id": "89d92ab3-3dfb-4fbf-b5ca-cf43804e9548",
-              "leftValue": "={{ $json.body.Time }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
-                "singleValue": true
-              }
-            },
-            {
-              "id": "66d39f94-45e6-496d-8113-0218bb427e3b",
-              "leftValue": "={{ $json.body['Page URL'] }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
+                "type": "boolean",
+                "operation": "true",
                 "singleValue": true
               }
             }
@@ -135,7 +58,7 @@
           "value": "REPLACE_WITH_CHANNELID_1",
           "mode": "id"
         },
-        "text": "={{ $('Lead Webhook (HTTP)').item.json.body.Message }}",
+        "text": "={{ $json.lookupState ? 'Lead intake paused because the CRM lookup was ambiguous or unavailable.' : 'Lead intake rejected because required fields or the email address were invalid.' }}",
         "otherOptions": {}
       },
       "id": "599d778b-c210-4b6e-b703-a704135fc1b0",
@@ -163,11 +86,18 @@
           "values": [
             {
               "lookupColumn": "Email",
-              "lookupValue": "={{ $('Lead Webhook (HTTP)').item.json.body.Email }}"
+              "lookupValue": "={{ $('Validate Required Fields').first().json.body.Email.trim() }}"
+            },
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $('Validate Required Fields').first().json.body.Email.trim().toLowerCase() }}"
             }
           ]
         },
-        "options": {}
+        "options": {
+          "returnFirstMatch": false
+        },
+        "operation": "read"
       },
       "id": "34733c75-1b0e-42cf-85d2-7b8a7e30cc4b",
       "name": "Search Existing Lead",
@@ -177,25 +107,27 @@
         1088,
         304
       ],
-      "alwaysOutputData": true
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "conditions": {
           "options": {
             "caseSensitive": true,
-            "leftValue": "",
             "typeValidation": "strict",
-            "version": 3
+            "version": 3,
+            "leftValue": ""
           },
           "conditions": [
             {
-              "id": "dup",
-              "leftValue": "={{ $json.Email }}",
-              "rightValue": "",
+              "id": "16a90566-ce37-4d10-b05f-97e8f1d2943c",
+              "leftValue": "={{ $json.lookupState === 'existing' }}",
+              "rightValue": true,
               "operator": {
-                "type": "string",
-                "operation": "notEmpty"
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
               }
             }
           ],
@@ -214,7 +146,7 @@
     },
     {
       "parameters": {
-        "operation": "appendOrUpdate",
+        "operation": "update",
         "documentId": {
           "__rl": true,
           "value": "REPLACE_WITH_DOCUMENTID_1",
@@ -228,50 +160,21 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Email": "={{ $('Validate Required Fields').item.json.body.Email }}",
-            "Name": "={{ $('Validate Required Fields').item.json.body.Name }}",
-            "Message": "={{ \n($json.Message || '') +\n'\\n\\n[' +\n$('Lead Webhook (HTTP)').item.json.body.Date +\n' ' +\n$('Lead Webhook (HTTP)').item.json.body.Time +\n'] ' +\n$('Lead Webhook (HTTP)').item.json.body.Message\n}}",
-            "Lead Date": "={{ $('Lead Webhook (HTTP)').item.json.body.Date }}",
-            "Lead Time": "={{ $('Lead Webhook (HTTP)').item.json.body.Time }}",
-            "Mobile": "={{ $('Lead Webhook (HTTP)').item.json.body.Phone }}",
-            "Website": "={{ $('Lead Webhook (HTTP)').item.json.body['Page URL'] }}",
-            "Budget": "={{ $('Lead Webhook (HTTP)').item.json.body.Budget }}",
-            "Area Preference": "={{ $('Lead Webhook (HTTP)').item.json.body['Area Preference'] }}"
+            "Name": "={{ $('Validate Required Fields').first().json.body.Name.trim() }}",
+            "Mobile": "={{ $('Validate Required Fields').first().json.body.Phone.trim() }}",
+            "Email": "={{ $('Validate Required Fields').first().json.body.Email.trim().toLowerCase() }}",
+            "Message": "={{ [$json.Message, '[' + $('Validate Required Fields').first().json.body.Date.trim() + ' ' + $('Validate Required Fields').first().json.body.Time.trim() + '] ' + $('Validate Required Fields').first().json.body.Message.trim()].filter(Boolean).join('\\n\\n') }}",
+            "Website": "={{ $('Validate Required Fields').first().json.body['Page URL'].trim() }}",
+            "Budget": "={{ $('Validate Required Fields').first().json.body.Budget.trim() }}",
+            "Area Preference": "={{ $('Validate Required Fields').first().json.body['Area Preference'].trim() }}",
+            "Lead Date": "={{ $('Validate Required Fields').first().json.body.Date.trim() }}",
+            "Lead Time": "={{ $('Validate Required Fields').first().json.body.Time.trim() }}",
+            "Lead ID": "={{ $json['Lead ID'] }}"
           },
           "matchingColumns": [
-            "Email"
+            "Lead ID"
           ],
           "schema": [
-            {
-              "id": "Lead ID",
-              "displayName": "Lead ID",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Lead Date",
-              "displayName": "Lead Date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Lead Time",
-              "displayName": "Lead Time",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
             {
               "id": "Name",
               "displayName": "Name",
@@ -313,68 +216,8 @@
               "removed": false
             },
             {
-              "id": "Source",
-              "displayName": "Source",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Campaign",
-              "displayName": "Campaign",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Platform",
-              "displayName": "Platform",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
               "id": "Website",
               "displayName": "Website",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "AI Priority",
-              "displayName": "AI Priority",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "AI Lead Score",
-              "displayName": "AI Lead Score",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "AI Lead Type",
-              "displayName": "AI Lead Type",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -403,8 +246,8 @@
               "removed": false
             },
             {
-              "id": "Language",
-              "displayName": "Language",
+              "id": "Lead Date",
+              "displayName": "Lead Date",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -413,8 +256,8 @@
               "removed": false
             },
             {
-              "id": "Sentiment",
-              "displayName": "Sentiment",
+              "id": "Lead Time",
+              "displayName": "Lead Time",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -423,118 +266,8 @@
               "removed": false
             },
             {
-              "id": "Lead Status",
-              "displayName": "Lead Status",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Assigned Team",
-              "displayName": "Assigned Team",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Assigned Sales Person",
-              "displayName": "Assigned Sales Person",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Approval Status",
-              "displayName": "Approval Status",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Follow-up Date",
-              "displayName": "Follow-up Date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Last Updated",
-              "displayName": "Last Updated",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Email Sent",
-              "displayName": "Email Sent",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "WhatsApp Sent",
-              "displayName": "WhatsApp Sent",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Call Completed",
-              "displayName": "Call Completed",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Investment Type",
-              "displayName": "Investment Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Property Type",
-              "displayName": "Property Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "ROI Interest",
-              "displayName": "ROI Interest",
+              "id": "Lead ID",
+              "displayName": "Lead ID",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -546,7 +279,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "d5bb7f94-7569-43dc-9e58-877a5fa1ba4e",
       "name": "Update Existing Lead",
@@ -575,60 +310,21 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Name": "={{ $('Validate Required Fields').item.json.body.Name }}",
-            "Mobile": "={{ $('Validate Required Fields').item.json.body.Phone }}",
-            "Email": "={{ $('Validate Required Fields').item.json.body.Email }}",
-            "Message": "={{ $('Validate Required Fields').item.json.body.Message }}",
-            "Website": "={{ $('Validate Required Fields').item.json.body['Page URL'] }}",
-            "Budget": "={{ $('Validate Required Fields').item.json.body.Budget }}",
-            "Area Preference": "={{ $('Validate Required Fields').item.json.body['Area Preference'] }}",
-            "Lead Date": "={{ $('Validate Required Fields').item.json.body.Date }}",
-            "Lead Time": "={{ $('Validate Required Fields').item.json.body.Time }}",
+            "Name": "={{ $('Validate Required Fields').first().json.body.Name.trim() }}",
+            "Mobile": "={{ $('Validate Required Fields').first().json.body.Phone.trim() }}",
+            "Email": "={{ $('Validate Required Fields').first().json.body.Email.trim().toLowerCase() }}",
+            "Message": "={{ $('Validate Required Fields').first().json.body.Message.trim() }}",
+            "Website": "={{ $('Validate Required Fields').first().json.body['Page URL'].trim() }}",
+            "Budget": "={{ $('Validate Required Fields').first().json.body.Budget.trim() }}",
+            "Area Preference": "={{ $('Validate Required Fields').first().json.body['Area Preference'].trim() }}",
+            "Lead Date": "={{ $('Validate Required Fields').first().json.body.Date.trim() }}",
+            "Lead Time": "={{ $('Validate Required Fields').first().json.body.Time.trim() }}",
             "Lead ID": "={{ $json['Lead ID'] }}",
-            "Language": "={{ $('Parse AI Classification').item.json.Language }}",
-            "Sentiment": "={{ $('Parse AI Classification').item.json.Sentiment }}",
-            "Lead Status": "=New",
-            "Assigned Team": "={{ $('Parse AI Classification').item.json.RecommendedSalesTeam }}",
-            "Assigned Sales Person": "=",
-            "Approval Status": "=Pending",
-            "Follow-up Date": "=",
-            "Last Updated": "=",
-            "Email Sent": "=",
-            "WhatsApp Sent": "=",
-            "Call Completed": "=",
-            "Investment Type": "=",
-            "Property Type": "=",
-            "ROI Interest": "="
+            "Lead Status": "New",
+            "Approval Status": "Pending"
           },
           "matchingColumns": [],
           "schema": [
-            {
-              "id": "Lead ID",
-              "displayName": "Lead ID",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Lead Date",
-              "displayName": "Lead Date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Lead Time",
-              "displayName": "Lead Time",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
             {
               "id": "Name",
               "displayName": "Name",
@@ -636,7 +332,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Mobile",
@@ -645,7 +342,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Email",
@@ -654,7 +352,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Message",
@@ -663,34 +362,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Source",
-              "displayName": "Source",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Campaign",
-              "displayName": "Campaign",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Platform",
-              "displayName": "Platform",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Website",
@@ -699,34 +372,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AI Priority",
-              "displayName": "AI Priority",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AI Lead Score",
-              "displayName": "AI Lead Score",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AI Lead Type",
-              "displayName": "AI Lead Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Budget",
@@ -735,7 +382,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Area Preference",
@@ -744,25 +392,38 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": "Language",
-              "displayName": "Language",
+              "id": "Lead Date",
+              "displayName": "Lead Date",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": "Sentiment",
-              "displayName": "Sentiment",
+              "id": "Lead Time",
+              "displayName": "Lead Time",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Lead Status",
@@ -771,25 +432,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Assigned Team",
-              "displayName": "Assigned Team",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Assigned Sales Person",
-              "displayName": "Assigned Sales Person",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Approval Status",
@@ -798,85 +442,16 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Follow-up Date",
-              "displayName": "Follow-up Date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Last Updated",
-              "displayName": "Last Updated",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Email Sent",
-              "displayName": "Email Sent",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "WhatsApp Sent",
-              "displayName": "WhatsApp Sent",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Call Completed",
-              "displayName": "Call Completed",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Investment Type",
-              "displayName": "Investment Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Property Type",
-              "displayName": "Property Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "ROI Interest",
-              "displayName": "ROI Interest",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             }
           ],
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "e133cca1-7eed-4fee-b963-6cb73b889cd7",
       "name": "Create New Lead",
@@ -1113,7 +688,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const webhook = $('Lead Webhook (HTTP)').first().json.body || {};\nconst items = $input.all();\n\nreturn items.map(item => {\n  const j = item.json || {};\n\n  let aiData =\n    j.output?.[0]?.content?.[0]?.text ??\n    j.text ??\n    j.message?.content ??\n    {};\n\n  // Parse AI response if it is returned as text\n  if (typeof aiData === 'string') {\n    aiData = aiData\n      .replace(/```json/gi, '')\n      .replace(/```/g, '')\n      .trim();\n\n    try {\n      aiData = JSON.parse(aiData);\n    } catch (error) {\n      aiData = {};\n    }\n  }\n\n  return {\n    json: {\n      Name:\n        webhook.Name ||\n        webhook.name ||\n        '',\n\n      Email:\n        webhook.Email ||\n        webhook.email ||\n        '',\n\n      Message:\n        webhook.Message ||\n        webhook.message ||\n        '',\n\n      'AI Budget':\n        aiData['AI Budget'] ||\n        aiData.AIBudget ||\n        aiData.Budget ||\n        '',\n\n      Phone:\n        webhook.Phone ||\n        webhook.phone ||\n        webhook.Mobile ||\n        webhook.mobile ||\n        '',\n\n      'AI Area Preference':\n        aiData['AI Area Preference'] ||\n        aiData.AIAreaPreference ||\n        aiData.AreaPreference ||\n        '',\n\n      'Date Received':\n        webhook['Date Received'] ||\n        webhook.Date ||\n        webhook.date ||\n        new Date().toLocaleDateString('en-GB', {\n          timeZone: 'Asia/Dubai'\n        }),\n\n      'Time Received':\n        webhook['Time Received'] ||\n        webhook.Time ||\n        webhook.time ||\n        new Date().toLocaleTimeString('en-US', {\n          timeZone: 'Asia/Dubai',\n          hour: '2-digit',\n          minute: '2-digit',\n          hour12: true\n        }),\n\n      'Page URL':\n        webhook['Page URL'] ||\n        webhook.PageURL ||\n        webhook.page_url ||\n        webhook.url ||\n        '',\n\n      Subject:\n        aiData.Subject ||\n        'Your property enquiry',\n\n      EmailDraft:\n        aiData.EmailDraft ||\n        '',\n\n      WhatsAppDraft:\n        aiData.WhatsAppDraft ||\n        ''\n    }\n  };\n});"
+        "jsCode": "const webhook = $('Lead Webhook (HTTP)').first().json.body || {};\nconst items = $input.all();\nconst match = $('Resolve Lead Lookup').first().json;\nconst leadId = match.lookupState === 'existing' ? match['Lead ID'] : $('Generate Lead ID').first().json['Lead ID'];\n\nreturn items.map(item => {\n  const j = item.json || {};\n\n  let aiData =\n    j.output?.[0]?.content?.[0]?.text ??\n    j.text ??\n    j.message?.content ??\n    {};\n\n  // Parse AI response if it is returned as text\n  if (typeof aiData === 'string') {\n    aiData = aiData\n      .replace(/```json/gi, '')\n      .replace(/```/g, '')\n      .trim();\n\n    try {\n      aiData = JSON.parse(aiData);\n    } catch (error) {\n      aiData = {};\n    }\n  }\n\n  return {\n    json: {\n      LeadID: leadId,\n      PreviousStatus: match['Lead Status'] || 'New',\n      Name:\n        webhook.Name ||\n        webhook.name ||\n        '',\n\n      Email:\n        webhook.Email.trim().toLowerCase(),\n\n      Message:\n        webhook.Message ||\n        webhook.message ||\n        '',\n\n      'AI Budget':\n        aiData['AI Budget'] ||\n        aiData.AIBudget ||\n        aiData.Budget ||\n        '',\n\n      Phone:\n        webhook.Phone ||\n        webhook.phone ||\n        webhook.Mobile ||\n        webhook.mobile ||\n        '',\n\n      'AI Area Preference':\n        aiData['AI Area Preference'] ||\n        aiData.AIAreaPreference ||\n        aiData.AreaPreference ||\n        '',\n\n      'Date Received':\n        webhook['Date Received'] ||\n        webhook.Date ||\n        webhook.date ||\n        new Date().toLocaleDateString('en-GB', {\n          timeZone: 'Asia/Dubai'\n        }),\n\n      'Time Received':\n        webhook['Time Received'] ||\n        webhook.Time ||\n        webhook.time ||\n        new Date().toLocaleTimeString('en-US', {\n          timeZone: 'Asia/Dubai',\n          hour: '2-digit',\n          minute: '2-digit',\n          hour12: true\n        }),\n\n      'Page URL':\n        webhook['Page URL'] ||\n        webhook.PageURL ||\n        webhook.page_url ||\n        webhook.url ||\n        '',\n\n      Subject:\n        aiData.Subject ||\n        '',\n\n      EmailDraft:\n        aiData.EmailDraft ||\n        '',\n\n      WhatsAppDraft:\n        aiData.WhatsAppDraft ||\n        ''\n    }\n  };\n});"
       },
       "id": "fff84a73-b4f1-44cd-8d40-f6c22bd8b99d",
       "name": "Parse AI Draft",
@@ -1176,14 +751,14 @@
         "conditions": {
           "options": {
             "caseSensitive": true,
-            "leftValue": "",
             "typeValidation": "strict",
-            "version": 3
+            "version": 3,
+            "leftValue": ""
           },
           "conditions": [
             {
-              "id": "appr",
-              "leftValue": "={{ $json.data.approved }}",
+              "id": "ebfe4710-f800-41d7-a9d6-f839eda85ab8",
+              "leftValue": "={{ $json.data?.approved === true && ['Subject','EmailDraft','WhatsAppDraft'].every(key =>\n  typeof $('Parse AI Draft').first().json[key] === 'string' && $('Parse AI Draft').first().json[key].trim()\n) }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -1305,10 +880,13 @@
         192
       ],
       "retryOnFail": true,
-      "onError": "continueErrorOutput"
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
-      "parameters": {},
+      "parameters": {
+        "mode": "append"
+      },
       "id": "02a5304c-2c90-4da9-a17d-60a998ee2769",
       "name": "Merge Comms",
       "type": "n8n-nodes-base.merge",
@@ -1333,38 +911,17 @@
         384
       ],
       "retryOnFail": true,
-      "onError": "continueErrorOutput"
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "t1",
-              "name": "EmailSent",
-              "value": true,
-              "type": "boolean"
-            },
-            {
-              "id": "t2",
-              "name": "WhatsAppSent",
-              "value": true,
-              "type": "boolean"
-            },
-            {
-              "id": "t3",
-              "name": "DeliveryStatus",
-              "value": "Delivered",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "const approvedLead = $('Parse AI Draft').first().json;\nconst emailAccepted = $('Record Email Receipt').first().json.accepted === true;\nconst whatsappAccepted = $('Record WhatsApp Receipt').first().json.accepted === true;\nconst accepted = Number(emailAccepted) + Number(whatsappAccepted);\n\nreturn [{ json: {\n  LeadID: approvedLead.LeadID,\n  PreviousStatus: approvedLead.PreviousStatus,\n  NextStatus: accepted > 0 && ['New', 'Contacted'].includes(approvedLead.PreviousStatus) ? 'Contacted' : approvedLead.PreviousStatus,\n  EmailSent: emailAccepted ? 'Yes' : 'No',\n  WhatsAppSent: whatsappAccepted ? 'Yes' : 'No',\n  DeliveryStatus: ['Not submitted', 'Partially submitted', 'Submitted'][accepted],\n} }];"
       },
       "id": "4c11a614-efb6-4558-9b7e-4b0e515a4df2",
       "name": "Track Delivery Status",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         3808,
         288
@@ -1373,7 +930,7 @@
     },
     {
       "parameters": {
-        "operation": "appendOrUpdate",
+        "operation": "update",
         "documentId": {
           "__rl": true,
           "value": "REPLACE_WITH_DOCUMENTID_1",
@@ -1387,18 +944,17 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Email": "={{ $('Lead Webhook (HTTP)').item.json.body.Email }}",
-            "Lead Date": "={{ $('Lead Webhook (HTTP)').item.json.body.Date }}",
-            "Lead Time": "={{ $('Lead Webhook (HTTP)').item.json.body.Time }}",
-            "Name": "={{ $('Lead Webhook (HTTP)').item.json.body.Name }}",
-            "Mobile": "={{ $('Lead Webhook (HTTP)').item.json.body.Phone }}",
-            "Message": "={{ $('Lead Webhook (HTTP)').item.json.body.Message }}",
-            "Website": "={{ $('Lead Webhook (HTTP)').item.json.body['Page URL'] }}",
-            "Budget": "={{ $('Lead Webhook (HTTP)').item.json.body.Budget }}",
-            "Area Preference": "={{ $('Lead Webhook (HTTP)').item.json.body['Area Preference'] }}"
+            "Lead ID": "={{ $json.LeadID }}",
+            "Lead Status": "={{ $json.NextStatus }}",
+            "Approval Status": "Approved",
+            "Last Updated": "={{ $now.toISO() }}",
+            "Email Sent": "={{ $json.EmailSent }}",
+            "WhatsApp Sent": "={{ $json.WhatsAppSent }}",
+            "Assigned Sales Person": "={{ $('Resolve Lead Lookup').first().json['Assigned Sales Person'] || $('Assign Lead').first().json.AssignedSalesPerson }}",
+            "Follow-up Date": "={{ $json.DeliveryStatus === 'Not submitted' ? ($('Resolve Lead Lookup').first().json['Follow-up Date'] || '') : $now.plus({days:3}).toISODate() }}"
           },
           "matchingColumns": [
-            "Email"
+            "Lead ID"
           ],
           "schema": [
             {
@@ -1408,161 +964,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Lead Date",
-              "displayName": "Lead Date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Lead Time",
-              "displayName": "Lead Time",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Name",
-              "displayName": "Name",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Mobile",
-              "displayName": "Mobile",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Email",
-              "displayName": "Email",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
               "canBeUsedToMatch": true,
               "removed": false
-            },
-            {
-              "id": "Message",
-              "displayName": "Message",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Source",
-              "displayName": "Source",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Campaign",
-              "displayName": "Campaign",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Platform",
-              "displayName": "Platform",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Website",
-              "displayName": "Website",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AI Priority",
-              "displayName": "AI Priority",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AI Lead Score",
-              "displayName": "AI Lead Score",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AI Lead Type",
-              "displayName": "AI Lead Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Budget",
-              "displayName": "Budget",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Area Preference",
-              "displayName": "Area Preference",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Language",
-              "displayName": "Language",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Sentiment",
-              "displayName": "Sentiment",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
             },
             {
               "id": "Lead Status",
@@ -1571,25 +974,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Assigned Team",
-              "displayName": "Assigned Team",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Assigned Sales Person",
-              "displayName": "Assigned Sales Person",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Approval Status",
@@ -1598,16 +984,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Follow-up Date",
-              "displayName": "Follow-up Date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Last Updated",
@@ -1616,7 +994,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Email Sent",
@@ -1625,7 +1004,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "WhatsApp Sent",
@@ -1634,49 +1014,36 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": "Call Completed",
-              "displayName": "Call Completed",
+              "id": "Assigned Sales Person",
+              "displayName": "Assigned Sales Person",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": "Investment Type",
-              "displayName": "Investment Type",
+              "id": "Follow-up Date",
+              "displayName": "Follow-up Date",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Property Type",
-              "displayName": "Property Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "ROI Interest",
-              "displayName": "ROI Interest",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             }
           ],
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "cea3b83c-a699-48a8-ba5c-152a155a284f",
       "name": "Update Google Sheets (Contacted)",
@@ -1719,21 +1086,19 @@
         },
         "sheetName": {
           "__rl": true,
-          "value": "REPLACE_WITH_SHEETNAME_1",
+          "value": "REPLACE_WITH_SHEETNAME_3",
           "mode": "id"
         },
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Lead Date": "={{ $('Lead Webhook (HTTP)').item.json.body.Date }}",
-            "Lead Time": "={{ $('Lead Webhook (HTTP)').item.json.body.Time }}",
-            "Name": "={{ $('Lead Webhook (HTTP)').item.json.body.Name }}",
-            "Mobile": "={{ $('Lead Webhook (HTTP)').item.json.body.Phone }}",
-            "Email": "={{ $('Lead Webhook (HTTP)').item.json.body.Email }}",
-            "Message": "={{ $('Lead Webhook (HTTP)').item.json.body.Message }}",
-            "Website": "={{ $('Lead Webhook (HTTP)').item.json.body['Page URL'] }}",
-            "Budget": "={{ $('Lead Webhook (HTTP)').item.json.body.Budget }}",
-            "Area Preference": "={{ $('Lead Webhook (HTTP)').item.json.body['Area Preference'] }}"
+            "Lead ID": "={{ $('Track Delivery Status').first().json.LeadID }}",
+            "Status": "={{ $('Track Delivery Status').first().json.DeliveryStatus }}",
+            "Previous Status": "={{ $('Track Delivery Status').first().json.PreviousStatus }}",
+            "New Status": "={{ $('Track Delivery Status').first().json.NextStatus }}",
+            "Email Sent": "={{ $('Track Delivery Status').first().json.EmailSent }}",
+            "WhatsApp Sent": "={{ $('Track Delivery Status').first().json.WhatsAppSent }}",
+            "Last Updated": "={{ $now.toISO() }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -1744,214 +1109,38 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": "Lead Date",
-              "displayName": "Lead Date",
+              "id": "Status",
+              "displayName": "Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": "Lead Time",
-              "displayName": "Lead Time",
+              "id": "Previous Status",
+              "displayName": "Previous Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": "Name",
-              "displayName": "Name",
+              "id": "New Status",
+              "displayName": "New Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Mobile",
-              "displayName": "Mobile",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Email",
-              "displayName": "Email",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Message",
-              "displayName": "Message",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Source",
-              "displayName": "Source",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Campaign",
-              "displayName": "Campaign",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Platform",
-              "displayName": "Platform",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Website",
-              "displayName": "Website",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AI Priority",
-              "displayName": "AI Priority",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AI Lead Score",
-              "displayName": "AI Lead Score",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AI Lead Type",
-              "displayName": "AI Lead Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Budget",
-              "displayName": "Budget",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Area Preference",
-              "displayName": "Area Preference",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Language",
-              "displayName": "Language",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Sentiment",
-              "displayName": "Sentiment",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Lead Status",
-              "displayName": "Lead Status",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Assigned Team",
-              "displayName": "Assigned Team",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Assigned Sales Person",
-              "displayName": "Assigned Sales Person",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Approval Status",
-              "displayName": "Approval Status",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Follow-up Date",
-              "displayName": "Follow-up Date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Last Updated",
-              "displayName": "Last Updated",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Email Sent",
@@ -1960,7 +1149,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "WhatsApp Sent",
@@ -1969,49 +1159,26 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": "Call Completed",
-              "displayName": "Call Completed",
+              "id": "Last Updated",
+              "displayName": "Last Updated",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Investment Type",
-              "displayName": "Investment Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Property Type",
-              "displayName": "Property Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "ROI Interest",
-              "displayName": "ROI Interest",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             }
           ],
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "703005a4-64f6-4727-bb14-9336977647b4",
       "name": "Log & Audit Trail",
@@ -2049,7 +1216,18 @@
           "value": "REPLACE_WITH_SHEETNAME_1",
           "mode": "id"
         },
-        "options": {}
+        "options": {
+          "returnFirstMatch": false
+        },
+        "operation": "read",
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Lead ID",
+              "lookupValue": "={{ $('Track Delivery Status').first().json.LeadID }}"
+            }
+          ]
+        }
       },
       "id": "6186fae1-dad1-4f0e-9a57-58cc10f9245e",
       "name": "Check Response Status",
@@ -2059,25 +1237,27 @@
         4736,
         288
       ],
-      "alwaysOutputData": true
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "conditions": {
           "options": {
             "caseSensitive": true,
-            "leftValue": "",
             "typeValidation": "strict",
-            "version": 3
+            "version": 3,
+            "leftValue": ""
           },
           "conditions": [
             {
-              "id": "rep",
-              "leftValue": "={{ $json.ReplyStatus }}",
-              "rightValue": "Replied",
+              "id": "78673e56-5713-407e-b3ca-9ade5b4707ec",
+              "leftValue": "={{ $json.FollowupRoute === 'replied' }}",
+              "rightValue": true,
               "operator": {
-                "type": "string",
-                "operation": "equals"
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
               }
             }
           ],
@@ -2096,7 +1276,7 @@
     },
     {
       "parameters": {
-        "operation": "appendOrUpdate",
+        "operation": "update",
         "documentId": {
           "__rl": true,
           "value": "REPLACE_WITH_DOCUMENTID_1",
@@ -2110,193 +1290,17 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Email": "={{ $('Lead Webhook (HTTP)').item.json.body.Email }}",
-            "Lead Date": "={{ $('Lead Webhook (HTTP)').item.json.body.Date }}",
-            "Lead Time": "={{ $('Lead Webhook (HTTP)').item.json.body.Time }}",
-            "Name": "={{ $('Lead Webhook (HTTP)').item.json.body.Name }}",
-            "Mobile": "={{ $('Lead Webhook (HTTP)').item.json.body.Phone }}",
-            "Message": "={{ $('Lead Webhook (HTTP)').item.json.body.Message }}",
-            "Website": "={{ $('Lead Webhook (HTTP)').item.json.body['Page URL'] }}",
-            "Budget": "={{ $('Lead Webhook (HTTP)').item.json.body.Budget }}",
-            "Area Preference": "={{ $('Lead Webhook (HTTP)').item.json.body['Area Preference'] }}"
+            "Lead ID": "={{ $json['Lead ID'] }}",
+            "Lead Status": "={{ $json['Lead Status'] === 'Contacted' ? 'Replied' : $json['Lead Status'] }}",
+            "Last Updated": "={{ $now.toISO() }}"
           },
           "matchingColumns": [
-            "Email"
+            "Lead ID"
           ],
           "schema": [
             {
               "id": "Lead ID",
               "displayName": "Lead ID",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Lead Date",
-              "displayName": "Lead Date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Lead Time",
-              "displayName": "Lead Time",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Name",
-              "displayName": "Name",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Mobile",
-              "displayName": "Mobile",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Email",
-              "displayName": "Email",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Message",
-              "displayName": "Message",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Source",
-              "displayName": "Source",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Campaign",
-              "displayName": "Campaign",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Platform",
-              "displayName": "Platform",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Website",
-              "displayName": "Website",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "AI Priority",
-              "displayName": "AI Priority",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "AI Lead Score",
-              "displayName": "AI Lead Score",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "AI Lead Type",
-              "displayName": "AI Lead Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Budget",
-              "displayName": "Budget",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Area Preference",
-              "displayName": "Area Preference",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Language",
-              "displayName": "Language",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Sentiment",
-              "displayName": "Sentiment",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -2315,108 +1319,8 @@
               "removed": false
             },
             {
-              "id": "Assigned Team",
-              "displayName": "Assigned Team",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Assigned Sales Person",
-              "displayName": "Assigned Sales Person",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Approval Status",
-              "displayName": "Approval Status",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Follow-up Date",
-              "displayName": "Follow-up Date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
               "id": "Last Updated",
               "displayName": "Last Updated",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Email Sent",
-              "displayName": "Email Sent",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "WhatsApp Sent",
-              "displayName": "WhatsApp Sent",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Call Completed",
-              "displayName": "Call Completed",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Investment Type",
-              "displayName": "Investment Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Property Type",
-              "displayName": "Property Type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "ROI Interest",
-              "displayName": "ROI Interest",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -2428,7 +1332,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "d584fe7b-6c21-4d27-942f-d6d5cc98b496",
       "name": "Update Status (Interested/Meeting)",
@@ -2456,7 +1362,8 @@
         5216,
         368
       ],
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "disabled": true
     },
     {
       "parameters": {
@@ -2474,11 +1381,12 @@
         5424,
         368
       ],
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "disabled": true
     },
     {
       "parameters": {
-        "operation": "append",
+        "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
           "value": "REPLACE_WITH_DOCUMENTID_1",
@@ -2486,28 +1394,29 @@
         },
         "sheetName": {
           "__rl": true,
-          "value": "REPLACE_WITH_SHEETNAME_1",
+          "value": "REPLACE_WITH_SHEETNAME_4",
           "mode": "id"
         },
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Task": "Call lead — no response to follow-up",
-            "Lead": "={{ $('Lead Webhook (HTTP)').item.json.body.name }}",
-            "Email": "={{ $('Lead Webhook (HTTP)').item.json.body.email }}",
-            "Phone": "={{ $('Lead Webhook (HTTP)').item.json.body.phone }}",
-            "AssignedSalesPerson": "={{ $('Assign Lead').item.json.AssignedSalesPerson }}",
-            "CreatedDate": "={{ $now.toISO() }}"
+            "Lead ID": "={{ $json['Lead ID'] }}",
+            "Lead": "={{ $json.Name || $('Parse AI Draft').first().json.Name }}",
+            "Task": "Call to follow up"
           },
+          "matchingColumns": [
+            "Lead ID"
+          ],
           "schema": [
             {
-              "id": "Task",
-              "displayName": "Task",
+              "id": "Lead ID",
+              "displayName": "Lead ID",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Lead",
@@ -2516,47 +1425,26 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": "Email",
-              "displayName": "Email",
+              "id": "Task",
+              "displayName": "Task",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "Phone",
-              "displayName": "Phone",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "AssignedSalesPerson",
-              "displayName": "AssignedSalesPerson",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "CreatedDate",
-              "displayName": "CreatedDate",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "9f2389d6-1567-42b4-be14-268e557c2205",
       "name": "Create Call Task (in Sheet)",
@@ -2575,7 +1463,7 @@
           "value": "REPLACE_WITH_USER_1",
           "mode": "id"
         },
-        "text": "=:telephone_receiver: No response from {{ $('Lead Webhook (HTTP)').item.json.body.name }}. A call task has been created — please follow up.",
+        "text": "={{ 'A call follow-up task was saved for lead ' + $('Track Delivery Status').first().json.LeadID + '.' }}",
         "otherOptions": {}
       },
       "id": "79a29a05-c7f7-425a-84da-94adcdcc44d4",
@@ -2596,7 +1484,8 @@
       "position": [
         6016,
         368
-      ]
+      ],
+      "disabled": true
     },
     {
       "parameters": {
@@ -2615,7 +1504,7 @@
     },
     {
       "parameters": {
-        "content": "## 5-7. AI CLASSIFICATION, SCORING & DRAFT (OpenAI / GPT)\nClassify & score the lead, save AI data to Sheets, then generate personalised Email + WhatsApp drafts with brochure/project suggestions.",
+        "content": "## Draft and approval\nThe active intake path drafts the reply and requests explicit Slack approval. The disconnected scoring nodes are retained as reference.",
         "height": 200,
         "width": 300
       },
@@ -2630,7 +1519,7 @@
     },
     {
       "parameters": {
-        "content": "## 11-13. COMMUNICATION, UPDATE & POWER BI\nSend approved Email (Brevo) + WhatsApp, track delivery, mark lead Contacted in Sheets, and push data to Power BI. (18. KPI & Analytics dashboards are built in Power BI on this data.)",
+        "content": "## Outreach and audit\nThe workflow records a submission only when the provider returns a receipt. The CRM row is updated by Lead ID, and the audit has a separate sheet tab.",
         "height": 200,
         "width": 300
       },
@@ -2645,7 +1534,7 @@
     },
     {
       "parameters": {
-        "content": "## 14. FOLLOW-UP AUTOMATION\nWait until follow-up date, check response. If replied → mark Interested/Meeting. If not → reminder Email + WhatsApp, create call task, notify sales, repeat until response or stop.",
+        "content": "## Follow-up\nThe lookup targets the same Lead ID. A single matching row with No Reply can create one manual call task. Replied records get a neutral Replied status when previously Contacted. Automatic reminder sends are disabled.",
         "height": 200,
         "width": 300
       },
@@ -2660,7 +1549,7 @@
     },
     {
       "parameters": {
-        "content": "## 15-19. ERROR HANDLING, LOGGING, ASSIGNMENT, ANALYTICS & BENEFITS\n- 15. Error handling is a separate Error Workflow (Lead Management — Error Handler): retries 3x, logs errors, notifies admin.\n- 16. Logging & Audit trail -> Logs sheet.\n- 17. Lead Assignment (optional) -> Assign Lead node (area/budget/language/workload).\n- 18. KPI & Analytics -> Power BI dashboards.\n- 19. Benefits: 100% automated, AI classification, real-time notifications, multi-channel, accurate CRM data, scalable & reliable.",
+        "content": "## Manual review\nInvalid inputs or ambiguous intake records raise a Slack alert. Follow-up leaves the CRM unchanged when the matched state cannot be determined. Power BI and scoring remain disconnected.",
         "height": 200,
         "width": 300
       },
@@ -2840,7 +1729,7 @@
             {
               "id": "0688be50-9958-4e3e-993f-5e6f9bc1bb1e",
               "name": "Lead ID",
-              "value": "={{ 'L-' + $now.toFormat('yyyyMMddHHmmssSSS') }}",
+              "value": "={{ 'L-' + $now.toFormat('yyyyMMddHHmmssSSS') + '-' + $execution.id }}",
               "type": "string"
             }
           ]
@@ -2856,6 +1745,126 @@
       ],
       "id": "bf6ce1fb-ea1d-4e60-923a-d48dbcd2946d",
       "name": "Generate Lead ID"
+    },
+    {
+      "name": "Resolve Lead Lookup",
+      "id": "5df2f2ac-725b-4464-b8b6-208139e5022b",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        -44
+      ],
+      "parameters": {
+        "jsCode": "const matches = $input.all().map(item => item.json);\nif (matches.length === 1 && Object.keys(matches[0]).length === 0) {\n  return [{ json: { lookupState: 'new' } }];\n}\nconst row = matches[0];\nif (matches.length === 1 && !row.error && typeof row['Lead ID'] === 'string' && row['Lead ID'].trim()) {\n  return [{ json: { ...row, lookupState: 'existing' } }];\n}\nreturn [{ json: { lookupState: 'review' } }];"
+      }
+    },
+    {
+      "name": "Lead Lookup Usable?",
+      "id": "2625fd6e-c0a9-4002-982b-cfb3a1bb51d5",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1292,
+        -44
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 3,
+            "leftValue": ""
+          },
+          "conditions": [
+            {
+              "id": "6f7e7743-68ef-42aa-b022-cfdf46140bb7",
+              "leftValue": "={{ ['new', 'existing'].includes($json.lookupState) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Record Email Receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3520,
+        192
+      ],
+      "id": "c4b0bb72-eb23-4a85-8826-fc3d107c14b5",
+      "parameters": {
+        "jsCode": "const receipts = $input.all();\nconst accepted = receipts.some(({ json }) => {\n  const receipt = json.messageId ?? json.messageIds?.[0];\n  return !json.error && typeof receipt === 'string' && receipt.trim().length > 0;\n});\nreturn [{ json: { channel: \"Email\", accepted } }];"
+      }
+    },
+    {
+      "name": "Record WhatsApp Receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3520,
+        384
+      ],
+      "id": "c0f7dc0f-7ca5-4041-a90c-a1cdaa0bcafb",
+      "parameters": {
+        "jsCode": "const receipts = $input.all();\nconst accepted = receipts.some(({ json }) => {\n  const receipt = json.messages?.[0]?.id;\n  return !json.error && typeof receipt === 'string' && receipt.trim().length > 0;\n});\nreturn [{ json: { channel: \"WhatsApp\", accepted } }];"
+      }
+    },
+    {
+      "name": "Follow-up Scheduled?",
+      "id": "3c994da7-a5ab-4234-b530-eed131077725",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        4356,
+        288
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 3,
+            "leftValue": ""
+          },
+          "conditions": [
+            {
+              "id": "81fa9c75-51ec-44c1-ad7c-677b5ee6b2f6",
+              "leftValue": "={{ $('Track Delivery Status').first().json.DeliveryStatus !== 'Not submitted' && $('Track Delivery Status').first().json.NextStatus === 'Contacted' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Resolve Follow-up Route",
+      "id": "ea7ab423-8e9c-45dd-aeb9-4dae4f8c2ead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4876,
+        288
+      ],
+      "parameters": {
+        "jsCode": "const matches = $input.all().map(item => item.json);\nconst row = matches[0];\nconst leadId = $('Track Delivery Status').first().json.LeadID;\nif (matches.length !== 1 || row.error || row['Lead ID'] !== leadId) return [];\nconst state = String(row.ReplyStatus ?? '').trim().toLowerCase();\nif (state === 'replied') return [{ json: { ...row, FollowupRoute: 'replied' } }];\nif (row['Lead Status'] === 'Contacted' && state === 'no reply') return [{ json: { ...row, FollowupRoute: 'call' } }];\nreturn [];"
+      }
     }
   ],
   "connections": {
@@ -2892,7 +1901,7 @@
       "main": [
         [
           {
-            "node": "Duplicate Found?",
+            "node": "Resolve Lead Lookup",
             "type": "main",
             "index": 0
           }
@@ -3047,7 +2056,7 @@
       "main": [
         [
           {
-            "node": "Merge Comms",
+            "node": "Record Email Receipt",
             "type": "main",
             "index": 0
           }
@@ -3069,9 +2078,9 @@
       "main": [
         [
           {
-            "node": "Merge Comms",
+            "node": "Record WhatsApp Receipt",
             "type": "main",
-            "index": 1
+            "index": 0
           }
         ]
       ]
@@ -3107,7 +2116,7 @@
       "main": [
         [
           {
-            "node": "Wait Until Follow-up Date",
+            "node": "Follow-up Scheduled?",
             "type": "main",
             "index": 0
           }
@@ -3129,7 +2138,7 @@
       "main": [
         [
           {
-            "node": "Customer Replied?",
+            "node": "Resolve Follow-up Route",
             "type": "main",
             "index": 0
           }
@@ -3147,28 +2156,6 @@
         ],
         [
           {
-            "node": "Send Reminder Email",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send Reminder Email": {
-      "main": [
-        [
-          {
-            "node": "Send Reminder WhatsApp",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send Reminder WhatsApp": {
-      "main": [
-        [
-          {
             "node": "Create Call Task (in Sheet)",
             "type": "main",
             "index": 0
@@ -3181,17 +2168,6 @@
         [
           {
             "node": "Notify Sales Team (Follow-up)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Notify Sales Team (Follow-up)": {
-      "main": [
-        [
-          {
-            "node": "Repeat Until Response / Stop",
             "type": "main",
             "index": 0
           }
@@ -3213,6 +2189,80 @@
         [
           {
             "node": "Create New Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Lead Lookup": {
+      "main": [
+        [
+          {
+            "node": "Lead Lookup Usable?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Lookup Usable?": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Alert (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Email Receipt": {
+      "main": [
+        [
+          {
+            "node": "Merge Comms",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record WhatsApp Receipt": {
+      "main": [
+        [
+          {
+            "node": "Merge Comms",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Follow-up Scheduled?": {
+      "main": [
+        [
+          {
+            "node": "Wait Until Follow-up Date",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Resolve Follow-up Route": {
+      "main": [
+        [
+          {
+            "node": "Customer Replied?",
             "type": "main",
             "index": 0
           }

@@ -21,19 +21,21 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "={{ $json.text }}",
+        "text": "={{ $json.question }}",
         "options": {
-          "systemMessage": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+          "systemMessage": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -32,
-        -480
+        700,
+        80
       ],
       "id": "c3da4bc3-017a-4777-8784-41633c62409a",
-      "name": "AI Agent"
+      "name": "AI Agent",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -43,8 +45,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -96,
-        -272
+        560,
+        330
       ],
       "id": "697e5257-b7e6-43f3-a5b7-44987f702dd8",
       "name": "Google Gemini Chat Model1"
@@ -52,97 +54,99 @@
     {
       "parameters": {
         "sessionIdType": "customKey",
-        "sessionKey": "={{ $('Slack Trigger').item.json.channel }}:{{ $('Slack Trigger').item.json.event_ts || $('Slack Trigger').item.json.ts }}"
+        "sessionKey": "={{ $('Process One Mention').last(1).json.sessionKey }}"
       },
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        64,
-        -192
+        840,
+        330
       ],
       "id": "014ba0a0-a403-464b-bf7e-73ecd9f900ad",
       "name": "Simple Memory"
     },
     {
       "parameters": {
-        "mode": "combine",
-        "combineBy": "combineByPosition",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3.2,
-      "position": [
-        544,
-        -640
-      ],
-      "id": "64337569-0d37-4c1e-b244-10c5ccee668d",
-      "name": "Merge"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "1b2cbaf6-154f-4023-bc85-c7a1f9d4daf0",
-              "name": "channel",
-              "value": "={{ $json.channel }}",
-              "type": "string"
+        "method": "POST",
+        "url": "https://slack.com/api/chat.postMessage",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "slackApi",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  channel:$json.channel, thread_ts:$json.thread_ts, text:$json.text,\n  unfurl_links:false, unfurl_media:false, link_names:false, reply_broadcast:false\n} }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
             }
-          ]
-        },
-        "options": {}
+          }
+        }
       },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
       "position": [
-        -32,
-        -656
-      ],
-      "id": "d9cb4422-eddb-41de-bbe3-54948323e8ec",
-      "name": "Get Channel ID"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "6ca6c030-dd6a-43dd-89ba-6b5df7c4b6c2",
-              "name": "output",
-              "value": "={{ $json.output }}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        320,
-        -480
-      ],
-      "id": "5b732734-68ca-4fed-9081-a00f6d31c202",
-      "name": "Get Text"
-    },
-    {
-      "parameters": {
-        "select": "channel",
-        "channelId": {
-          "__rl": true,
-          "value": "={{ $json.channel }}",
-          "mode": "id"
-        },
-        "text": "={{ $json.output.replace(/\\*\\*/g, '*') }}",
-        "otherOptions": {}
-      },
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.5,
-      "position": [
-        752,
-        -640
+        1160,
+        80
       ],
       "id": "daba03c1-0d41-48d5-a5bd-024a0e0e809a",
-      "name": "Send a message2"
+      "name": "Send a message2",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Normalize Slack Mentions",
+      "id": "1c0bcc8c-b283-4d14-b7e6-0d53be08788a",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const accepted = [];\nconst seen = new Set();\nconst timestamp = value => typeof value === 'string' && /^\\d{9,12}\\.\\d{6}$/.test(value);\nconst items = $input.all();\nfor (let index = 0; index < items.length; index++) {\n  const raw = items[index].json;\n  const event = raw.event ?? raw;\n  if (event.type !== 'app_mention' || event.bot_id || event.bot_profile || event.subtype === 'bot_message'\n    || typeof event.user !== 'string' || !/^[UW][A-Z0-9]{2,}$/.test(event.user)\n    || typeof event.channel !== 'string' || !/^[CGD][A-Z0-9]{2,}$/.test(event.channel)\n    || !timestamp(event.ts) || (event.thread_ts != null && !timestamp(event.thread_ts))\n    || typeof event.text !== 'string') continue;\n  const question = event.text.replace(/^\\s*(?:<@[UW][A-Z0-9]+(?:\\|[^>]+)?>\\s*)+/,'').trim();\n  if (!question || question.length > 6000) continue;\n  const team = raw.team_id ?? event.team ?? 'workspace';\n  const rootTs = event.thread_ts ?? event.ts;\n  const dedup = [team,event.channel,event.ts].join(':');\n  if (seen.has(dedup)) continue;\n  seen.add(dedup);\n  accepted.push({json:{\n    question, channel:event.channel, rootTs,\n    sessionKey:[team,event.channel,rootTs].join(':'),\n  },pairedItem:{item:index}});\n}\nreturn accepted;"
+      }
+    },
+    {
+      "name": "Process One Mention",
+      "id": "1fa76b91-08ea-444d-9898-a0cc56201f59",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        450,
+        0
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "name": "Prepare Thread Reply",
+      "id": "c7e6b350-8b84-4189-82d6-50169ccb2425",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        930,
+        80
+      ],
+      "parameters": {
+        "jsCode": "const content = $input.first().json;\nconst event = $('Process One Mention').last(1).json;\nconst fallback = 'I could not generate a reply right now. Please try your Slack question again.';\nconst output = !content.error && typeof content.output === 'string' && content.output.trim()\n  ? content.output.trim() : fallback;\nconst text = Array.from(output).slice(0,3500).join('').replace(/\\*\\*/g,'*')\n  .replace(/[&<>]/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[character]);\nreturn [{json:{channel:event.channel,thread_ts:event.rootTs,text}}];"
+      }
+    },
+    {
+      "name": "Check Slack Receipt",
+      "id": "52e3ad58-061d-43a2-8080-009c7e740601",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1390,
+        80
+      ],
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\nconst expected = $('Prepare Thread Reply').last().json;\nconst valid = !response.error && response.ok === true && response.channel === expected.channel\n  && typeof response.ts === 'string' && /^\\d{9,12}\\.\\d{6}$/.test(response.ts);\nreturn [{json:{status:valid?'posted':'unconfirmed',channel:expected.channel,thread_ts:expected.thread_ts,\n  ...(valid ? {post_ts:response.ts} : {reason:'Slack did not confirm the threaded reply.'})}}];"
+      }
     }
   ],
   "connections": {
@@ -150,12 +154,74 @@
       "main": [
         [
           {
-            "node": "Get Channel ID",
+            "node": "Normalize Slack Mentions",
             "type": "main",
             "index": 0
-          },
+          }
+        ]
+      ]
+    },
+    "Normalize Slack Mentions": {
+      "main": [
+        [
+          {
+            "node": "Process One Mention",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process One Mention": {
+      "main": [
+        [],
+        [
           {
             "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Prepare Thread Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Thread Reply": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        [
+          {
+            "node": "Check Slack Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Slack Receipt": {
+      "main": [
+        [
+          {
+            "node": "Process One Mention",
             "type": "main",
             "index": 0
           }
@@ -180,50 +246,6 @@
             "node": "AI Agent",
             "type": "ai_memory",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "AI Agent": {
-      "main": [
-        [
-          {
-            "node": "Get Text",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Merge": {
-      "main": [
-        [
-          {
-            "node": "Send a message2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Channel ID": {
-      "main": [
-        [
-          {
-            "node": "Merge",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Text": {
-      "main": [
-        [
-          {
-            "node": "Merge",
-            "type": "main",
-            "index": 1
           }
         ]
       ]

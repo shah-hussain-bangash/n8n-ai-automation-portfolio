@@ -51,27 +51,18 @@
           "options": {
             "caseSensitive": false,
             "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
+            "typeValidation": "strict",
+            "version": 3
           },
-          "combinator": "or",
+          "combinator": "and",
           "conditions": [
             {
               "id": "pending",
-              "leftValue": "={{ $json.Status }}",
-              "rightValue": "Pending",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
-            },
-            {
-              "id": "empty",
-              "leftValue": "={{ $json.Status }}",
+              "leftValue": "={{ (String($json.Status ?? '').toLowerCase() === 'pending' || String($json.Status ?? '') === '') && /^\\+[1-9]\\d{1,14}$/.test(String($json.Phone ?? '')) }}",
               "rightValue": "",
               "operator": {
-                "type": "string",
-                "operation": "empty",
+                "type": "boolean",
+                "operation": "true",
                 "singleValue": true
               }
             }
@@ -96,7 +87,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"agent_id\": \"{{ $vars.ELEVENLABS_AGENT_ID }}\",\n  \"REPLACE_WITH_PROVIDER_ID_1\": \"{{ $vars.ELEVENLABS_PHONE_NUMBER_ID }}\",\n  \"to_number\": \"{{ $json.Phone }}\",\n  \"conversation_initiation_client_data\": {\n    \"dynamic_variables\": {\n      \"lead_name\": \"{{ $json.Name }}\",\n      \"company\": \"{{ $json.Company }}\"\n    }\n  }\n}",
+        "jsonBody": "={\n  \"agent_id\": {{ JSON.stringify($vars.ELEVENLABS_AGENT_ID) }},\n  \"agent_phone_number_id\": {{ JSON.stringify($vars.ELEVENLABS_PHONE_NUMBER_ID) }},\n  \"to_number\": {{ JSON.stringify($json.Phone) }},\n  \"conversation_initiation_client_data\": {\n    \"dynamic_variables\": {\n      \"lead_name\": {{ JSON.stringify($json.Name) }},\n      \"company\": {{ JSON.stringify($json.Company) }}\n    }\n  }\n}",
         "options": {}
       },
       "id": "6cb1558e-6e4a-4a66-a18e-8eadc22d9857",
@@ -118,7 +109,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        896,
+        1106,
         0
       ]
     },
@@ -134,7 +125,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1120,
+        1330,
         0
       ]
     },
@@ -157,7 +148,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1344,
+        1764,
         176
       ]
     },
@@ -171,6 +162,87 @@
         672,
         192
       ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5474a00d-c9a5-46e2-92f7-edae76214149",
+              "leftValue": "={{ $json.success === true && typeof $json.conversation_id === 'string' && $json.conversation_id.trim().length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        862,
+        0
+      ],
+      "id": "5474a00d-c9a5-46e2-92f7-edae76214149",
+      "name": "Call accepted?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2ea97ba1-ffbe-44bf-a250-87eb578eca19",
+              "leftValue": "={{ $json.status === 'done' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1520,
+        0
+      ],
+      "id": "2ea97ba1-ffbe-44bf-a250-87eb578eca19",
+      "name": "Conversation complete?"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Call acceptance or conversation completion could not be confirmed. Check the provider record before replaying this lead."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1570,
+        250
+      ],
+      "id": "9ff3841c-3ff4-45b6-a79c-b35a331aa3a6",
+      "name": "Call outcome requires review"
     }
   ],
   "connections": {
@@ -219,7 +291,7 @@
       "main": [
         [
           {
-            "node": "Wait For Call To End",
+            "node": "Call accepted?",
             "type": "main",
             "index": 0
           }
@@ -241,7 +313,7 @@
       "main": [
         [
           {
-            "node": "Update Lead Row",
+            "node": "Conversation complete?",
             "type": "main",
             "index": 0
           }
@@ -264,6 +336,42 @@
         [
           {
             "node": "Loop Over Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call accepted?": {
+      "main": [
+        [
+          {
+            "node": "Wait For Call To End",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call outcome requires review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation complete?": {
+      "main": [
+        [
+          {
+            "node": "Update Lead Row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call outcome requires review",
             "type": "main",
             "index": 0
           }

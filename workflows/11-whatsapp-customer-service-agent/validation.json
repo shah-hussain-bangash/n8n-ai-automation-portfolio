@@ -1,11 +1,17 @@
 {
   "workflow": "WhatsApp Customer Service Agent",
-  "nodes": 8,
-  "connections": 7,
+  "nodes": 22,
+  "connections": 27,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 13,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static structure checks and twelve native n8n cases with synthetic WhatsApp events and simulated agent, Sheets, and WhatsApp integrations.",
+  "execution_evidence": {
+    "path": "../../docs/evidence/2026-12-15/whatsapp-customer-service-agent.json",
+    "original_passed": 1,
+    "corrected_passed": 12,
+    "scenarios": 12
+  }
 }

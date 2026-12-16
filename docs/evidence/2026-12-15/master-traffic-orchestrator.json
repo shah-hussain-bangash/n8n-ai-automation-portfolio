@@ -1,0 +1,580 @@
+{
+  "project": "19 - Master Traffic Orchestrator",
+  "date": "2026-12-15",
+  "n8n_version": "2.50.6",
+  "scope": "Native Execute Workflow calls against local fixture collectors. The uptime subworkflow used its actual classifier and return path with simulated HTTP responses and an alert sink. Sheets and Slack actions were replaced with mapping fixtures. A separate uptime regression used loopback HTTP.",
+  "original_suite": {
+    "sha256": "6d25ce4f5e7e28e4582381081e0d34a0c33e30d22a48b35a9304549fafda3b21",
+    "uptime_sha256": "3bee238c6d3c377c8d392d52533b4696ce7df7f80c889ded1b8a6d239abed1bf",
+    "scenarios": [
+      {
+        "case": "healthy",
+        "expected": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "observed": {
+          "websites_processed": null,
+          "sites_down": null,
+          "sites_with_errors": null,
+          "errors_count": null,
+          "status": null
+        },
+        "alerts": [],
+        "passed": false,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 1,
+          "WF-04 GSC Daily": 1,
+          "WF-06 Uptime": 1,
+          "WF-07 PageSpeed": 0,
+          "WF-08 Keyword": 0
+        },
+        "combined": [],
+        "sheet_fixture": [],
+        "slack_fixture": ""
+      },
+      {
+        "case": "mixed",
+        "expected": {
+          "websites_processed": 12,
+          "sites_down": 2,
+          "sites_with_errors": 3,
+          "errors_count": 5,
+          "status": "Issues detected"
+        },
+        "observed": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "alerts": [],
+        "passed": false,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 2,
+          "WF-04 GSC Daily": 2,
+          "WF-06 Uptime": 2,
+          "WF-07 PageSpeed": 2,
+          "WF-08 Keyword": 2
+        },
+        "combined": [
+          {
+            "Website_ID": "mixed-01",
+            "uptime_status": "Unknown",
+            "collectors_ok": 4,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-02",
+            "uptime_status": "Unknown",
+            "collectors_ok": 2,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-03",
+            "uptime_status": "Unknown",
+            "collectors_ok": 2,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-04",
+            "uptime_status": "Unknown",
+            "collectors_ok": 2,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-05",
+            "uptime_status": "Unknown",
+            "collectors_ok": 2,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-06",
+            "uptime_status": "Unknown",
+            "collectors_ok": 2,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-07",
+            "uptime_status": "Unknown",
+            "collectors_ok": 2,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-08",
+            "uptime_status": "Unknown",
+            "collectors_ok": 2,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-09",
+            "uptime_status": "Unknown",
+            "collectors_ok": 2,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-10",
+            "uptime_status": "Unknown",
+            "collectors_ok": 1,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-11",
+            "uptime_status": "Unknown",
+            "collectors_ok": 4,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-12",
+            "uptime_status": "Unknown",
+            "collectors_ok": 2,
+            "collectors_error": 0
+          }
+        ],
+        "sheet_fixture": [
+          {
+            "Run_At": "2026-12-15T00:57:26.534-05:00",
+            "Websites_Processed": 2,
+            "Errors_Count": 0,
+            "Status": "Healthy"
+          }
+        ],
+        "slack_fixture": "*Daily Website Traffic Summary* — undefined\nWebsites processed: undefined\nStatus: undefined\nSites down: undefined | With errors: undefined\n\nNo critical alerts."
+      },
+      {
+        "case": "no-active",
+        "expected": {
+          "websites_processed": 0,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "No active websites"
+        },
+        "observed": {
+          "websites_processed": null,
+          "sites_down": null,
+          "sites_with_errors": null,
+          "errors_count": null,
+          "status": null
+        },
+        "alerts": [],
+        "passed": false,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 0,
+          "WF-04 GSC Daily": 0,
+          "WF-06 Uptime": 0,
+          "WF-07 PageSpeed": 0,
+          "WF-08 Keyword": 0
+        },
+        "combined": [],
+        "sheet_fixture": [],
+        "slack_fixture": ""
+      },
+      {
+        "case": "empty",
+        "expected": {
+          "websites_processed": 0,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "No active websites"
+        },
+        "observed": {
+          "websites_processed": null,
+          "sites_down": null,
+          "sites_with_errors": null,
+          "errors_count": null,
+          "status": null
+        },
+        "alerts": [],
+        "passed": false,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 0,
+          "WF-04 GSC Daily": 0,
+          "WF-06 Uptime": 0,
+          "WF-07 PageSpeed": 0,
+          "WF-08 Keyword": 0
+        },
+        "combined": [],
+        "sheet_fixture": [],
+        "slack_fixture": ""
+      },
+      {
+        "case": "empty-collector",
+        "expected": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 2,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "observed": {
+          "websites_processed": null,
+          "sites_down": null,
+          "sites_with_errors": null,
+          "errors_count": null,
+          "status": null
+        },
+        "alerts": [],
+        "passed": false,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 1,
+          "WF-04 GSC Daily": 1,
+          "WF-06 Uptime": 0,
+          "WF-07 PageSpeed": 0,
+          "WF-08 Keyword": 0
+        },
+        "combined": [],
+        "sheet_fixture": [],
+        "slack_fixture": ""
+      }
+    ]
+  },
+  "corrected_suite": {
+    "sha256": "978cf432c518c27d04ff5d655353767fce6142c603dd0899c0e409f32be7372e",
+    "uptime_sha256": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+    "scenarios": [
+      {
+        "case": "healthy",
+        "expected": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "observed": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "alerts": [],
+        "passed": true,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 1,
+          "WF-04 GSC Daily": 1,
+          "WF-06 Uptime": 1,
+          "WF-07 PageSpeed": 1,
+          "WF-08 Keyword": 1
+        },
+        "combined": [
+          {
+            "Website_ID": "healthy-01",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "healthy-02",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          }
+        ],
+        "sheet_fixture": [
+          {
+            "Run_At": "2026-12-15T09:57:15.921+04:00",
+            "Websites_Processed": 2,
+            "Errors_Count": 0,
+            "Status": "Healthy"
+          }
+        ],
+        "slack_fixture": "*Daily Website Traffic Summary* — 2026-12-15T09:57:15.921+04:00\nWebsites processed: 2\nStatus: Healthy\nSites down: 0 | With errors: 0\n\nNo alerts."
+      },
+      {
+        "case": "mixed",
+        "expected": {
+          "websites_processed": 12,
+          "sites_down": 2,
+          "sites_with_errors": 3,
+          "errors_count": 5,
+          "status": "Issues detected"
+        },
+        "observed": {
+          "websites_processed": 12,
+          "sites_down": 2,
+          "sites_with_errors": 3,
+          "errors_count": 5,
+          "status": "Issues detected"
+        },
+        "alerts": [
+          "mixed-02",
+          "mixed-03",
+          "mixed-04",
+          "mixed-11",
+          "mixed-12"
+        ],
+        "passed": true,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 2,
+          "WF-04 GSC Daily": 2,
+          "WF-06 Uptime": 2,
+          "WF-07 PageSpeed": 2,
+          "WF-08 Keyword": 2
+        },
+        "combined": [
+          {
+            "Website_ID": "mixed-01",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-02",
+            "uptime_status": "Down",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-03",
+            "uptime_status": "Up",
+            "collectors_ok": 4,
+            "collectors_error": 1
+          },
+          {
+            "Website_ID": "mixed-04",
+            "uptime_status": "Up",
+            "collectors_ok": 4,
+            "collectors_error": 1
+          },
+          {
+            "Website_ID": "mixed-05",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-06",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-07",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-08",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-09",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-10",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          },
+          {
+            "Website_ID": "mixed-11",
+            "uptime_status": "Up",
+            "collectors_ok": 4,
+            "collectors_error": 1
+          },
+          {
+            "Website_ID": "mixed-12",
+            "uptime_status": "Down",
+            "collectors_ok": 5,
+            "collectors_error": 0
+          }
+        ],
+        "sheet_fixture": [
+          {
+            "Run_At": "2026-12-15T09:57:27.573+04:00",
+            "Websites_Processed": 12,
+            "Errors_Count": 5,
+            "Status": "Issues detected"
+          }
+        ],
+        "slack_fixture": "*Daily Website Traffic Summary* — 2026-12-15T09:57:27.573+04:00\nWebsites processed: 12\nStatus: Issues detected\nSites down: 2 | With errors: 3\n\n*Alerts:*\n• [Critical] mixed-02 (fixture-2.example.invalid): Site is DOWN\n• [Critical] mixed-12 (fixture-12.example.invalid): Site is DOWN\n• [Warning] mixed-03 (fixture-3.example.invalid): 1 collector(s) reported an issue\n• [Warning] mixed-04 (fixture-4.example.invalid): 1 collector(s) reported an issue\n• [Warning] mixed-11 (fixture-11.example.invalid): 1 collector(s) reported an issue"
+      },
+      {
+        "case": "no-active",
+        "expected": {
+          "websites_processed": 0,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "No active websites"
+        },
+        "observed": {
+          "websites_processed": 0,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "No active websites"
+        },
+        "alerts": [],
+        "passed": true,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 0,
+          "WF-04 GSC Daily": 0,
+          "WF-06 Uptime": 0,
+          "WF-07 PageSpeed": 0,
+          "WF-08 Keyword": 0
+        },
+        "combined": [],
+        "sheet_fixture": [
+          {
+            "Run_At": "2026-12-15T09:57:36.332+04:00",
+            "Websites_Processed": 0,
+            "Errors_Count": 0,
+            "Status": "No active websites"
+          }
+        ],
+        "slack_fixture": "*Daily Website Traffic Summary* — 2026-12-15T09:57:36.332+04:00\nWebsites processed: 0\nStatus: No active websites\nSites down: 0 | With errors: 0\n\nNo alerts."
+      },
+      {
+        "case": "empty",
+        "expected": {
+          "websites_processed": 0,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "No active websites"
+        },
+        "observed": {
+          "websites_processed": 0,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "No active websites"
+        },
+        "alerts": [],
+        "passed": true,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 0,
+          "WF-04 GSC Daily": 0,
+          "WF-06 Uptime": 0,
+          "WF-07 PageSpeed": 0,
+          "WF-08 Keyword": 0
+        },
+        "combined": [],
+        "sheet_fixture": [
+          {
+            "Run_At": "2026-12-15T09:57:44.979+04:00",
+            "Websites_Processed": 0,
+            "Errors_Count": 0,
+            "Status": "No active websites"
+          }
+        ],
+        "slack_fixture": "*Daily Website Traffic Summary* — 2026-12-15T09:57:44.979+04:00\nWebsites processed: 0\nStatus: No active websites\nSites down: 0 | With errors: 0\n\nNo alerts."
+      },
+      {
+        "case": "empty-collector",
+        "expected": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 2,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "observed": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 2,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "alerts": [
+          "emptycollector-01",
+          "emptycollector-02"
+        ],
+        "passed": true,
+        "exit_code": 0,
+        "subworkflow_runs": {
+          "WF-02 GA4 Daily": 1,
+          "WF-04 GSC Daily": 1,
+          "WF-06 Uptime": 1,
+          "WF-07 PageSpeed": 1,
+          "WF-08 Keyword": 1
+        },
+        "combined": [
+          {
+            "Website_ID": "emptycollector-01",
+            "uptime_status": "Up",
+            "collectors_ok": 4,
+            "collectors_error": 1
+          },
+          {
+            "Website_ID": "emptycollector-02",
+            "uptime_status": "Up",
+            "collectors_ok": 4,
+            "collectors_error": 1
+          }
+        ],
+        "sheet_fixture": [
+          {
+            "Run_At": "2026-12-15T09:57:54.241+04:00",
+            "Websites_Processed": 2,
+            "Errors_Count": 2,
+            "Status": "Issues detected"
+          }
+        ],
+        "slack_fixture": "*Daily Website Traffic Summary* — 2026-12-15T09:57:54.241+04:00\nWebsites processed: 2\nStatus: Issues detected\nSites down: 0 | With errors: 2\n\n*Alerts:*\n• [Warning] emptycollector-01 (fixture-1.example.invalid): 1 collector(s) reported an issue\n• [Warning] emptycollector-02 (fixture-2.example.invalid): 1 collector(s) reported an issue"
+      }
+    ]
+  },
+  "uptime_regression": {
+    "n8n_version": "2.50.6",
+    "source_sha256": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+    "environment": "local n8n and loopback HTTP fixtures",
+    "simulated_boundaries": [
+      "manual fixture input",
+      "loopback alert sink in place of Google Sheets"
+    ],
+    "observations": [
+      {
+        "scenario": "healthy",
+        "status": "Up",
+        "http_status": 200
+      },
+      {
+        "scenario": "unavailable",
+        "status": "Down",
+        "http_status": 503
+      },
+      {
+        "scenario": "missing-domain",
+        "status": "Unknown",
+        "http_status": null
+      }
+    ],
+    "site_checks": [
+      "/healthy",
+      "/unavailable"
+    ],
+    "alerts": [
+      {
+        "Website_ID": "uptime-unavailable",
+        "Alert_Type": "Uptime",
+        "Severity": "Critical",
+        "Message": "Site is down (HTTP 503)"
+      }
+    ]
+  },
+  "fixture_setup": "The CLI fixture database published only the local child workflows. N8N_USE_WORKFLOW_PUBLICATION_SERVICE=false selected the matching local CLI publication path. Portfolio exports remain inactive."
+}

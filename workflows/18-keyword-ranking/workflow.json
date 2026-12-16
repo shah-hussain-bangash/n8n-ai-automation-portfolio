@@ -84,7 +84,8 @@
         "options": {
           "response": {
             "response": {
-              "neverError": true
+              "neverError": true,
+              "fullResponse": true
             }
           },
           "timeout": 30000
@@ -102,7 +103,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const websiteId = $('Execute Workflow Trigger').first().json.Website_ID || '';\nconst domain = $('Execute Workflow Trigger').first().json.Domain || '';\nconst keyword = $('Execute Workflow Trigger').first().json.Keyword || '';\n\nfunction host(value) {\n  const match = String(value || '').trim().toLowerCase().match(/^(?:https?:\\/\\/)?([a-z0-9.-]+)(?::\\d+)?(?:[/?#]|$)/);\n  if (!match) return '';\n  return match[1].replace(/^www\\./, '').replace(/\\.$/, '');\n}\nconst target = host(domain);\n\nconst resp = $input.first() ? $input.first().json : {};\nconst results = Array.isArray(resp.organic_results) ? resp.organic_results : [];\n\nlet position = null;\nfor (const r of results) {\n  const resultHost = host(r.link || r.displayed_link);\n  const rank = Number(r.position);\n  if (target && (resultHost === target || resultHost.endsWith('.' + target)) && Number.isInteger(rank) && rank > 0) {\n    position = rank;\n    break;\n  }\n}\n\nreturn [{\n  json: {\n    Website_ID: websiteId,\n    Domain: domain,\n    Keyword: keyword,\n    Date: $today.toISODate(),\n    Position: position,\n    Found: position != null,\n    ok: true,\n  },\n}];"
+        "jsCode": "const websiteId = $('Execute Workflow Trigger').first().json.Website_ID || '';\nconst domain = $('Execute Workflow Trigger').first().json.Domain || '';\nconst keyword = $('Execute Workflow Trigger').first().json.Keyword || '';\n\nfunction host(value) {\n  const match = String(value || '').trim().toLowerCase().match(/^(?:https?:\\/\\/)?([a-z0-9.-]+)(?::\\d+)?(?:[/?#]|$)/);\n  if (!match) return '';\n  return match[1].replace(/^www\\./, '').replace(/\\.$/, '');\n}\nconst target = host(domain);\n\nconst response = $input.first().json;\nconst statusCode = response.statusCode;\nconst resp = statusCode == null ? response : response.body;\nconst failed = (statusCode != null && (statusCode < 200 || statusCode >= 300))\n  || !resp || typeof resp !== 'object' || Array.isArray(resp) || Boolean(resp.error)\n  || resp.search_metadata?.status === 'Error'\n  || (resp.organic_results != null && !Array.isArray(resp.organic_results));\nif (failed) {\n  return [{ json: { Website_ID: websiteId, ok: false, message: 'Keyword provider returned an error or invalid payload' } }];\n}\nconst results = Array.isArray(resp.organic_results) ? resp.organic_results : [];\n\nlet position = null;\nfor (const r of results) {\n  const resultHost = host(r.link || r.displayed_link);\n  const rank = Number(r.position);\n  if (target && (resultHost === target || resultHost.endsWith('.' + target)) && Number.isInteger(rank) && rank > 0) {\n    position = rank;\n    break;\n  }\n}\n\nreturn [{\n  json: {\n    Website_ID: websiteId,\n    Domain: domain,\n    Keyword: keyword,\n    Date: $today.toISODate(),\n    Position: position,\n    Found: position != null,\n    ok: true,\n  },\n}];"
       },
       "id": "75c59628-7695-4245-aee2-ecf040c99e25",
       "name": "Find Rank",
@@ -205,7 +206,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        896,
+        1062,
         0
       ]
     },
@@ -252,7 +253,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1120,
+        1282,
         0
       ],
       "executeOnce": true
@@ -297,6 +298,53 @@
         448,
         192
       ]
+    },
+    {
+      "name": "Keyword response usable?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        862,
+        0
+      ],
+      "id": "11a801ae-e5f1-4b11-beb1-bc5cae9d8cae",
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "continue",
+              "leftValue": "={{ $json.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Status Upstream Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1062,
+        190
+      ],
+      "id": "11a801ae-e5f1-4b11-beb1-4abfe9108cae",
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nreturn [{ json: { Website_ID: result.Website_ID, collector: 'Keyword', ok: result.ok, rows_written: 0, message: result.message } }];"
+      }
     }
   ],
   "connections": {
@@ -344,7 +392,7 @@
       "main": [
         [
           {
-            "node": "Upsert Keyword_Rankings",
+            "node": "Keyword response usable?",
             "type": "main",
             "index": 0
           }
@@ -356,6 +404,24 @@
         [
           {
             "node": "Status OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keyword response usable?": {
+      "main": [
+        [
+          {
+            "node": "Upsert Keyword_Rankings",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Status Upstream Error",
             "type": "main",
             "index": 0
           }

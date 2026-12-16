@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Real-Estate Lead Pipeline → Odoo CRM\\n\\nFacebook Lead Ads → Normalize + Qualify + Segment (auto tag) + Auto assign → Duplicate check in Odoo → Create opportunity → Welcome automation (WhatsApp + Email + Slack to assigned desk).\\n\\n**Segments:** Pool Investment, Joint Venture, Off Plan, Plot Owner, Real Estate Agent (keyword-matched in the Code node)."
+        "content": "Facebook leads are normalized and scored, checked in Odoo by email and phone, then routed to an assigned desk. Welcome messages require the appropriate opt-in."
       },
       "id": "a1fc9017-27b7-4dfc-88dc-b8c9b27dd597",
       "name": "Sticky Note a1fc9017",
@@ -16,7 +16,7 @@
     },
     {
       "parameters": {
-        "content": "### Setup needed\\n- Connect Facebook Lead Ads, Odoo, WhatsApp, Gmail, Slack credentials\\n- Pick the Facebook Page + Lead Form on the trigger\\n- Set WhatsApp phone number ID and the Slack notifications channel\\n- (Optional) map each segment desk to a real Odoo user ID in the Code node to auto-assign a salesperson"
+        "content": "Facebook leads are normalized and scored, checked in Odoo by email and phone, then routed to an assigned desk. Welcome messages require the appropriate opt-in."
       },
       "id": "216109f3-5aa8-4775-9121-fe709a545e77",
       "name": "Sticky Note 216109f3",
@@ -54,41 +54,49 @@
     },
     {
       "parameters": {
-        "jsCode": "const raw = $input.first().json;\n\n// Facebook Lead Ads (simplified output) flattens field_data into top-level keys.\n// Field keys vary per form, so probe common variants defensively.\nfunction pick(obj, keys) {\n  for (const k of keys) {\n    const v = obj[k];\n    if (v !== undefined && v !== null && String(v).trim() !== '') return String(v).trim();\n  }\n  return '';\n}\n\nconst fullName = pick(raw, ['full_name', 'name', 'your_name']);\nconst firstName = pick(raw, ['first_name']);\nconst lastName = pick(raw, ['last_name']);\nconst name = fullName || [firstName, lastName].filter(Boolean).join(' ') || 'Unknown Lead';\n\nconst email = pick(raw, ['email', 'email_address', 'work_email']).toLowerCase();\nlet phone = pick(raw, ['phone_number', 'phone', 'mobile', 'whatsapp_number']);\nphone = phone.replace(/[^\\d+]/g, '');\n\nconst interestRaw = pick(raw, ['interest', 'i_am_interested_in', 'investment_type', 'what_are_you_looking_for', 'service', 'segment']).toLowerCase();\nconst budgetRaw = pick(raw, ['budget', 'investment_budget', 'budget_range']);\nconst cityRaw = pick(raw, ['city', 'location', 'preferred_location']);\n\n// ---- LEAD SEGMENTATION (AUTO TAGGING) ----\nconst SEGMENTS = [\n  { tag: 'Pool Investment',   keywords: ['pool', 'pooled', 'fund'] },\n  { tag: 'Joint Venture',     keywords: ['joint', 'jv', 'partner'] },\n  { tag: 'Off Plan',          keywords: ['off plan', 'offplan', 'off-plan', 'under construction'] },\n  { tag: 'Plot Owner',        keywords: ['plot', 'land'] },\n  { tag: 'Real Estate Agent', keywords: ['agent', 'broker', 'realtor'] },\n];\nlet segment = 'Off Plan'; // fallback bucket\nfor (const s of SEGMENTS) {\n  if (s.keywords.some(k => interestRaw.includes(k))) { segment = s.tag; break; }\n}\n\n// ---- AUTO ASSIGNMENT (per-segment owner desk) ----\n// odooUserId 0 = not mapped yet; set real Odoo res.users IDs during setup to auto-assign salesperson.\nconst AGENT_BY_SEGMENT = {\n  'Pool Investment':   { name: 'Pool Investment Desk', odooUserId: 0 },\n  'Joint Venture':     { name: 'Joint Venture Desk',   odooUserId: 0 },\n  'Off Plan':          { name: 'Off Plan Desk',        odooUserId: 0 },\n  'Plot Owner':        { name: 'Plot Owner Desk',      odooUserId: 0 },\n  'Real Estate Agent': { name: 'Partnerships Desk',    odooUserId: 0 },\n};\nconst agent = AGENT_BY_SEGMENT[segment];\n\n// ---- LEAD QUALIFICATION (scoring) ----\nlet score = 0;\nif (email) score += 30;\nif (phone) score += 30;\nconst budgetNum = parseFloat(budgetRaw.replace(/[^\\d.]/g, '')) || 0;\nif (budgetNum >= 100000) score += 25; else if (budgetNum > 0) score += 10;\nif (cityRaw) score += 15;\nlet quality = 'cold';\nif (score >= 70) quality = 'hot'; else if (score >= 45) quality = 'warm';\n\nconst firstNameOnly = name.split(' ')[0];\n\nreturn [{ json: {\n  name,\n  firstName: firstNameOnly,\n  email,\n  phone,\n  interest: interestRaw,\n  budget: budgetRaw,\n  city: cityRaw,\n  segment,\n  quality,\n  score,\n  assignedAgent: agent.name,\n  assignedUserId: agent.odooUserId,\n  leadId: raw.id || '',\n  createdTime: raw.created_time || $now.toISO(),\n  whatsappBody: 'Hi ' + firstNameOnly + '! Thanks for your interest in ' + segment + ' with Zenith Smart Group. Your specialist (' + agent.name + ') will reach out shortly. Reply here anytime with questions.',\n  emailSubject: 'Welcome to Zenith Smart Group — ' + segment,\n  emailBody: '<p>Hi ' + firstNameOnly + ',</p><p>Thank you for your interest in <b>' + segment + '</b>. Your dedicated specialist <b>' + agent.name + '</b> will contact you shortly.</p><p>Warm regards,<br/>Zenith Smart Group</p>',\n}}];"
+        "jsCode": "const desks = [\n  ['Pool Investment', /\\b(pool|pooled|fund)\\b/i, 'Pool Investment Desk', 0],\n  ['Joint Venture', /\\b(joint|jv|partner)\\b/i, 'Joint Venture Desk', 0],\n  ['Off Plan', /\\b(off[ -]?plan|under construction)\\b/i, 'Off Plan Desk', 0],\n  ['Plot Owner', /\\b(plot|land)\\b/i, 'Plot Owner Desk', 0],\n  ['Real Estate Agent', /\\b(agent|broker|realtor)\\b/i, 'Partnerships Desk', 0],\n];\nfunction pick(form, keys) {\n  for (const key of keys) {\n    const value = form[key];\n    if ((typeof value === 'string' || typeof value === 'number') && String(value).trim()) return String(value).trim();\n  }\n  return '';\n}\nfunction checked(value) {\n  return value === true || (typeof value === 'string' && ['yes','true'].includes(value.trim().toLowerCase()));\n}\nfunction aedAmount(raw) {\n  const clean = raw.toLowerCase().replace(/\\baed\\b/g,'').trim();\n  const match = /^(\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.(\\d+))?\\s*(k|m|million|thousand)?$/.exec(clean);\n  if (!match) return 0;\n  const amount = Number(match[1].replace(/,/g,'')+'.'+(match[2] || '0'));\n  return amount * ({k:1000,thousand:1000,m:1000000,million:1000000}[match[3]] || 1);\n}\nreturn $input.all().map((item,index) => {\n  const raw = item.json;\n  const form = raw.data && !Array.isArray(raw.data) && typeof raw.data === 'object'\n    ? raw.data\n    : Array.isArray(raw.field_data)\n      ? Object.fromEntries(raw.field_data.filter(f => typeof f?.name === 'string').map(f => [f.name, f.values?.[0]]))\n      : raw;\n  const name = pick(form,['full_name','name','your_name'])\n    || [pick(form,['first_name']),pick(form,['last_name'])].filter(Boolean).join(' ')\n    || 'Facebook enquiry';\n  const emailInput = pick(form,['email','email_address','work_email']).toLowerCase();\n  const email = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(emailInput) && emailInput.length <= 254 ? emailInput : '';\n  const phoneInput = pick(form,['phone_number','phone','mobile','whatsapp_number']).replace(/[()\\s.-]/g,'').replace(/^00/,'+');\n  const phone = /^\\+[1-9]\\d{7,14}$/.test(phoneInput) ? phoneInput : '';\n  const interest = pick(form,['interest','i_am_interested_in','investment_type','what_are_you_looking_for','service','segment']);\n  const budget = aedAmount(pick(form,['budget','investment_budget','budget_range']));\n  const city = pick(form,['city','location','preferred_location']);\n  const [segment,,desk,userId] = desks.find(entry => entry[1].test(interest)) ?? desks[2];\n  const score = (email ? 30 : 0) + (phone ? 30 : 0) + (budget >= 100000 ? 25 : budget > 0 ? 10 : 0) + (city ? 15 : 0);\n  const id = pick(raw,['id','leadgen_id']);\n  const quality = score >= 70 ? 'hot' : score >= 45 ? 'warm' : 'cold';\n  const odooValues = {\n    type:'opportunity', name:name+' — '+segment, contact_name:name,\n    ...(email ? {email_from:email} : {}), ...(phone ? {phone} : {}), ...(userId > 0 ? {user_id:userId} : {}),\n    description:['Facebook lead: '+id,'Segment: '+segment,'Desk: '+desk,'Quality: '+quality,'Score: '+score,'Budget AED: '+budget].join(' | '),\n  };\n  return {json:{id,name,email,phone,city,budget,segment,desk,userId,score,quality,odooValues,\n    emailOptIn:checked(form.email_opt_in),whatsappOptIn:checked(form.whatsapp_opt_in)},pairedItem:{item:index}};\n});"
       },
       "id": "13e242a2-0775-429d-a3c4-df64a09c6d42",
       "name": "Normalize & Qualify",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        224,
-        96
+        200,
+        0
       ]
     },
     {
       "parameters": {
         "authentication": "odooApi",
         "resource": "opportunity",
+        "operation": "getAll",
         "limit": 1,
+        "returnAll": false,
         "filters": {
           "filter": [
             {
               "fieldName": "email_from",
-              "value": "={{ $('Normalize & Qualify').item.json.email }}"
+              "operator": "={{ '=ilike' }}",
+              "value": "={{ $json.email.replace(/[\\\\%_]/g, char => '\\\\' + char) }}"
             }
           ]
         },
-        "options": {}
+        "options": {
+          "fieldsList": [
+            "id"
+          ]
+        }
       },
       "id": "2e10698e-7a5a-4874-a2ae-ffe9952d2a3b",
       "name": "Find Existing Lead",
       "type": "n8n-nodes-base.odoo",
       "typeVersion": 2,
       "position": [
-        448,
-        96
+        1060,
+        -100
       ],
-      "alwaysOutputData": true
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -96,17 +104,17 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
+            "typeValidation": "strict",
+            "version": 3
           },
           "conditions": [
             {
-              "id": "dup",
-              "leftValue": "={{ $json.id }}",
-              "rightValue": "",
+              "id": "489fa34a-5aa9-40c1-933a-27bcac79a36b",
+              "leftValue": "={{ Number.isSafeInteger($json.match) }}",
+              "rightValue": true,
               "operator": {
-                "type": "number",
-                "operation": "exists",
+                "type": "boolean",
+                "operation": "true",
                 "singleValue": true
               }
             }
@@ -120,8 +128,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        672,
-        96
+        2310,
+        60
       ]
     },
     {
@@ -129,10 +137,10 @@
         "select": "channel",
         "channelId": {
           "__rl": true,
-          "mode": "list",
-          "value": ""
+          "mode": "id",
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID"
         },
-        "text": "=:warning: *Duplicate lead skipped* — {{ $('Normalize & Qualify').item.json.name }} ({{ $('Normalize & Qualify').item.json.email }}) already exists in Odoo (ID {{ $json.id }}). Segment: {{ $('Normalize & Qualify').item.json.segment }}.",
+        "text": "={{ \"Duplicate Facebook enquiry. Existing Odoo opportunity #\" + $json.match + \".\" }}",
         "otherOptions": {}
       },
       "id": "0a71d225-033c-4340-9944-28fa9a103f17",
@@ -140,9 +148,11 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.5,
       "position": [
-        896,
-        0
-      ]
+        2550,
+        -110
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -151,13 +161,7 @@
         "operation": "create",
         "fieldsToSend": {
           "mappingMode": "defineBelow",
-          "value": {
-            "name": "={{ $('Normalize & Qualify').item.json.name }} — {{ $('Normalize & Qualify').item.json.segment }}",
-            "contact_name": "={{ $('Normalize & Qualify').item.json.name }}",
-            "email_from": "={{ $('Normalize & Qualify').item.json.email }}",
-            "phone": "={{ $('Normalize & Qualify').item.json.phone }}",
-            "description": "=Segment: {{ $('Normalize & Qualify').item.json.segment }} | Quality: {{ $('Normalize & Qualify').item.json.quality }} | Score: {{ $('Normalize & Qualify').item.json.score }} | Budget: {{ $('Normalize & Qualify').item.json.budget }} | City: {{ $('Normalize & Qualify').item.json.city }} | Assigned: {{ $('Normalize & Qualify').item.json.assignedAgent }} | Source: Facebook Lead Ads"
-          }
+          "value": "={{ $('Process One Lead').last(1).json.odooValues }}"
         }
       },
       "id": "3849797a-89d6-4269-af60-f6eb61268b97",
@@ -165,54 +169,61 @@
       "type": "n8n-nodes-base.odoo",
       "typeVersion": 2,
       "position": [
-        896,
-        192
-      ]
+        2550,
+        100
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "operation": "send",
+        "operation": "sendTemplate",
         "phoneNumberId": "REPLACE_WITH_PHONENUMBERID_1",
-        "recipientPhoneNumber": "={{ $('Normalize & Qualify').item.json.phone }}",
-        "textBody": "={{ $('Normalize & Qualify').item.json.whatsappBody }}",
-        "additionalFields": {}
+        "recipientPhoneNumber": "={{ $('Process One Lead').last(1).json.phone }}",
+        "additionalFields": {},
+        "template": "REPLACE_WITH_WELCOME_TEMPLATE|en_US"
       },
       "id": "339b7c1b-506b-4694-abf8-1bedfd542134",
       "name": "Welcome WhatsApp",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1.1,
       "position": [
-        1120,
-        0
-      ]
+        3190,
+        20
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "sendTo": "={{ $('Normalize & Qualify').item.json.email }}",
-        "subject": "={{ $('Normalize & Qualify').item.json.emailSubject }}",
-        "message": "={{ $('Normalize & Qualify').item.json.emailBody }}",
+        "sendTo": "={{ $('Process One Lead').last(1).json.email }}",
+        "subject": "Thank you for your enquiry",
+        "message": "Thank you for your interest in Zenith Smart Group. Our team will review your enquiry.",
         "options": {
           "appendAttribution": false
-        }
+        },
+        "emailType": "text"
       },
       "id": "108f0972-a03e-425a-acd8-ec60a87c5b42",
       "name": "Welcome Email",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1120,
-        192
-      ]
+        3620,
+        30
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "select": "channel",
         "channelId": {
           "__rl": true,
-          "mode": "list",
-          "value": ""
+          "mode": "id",
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID"
         },
-        "text": "=:tada: *New {{ $('Normalize & Qualify').item.json.quality }} lead — {{ $('Normalize & Qualify').item.json.segment }}*\n*Name:* {{ $('Normalize & Qualify').item.json.name }}\n*Email:* {{ $('Normalize & Qualify').item.json.email }}\n*Phone:* {{ $('Normalize & Qualify').item.json.phone }}\n*Score:* {{ $('Normalize & Qualify').item.json.score }} ({{ $('Normalize & Qualify').item.json.quality }})\n*Assigned to:* {{ $('Normalize & Qualify').item.json.assignedAgent }}\n*Odoo Opportunity ID:* {{ $json.id }}",
+        "text": "={{ 'New Facebook opportunity #' + $('Create Odoo Opportunity').last().json.id + ' | Desk: ' + $('Process One Lead').last(1).json.desk + ' | Score: ' + $('Process One Lead').last(1).json.score }}",
         "otherOptions": {}
       },
       "id": "c61b7a09-03db-4b0f-abd0-e2a958051814",
@@ -220,9 +231,365 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.5,
       "position": [
-        1120,
-        384
-      ]
+        3840,
+        100
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Process One Lead",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "id": "e53bf537-0e0d-4feb-95e8-554c9d6b37e5",
+      "position": [
+        420,
+        0
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "name": "Contact Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "id": "69e4e935-de6a-4ec1-9d33-52571cdea8a0",
+      "position": [
+        630,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8bdd2750-de25-432d-9813-24c32eb83a6d",
+              "leftValue": "={{ Boolean($json.id && ($json.email || $json.phone)) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Has Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "id": "01cccb3c-2645-44fc-853a-894c1d69f746",
+      "position": [
+        840,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ac8b246b-0051-40cd-a522-a2741cb5d5d0",
+              "leftValue": "={{ Boolean($json.email) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Lookup Clear?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "id": "4782b52d-0180-4d4b-8686-a0d9a6997243",
+      "position": [
+        1270,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6111ada8-392a-417d-80cf-a0aecd44b29e",
+              "leftValue": "={{ !$json.error && Object.keys($json).length === 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Has Phone?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "id": "9e6ce21b-6eef-4274-91c5-3e227a4380f2",
+      "position": [
+        1480,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "07e96ec8-9c7b-4c4b-9fcd-d2d2a9503ccd",
+              "leftValue": "={{ Boolean($('Process One Lead').last(1).json.phone) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Find Existing Phone",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "id": "d802e359-3512-4795-b808-bc009962bd48",
+      "position": [
+        1690,
+        -70
+      ],
+      "parameters": {
+        "authentication": "odooApi",
+        "resource": "opportunity",
+        "operation": "getAll",
+        "limit": 1,
+        "returnAll": false,
+        "filters": {
+          "filter": [
+            {
+              "fieldName": "phone",
+              "operator": "equal",
+              "value": "={{ $('Process One Lead').last(1).json.phone }}"
+            }
+          ]
+        },
+        "options": {
+          "fieldsList": [
+            "id"
+          ]
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Resolve Lookup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "6ef89d0d-1cd5-44a9-b73c-917c306e65b6",
+      "position": [
+        1900,
+        70
+      ],
+      "parameters": {
+        "jsCode": "const value = $input.first().json;\nconst match = !value.error && Number.isSafeInteger(value.id) && value.id > 0 ? value.id : null;\nconst valid = match !== null || Object.keys(value).length === 0;\nreturn [{json:{match,valid}}];"
+      }
+    },
+    {
+      "name": "Lookup Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "id": "68a0c75c-538f-4909-b617-721c877563dd",
+      "position": [
+        2110,
+        60
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f209d1bb-be57-463d-a23a-ceb974fa32ab",
+              "leftValue": "={{ $json.valid === true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Opportunity Created?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "id": "fbf2f2d2-c49a-4568-b83c-2066d6c2c137",
+      "position": [
+        2760,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d78e0dfb-1bcd-4b75-9de1-c9a5abee2250",
+              "leftValue": "={{ !$json.error && Number.isSafeInteger($json.id) && $json.id > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "WhatsApp Consent?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "id": "2e07fa70-7043-4f78-82a9-9b3153deaa5f",
+      "position": [
+        2980,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "911e13e6-84a2-4275-b5d2-0e1f9fa3cc17",
+              "leftValue": "={{ Boolean($('Process One Lead').last(1).json.phone && $('Process One Lead').last(1).json.whatsappOptIn) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Email Consent?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "id": "6a422750-f4b1-4932-9a69-4770254c5b89",
+      "position": [
+        3410,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7b1b0099-a293-423c-81e9-1f8510815469",
+              "leftValue": "={{ Boolean($('Process One Lead').last(1).json.email && $('Process One Lead').last(1).json.emailOptIn) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Notify Lead Review",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "id": "73eed49a-4924-4b7d-aa9a-2dd1462616be",
+      "position": [
+        2450,
+        370
+      ],
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID"
+        },
+        "text": "Facebook lead intake requires review. Check the form input or Odoo response in the workflow execution.",
+        "otherOptions": {}
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -241,7 +608,55 @@
       "main": [
         [
           {
+            "node": "Process One Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process One Lead": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Contact Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact Valid?": {
+      "main": [
+        [
+          {
+            "node": "Has Email?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Lead Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Email?": {
+      "main": [
+        [
+          {
             "node": "Find Existing Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Has Phone?",
             "type": "main",
             "index": 0
           }
@@ -252,7 +667,83 @@
       "main": [
         [
           {
+            "node": "Lookup Clear?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Clear?": {
+      "main": [
+        [
+          {
+            "node": "Has Phone?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resolve Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Phone?": {
+      "main": [
+        [
+          {
+            "node": "Find Existing Phone",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resolve Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Existing Phone": {
+      "main": [
+        [
+          {
+            "node": "Resolve Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Lookup": {
+      "main": [
+        [
+          {
+            "node": "Lookup Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Valid?": {
+      "main": [
+        [
+          {
             "node": "Is Duplicate?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Lead Review",
             "type": "main",
             "index": 0
           }
@@ -277,21 +768,120 @@
         ]
       ]
     },
+    "Notify Duplicate": {
+      "main": [
+        [
+          {
+            "node": "Process One Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Create Odoo Opportunity": {
+      "main": [
+        [
+          {
+            "node": "Opportunity Created?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Opportunity Created?": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Consent?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Lead Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Consent?": {
       "main": [
         [
           {
             "node": "Welcome WhatsApp",
             "type": "main",
             "index": 0
-          },
+          }
+        ],
+        [
+          {
+            "node": "Email Consent?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Welcome WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Email Consent?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Consent?": {
+      "main": [
+        [
           {
             "node": "Welcome Email",
             "type": "main",
             "index": 0
-          },
+          }
+        ],
+        [
           {
             "node": "Notify Assigned Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Welcome Email": {
+      "main": [
+        [
+          {
+            "node": "Notify Assigned Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Assigned Agent": {
+      "main": [
+        [
+          {
+            "node": "Process One Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Lead Review": {
+      "main": [
+        [
+          {
+            "node": "Process One Lead",
             "type": "main",
             "index": 0
           }

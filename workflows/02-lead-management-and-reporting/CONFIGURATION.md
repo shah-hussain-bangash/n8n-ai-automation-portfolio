@@ -33,6 +33,10 @@ Original account values are not included. Configure the resources in these nodes
 
 This is an inventory of exported credential types, not an exhaustive list of required connections. Nodes with empty configuration may require additional credentials.
 
+## Outreach configuration
+
+Replace `hello_world|en_US` in `Send WhatsApp` with the approved template and language for your WhatsApp Business account. Map the template parameters to the intended lead fields before running a connected test. The `Email Sent` and `WhatsApp Sent` sheet fields track submission receipts. Use provider delivery events for recipient delivery status.
+
 ## Existing source placeholders
 
 - Send Reminder Email
@@ -43,4 +47,4 @@ This is an inventory of exported credential types, not an exhaustive list of req
 
 ## Public-export preparation
 
-Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.
+Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. The webhook approval, provider receipt, lead update and audit logic was revised after isolated execution.

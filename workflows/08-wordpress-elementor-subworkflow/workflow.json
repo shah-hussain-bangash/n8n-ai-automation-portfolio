@@ -35,16 +35,25 @@
         "url": "https://REPLACE_WITH_WORDPRESS_HOST.example.com/wp-json/wp/v2/users/me",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpBasicAuth",
-        "options": {}
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        224,
+        670,
         0
       ],
       "id": "532b85c2-1f0f-41c3-9223-2d403314be64",
-      "name": "WordPress – Connection Test"
+      "name": "WordPress – Connection Test",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -53,40 +62,28 @@
         "authentication": "genericCredentialType",
         "genericAuthType": "httpBasicAuth",
         "sendBody": true,
-        "bodyParameters": {
-          "parameters": [
-            {
-              "name": "title",
-              "value": "={{ $('When Executed by Another Workflow').item.json.page_title }}"
-            },
-            {
-              "name": "status",
-              "value": "={{ $('When Executed by Another Workflow').item.json.page_status }}"
-            },
-            {
-              "name": "content",
-              "value": "This is a test page created automatically by n8n."
-            },
-            {
-              "name": "slug",
-              "value": "={{ $('When Executed by Another Workflow').item.json.page_slug }}"
-            },
-            {
-              "name": "template",
-              "value": "elementor_canvas"
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
             }
-          ]
+          }
         },
-        "options": {}
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  title: $('Validate Page Request').first().json.title,\n  slug: $('Validate Page Request').first().json.slug,\n  status: 'draft',\n  content: '',\n  template: 'elementor_canvas'\n} }}"
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        480,
+        1090,
         0
       ],
       "id": "0e36dbe0-124c-4a8c-9e84-3ef665c182c2",
-      "name": "HTTP Request"
+      "name": "Create Draft Page",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -111,28 +108,220 @@
         "authentication": "genericCredentialType",
         "genericAuthType": "httpBasicAuth",
         "sendBody": true,
-        "bodyParameters": {
-          "parameters": [
-            {
-              "name": "page_id",
-              "value": "={{ $json.id }}"
-            },
-            {
-              "name": "elementor_data",
-              "value": "={{ JSON.stringify($('When Executed by Another Workflow').first().json.elementor_data) }}"
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
             }
-          ]
+          }
         },
-        "options": {}
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  page_id: $('Create Draft Page').first().json.id,\n  elementor_data: JSON.stringify($('Validate Page Request').first().json.layout)\n} }}"
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        704,
+        1510,
         0
       ],
       "id": "8d34e26a-4b77-4d9f-8fe6-1ba5d30cffe3",
-      "name": "HTTP Request1"
+      "name": "Save Elementor Layout",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "122a6710-76db-44c9-9839-63da68fb0d67",
+      "name": "Validate Page Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) return [{json:{valid:false,reason:'Send one page per subworkflow call.'}}];\nconst page = items[0].json;\nconst title = typeof page.page_title === 'string' ? page.page_title.trim() : '';\nconst slug = typeof page.page_slug === 'string' ? page.page_slug.trim() : '';\nconst status = page.page_status === undefined || page.page_status === null ? 'draft' : page.page_status;\nconst layout = page.elementor_data;\nif (!title || !slug) return [{json:{valid:false,reason:'Provide a page title and slug.'}}];\nif (!['draft','pending','private','publish'].includes(status)) {\n  return [{json:{valid:false,reason:'Page status must be draft, pending, private, or publish.'}}];\n}\nif (!Array.isArray(layout) || !layout.length || layout.some(block => !block || typeof block !== 'object' || Array.isArray(block))) {\n  return [{json:{valid:false,reason:'Provide a non-empty array of Elementor objects.'}}];\n}\nreturn [{json:{valid:true,title,slug,status,layout}}];"
+      }
+    },
+    {
+      "id": "f0fdbc2b-2a38-42c3-aea7-9c298fd55b64",
+      "name": "Page Request Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        450,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2f73bf10-540d-4918-bbf9-b41b5245a621",
+              "leftValue": "={{ $json.valid === true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "05120fe9-01e1-44fa-be16-c5a71f876260",
+      "name": "WordPress Connection Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b19a6446-b011-42a9-9ea7-6f6b6104f28b",
+              "leftValue": "={{ !$json.error && Number.isSafeInteger($json.id) && $json.id > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "511c3f29-4fac-4249-b33f-97a173eb2b4c",
+      "name": "Draft Page Confirmed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9132a5a3-c445-4fa7-ac69-9b501867c5c9",
+              "leftValue": "={{ !$json.error && Number.isSafeInteger($json.id) && $json.id > 0 && $json.status === 'draft' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f368e064-f2b8-4f12-9e42-821b2352d1ef",
+      "name": "Finalize Confirmed Layout?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1720,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "85de8d1b-89b6-481a-9adc-93a4c36e7442",
+              "leftValue": "={{ !$json.error\n  && $json.success === true\n  && $json.page_id === $('Create Draft Page').first().json.id\n  && $('Validate Page Request').first().json.status !== 'draft' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "82398752-c1f8-4a37-9ecb-1296da405e0d",
+      "name": "Apply Requested Page Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1930,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://REPLACE_WITH_WORDPRESS_HOST.example.com/wp-json/wp/v2/pages/' + $('Create Draft Page').first().json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { status: $('Validate Page Request').first().json.status } }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "9fc1ae65-8c2e-40e1-8508-4845af4fbff9",
+      "name": "Return Page Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        250
+      ],
+      "parameters": {
+        "jsCode": "const req = $('Validate Page Request').first().json;\nconst response = name => $(name).isExecuted ? $(name).first().json : {};\nconst draft = response('Create Draft Page');\nconst id = Number.isSafeInteger(draft.id) && draft.id > 0 ? draft.id : null;\nconst slug = typeof draft.slug === 'string' ? draft.slug : null;\nconst saved = response('Save Elementor Layout');\nconst final = response('Apply Requested Page Status');\n\nfunction output(ok, stage, reason, status = null, link = null) {\n  return [{json:{ok,stage,reason,page_id:id,slug,requested_status:req.status ?? null,page_status:status,link}}];\n}\n\nif (!req.valid) return output(false,'input',req.reason);\nconst auth = response('WordPress – Connection Test');\nif (auth.error || !Number.isSafeInteger(auth.id) || auth.id <= 0) {\n  return output(false,'connection','WordPress credentials could not be confirmed.');\n}\nif (draft.error || !id || draft.status !== 'draft') {\n  return output(false,'draft','WordPress did not confirm draft creation.');\n}\nif (saved.error || saved.success !== true || saved.page_id !== id) {\n  return output(false,'layout','The layout endpoint did not confirm the created page ID. Review the draft before retrying.','draft');\n}\nif (req.status === 'draft') return output(true,'complete',null,'draft');\nif (final.error || final.id !== id || final.status !== req.status) {\n  return output(false,'finalize','The requested status was not confirmed. Check the existing page before retrying.');\n}\nreturn output(true,'complete',null,final.status,typeof final.link === 'string' ? final.link : null);"
+      }
     }
   ],
   "connections": {
@@ -140,7 +329,36 @@
       "main": [
         [
           {
+            "node": "Validate Page Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Page Request": {
+      "main": [
+        [
+          {
+            "node": "Page Request Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page Request Valid?": {
+      "main": [
+        [
+          {
             "node": "WordPress – Connection Test",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Page Result",
             "type": "main",
             "index": 0
           }
@@ -151,18 +369,94 @@
       "main": [
         [
           {
-            "node": "HTTP Request",
+            "node": "WordPress Connection Valid?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "HTTP Request": {
+    "WordPress Connection Valid?": {
       "main": [
         [
           {
-            "node": "HTTP Request1",
+            "node": "Create Draft Page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Page Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Draft Page": {
+      "main": [
+        [
+          {
+            "node": "Draft Page Confirmed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Page Confirmed?": {
+      "main": [
+        [
+          {
+            "node": "Save Elementor Layout",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Page Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Elementor Layout": {
+      "main": [
+        [
+          {
+            "node": "Finalize Confirmed Layout?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize Confirmed Layout?": {
+      "main": [
+        [
+          {
+            "node": "Apply Requested Page Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Page Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply Requested Page Status": {
+      "main": [
+        [
+          {
+            "node": "Return Page Result",
             "type": "main",
             "index": 0
           }

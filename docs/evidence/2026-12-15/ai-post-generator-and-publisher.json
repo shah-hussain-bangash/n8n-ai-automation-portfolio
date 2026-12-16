@@ -1,0 +1,683 @@
+{
+  "project": "10 - AI Post Generator and Publisher",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "nodes": 25,
+  "connections": 32,
+  "scope": "Native n8n routing and HTTP download ran with synthetic topic rows and a loopback Unsplash endpoint. Gemini, Telegram, LinkedIn and Sheets were represented by fixtures. The LinkedIn stand-in checked the binary MIME and captured post text. No live messages, posts, or spreadsheet changes were made.",
+  "original_export": {
+    "source_sha256": "04e87625f1a38d46691847c9d8fae012bec57ccc4d96c91baf118f45b14cc845",
+    "scenarios": [
+      {
+        "scenario": "approved-image",
+        "expected_route": "approved",
+        "passed": false,
+        "image_requests": [
+          "search",
+          "image",
+          "record"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": null,
+            "postText": null,
+            "urn": "urn:li:share:501"
+          }
+        ],
+        "used_row_outputs": [],
+        "manual_notice_reached": false
+      },
+      {
+        "scenario": "empty-queue",
+        "expected_route": "no-topic",
+        "passed": false,
+        "image_requests": [],
+        "approval_steps": [],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": false
+      },
+      {
+        "scenario": "reject-then-approve",
+        "expected_route": "approved",
+        "passed": false,
+        "image_requests": [
+          "search",
+          "search",
+          "image",
+          "record"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": null,
+            "postText": null,
+            "urn": "urn:li:share:501"
+          }
+        ],
+        "used_row_outputs": [],
+        "manual_notice_reached": false
+      },
+      {
+        "scenario": "three-rejections",
+        "expected_route": "exhausted",
+        "passed": false,
+        "image_requests": [
+          "search",
+          "search",
+          "search",
+          "search",
+          "search"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "data": {
+              "approved": false
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": false,
+        "error": "Original fixture stopped after four approval loops. [line 1]"
+      },
+      {
+        "scenario": "text-approval",
+        "expected_route": "exhausted",
+        "passed": false,
+        "image_requests": [
+          "search"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": "true"
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": false,
+        "error": "Wrong type: 'true' is a string but was expecting a boolean [condition 0, item 0]"
+      },
+      {
+        "scenario": "bad-model",
+        "expected_route": "model-error",
+        "passed": false,
+        "image_requests": [],
+        "approval_steps": [],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": false,
+        "error": "\u067e\u0627\u0631\u0633 JSON \u0634\u06a9\u0633\u062a \u062e\u0648\u0631\u062f: Not valid JSON [line 14]"
+      },
+      {
+        "scenario": "no-photo",
+        "expected_route": "no-photo",
+        "passed": false,
+        "image_requests": [
+          "search",
+          "search",
+          "search",
+          "search",
+          "search"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "data": {
+              "approved": false
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": false,
+        "error": "Original fixture stopped after four approval loops. [line 1]"
+      },
+      {
+        "scenario": "tracking-failure",
+        "expected_route": "track-error",
+        "passed": false,
+        "image_requests": [
+          "search",
+          "image",
+          "record"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": false,
+        "error": "Bad gateway - the service failed to handle your request"
+      },
+      {
+        "scenario": "wrong-image-type",
+        "expected_route": "media-error",
+        "passed": false,
+        "image_requests": [
+          "search",
+          "image",
+          "record"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "text/html",
+            "topicId": null,
+            "postText": null,
+            "urn": "urn:li:share:501"
+          }
+        ],
+        "used_row_outputs": [],
+        "manual_notice_reached": false
+      },
+      {
+        "scenario": "reserve-failure",
+        "expected_route": "reserve-error",
+        "passed": false,
+        "image_requests": [
+          "search",
+          "image",
+          "record"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": null,
+            "postText": null,
+            "urn": "urn:li:share:501"
+          }
+        ],
+        "used_row_outputs": [],
+        "manual_notice_reached": false
+      },
+      {
+        "scenario": "missing-post-id",
+        "expected_route": "post-error",
+        "passed": false,
+        "image_requests": [
+          "search",
+          "image",
+          "record"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": null,
+            "postText": null,
+            "status": "unknown"
+          }
+        ],
+        "used_row_outputs": [],
+        "manual_notice_reached": false
+      },
+      {
+        "scenario": "writeback-failure",
+        "expected_route": "writeback-error",
+        "passed": false,
+        "image_requests": [
+          "search",
+          "image",
+          "record"
+        ],
+        "approval_steps": [
+          {
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": null,
+            "postText": null,
+            "urn": "urn:li:share:501"
+          }
+        ],
+        "used_row_outputs": [],
+        "manual_notice_reached": false
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "f5b303f655620708bbbb52bcc5d77c97e3e90b20c4a1e1c6267d56e662c11716",
+    "scenarios": [
+      {
+        "scenario": "approved-image",
+        "expected_route": "approved",
+        "passed": true,
+        "image_requests": [
+          "search",
+          "record",
+          "image"
+        ],
+        "approval_steps": [
+          {
+            "reviewedId": "topic-1",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [
+          {
+            "id": "topic-1",
+            "status": "publishing"
+          }
+        ],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": "topic-1",
+            "postText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "urn": "urn:li:share:501"
+          }
+        ],
+        "used_row_outputs": [
+          {
+            "id": "topic-1",
+            "status": "used",
+            "linkedin_urn": "urn:li:share:501"
+          }
+        ],
+        "manual_notice_reached": false
+      },
+      {
+        "scenario": "empty-queue",
+        "expected_route": "no-topic",
+        "passed": true,
+        "image_requests": [],
+        "approval_steps": [],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": true
+      },
+      {
+        "scenario": "reject-then-approve",
+        "expected_route": "approved",
+        "passed": true,
+        "image_requests": [
+          "search",
+          "search",
+          "record",
+          "image"
+        ],
+        "approval_steps": [
+          {
+            "reviewedId": "topic-1",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "reviewedId": "topic-2",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [
+          {
+            "id": "topic-2",
+            "status": "publishing"
+          }
+        ],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": "topic-2",
+            "postText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "urn": "urn:li:share:501"
+          }
+        ],
+        "used_row_outputs": [
+          {
+            "id": "topic-2",
+            "status": "used",
+            "linkedin_urn": "urn:li:share:501"
+          }
+        ],
+        "manual_notice_reached": false
+      },
+      {
+        "scenario": "three-rejections",
+        "expected_route": "exhausted",
+        "passed": true,
+        "image_requests": [
+          "search",
+          "search",
+          "search"
+        ],
+        "approval_steps": [
+          {
+            "reviewedId": "topic-1",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "reviewedId": "topic-2",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": false
+            }
+          },
+          {
+            "reviewedId": "topic-3",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": false
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": true
+      },
+      {
+        "scenario": "text-approval",
+        "expected_route": "exhausted",
+        "passed": true,
+        "image_requests": [
+          "search",
+          "search",
+          "search"
+        ],
+        "approval_steps": [
+          {
+            "reviewedId": "topic-1",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": "true"
+            }
+          },
+          {
+            "reviewedId": "topic-2",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": "true"
+            }
+          },
+          {
+            "reviewedId": "topic-3",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": "true"
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": true
+      },
+      {
+        "scenario": "bad-model",
+        "expected_route": "model-error",
+        "passed": true,
+        "image_requests": [],
+        "approval_steps": [],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": true
+      },
+      {
+        "scenario": "no-photo",
+        "expected_route": "no-photo",
+        "passed": true,
+        "image_requests": [
+          "search"
+        ],
+        "approval_steps": [],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": true
+      },
+      {
+        "scenario": "tracking-failure",
+        "expected_route": "track-error",
+        "passed": true,
+        "image_requests": [
+          "search",
+          "record"
+        ],
+        "approval_steps": [
+          {
+            "reviewedId": "topic-1",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": true
+      },
+      {
+        "scenario": "wrong-image-type",
+        "expected_route": "media-error",
+        "passed": true,
+        "image_requests": [
+          "search",
+          "record",
+          "image"
+        ],
+        "approval_steps": [
+          {
+            "reviewedId": "topic-1",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": true
+      },
+      {
+        "scenario": "reserve-failure",
+        "expected_route": "reserve-error",
+        "passed": true,
+        "image_requests": [
+          "search",
+          "record",
+          "image"
+        ],
+        "approval_steps": [
+          {
+            "reviewedId": "topic-1",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [
+          {
+            "url": "https://images.unsplash.com/fixture.jpg"
+          }
+        ],
+        "linkedin_outputs": [],
+        "used_row_outputs": [],
+        "manual_notice_reached": true
+      },
+      {
+        "scenario": "missing-post-id",
+        "expected_route": "post-error",
+        "passed": true,
+        "image_requests": [
+          "search",
+          "record",
+          "image"
+        ],
+        "approval_steps": [
+          {
+            "reviewedId": "topic-1",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [
+          {
+            "id": "topic-1",
+            "status": "publishing"
+          }
+        ],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": "topic-1",
+            "postText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "status": "unknown"
+          }
+        ],
+        "used_row_outputs": [],
+        "manual_notice_reached": true
+      },
+      {
+        "scenario": "writeback-failure",
+        "expected_route": "writeback-error",
+        "passed": true,
+        "image_requests": [
+          "search",
+          "record",
+          "image"
+        ],
+        "approval_steps": [
+          {
+            "reviewedId": "topic-1",
+            "reviewedText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "data": {
+              "approved": true
+            }
+          }
+        ],
+        "reservation_outputs": [
+          {
+            "id": "topic-1",
+            "status": "publishing"
+          }
+        ],
+        "linkedin_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": "topic-1",
+            "postText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "urn": "urn:li:share:501"
+          }
+        ],
+        "used_row_outputs": [
+          {
+            "attachedMime": "image/jpeg",
+            "topicId": "topic-1",
+            "postText": "A useful board-game design observation.\n\nPhoto by Fixture Photographer on Unsplash: https://unsplash.com/@fixture?utm_source=n8n_portfolio&utm_medium=referral",
+            "urn": "urn:li:share:501"
+          }
+        ],
+        "manual_notice_reached": true
+      }
+    ]
+  }
+}

@@ -1,11 +1,11 @@
 {
   "workflow": "Master Traffic Orchestrator",
-  "nodes": 13,
-  "connections": 13,
+  "nodes": 15,
+  "connections": 20,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 28,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static graph checks and five local native subworkflow reporting scenarios with simulated providers."
 }

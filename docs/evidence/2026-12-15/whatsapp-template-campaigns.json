@@ -1,0 +1,214 @@
+{
+  "project": "04 - WhatsApp Template Campaigns",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "nodes": 24,
+  "connections": 12,
+  "scope": "Isolated n8n executions with synthetic Google Sheets results and synthetic CSV upload items. The CSV extractor, recipient rules, and two loops ran as n8n nodes. The form trigger, Google Sheets, provider calls and wait timing used stand-ins. The form authentication, WOZTELL template setup, sheet status writeback and live delivery were outside runtime verification.",
+  "original_export": {
+    "source_sha256": "fd7d7fed2007cc6e1132a561d91eaecee12b365dd54dbd5519582864719d3ff9",
+    "scenarios": [
+      {
+        "scenario": "sheet-valid",
+        "input_path": "sheet",
+        "input_rows": 2,
+        "expected_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "observed_provider_recipients": [
+          null
+        ],
+        "passed": false
+      },
+      {
+        "scenario": "sheet-no-eligible",
+        "input_path": "sheet",
+        "input_rows": 4,
+        "expected_provider_recipients": [],
+        "observed_provider_recipients": [
+          null
+        ],
+        "passed": false
+      },
+      {
+        "scenario": "sheet-empty",
+        "input_path": "sheet",
+        "input_rows": 0,
+        "expected_provider_recipients": [],
+        "observed_provider_recipients": [
+          null
+        ],
+        "passed": false
+      },
+      {
+        "scenario": "sheet-duplicate",
+        "input_path": "sheet",
+        "input_rows": 3,
+        "expected_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "observed_provider_recipients": [
+          null
+        ],
+        "passed": false
+      },
+      {
+        "scenario": "csv-valid",
+        "input_path": "csv",
+        "input_rows": 2,
+        "expected_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "observed_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "csv-invalid",
+        "input_path": "csv",
+        "input_rows": 4,
+        "expected_provider_recipients": [],
+        "observed_provider_recipients": [
+          "0012025550101",
+          "=1+2",
+          "+12025550102",
+          "+12025550103"
+        ],
+        "passed": false
+      },
+      {
+        "scenario": "csv-opt-out",
+        "input_path": "csv",
+        "input_rows": 3,
+        "expected_provider_recipients": [
+          "+12025550102"
+        ],
+        "observed_provider_recipients": [
+          "+12025550101",
+          "+1-202-555-0101",
+          "+12025550102"
+        ],
+        "passed": false
+      },
+      {
+        "scenario": "csv-duplicate",
+        "input_path": "csv",
+        "input_rows": 3,
+        "expected_provider_recipients": [
+          "+12025550101",
+          "+12025550103"
+        ],
+        "observed_provider_recipients": [
+          "+1 (202) 555-0101",
+          "+12025550101",
+          "+12025550103"
+        ],
+        "passed": false
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "ad65f2c40a00db4fd7bdbe52380276bd2dff0e889cec81ec11d057857a86ca0f",
+    "scenarios": [
+      {
+        "scenario": "sheet-valid",
+        "input_path": "sheet",
+        "input_rows": 2,
+        "expected_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "observed_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "sheet-no-eligible",
+        "input_path": "sheet",
+        "input_rows": 4,
+        "expected_provider_recipients": [],
+        "observed_provider_recipients": [],
+        "passed": true
+      },
+      {
+        "scenario": "sheet-empty",
+        "input_path": "sheet",
+        "input_rows": 0,
+        "expected_provider_recipients": [],
+        "observed_provider_recipients": [],
+        "passed": true
+      },
+      {
+        "scenario": "sheet-duplicate",
+        "input_path": "sheet",
+        "input_rows": 3,
+        "expected_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "observed_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "csv-valid",
+        "input_path": "csv",
+        "input_rows": 2,
+        "expected_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "observed_provider_recipients": [
+          "+12025550101",
+          "+12025550102"
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "csv-invalid",
+        "input_path": "csv",
+        "input_rows": 4,
+        "expected_provider_recipients": [],
+        "observed_provider_recipients": [],
+        "passed": true
+      },
+      {
+        "scenario": "csv-opt-out",
+        "input_path": "csv",
+        "input_rows": 3,
+        "expected_provider_recipients": [
+          "+12025550102"
+        ],
+        "observed_provider_recipients": [
+          "+12025550102"
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "csv-duplicate",
+        "input_path": "csv",
+        "input_rows": 3,
+        "expected_provider_recipients": [
+          "+12025550101",
+          "+12025550103"
+        ],
+        "observed_provider_recipients": [
+          "+12025550101",
+          "+12025550103"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "published_export_sha256": "1108f40c0888425f8063cc1a4f9239c04fc6dde14a78cb3eb90b40d0fd8f640b",
+  "publication_changes_after_execution": "Canvas notes only. Non-note nodes and connections were compared for exact equality."
+}

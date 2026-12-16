@@ -1,11 +1,11 @@
 {
   "workflow": "AI Outbound Call Agent",
-  "nodes": 8,
-  "connections": 9,
+  "nodes": 11,
+  "connections": 13,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 15,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static JSON and graph inspection. Local n8n execution verified nine cases with a simulated ElevenLabs API and Sheets boundary."
 }

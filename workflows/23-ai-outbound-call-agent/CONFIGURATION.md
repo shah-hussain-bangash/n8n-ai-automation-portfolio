@@ -1,10 +1,13 @@
 # Configuration
 
-Original account values are not included. Configure the resources in these nodes after import. Numbered placeholders distinguish original resource values; use the same replacement wherever a placeholder repeats. Do not treat placeholders as usable credentials.
+Configure the resources and credentials after importing the inactive workflow.
 
-| Node | Public placeholder |
+| Setting | Purpose |
 | --- | --- |
-| Start AI Call (ElevenLabs + Twilio) | `REPLACE_WITH_PROVIDER_ID_1` |
+| `ELEVENLABS_AGENT_ID` | Agent ID sent as `agent_id` |
+| `ELEVENLABS_PHONE_NUMBER_ID` | ElevenLabs phone number ID sent as `agent_phone_number_id` |
+| Sheet `Phone` column | Store the international number as text with its leading `+` |
+| ElevenLabs HTTP header credential | Authenticate the outbound call and conversation lookup |
 
 ## Credential types present in the source
 
@@ -18,8 +21,8 @@ No legacy placeholder markers detected.
 
 ## Google Sheets mapped columns
 
-No explicit column mappings exported.
+Set the spreadsheet and tab on both Sheets nodes. Configure a stable key for matching the existing lead row and map the outcome columns explicitly. The current export has no explicit column mappings.
 
 ## Public-export preparation
 
-Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.
+Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. The workflow sends a call request for an eligible lead with a valid international phone number. A missing conversation ID, rejected call, or incomplete result requires review before replay.

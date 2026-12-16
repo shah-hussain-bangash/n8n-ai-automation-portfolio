@@ -266,6 +266,19 @@
         448,
         192
       ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $('Classify Status').all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1382,
+        40
+      ],
+      "id": "777ecac8-90a5-4e27-bcda-a4a984b5db9e",
+      "name": "Return Uptime Status"
     }
   ],
   "connections": {
@@ -325,6 +338,24 @@
         [
           {
             "node": "Log Downtime Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Uptime Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Downtime Alert": {
+      "main": [
+        [
+          {
+            "node": "Return Uptime Status",
             "type": "main",
             "index": 0
           }

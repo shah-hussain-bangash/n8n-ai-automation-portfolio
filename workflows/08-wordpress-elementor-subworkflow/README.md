@@ -1,43 +1,31 @@
 # WordPress Elementor Subworkflow
 
-Callable workflow accepting page title, slug, status and Elementor layout data; tests WordPress authentication, creates a page and calls a custom layout-save endpoint.
+Callable n8n workflow for creating a WordPress page and saving its Elementor layout. It creates a draft first, validates the layout receipt against the new page ID, then applies a requested non-draft status.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
-
-## Architecture
-
-Entry points: `When Executed by Another Workflow`
-
-Integrations: WordPress REST API, HTTP Basic authentication / WordPress application password, Custom Elementor save endpoint.
+**Status:** Inactive by default. A native Execute Sub-workflow node and native HTTP nodes were rehearsed against a local WordPress and Elementor stand-in.
 
 ## Setup
 
-1. Import [workflow.json](workflow.json) into a compatible n8n installation. Verify that every node type and exported node version is supported.
-2. Create the service credentials and replace all values listed in [CONFIGURATION.md](CONFIGURATION.md), including any existing source placeholders.
-3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
-4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
+1. Import [workflow.json](workflow.json) into n8n.
+2. Configure a staging WordPress host and application-password credential using [CONFIGURATION.md](CONFIGURATION.md).
+3. Confirm the custom Elementor endpoint accepts the documented payload and returns a matching page receipt.
+4. In the calling workflow, select this subworkflow, enable waiting for completion, and use **Run once for each item** when processing a list.
+5. Start with a draft on staging. Inspect the returned page ID, open the draft in Elementor, and verify the rendered layout before requesting publication.
 
-## Review before activation
+## Result and failure handling
 
-- Requires an existing custom /wp-json/zenith-n8n/v1/elementor/save server endpoint. Its plugin or implementation is not included in this export.
-- Configure a staging WordPress site, restricted credentials and draft page status before testing; the workflow can create pages.
-- The save request reads $json.id from the page-create response. Verify that response shape and Elementor layout schema.
-- WordPress – Connection Test1 is a disconnected diagnostic node with a source page ID; choose an appropriate test page if using it.
+The caller gets one result containing `ok`, `stage`, `reason`, `page_id`, `slug`, `requested_status`, `page_status`, and `link`. Failure stages are `input`, `connection`, `draft`, `layout`, and `finalize`.
+
+If layout confirmation fails, use the returned page ID to inspect the draft before retrying. A final status timeout or unexpected response leaves the final status unconfirmed. Check the existing page by ID before retrying. If draft creation times out without returning an ID, look up the intended slug on staging before sending a new request.
 
 ## Validation
 
-5 nodes and 3 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+The corrected workflow passed **12 of 12** local scenarios in n8n 2.50.6. The original passed **3 of 12** on the same behavior checks. Tests covered ordering, one layout per page, invalid input, authentication failure, missing IDs, layout errors, and final status confirmation.
 
-## Node inventory
+![Twelve isolated n8n execution results for the WordPress Elementor Subworkflow](../../docs/images/execution-evidence/wordpress-elementor-subworkflow.png)
 
-| Node | Type | Exported operation |
-| --- | --- | --- |
-| When Executed by Another Workflow | `n8n-nodes-base.executeWorkflowTrigger` | default |
-| WordPress – Connection Test | `n8n-nodes-base.httpRequest` | default |
-| HTTP Request | `n8n-nodes-base.httpRequest` | default |
-| WordPress – Connection Test1 | `n8n-nodes-base.httpRequest` | default |
-| HTTP Request1 | `n8n-nodes-base.httpRequest` | default |
+[Execution evidence](../../docs/evidence/2026-12-15/wordpress-elementor-subworkflow.json) · [Structural validation](validation.json). The custom plugin, live WordPress permissions, Elementor rendering, and live publication remain outside verification.
 
 ## Source
 
-Prepared from the owner-supplied export `WordPress Elementor Builder.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+Prepared from the owner-supplied export `WordPress Elementor Builder.json`. The disconnected page lookup is retained as a staging diagnostic.

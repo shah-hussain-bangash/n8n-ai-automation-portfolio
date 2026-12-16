@@ -575,7 +575,7 @@
           "conditions": [
             {
               "id": "95bca22f-4ba4-4b15-8451-23ac93c74f5c",
-              "leftValue": "={{ $json.data.approved }}",
+              "leftValue": "={{ $json.data?.approved === true }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -962,7 +962,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -96,
+        96,
         832
       ],
       "id": "448b2051-e7d7-43d6-920e-7aa6e7c4cd29",
@@ -983,6 +983,53 @@
       ],
       "id": "c2e3c37b-79e8-45ee-b0c1-e13ce378c562",
       "name": "Telegram Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "87511d75-af14-4d34-aa21-733598b27137",
+              "leftValue": "={{ typeof $json.urn === 'string' && /^urn:li:[^:\\s]+:[^\\s]+$/.test($json.urn) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -134,
+        832
+      ],
+      "id": "5db3165a-8929-4bf2-ac6c-055aef806f17",
+      "name": "LinkedIn post receipt valid?"
+    },
+    {
+      "parameters": {
+        "errorMessage": "LinkedIn returned no valid post reference. Check LinkedIn for an existing post before retrying."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        96,
+        1002
+      ],
+      "id": "73273ebb-1e35-4ae4-b2ac-5d44c3d8dfaf",
+      "name": "LinkedIn receipt missing"
     }
   ],
   "connections": {
@@ -1336,7 +1383,25 @@
       "main": [
         [
           {
+            "node": "LinkedIn post receipt valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn post receipt valid?": {
+      "main": [
+        [
+          {
             "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "LinkedIn receipt missing",
             "type": "main",
             "index": 0
           }

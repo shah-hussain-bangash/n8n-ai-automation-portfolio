@@ -1,0 +1,47 @@
+# Workflow catalog reconciliation
+
+Reviewed 15 December 2026. The 24 repository exports were inspected as JSON, not just by directory title. Their internal workflow names were compared with the visible first page of the source workspace. Name equality is a candidate identity match, not proof of matching revisions.
+
+## Existing exports
+
+| Catalog ID | Export workflow name | Nodes | First-page name match |
+| --- | --- | ---: | --- |
+| 01 | Real Estate Lead Management (AI) | 37 | Yes |
+| 02 | Final Lead Management Automation With Power BI | 50 | Yes |
+| 03 | Email Reply Automation (Outlook + Google Sheets) | 27 | Not visible |
+| 04 | Send WhatsApp bulk template messages from Google Sheets or CSV via WOZTELL | 24 | Yes |
+| 05 | Generate videos automatically with Veo3 Fast API, Google Drive & email notifications | 29 | Not visible |
+| 06 | Complete Lead Management Automation (Google Sheets CRM) | 48 | Yes |
+| 07 | Real Estate Lead Automation | 28 | Yes |
+| 08 | WordPress Elementor Builder | 12 | Yes |
+| 09 | Elementor Website Builder | 11 | Yes |
+| 10 | Post Generator & Publisher (Test - LLG) | 25 | Yes |
+| 11 | Whatsapp API Integration | 22 | Yes |
+| 12 | Real Estate Lead Pipeline → Odoo CRM | 23 | Yes |
+| 13 | Zenith AI Bot | 9 | Yes |
+| 14 | WF-02 GA4 Daily Collector | 7 | Yes |
+| 15 | WF-04 GSC Daily Collector | 9 | Yes |
+| 16 | WF-06 Uptime Monitor | 8 | Yes |
+| 17 | WF-07 PageSpeed Monitor | 9 | Yes |
+| 18 | WF-08 Keyword Ranking | 9 | Yes |
+| 19 | WF-01 Master Traffic Orchestrator | 15 | Yes |
+| 20 | EspoCRM Lead Managament Automation Complete | 34 | Yes |
+| 21 | Customer Email Reply Management - EspoCRM | 50 | Yes |
+| 22 | Social Media Post Automation | 38 | Yes |
+| 23 | AI Outbound Call Agent (ElevenLabs + Twilio) | 11 | Yes |
+| 24 | SEO Monitoring Pipeline (GSC → Sheets → Slack) | 85 | Yes |
+
+## Expansion review
+
+22 existing export names match the visible source inventory; two are not on the first page. Additional source workflows require individual review before they can be classified as new, duplicates, subworkflows or obsolete drafts. Priority areas: SEO audit orchestration, lead routing, approved communications, CRM reporting and backup. Private workspace names, credentials, and operational statistics are intentionally omitted from the expansion list.
+
+## Acceptance checklist for each addition
+
+- Obtain authorized source JSON and reconcile identity/revision against existing exports.
+- Check dependencies, template attribution and permission to publish.
+- Strip credentials, webhook secrets, personal data and internal account references; keep the export inactive.
+- Add project README, setup guide, validation results and reproducible synthetic fixtures.
+- Exercise success, failure, duplicate and approval paths as relevant; do not contact live recipients.
+- Capture genuine execution output and label simulated integrations; link evidence from the project and portfolio index.
+
+No new source exports or live execution results are claimed by this inventory review. The second source inventory page and individual cloud workflow definitions were not accessible through the read-only browser interface.

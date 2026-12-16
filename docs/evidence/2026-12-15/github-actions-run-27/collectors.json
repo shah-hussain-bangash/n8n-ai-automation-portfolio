@@ -1,0 +1,130 @@
+{
+  "n8n_version": "2.50.6",
+  "environment": "local n8n with synthetic provider data",
+  "simulated_boundaries": [
+    "collector input",
+    "provider response",
+    "Google Sheets writer"
+  ],
+  "case_count": 13,
+  "collectors": {
+    "14-ga4-daily-collector": {
+      "source_sha256": "fd567948fb7c5a26309571283cdcd5d2098c89b6cfcc932806644d15d59fbe36",
+      "observations": [
+        {
+          "scenario": "valid",
+          "status": "Status OK",
+          "reached_sink": true,
+          "fields": {
+            "Date": "2026-12-01",
+            "Sessions": 17,
+            "Users": 12
+          }
+        },
+        {
+          "scenario": "missing-input",
+          "status": "Status Skipped",
+          "reached_sink": false,
+          "fields": {}
+        }
+      ]
+    },
+    "15-gsc-daily-collector": {
+      "source_sha256": "cc01ccbc256ceb5097c676f30d96a2fe133fea14c53de53e4daed79672da19a9",
+      "observations": [
+        {
+          "scenario": "valid",
+          "status": "Status OK",
+          "reached_sink": true,
+          "fields": {
+            "Date": "2026-12-01",
+            "Clicks": 3,
+            "Impressions": 12,
+            "CTR": 0.25,
+            "Position": 2
+          }
+        },
+        {
+          "scenario": "no-data",
+          "status": "GSC no data or error",
+          "reached_sink": false,
+          "fields": {}
+        },
+        {
+          "scenario": "upstream-error",
+          "status": "GSC no data or error",
+          "reached_sink": false,
+          "fields": {}
+        },
+        {
+          "scenario": "missing-input",
+          "status": "Status Skipped",
+          "reached_sink": false,
+          "fields": {}
+        }
+      ]
+    },
+    "17-pagespeed-monitor": {
+      "source_sha256": "12ada8344c242be5513ed37af36438bdd4c6fa1be562a6b2713ed8611b5d1d04",
+      "observations": [
+        {
+          "scenario": "valid",
+          "status": "Status OK",
+          "reached_sink": true,
+          "fields": {
+            "Performance_Score": 82
+          }
+        },
+        {
+          "scenario": "upstream-error",
+          "status": "Status Upstream Error",
+          "reached_sink": false,
+          "fields": {
+            "Performance_Score": null
+          }
+        },
+        {
+          "scenario": "missing-input",
+          "status": "Status Skipped",
+          "reached_sink": false,
+          "fields": {}
+        }
+      ]
+    },
+    "18-keyword-ranking": {
+      "source_sha256": "95f38d2da59c6164c6f56d689ed56379403844b9ff7f7c8991952d448655ef42",
+      "observations": [
+        {
+          "scenario": "valid",
+          "status": "Status OK",
+          "reached_sink": true,
+          "fields": {
+            "Position": 3,
+            "Found": true
+          }
+        },
+        {
+          "scenario": "absent",
+          "status": "Status OK",
+          "reached_sink": true,
+          "fields": {
+            "Position": null,
+            "Found": false
+          }
+        },
+        {
+          "scenario": "upstream-error",
+          "status": "Status Upstream Error",
+          "reached_sink": false,
+          "fields": {}
+        },
+        {
+          "scenario": "missing-input",
+          "status": "Status Skipped",
+          "reached_sink": false,
+          "fields": {}
+        }
+      ]
+    }
+  }
+}

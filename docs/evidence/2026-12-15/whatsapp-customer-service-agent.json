@@ -1,0 +1,468 @@
+{
+  "project": "11 - WhatsApp Customer Service Agent",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "nodes": 22,
+  "connections": 27,
+  "scope": "Synthetic WhatsApp Trigger output was passed to native n8n routing, loops and expressions. The AI agent, stock and order sheet calls and outbound WhatsApp sends were simulated. Google Sheets read-only tool definitions and the order-write key were checked structurally. No live webhook, customer records, tool calls, writes or WhatsApp delivery were tested.",
+  "original_export": {
+    "source_sha256": "6e192447a20933daf27d547deee7f50add402faa653db9efc03257153066757e",
+    "scenarios": [
+      {
+        "scenario": "faq-reply",
+        "expected_route": "faq",
+        "passed": true,
+        "agent_requests": [
+          {
+            "question": "What are your hours?",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "statuses-only",
+        "expected_route": "ignore",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": null,
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": null,
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "media-only",
+        "expected_route": "ignore",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": null,
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "different-business",
+        "expected_route": "ignore",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": "What are your hours?",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "malformed-event",
+        "expected_route": "ignore",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": "Hi",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "bogus",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "two-senders",
+        "expected_route": "two",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": "Hours please",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "valid-order",
+        "expected_route": "order",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": "ORDER SKU-1 2",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "duplicate-event",
+        "expected_route": "order",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": "ORDER SKU-1 2",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "recorded-replay",
+        "expected_route": "replay",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": "ORDER SKU-1 2",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "invalid-quantity",
+        "expected_route": "invalid",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": "ORDER SKU-1 0",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "insufficient-stock",
+        "expected_route": "stock",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": "ORDER SKU-1 99",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "sheet-write-error",
+        "expected_route": "error",
+        "passed": false,
+        "agent_requests": [
+          {
+            "question": "ORDER SKU-1 2",
+            "output": "Fixture response from the FAQ."
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "2468bc4615ba73675a20252bd44ca1c1fdd5742eff6c84419ff40345e6fa39a4",
+    "scenarios": [
+      {
+        "scenario": "faq-reply",
+        "expected_route": "faq",
+        "passed": true,
+        "agent_requests": [
+          {
+            "question": "What are your hours?",
+            "output": "Fixture response from the FAQ.",
+            "sessionKey": "101010101:12025550101"
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "statuses-only",
+        "expected_route": "ignore",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "media-only",
+        "expected_route": "ignore",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "different-business",
+        "expected_route": "ignore",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "malformed-event",
+        "expected_route": "ignore",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "two-senders",
+        "expected_route": "two",
+        "passed": true,
+        "agent_requests": [
+          {
+            "question": "Hours please",
+            "output": "Fixture response from the FAQ.",
+            "sessionKey": "101010101:12025550101"
+          },
+          {
+            "question": "Any promotions?",
+            "output": "Fixture response from the FAQ.",
+            "sessionKey": "101010101:12025550102"
+          }
+        ],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Fixture response from the FAQ."
+          },
+          {
+            "recipient": "12025550102",
+            "message": "Fixture response from the FAQ."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": []
+      },
+      {
+        "scenario": "valid-order",
+        "expected_route": "order",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Your request for 2 \u00d7 SKU-1 was recorded for review. Our team will confirm fulfillment."
+          }
+        ],
+        "order_lookup_executed": true,
+        "inventory_lookup_executed": true,
+        "order_write_outputs": [
+          {
+            "message_id": "wamid.fixture-order",
+            "sender": "12025550101",
+            "sku": "SKU-1",
+            "quantity": 2,
+            "status": "pending_review"
+          }
+        ]
+      },
+      {
+        "scenario": "duplicate-event",
+        "expected_route": "order",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "Your request for 2 \u00d7 SKU-1 was recorded for review. Our team will confirm fulfillment."
+          }
+        ],
+        "order_lookup_executed": true,
+        "inventory_lookup_executed": true,
+        "order_write_outputs": [
+          {
+            "message_id": "wamid.fixture-repeat",
+            "sender": "12025550101",
+            "sku": "SKU-1",
+            "quantity": 2,
+            "status": "pending_review"
+          }
+        ]
+      },
+      {
+        "scenario": "recorded-replay",
+        "expected_route": "replay",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [],
+        "order_lookup_executed": true,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": [],
+        "order_write_errors": []
+      },
+      {
+        "scenario": "invalid-quantity",
+        "expected_route": "invalid",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "To request an order, send ORDER followed by the item SKU and a quantity from 1 to 100."
+          }
+        ],
+        "order_lookup_executed": false,
+        "inventory_lookup_executed": false,
+        "order_write_outputs": [],
+        "order_write_errors": []
+      },
+      {
+        "scenario": "insufficient-stock",
+        "expected_route": "stock",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "The requested quantity of SKU-1 is not available. Please ask our team about alternatives."
+          }
+        ],
+        "order_lookup_executed": true,
+        "inventory_lookup_executed": true,
+        "order_write_outputs": [],
+        "order_write_errors": []
+      },
+      {
+        "scenario": "sheet-write-error",
+        "expected_route": "error",
+        "passed": true,
+        "agent_requests": [],
+        "outgoing_payloads": [
+          {
+            "recipient": "12025550101",
+            "message": "I could not confirm that your order request was saved. Please ask our team to check."
+          }
+        ],
+        "order_lookup_executed": true,
+        "inventory_lookup_executed": true,
+        "order_write_outputs": [
+          {
+            "id": "wamid.fixture-error",
+            "from": "12025550101",
+            "text": "ORDER SKU-1 2",
+            "sessionKey": "101010101:12025550101",
+            "isOrder": true,
+            "valid": true,
+            "sku": "SKU-1",
+            "quantity": 2,
+            "stockVerified": true
+          }
+        ],
+        "order_write_errors": [
+          "Simulated Google Sheets write failure"
+        ]
+      }
+    ]
+  }
+}

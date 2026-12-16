@@ -1,44 +1,34 @@
 # Elementor Chat Agent
 
-Chat-triggered Anthropic agent with image uploads, screenshot-to-Elementor instructions and an n8n workflow tool, intended to delegate website-building actions to a configured workflow.
+Turn a brief or screenshot into an Elementor design plan. An explicit `draft:` request sends editable containers, headings and text to the configured [WordPress Elementor builder](../08-wordpress-elementor-subworkflow/README.md).
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
-
-## Architecture
-
-Entry points: `When chat message received`
-
-Integrations: Anthropic, n8n Workflow Tool.
+**Status:** Inactive by default. The chat is available through the n8n editor. Native Anthropic and subworkflow nodes were exercised against local test endpoints.
 
 ## Setup
 
-1. Import [workflow.json](workflow.json) into a compatible n8n installation. Verify that every node type and exported node version is supported.
-2. Create the service credentials and replace all values listed in [CONFIGURATION.md](CONFIGURATION.md), including any existing source placeholders.
-3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
-4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
+1. Import this workflow and the linked builder into the same n8n project.
+2. In the Anthropic Chat Model node, attach credentials and choose an image-capable model. See [configuration](CONFIGURATION.md).
+3. In **Create Elementor Draft**, select the imported staging builder workflow. Publish that builder in staging so the local chat can call it.
+4. Use the editor chat to send a brief or a single screenshot. Begin with a planning request, then test a `draft:` request and inspect the staged page by ID.
 
-## Review before activation
+## Chat requests
 
-- Call n8n Workflow Tool has no configured target workflow or input mappings. Select and map an imported builder workflow explicitly; numbering does not connect them.
-- Basic LLM Chain and its model branch are disconnected from the active chat path. Configure or remove them deliberately.
-- The system prompt targets a specific test site and page, replaced here with placeholders. Set a staging destination and enforce its draft-only restrictions in the called workflow as well.
-- Verify uploaded-image handling and tool-input validation against the chosen Anthropic model and destination workflow.
+| Request | Result |
+| --- | --- |
+| `Describe this landing page` with an optional screenshot | A design plan and notes on missing assets |
+| `draft: Create an editable brochure draft` | A staging draft ID after the builder confirms the draft |
+| Blank message with no image, unsupported file, or several images | Input feedback before calling the model |
+
+The initial Elementor draft uses native containers, headings and text widgets. Add the design's imagery, forms, navigation, custom styling, and responsive refinements in Elementor using the plan. The builder receives a fixed `draft` status and the chat accepts no existing page ID for edits. If the builder returns an ID with an uncertain result, review the existing page before retrying.
 
 ## Validation
 
-6 nodes and 3 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+The corrected workflow passed **12 of 12** local scenarios in n8n 2.50.6. The original passed **3 of 12**. The tests checked image bytes sent to the model, separation of planning and draft creation, validation of model output, preservation of the draft status, and handling of an unconfirmed builder response.
 
-## Node inventory
+![Twelve execution results for Elementor Chat Agent](../../docs/images/execution-evidence/elementor-chat-agent.png)
 
-| Node | Type | Exported operation |
-| --- | --- | --- |
-| When chat message received | `@n8n/n8n-nodes-langchain.chatTrigger` | default |
-| Basic LLM Chain | `@n8n/n8n-nodes-langchain.chainLlm` | default |
-| Anthropic Chat Model | `@n8n/n8n-nodes-langchain.lmChatAnthropic` | default |
-| AI Agent | `@n8n/n8n-nodes-langchain.agent` | default |
-| Anthropic Chat Model1 | `@n8n/n8n-nodes-langchain.lmChatAnthropic` | default |
-| Call n8n Workflow Tool | `@n8n/n8n-nodes-langchain.toolWorkflow` | default |
+[Execution evidence](../../docs/evidence/2026-12-15/elementor-chat-agent.json) · [Structural validation](validation.json). Local tests used synthetic chat inputs and simulated model and builder responses. Browser uploads, live Anthropic responses, actual WordPress writes, and Elementor rendering remain unverified.
 
 ## Source
 
-Prepared from the owner-supplied export `Elementor Website Builder.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+Prepared from the owner-supplied export `Elementor Website Builder.json`. The model-driven workflow tool was replaced with an explicit, draft-only subworkflow call.

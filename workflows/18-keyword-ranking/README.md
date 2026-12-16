@@ -20,13 +20,13 @@ Integrations: SerpApi, Google Sheets, Parent n8n workflow.
 ## Review before activation
 
 - Requires Website_ID, Domain and Keyword from a caller and a configured SerpApi credential.
-- The matching code uses substring matching on normalized URLs. Validate hostname matching to avoid unrelated domains or paths being counted.
+- Ranking uses exact hostname or subdomain matching. Configure the intended search market and verify representative keywords.
 - The search requests up to 100 results, but this does not establish a complete or location-independent ranking. Configure country, language and device as required.
-- Explicitly handle provider errors, empty results and unavailable ranking separately; the source parser sets ok=true even when no result is found.
+- Successful searches without a matching domain return an unranked result. Provider errors return a collector warning and skip the ranking upsert. [Integrated suite evidence](../../docs/evidence/2026-12-15/traffic-suite-integration.json).
 
 ## Validation
 
-7 nodes and 6 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+9 nodes and 8 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Local fixtures verified ranked results, unranked results, missing input, and a provider error.
 
 ## Node inventory
 
@@ -36,6 +36,8 @@ Integrations: SerpApi, Google Sheets, Parent n8n workflow.
 | Has Keyword? | `n8n-nodes-base.if` | default |
 | SERP Search | `n8n-nodes-base.httpRequest` | default |
 | Find Rank | `n8n-nodes-base.code` | default |
+| Keyword response usable? | `n8n-nodes-base.if` | default |
+| Status Upstream Error | `n8n-nodes-base.code` | default |
 | Upsert Keyword_Rankings | `n8n-nodes-base.googleSheets` | appendOrUpdate |
 | Status OK | `n8n-nodes-base.set` | default |
 | Status Skipped | `n8n-nodes-base.set` | default |

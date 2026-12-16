@@ -1,31 +1,11 @@
 # Configuration
 
-Original account values are not included. Configure the resources in these nodes after import. Numbered placeholders distinguish original resource values; use the same replacement wherever a placeholder repeats. Do not treat placeholders as usable credentials.
-
-| Node | Public placeholder |
+| Workflow node | Setup |
 | --- | --- |
-| API Request: Check Task Status | `REPLACE_WITH_API_KEY_1` |
-| Send Email: API Error - Task ID Missing | `REPLACE_WITH_EMAIL_1` |
-| Upload File to Google Drive | `REPLACE_WITH_DRIVEID_1` |
-| Send Email: API Error - Task Failed | `REPLACE_WITH_EMAIL_1` |
-| Set Google Drive Permissions | `REPLACE_WITH_FILEID_1` |
-| Veo 3 Fast API Processor | `REPLACE_WITH_API_KEY_1` |
-| Send an email : Video Link | `REPLACE_WITH_EMAIL_1` |
+| On form submission | Attach an HTTP Basic Auth credential and use the form with authorized operators. |
+| Veo 3 Fast API Processor and API Request: Check Task Status | Attach an HTTP Header Auth credential whose header name is `x-rapidapi-key`. Confirm the provider endpoint and model version. |
+| Evaluate Prediction Status | Replace `REPLACE_WITH_VIDEO_DOWNLOAD_HOST` with the exact trusted public hostname serving the provider's video files, such as `media.example.com`. Enter only the hostname. |
+| Upload File to Google Drive | Attach a Drive credential and replace `REPLACE_WITH_DRIVEID_1` and `REPLACE_WITH_FOLDERID_1`. Use a folder with the intended access policy. |
+| All email nodes | Attach SMTP credentials. Set `REPLACE_WITH_SMTP_SENDER` and `REPLACE_WITH_NOTIFICATION_EMAIL` to the sender and test recipient addresses. |
 
-## Credential types present in the source
-
-`googleDriveOAuth2Api`
-
-This is an inventory of exported credential types, not an exhaustive list of required connections. Nodes with empty configuration may require additional credentials.
-
-## Existing source placeholders
-
-No legacy placeholder markers detected.
-
-## Google Sheets mapped columns
-
-No explicit column mappings exported.
-
-## Public-export preparation
-
-Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.
+The workflow polls at most five times. The initial wait is 35 seconds and subsequent checks are 30 seconds apart. Terminal failures, unexpected responses and incomplete output go to the failure notification. Successful output must be a single HTTPS video URL on the configured host. The workflow downloads without redirects, accepts an MP4 binary, and sends the Drive link after upload returns a usable file ID. Access follows the destination folder's permissions.

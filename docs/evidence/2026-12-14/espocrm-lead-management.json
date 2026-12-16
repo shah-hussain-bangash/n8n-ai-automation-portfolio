@@ -1,0 +1,110 @@
+{
+  "project": "20 - EspoCRM Lead Management",
+  "source": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/blob/main/workflows/20-espocrm-lead-management/workflow.json",
+  "tested_date": "2026-12-14",
+  "n8n_version": "2.50.6",
+  "source_sha256": "ea5b5b25d8d05a7f7293f8f4b2fedfe419d31c9076d1e33d8502c4bad4621cf4",
+  "test_scope": "Native n8n lead intake, duplicate lookup, and create/update requests against a local EspoCRM stand-in. Synthetic records. The AI classification, Slack approval, and outbound delivery paths were outside this test.",
+  "original": [
+    {
+      "scenario": "new",
+      "expected_calls": [
+        "GET",
+        "POST"
+      ],
+      "observed_calls": [
+        "GET",
+        "POST"
+      ],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "replay",
+      "expected_calls": [
+        "GET",
+        "PATCH"
+      ],
+      "observed_calls": [
+        "GET",
+        "PATCH"
+      ],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "missing-email",
+      "expected_calls": [],
+      "observed_calls": [],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "quoted-message",
+      "expected_calls": [
+        "GET",
+        "POST"
+      ],
+      "observed_calls": [
+        "GET"
+      ],
+      "passed": false,
+      "n8n_exit": 1
+    }
+  ],
+  "failure": "Create New Lead - EspoCRM rejected a lead containing literal quotation marks with: The value in the \"JSON Body\" field is not valid JSON.",
+  "local_candidate_changes": [
+    "Serialized interpolated strings in the create and update JSON bodies.",
+    "Simplified the duplicate lookup expression while retaining email or normalized phone matching.",
+    "Used the documented PUT method for record updates."
+  ],
+  "local_candidate": [
+    {
+      "scenario": "new",
+      "expected_calls": [
+        "GET",
+        "POST"
+      ],
+      "observed_calls": [
+        "GET",
+        "POST"
+      ],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "replay",
+      "expected_calls": [
+        "GET",
+        "PUT"
+      ],
+      "observed_calls": [
+        "GET",
+        "PUT"
+      ],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "missing-email",
+      "expected_calls": [],
+      "observed_calls": [],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "quoted-message",
+      "expected_calls": [
+        "GET",
+        "POST"
+      ],
+      "observed_calls": [
+        "GET",
+        "POST"
+      ],
+      "passed": true,
+      "n8n_exit": 0
+    }
+  ],
+  "deployment_status": "Local verification only. The GitHub export and live n8n workflow were not modified."
+}

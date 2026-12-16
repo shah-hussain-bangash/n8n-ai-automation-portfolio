@@ -1,11 +1,17 @@
 {
   "workflow": "AI Video Generation and Delivery",
-  "nodes": 27,
-  "connections": 13,
+  "nodes": 29,
+  "connections": 17,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 32,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static graph checks and nine isolated n8n cases using a loopback prediction and media API plus simulated Drive and SMTP.",
+  "execution_evidence": {
+    "path": "../../docs/evidence/2026-12-15/ai-video-generation-and-delivery.json",
+    "original_passed": 1,
+    "corrected_passed": 9,
+    "scenarios": 9
+  }
 }

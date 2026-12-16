@@ -1,11 +1,17 @@
 {
   "workflow": "Facebook Leads to Odoo CRM",
-  "nodes": 11,
-  "connections": 8,
+  "nodes": 23,
+  "connections": 30,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [],
   "sanitization_changes": 17,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static structure and twelve native n8n checks with a local Odoo JSON-RPC fixture and simulated Facebook, Slack, Gmail and WhatsApp.",
+  "execution_evidence": {
+    "path": "../../docs/evidence/2026-12-15/facebook-leads-to-odoo.json",
+    "original_passed": 1,
+    "corrected_passed": 12,
+    "scenarios": 12
+  }
 }

@@ -2,7 +2,7 @@
 
 Webhook lead intake, EspoCRM duplicate search and create/update operations, OpenAI classification and drafting, Slack approval, email/WhatsApp outreach, notes and opportunity-related steps.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive export. The lead intake, duplicate search, and create/update paths passed five local n8n scenarios with synthetic data and a simulated EspoCRM API. Create and update requests serialize interpolated strings so quotation marks stay valid in JSON. Record updates use the [documented EspoCRM PUT method](https://docs.espocrm.com/development/api/crud/#update). [Execution evidence](../../docs/evidence/2026-12-14/espocrm-export-regression.json).
 
 ## Architecture
 

@@ -10,7 +10,7 @@ Original account values are not included. Configure the resources in these nodes
 | Slack Notification (Customer Interested) | `REPLACE_WITH_CHANNELID_1` |
 | Create Call Task (Interested) | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
 | Update Lead Status (Meeting Requested) | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
-| Create Calendar Event (Meeting) | `REPLACE_WITH_CALENDAR_1` |
+| Create Calendar Event (Meeting), disabled | `REPLACE_WITH_CALENDAR_1` |
 | Slack Notification (Meeting Requested) | `REPLACE_WITH_CHANNELID_1` |
 | Update Lead Status (Question) | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
 | Slack Notification (Question Received) | `REPLACE_WITH_CHANNELID_1` |
@@ -39,4 +39,4 @@ No legacy placeholder markers detected.
 
 ## Public-export preparation
 
-Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.
+Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Match replies against a unique Lead ID. Sales confirms the meeting date and time through the meeting-request notification. The fixed-time Calendar node is disabled in this export.

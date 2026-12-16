@@ -16,13 +16,21 @@ Original account values are not included. Configure the resources in these nodes
 | Send Email (Brevo) | `REPLACE_WITH_EMAIL_1` |
 | Send WhatsApp | `REPLACE_WITH_PHONENUMBERID_1` |
 | Update Google Sheets (Contacted) | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
-| Log & Audit Trail | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
+| Log & Audit Trail | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_3` |
 | Check Response Status | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
 | Update Status (Interested/Meeting) | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
 | Send Reminder WhatsApp | `REPLACE_WITH_PHONENUMBERID_1` |
-| Create Call Task (in Sheet) | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_1` |
+| Create Call Task (in Sheet) | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_4` |
 | Notify Sales Team (Follow-up) | `REPLACE_WITH_USER_1` |
 | Save AI Data to Google Sheets1 | `REPLACE_WITH_DOCUMENTID_1`, `REPLACE_WITH_SHEETNAME_2` |
+
+## CRM and follow-up tabs
+
+- **CRM tab** uses `REPLACE_WITH_SHEETNAME_1`. Keep a unique `Lead ID` and a clean `Email` column. Existing records with mixed-case email should be normalized to lowercase after resolving collisions. Google Sheets matches the submitted spelling and its lowercase form.
+- **Audit tab** uses `REPLACE_WITH_SHEETNAME_3`. Use headers `Lead ID`, `Status`, `Previous Status`, `New Status`, `Email Sent`, `WhatsApp Sent`, and `Last Updated`.
+- **Call task tab** uses `REPLACE_WITH_SHEETNAME_4`. Use headers `Lead ID`, `Lead`, and `Task`. The workflow creates or refreshes the task by Lead ID.
+- Set the CRM `ReplyStatus` column to `Replied` when a reply is confirmed or `No Reply` when a call follow-up is warranted. Empty, missing, or ambiguous status rows produce no call task. Populate the status through your CRM process.
+- Set the approved WhatsApp template and parameters in `Send WhatsApp`. The email and WhatsApp receipt fields record provider submission acceptance. Recipient delivery depends on provider delivery events.
 
 ## Credential types present in the source
 
@@ -41,4 +49,4 @@ This is an inventory of exported credential types, not an exhaustive list of req
 
 ## Public-export preparation
 
-Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.
+Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. The published CRM writers use raw cell values. The webhook, outreach, and follow-up paths were revised after rehearsal.

@@ -1,46 +1,35 @@
 # WhatsApp Customer Service Agent
 
-Incoming WhatsApp messages feed a Gemini agent with conversation memory and Google Sheets tools; agent replies are sent back to the originating contact.
+Routes inbound WhatsApp text to a Gemini agent for FAQ and stock questions. Explicit order commands follow a separate Google Sheets path for inventory verification and request logging.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
-
-## Architecture
-
-Entry points: `WhatsApp Trigger`
-
-Integrations: WhatsApp Business, Google Gemini, Google Sheets tools.
+**Status:** Inactive by default. Native n8n routing was tested with synthetic webhook events and simulated agent, Google Sheets and WhatsApp responses.
 
 ## Setup
 
-1. Import [workflow.json](workflow.json) into a compatible n8n installation. Verify that every node type and exported node version is supported.
-2. Create the service credentials and replace all values listed in [CONFIGURATION.md](CONFIGURATION.md), including any existing source placeholders.
-3. Configure destination resources, expected field names, template mappings and access scopes. Use isolated test accounts and synthetic data.
-4. Resolve the review items below, then manually test success, rejection, missing-data and provider-failure paths. Inspect delivery/audit results before activation.
+1. Import [workflow.json](workflow.json) and configure an isolated WhatsApp Business number and test spreadsheet using [CONFIGURATION.md](CONFIGURATION.md).
+2. Select a Gemini model and connect the read-only FAQ and inventory tabs. Keep the orders data outside the agent's tools.
+3. Rehearse a normal enquiry and an order request from test numbers before activating the workflow. Confirm message routing, session isolation, and the resulting orders sheet row.
+4. Serialize order writes for this sheet. The workflow checks the WhatsApp message ID and uses it as the row key. Google Sheets provides an upsert, and simultaneous deliveries still need operational serialization.
 
-## Review before activation
+## Customer interactions
 
-- Get Inventory, Get FAQ and Post Orders are configured with resource=spreadsheet and create-style fields, not inventory/FAQ row reads or order-row writes. Configure their intended operations, schemas and destinations.
-- The memory expression uses json["messages[0]"].from, while other nodes use json.messages[0].from. Verify the event shape and correct the session key before activation.
-- The agent assumes a text message is present. Add handling for status updates, media and malformed events.
-- Configure WhatsApp webhook verification, credentials, phone number ID and approved messaging behavior.
+| Input | Behavior |
+| --- | --- |
+| Normal text enquiry | Route to the FAQ and inventory assistant. Use a conversation key scoped to the business number and sender. |
+| `ORDER SKU-1 2` | Validate the SKU and quantity, check stock, and record `pending_review` if the sheet write is confirmed. |
+| Delivery status, media-only message, malformed event, or another business number | Skip the event before contacting the agent or Sheets. |
+| A replay of an already recorded order message | Skip the new write and acknowledgement. |
+
+An order acknowledgement confirms a request for review. Fulfillment, stock reservations, and payments are handled separately.
 
 ## Validation
 
-8 nodes and 7 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+The corrected workflow passed **12 of 12** isolated scenarios in n8n 2.50.6. The original passed **1 of 12** on the same checks. Cases included multiple senders, wrong business number, delivery status, media, malformed input, duplicate and replayed order messages, stock shortage, and a failed order write.
 
-## Node inventory
+![Twelve isolated execution results for the WhatsApp Customer Service Agent](../../docs/images/execution-evidence/whatsapp-customer-service-agent.png)
 
-| Node | Type | Exported operation |
-| --- | --- | --- |
-| WhatsApp Trigger | `n8n-nodes-base.whatsAppTrigger` | default |
-| AI Agent | `@n8n/n8n-nodes-langchain.agent` | default |
-| Google Gemini Chat Model | `@n8n/n8n-nodes-langchain.lmChatGoogleGemini` | default |
-| Simple Memory | `@n8n/n8n-nodes-langchain.memoryBufferWindow` | default |
-| Get Inventory | `n8n-nodes-base.googleSheetsTool` | default |
-| Get FAQ | `n8n-nodes-base.googleSheetsTool` | default |
-| Post Orders | `n8n-nodes-base.googleSheetsTool` | default |
-| Send message | `n8n-nodes-base.whatsApp` | send |
+[Execution evidence](../../docs/evidence/2026-12-15/whatsapp-customer-service-agent.json) · [Structural validation](validation.json). Live webhook registration, Gemini tool calls, Sheets writes, and WhatsApp delivery remain unverified.
 
 ## Source
 
-Prepared from the owner-supplied export `Whatsapp API Integration.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+Prepared from the owner-supplied export `Whatsapp API Integration.json`. The FAQ and inventory tools are now read-only. The order writer moved to an explicit branch outside the agent.

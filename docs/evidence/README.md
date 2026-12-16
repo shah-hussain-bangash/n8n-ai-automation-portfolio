@@ -1,0 +1,55 @@
+# Workflow execution evidence
+
+All **24 workflow exports** passed structural validation and matched the SHA-256 fingerprints recorded in their execution evidence. Projects **14–19** share one five-scenario integration report. The checks used synthetic data and simulated integrations. Live accounts and production delivery still require connected testing.
+
+![Portfolio verification results across 24 workflow exports and the current n8n rehearsal suite](../images/execution-evidence/portfolio-verification.png)
+
+| ID | Workflow | Recorded evidence | Scope |
+| --- | --- | --- | --- |
+| 01 | [AI Real Estate Lead Management](../../workflows/01-ai-real-estate-lead-management/README.md) | [4 approval cases](../../workflows/01-ai-real-estate-lead-management/approval-execution.json) | Lead intake, Odoo create/update, approval and outreach routing. |
+| 02 | [Lead Management, Outreach and Reporting](../../workflows/02-lead-management-and-reporting/README.md) | [9/9 cases](2026-12-15/lead-outreach-reporting.json) | Explicit approval, provider receipts and outreach status. |
+| 03 | [AI Email Reply Management](../../workflows/03-email-reply-management/README.md) | [11/11 cases](2026-12-15/ai-email-reply-management.json) | Reply classification, callback and meeting routing. |
+| 04 | [WhatsApp Template Campaigns](../../workflows/04-whatsapp-template-campaigns/README.md) | [8/8 cases](2026-12-15/whatsapp-template-campaigns.json) | CSV and Sheets eligibility, opt-in and recipient deduplication. |
+| 05 | [AI Video Generation and Delivery](../../workflows/05-ai-video-generation/README.md) | [9/9 cases](2026-12-15/ai-video-generation-and-delivery.json) | Prompt serialization, polling limits and confirmed Drive uploads. |
+| 06 | [Google Sheets Lead CRM](../../workflows/06-google-sheets-lead-crm/README.md) | [12/12 cases](2026-12-15/google-sheets-lead-crm.json) | Lead identity, duplicate handling, approvals and follow-up. |
+| 07 | [Real Estate Lead Agent](../../workflows/07-real-estate-lead-agent/README.md) | [12/12 cases](2026-12-15/real-estate-lead-agent.json) | Odoo lookup and writes, approval and channel receipts. |
+| 08 | [WordPress Elementor Subworkflow](../../workflows/08-wordpress-elementor-subworkflow/README.md) | [12/12 cases](2026-12-15/wordpress-elementor-subworkflow.json) | Draft-first creation, matched Elementor save receipt and final status. |
+| 09 | [Elementor Chat Agent](../../workflows/09-elementor-chat-agent/README.md) | [12/12 cases](2026-12-15/elementor-chat-agent.json) | Screenshot intake, design plans and draft-only builder requests. |
+| 10 | [AI Post Generator and Publisher](../../workflows/10-ai-post-generator-publisher/README.md) | [12/12 cases](2026-12-15/ai-post-generator-and-publisher.json) | Telegram review, image handling and LinkedIn post receipt. |
+| 11 | [WhatsApp Customer Service Agent](../../workflows/11-whatsapp-customer-service-agent/README.md) | [12/12 cases](2026-12-15/whatsapp-customer-service-agent.json) | Sender routing, order validation and replay handling. |
+| 12 | [Facebook Leads to Odoo CRM](../../workflows/12-facebook-leads-to-odoo/README.md) | [12/12 cases](2026-12-15/facebook-leads-to-odoo.json) | Facebook field mapping, Odoo duplicate checks and channel consent. |
+| 13 | [Zenith Slack AI Bot](../../workflows/13-zenith-slack-ai-bot/README.md) | [12/12 cases](2026-12-15/zenith-slack-ai-bot.json) | Threaded replies, conversation isolation and Slack receipts. |
+| 14 | [GA4 Daily Collector](../../workflows/14-ga4-daily-collector/README.md) | [Shared traffic suite](2026-12-15/traffic-suite-integration.json) | Daily sessions and active users in the shared traffic run. |
+| 15 | [GSC Daily Collector](../../workflows/15-gsc-daily-collector/README.md) | [Shared traffic suite](2026-12-15/traffic-suite-integration.json) | Daily search metrics, empty results and upstream errors. |
+| 16 | [Website Uptime Monitor](../../workflows/16-uptime-monitor/README.md) | [Shared traffic suite](2026-12-15/traffic-suite-integration.json) | Healthy, failing and missing endpoints and uptime alerts. |
+| 17 | [PageSpeed Performance Monitor](../../workflows/17-pagespeed-monitor/README.md) | [Shared traffic suite](2026-12-15/traffic-suite-integration.json) | Page performance scores, missing input and provider errors. |
+| 18 | [Keyword Ranking Collector](../../workflows/18-keyword-ranking/README.md) | [Shared traffic suite](2026-12-15/traffic-suite-integration.json) | Keyword results, absence and upstream errors. |
+| 19 | [Master Traffic Orchestrator](../../workflows/19-master-traffic-orchestrator/README.md) | [Shared traffic suite](2026-12-15/traffic-suite-integration.json) | Collector invocation, batching and the Slack summary. |
+| 20 | [EspoCRM Lead Management](../../workflows/20-espocrm-lead-management/README.md) | [5/5 cases](2026-12-14/espocrm-export-regression.json) | CRM creation and update, including quotation-mark replay. |
+| 21 | [EspoCRM Email Reply Management](../../workflows/21-espocrm-email-reply-management/README.md) | [10/10 cases](2026-12-15/espocrm-email-reply-management.json) | Reply routing and Dubai meeting-time validation. |
+| 22 | [Social Media Post Automation](../../workflows/22-social-media-post-automation/README.md) | [8/8 cases](2026-12-15/social-media-post-automation.json) | LinkedIn approval, publication and status writeback. |
+| 23 | [AI Outbound Call Agent](../../workflows/23-ai-outbound-call-agent/README.md) | [9/9 cases](2026-12-15/ai-outbound-call-agent.json) | Outbound call eligibility and completion gating. |
+| 24 | [Multi-site Traffic Monitoring](../../workflows/24-multi-site-traffic-monitoring/README.md) | [20 checks and 320 linked rows](2026-12-15/multi-site-traffic-monitoring.json) | Ordered and reordered metrics plus a 320-row association check. |
+
+## Before-and-after CRM evidence
+
+[EspoCRM initial rehearsal](2026-12-14/espocrm-lead-management.json) records three passing cases out of four on the original export and four passing cases on the local correction. The [updated export regression](2026-12-14/espocrm-export-regression.json) records five passing cases, including a replay with quotation marks. The CRM endpoint was simulated.
+
+## Real estate lead case study
+
+The [two-minute walkthrough](../REAL_ESTATE_LEAD_CASE_STUDY.md) shows the recorded approval scenarios, how to reproduce them and how to measure a connected pilot. In [GitHub Actions run #27](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49518560435), the fixture execution and evidence upload steps passed. The [archived run outputs](2026-12-15/github-actions-run-27/README.md) include the original JSON for intake, approval, uptime and analytics collectors, with SHA-256 checksums.
+
+## Latest repeatable checks
+
+The December 15 audit reran **23 cases across six workflows** using n8n 2.50.6. Project 01 has separate intake and approval suites. The uptime and four analytics collector scripts cover Projects 14–18. The records in the table provide the execution context for the rest of the portfolio.
+
+[Portfolio verification and current fixture output](2026-12-15/portfolio-verification.json) · [Successful GitHub Actions run #26](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49492516339)
+
+To reproduce these six workflow checks, install n8n 2.50.6 and run the existing scripts from the repository root.
+
+```bash
+python3 scripts/rehearse_uptime.py
+python3 scripts/rehearse_lead_intake.py
+python3 scripts/rehearse_lead_approval.py
+python3 scripts/rehearse_collectors.py
+```

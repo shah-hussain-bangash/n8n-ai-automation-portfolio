@@ -1,27 +1,12 @@
 # Configuration
 
-Original account values are not included. Configure the resources in these nodes after import. Numbered placeholders distinguish original resource values; use the same replacement wherever a placeholder repeats. Do not treat placeholders as usable credentials.
-
-| Node | Public placeholder |
+| Item | Setup |
 | --- | --- |
-| Anthropic Chat Model | `REPLACE_WITH_MODEL_1` |
-| AI Agent | `REPLACE_WITH_TEST_PAGE_ID`, `REPLACE_WITH_WORDPRESS_HOST` |
-| Anthropic Chat Model1 | `REPLACE_WITH_MODEL_1` |
+| Anthropic Chat Model | Attach the Anthropic credential and replace `REPLACE_WITH_MODEL_1` with an image-capable model enabled for the account. |
+| Create Elementor Draft | Replace `REPLACE_WITH_ELEMENTOR_BUILDER_WORKFLOW_ID` by selecting the imported Project 08 staging builder. Publish it in staging so n8n can execute it. Ensure it accepts `page_title`, `page_slug`, `page_status`, and `elementor_data`. |
+| Staging WordPress | Configure the host, WordPress credentials, and Elementor save endpoint in [Project 08](../08-wordpress-elementor-subworkflow/CONFIGURATION.md). |
+| Chat access | The trigger is private in the export. Use the editor chat for review. Configure authentication and authorized user access if exposing the chat to operators outside the editor. |
 
-## Credential types present in the source
+Send one brief of up to 6,000 characters and optionally one PNG, JPEG, WebP or GIF screenshot. Plain requests return a design plan. An explicit `draft:` prefix permits a new draft.
 
-`anthropicApi`
-
-This is an inventory of exported credential types, not an exhaustive list of required connections. Nodes with empty configuration may require additional credentials.
-
-## Existing source placeholders
-
-No legacy placeholder markers detected.
-
-## Google Sheets mapped columns
-
-No explicit column mappings exported.
-
-## Public-export preparation
-
-Workflow activation disabled; exported account credential references, cached resource labels/links and deployment metadata removed; hardcoded contact and resource values replaced. Source files remain unchanged. Existing node logic, layout and connections are retained.
+The wrapper accepts a builder receipt only when it confirms `ok: true`, stage `complete`, a numeric positive `page_id`, and `page_status: draft`. For missing or incompatible receipts, check the staging builder execution and any page ID returned before retrying.

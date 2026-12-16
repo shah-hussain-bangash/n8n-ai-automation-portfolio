@@ -1,0 +1,71 @@
+{
+  "project": "20 - EspoCRM Lead Management",
+  "tested_date": "2026-12-14",
+  "source": "EspoCRM Lead Managament Automation Complete",
+  "source_sha256": "63515bff42b515744d7566a22dee1c4bbccf86bcadc8a3b43a289ec8658fbd34",
+  "n8n_version": "2.50.6",
+  "scenarios": [
+    {
+      "scenario": "new",
+      "expected_calls": [
+        "GET",
+        "POST"
+      ],
+      "observed_calls": [
+        "GET",
+        "POST"
+      ],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "replay",
+      "expected_calls": [
+        "GET",
+        "PUT"
+      ],
+      "observed_calls": [
+        "GET",
+        "PUT"
+      ],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "quoted-replay",
+      "expected_calls": [
+        "GET",
+        "PUT"
+      ],
+      "observed_calls": [
+        "GET",
+        "PUT"
+      ],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "missing-email",
+      "expected_calls": [],
+      "observed_calls": [],
+      "passed": true,
+      "n8n_exit": 0
+    },
+    {
+      "scenario": "quoted-message",
+      "expected_calls": [
+        "GET",
+        "POST"
+      ],
+      "observed_calls": [
+        "GET",
+        "POST"
+      ],
+      "passed": true,
+      "n8n_exit": 0
+    }
+  ],
+  "environment": "Local n8n, synthetic leads, loopback EspoCRM stand-in, no outbound communication",
+  "scope": "Retest of the exact exported workflow's lead intake, duplicate lookup, create and update nodes. Synthetic input and loopback EspoCRM responses were used. AI classification, approval, and outbound delivery were outside the test.",
+  "deployment": "Inactive GitHub export. Production EspoCRM was outside this test."
+}

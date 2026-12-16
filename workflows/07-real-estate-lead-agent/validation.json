@@ -1,15 +1,20 @@
 {
   "workflow": "Real Estate Lead Agent",
-  "nodes": 21,
-  "connections": 20,
+  "nodes": 28,
+  "connections": 29,
   "active": false,
   "graph_errors": [],
   "missing_named_expression_references": [],
   "source_configuration_placeholder_nodes": [
     "Power BI Push",
-    "Send Brevo Email",
     "Send WhatsApp"
   ],
   "sanitization_changes": 31,
-  "validation": "Static JSON and graph inspection only; no n8n import or provider execution performed."
+  "validation": "Static graph checks and twelve isolated n8n scenarios using native Odoo nodes and a loopback JSON-2 endpoint. AI, Slack and delivery providers were simulated.",
+  "execution_evidence": {
+    "path": "../../docs/evidence/2026-12-15/real-estate-lead-agent.json",
+    "original_passed": 0,
+    "corrected_passed": 12,
+    "scenarios": 12
+  }
 }

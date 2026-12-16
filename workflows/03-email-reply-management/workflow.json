@@ -13,15 +13,16 @@
           "conditions": [
             {
               "id": "c-isreply",
-              "leftValue": "={{ ($json.subject || '').toLowerCase() }}",
-              "rightValue": "RE:",
+              "leftValue": "={{ /^\\s*re\\s*:/i.test(String($json.subject ?? $json.metadata?.subject ?? '')) || Boolean($json.inReplyTo || $json.metadata?.['in-reply-to']) }}",
+              "rightValue": "",
               "operator": {
-                "type": "string",
-                "operation": "contains"
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
               }
             }
           ],
-          "combinator": "or"
+          "combinator": "and"
         },
         "options": {}
       },
@@ -36,64 +37,13 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "a1",
-              "name": "senderEmail",
-              "value": "={{ ($json.metadata['return-path'] || '').replace(/[<>]/g, '').trim() }}",
-              "type": "string"
-            },
-            {
-              "id": "a2",
-              "name": "senderName",
-              "value": "={{ ($json.metadata['return-path'] || '').replace(/[<>]/g, '').split('@')[0] }}",
-              "type": "string"
-            },
-            {
-              "id": "a3",
-              "name": "subject",
-              "value": "={{ $json.metadata.subject || '' }}",
-              "type": "string"
-            },
-            {
-              "id": "a4",
-              "name": "body",
-              "value": "={{ $json.textPlain }}",
-              "type": "string"
-            },
-            {
-              "id": "a5",
-              "name": "messageId",
-              "value": "={{ $json.metadata['message-id'] }}",
-              "type": "string"
-            },
-            {
-              "id": "a6",
-              "name": "receivedTime",
-              "value": "={{ $json.metadata['delivery-date'] }}",
-              "type": "string"
-            },
-            {
-              "id": "ec912b6f-2210-449a-be96-80d80780c0f9",
-              "name": "recipientEmail",
-              "value": "={{ $json.metadata['delivered-to'] }}",
-              "type": "string"
-            },
-            {
-              "id": "a20e72e7-57bd-4ac8-87ea-139d60806608",
-              "name": "rawFrom",
-              "value": "`{{ $json.metadata['return-path']",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "mode": "runOnceForEachItem",
+        "jsCode": "const mail = $json;\nconst meta = mail.metadata ?? {};\nconst from = mail.from?.value?.[0];\nconst sender = from?.address ?? (typeof mail.from === 'string' ? mail.from : meta.from ?? meta['return-path'] ?? '');\nconst address = String(sender).match(/<([^>]+)>/)?.[1] ?? sender;\nconst senderEmail = String(address).trim().toLowerCase();\n\nreturn { json: {\n  senderEmail,\n  senderName: from?.name || senderEmail.split('@')[0],\n  subject: mail.subject ?? meta.subject ?? '',\n  body: mail.textPlain ?? mail.text ?? '',\n  messageId: mail.messageId ?? meta['message-id'] ?? '',\n  receivedTime: mail.date ?? meta['delivery-date'] ?? '',\n  recipientEmail: meta['delivered-to'] ?? '',\n  rawFrom: String(sender),\n} };"
       },
       "id": "e82f5a40-4aa5-4a0c-b992-a27df29109d6",
       "name": "Extract Details",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         448,
         768
@@ -130,7 +80,8 @@
       "position": [
         672,
         768
-      ]
+      ],
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -144,11 +95,11 @@
           "conditions": [
             {
               "id": "c-leadfound",
-              "leftValue": "={{ $json[\"Lead ID\"] }}",
+              "leftValue": "={{ String($json['Lead ID'] ?? '').trim().length > 0 }}",
               "rightValue": "",
               "operator": {
-                "type": "string",
-                "operation": "exists",
+                "type": "boolean",
+                "operation": "true",
                 "singleValue": true
               }
             }
@@ -663,7 +614,7 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const ai = $json.output[0].content[0].text;\n\nreturn {\n  json: {\n    Intent: ai.intent,\n    Summary: ai.summary,\n    Confidence: ai.confidence,\n    RecommendedAction: ai.recommendedAction,\n    Sentiment: ai.sentiment,\n    Priority: ai.priority,\n    MeetingRequested: ai.meetingRequested,\n    CallbackRequested: ai.callbackRequested,\n    CallbackDate: ai.callbackDate,\n    CallbackTime: ai.callbackTime\n  }\n};"
+        "jsCode": "const value = $json.output?.[0]?.content?.find(part => part?.text != null)?.text;\nlet result = value;\nif (typeof value === 'string') {\n  try { result = JSON.parse(value); } catch { result = null; }\n}\nconst ai = result && typeof result === 'object' && !Array.isArray(result) ? result : {};\nconst intents = new Set(['Interested', 'Meeting Requested', 'Question Asked', 'Not Interested', 'Callback Needed']);\nconst intent = typeof ai.intent === 'string' ? ai.intent.trim() : '';\nconst recognized = intents.has(intent);\n\nreturn { json: {\n  Intent: recognized ? intent : 'Needs Review',\n  Summary: typeof ai.summary === 'string' ? ai.summary : '',\n  Confidence: Number.isFinite(ai.confidence) ? Math.max(0, Math.min(100, ai.confidence)) : 0,\n  RecommendedAction: recognized && typeof ai.recommendedAction === 'string'\n    ? ai.recommendedAction : 'Review the original reply before changing the lead status.',\n  Sentiment: ['Positive', 'Neutral', 'Negative'].includes(ai.sentiment) ? ai.sentiment : 'Neutral',\n  Priority: ['High', 'Medium', 'Low'].includes(ai.priority) ? ai.priority : 'Medium',\n  MeetingRequested: ai.meetingRequested === 'Yes' ? 'Yes' : 'No',\n  CallbackRequested: ai.callbackRequested === 'Yes' ? 'Yes' : 'No',\n  CallbackDate: typeof ai.callbackDate === 'string' ? ai.callbackDate : '',\n  CallbackTime: typeof ai.callbackTime === 'string' ? ai.callbackTime : '',\n} };"
       },
       "id": "e087c136-84be-42c6-8c6d-140f70ce2b5c",
       "name": "Parse AI Response",
@@ -677,8 +628,8 @@
     {
       "parameters": {
         "mode": "expression",
-        "numberOutputs": 5,
-        "output": "={{\n  $json.Intent === \"Interested\" ? 0 :\n  $json.Intent === \"Meeting Requested\" ? 1 :\n  $json.Intent === \"Question Asked\" ? 2 :\n  $json.Intent === \"Not Interested\" ? 3 :\n  $json.Intent === \"Callback Needed\" ? 4 :\n  3\n}}"
+        "numberOutputs": 6,
+        "output": "={{\n  $json.Intent === \"Interested\" ? 0 :\n  $json.Intent === \"Meeting Requested\" ? 1 :\n  $json.Intent === \"Question Asked\" ? 2 :\n  $json.Intent === \"Not Interested\" ? 3 :\n  $json.Intent === \"Callback Needed\" ? 4 :\n  5\n}}"
       },
       "id": "18b8b7de-1647-4960-92ee-a3bcdedf3503",
       "name": "Route by Intent",
@@ -1196,7 +1147,7 @@
             "Task Type": "Call",
             "Priority": "Normal",
             "Assigned Sales Person": "={{ $('Google Sheets Get Row(s)').item.json[\"Assigned Sales Person\"] }}",
-            "Notes": "={{ $('Parse AI Response').item.json.summary }}",
+            "Notes": "={{ $('Parse AI Response').item.json.Summary }}",
             "Created At": "={{ $now.toISO() }}",
             "Call Completed": "No"
           },
@@ -1762,7 +1713,8 @@
       "position": [
         2240,
         192
-      ]
+      ],
+      "disabled": true
     },
     {
       "parameters": {
@@ -1772,7 +1724,7 @@
           "value": "REPLACE_WITH_CHANNELID_1",
           "mode": "id"
         },
-        "text": "=📅 *NEW PROPERTY INVESTMENT MEETING REQUEST*\n\n👤 Lead:\n{{ $('Extract Details').item.json.senderName }}\n\n📧 Email:\n{{ $('Extract Details').item.json.senderEmail }}\n\n📱 Lead ID:\n{{ $('Update Lead Status (Meeting Requested)').item.json[\"Lead ID\"] }}\n\n📝 Customer Message:\n{{ $('Extract Details').item.json.body }}\n\n🤖 AI Summary:\n{{ $('Parse AI Response').item.json.Summary }}\n\n⭐ Priority:\n{{ $('Parse AI Response').item.json.Priority }}\n\n💡 Recommendation:\n{{ $('Parse AI Response').item.json.RecommendedAction }}\n\n📅 Meeting Time:\n{{ $('Create Calendar Event (Meeting)').item.json.start.dateTime }}\n\n📌 Status:\nMeeting Requested\n\n🤖 Generated automatically by n8n",
+        "text": "=📅 *NEW PROPERTY INVESTMENT MEETING REQUEST*\n\n👤 Lead:\n{{ $('Extract Details').item.json.senderName }}\n\n📧 Email:\n{{ $('Extract Details').item.json.senderEmail }}\n\n📱 Lead ID:\n{{ $('Update Lead Status (Meeting Requested)').item.json[\"Lead ID\"] }}\n\n📝 Customer Message:\n{{ $('Extract Details').item.json.body }}\n\n🤖 AI Summary:\n{{ $('Parse AI Response').item.json.Summary }}\n\n⭐ Priority:\n{{ $('Parse AI Response').item.json.Priority }}\n\n💡 Recommendation:\n{{ $('Parse AI Response').item.json.RecommendedAction }}\n\n📅 Meeting Time:\nConfirm the date and time with the customer before scheduling.\n\n📌 Status:\nMeeting Requested\n\n🤖 Generated automatically by n8n",
         "otherOptions": {}
       },
       "id": "5eb5c74b-0418-466a-a7f7-83108649df4a",
@@ -2774,14 +2726,24 @@
         "columns": {
           "mappingMode": "defineBelow",
           "matchingColumns": [
-            "Email"
+            "Lead ID"
           ],
           "value": {
             "Email": "={{ $('Extract Details').item.json.senderEmail }}",
             "Lead Status": "Need Callback",
-            "Last Updated": "={{ $now.toISO() }}"
+            "Last Updated": "={{ $now.toISO() }}",
+            "Lead ID": "={{ $('IF (Lead Found?)').item.json['Lead ID'] }}"
           },
           "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
             {
               "id": "Email",
               "displayName": "Email",
@@ -2838,7 +2800,7 @@
             "Task Type": "Call",
             "Priority": "High",
             "Assigned Sales Person": "={{ $('Google Sheets Get Row(s)').item.json[\"Assigned Sales Person\"] }}",
-            "Notes": "={{ $('Parse AI Response').item.json.summary }}",
+            "Notes": "={{ $('Parse AI Response').item.json.Summary }}",
             "Created At": "={{ $now.toISO() }}",
             "Call Completed": "No"
           },
@@ -2920,7 +2882,7 @@
           "mode": "id",
           "value": "REPLACE_WITH_CHANNELID_2"
         },
-        "text": "=📞 *Callback Needed*\n*Lead:* {{ $('Extract Details').item.json.senderName }} <{{ $('Extract Details').item.json.senderEmail }}>\n*Summary:* {{ $('Parse AI Response').item.json.summary }}",
+        "text": "=📞 *Callback Needed*\n*Lead:* {{ $('Extract Details').item.json.senderName }} <{{ $('Extract Details').item.json.senderEmail }}>\n*Summary:* {{ $('Parse AI Response').item.json.Summary }}",
         "otherOptions": {}
       },
       "id": "fa9570ab-8aa0-44fa-b5e2-8b5dc57ce3db",
@@ -2958,7 +2920,7 @@
             "Performed By": "AI Automation",
             "Details": "={{ $('Parse AI Response').item.json.Summary }}",
             "Previous Status": "={{ $('IF (Lead Found?)').item.json[\"Lead Status\"] }}",
-            "New Status": "={{ $('Parse AI Response').item.json.Intent }}",
+            "New Status": "={{ $('Parse AI Response').item.json.Intent === 'Needs Review' ? $('IF (Lead Found?)').item.json['Lead Status'] : $('Parse AI Response').item.json.Intent }}",
             "User": "={{ $('Extract Details').item.json.senderEmail }}",
             "Remarks": "={{ $('Parse AI Response').item.json.RecommendedAction }}"
           },
@@ -3104,7 +3066,7 @@
           "value": "REPLACE_WITH_CHANNELID_1",
           "mode": "id"
         },
-        "text": "=🚨 *New Customer Email Reply Processed*\n\n👤 *Lead:* {{ $('Extract Details').item.json.senderName }}\n📧 *Email:* {{ $('Extract Details').item.json.senderEmail }}\n\n🎯 *Intent:* {{ $('Parse AI Response').item.json.Intent }}\n📊 *Priority:* {{ $('Parse AI Response').item.json.Priority }}\n😊 *Sentiment:* {{ $('Parse AI Response').item.json.Sentiment }}\n🎯 *Confidence:* {{ $('Parse AI Response').item.json.Confidence }}%\n\n📝 *Summary:*\n{{ $('Parse AI Response').item.json.Summary }}\n\n💡 *Recommended Action:*\n{{ $('Parse AI Response').item.json.RecommendedAction }}\n\n📌 *Current Lead Status:*\n{{ $('Parse AI Response').item.json.Intent }}\n\n🆔 *Lead ID:*\n{{ $('IF (Lead Found?)').item.json[\"Lead ID\"] }}\n\n⏰ {{ $now.toFormat('yyyy-MM-dd HH:mm:ss') }}",
+        "text": "=🚨 *New Customer Email Reply Processed*\n\n👤 *Lead:* {{ $('Extract Details').item.json.senderName }}\n📧 *Email:* {{ $('Extract Details').item.json.senderEmail }}\n\n🎯 *Intent:* {{ $('Parse AI Response').item.json.Intent }}\n📊 *Priority:* {{ $('Parse AI Response').item.json.Priority }}\n😊 *Sentiment:* {{ $('Parse AI Response').item.json.Sentiment }}\n🎯 *Confidence:* {{ $('Parse AI Response').item.json.Confidence }}%\n\n📝 *Summary:*\n{{ $('Parse AI Response').item.json.Summary }}\n\n💡 *Recommended Action:*\n{{ $('Parse AI Response').item.json.RecommendedAction }}\n\n📌 *Detected Intent:*\n{{ $('Parse AI Response').item.json.Intent }}\n\n🆔 *Lead ID:*\n{{ $('IF (Lead Found?)').item.json[\"Lead ID\"] }}\n\n⏰ {{ $now.toFormat('yyyy-MM-dd HH:mm:ss') }}",
         "otherOptions": {}
       },
       "id": "66248fb3-187d-4453-ab9b-35eeeae90886",
@@ -3159,20 +3121,66 @@
       ],
       "id": "aa431d25-170c-4394-88dd-faa2cfa18762",
       "name": "Email Trigger (IMAP)"
+    },
+    {
+      "name": "Has Sender Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "id": "7246cc74-bf78-495a-b0a6-0cb6185f7deb",
+      "position": [
+        638,
+        928
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "sender-email",
+              "leftValue": "={{ /^[^\\s@<>]+@[^\\s@<>]+\\.[^\\s@<>]+$/.test($json.senderEmail) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
     }
   ],
   "connections": {
     "IF (Is Reply?)": {
       "main": [
-        [],
-        []
+        [
+          {
+            "node": "Extract Details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ignore Email (Not a Reply)",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Extract Details": {
       "main": [
         [
           {
-            "node": "Google Sheets Get Row(s)",
+            "node": "Has Sender Email?",
             "type": "main",
             "index": 0
           }
@@ -3276,6 +3284,13 @@
             "index": 0
           }
         ],
+        [
+          {
+            "node": "Update Lead Status (Callback Needed)",
+            "type": "main",
+            "index": 0
+          }
+        ],
         []
       ]
     },
@@ -3302,17 +3317,6 @@
       ]
     },
     "Update Lead Status (Meeting Requested)": {
-      "main": [
-        [
-          {
-            "node": "Create Calendar Event (Meeting)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Create Calendar Event (Meeting)": {
       "main": [
         [
           {
@@ -3382,7 +3386,25 @@
       "main": [
         [
           {
-            "node": "Extract Details",
+            "node": "IF (Is Reply?)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Sender Email?": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets Get Row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack Alert - Lead Not Found",
             "type": "main",
             "index": 0
           }

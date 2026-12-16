@@ -1,0 +1,1997 @@
+{
+  "project": "Master Traffic Orchestrator plus all five traffic collectors",
+  "date": "2026-12-15",
+  "runtime": "n8n 2.50.6",
+  "scope": "Native Execute Workflow calls ran all five uploaded collector graphs. Loopback services simulated Search Console, uptime HTTP, PageSpeed, SerpApi, Google Sheets and Slack. A GA4 reporting fixture supplied the GA4 node response. The isolated CLI published only test subworkflows; repository exports are inactive.",
+  "original_suite": {
+    "workflow_sha256": {
+      "source-0.json": "fd567948fb7c5a26309571283cdcd5d2098c89b6cfcc932806644d15d59fbe36",
+      "source-1.json": "25d2beef9fef2da17cf89e68416d43371de8bf1623bb9edc01188c72a982fdb1",
+      "source-2.json": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+      "source-3.json": "12ada8344c242be5513ed37af36438bdd4c6fa1be562a6b2713ed8611b5d1d04",
+      "source-4.json": "14d03b3f7845a972e63abaef743118d68c972f55df551e86976da4b440a0eec0",
+      "source-5.json": "978cf432c518c27d04ff5d655353767fce6142c603dd0899c0e409f32be7372e"
+    },
+    "scenarios": [
+      {
+        "case": "healthy",
+        "expected_kpis": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "observed_kpis": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "expected_collector_writes": {
+          "ga4": 2,
+          "gsc": 2,
+          "speed": 2,
+          "keyword": 2,
+          "uptime": 0
+        },
+        "observed_collector_writes": {
+          "ga4": 2,
+          "gsc": 2,
+          "speed": 2,
+          "keyword": 2,
+          "uptime": 0
+        },
+        "collector_issues": {},
+        "collector_statuses": [
+          {
+            "Website_ID": "healthy-01",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "healthy-02",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "healthy-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [
+            {
+              "Website_ID": "healthy-01",
+              "Domain": "healthy-01.example.invalid",
+              "Date": "2026-12-12",
+              "Clicks": 3,
+              "Impressions": 12,
+              "CTR": 0.25,
+              "Position": 2
+            }
+          ],
+          "speed": [
+            {
+              "Website_ID": "healthy-01",
+              "Domain": "healthy-01.example.invalid",
+              "Date": "2026-12-15",
+              "Performance_Score": 82,
+              "FCP": "",
+              "LCP": ""
+            }
+          ],
+          "keyword": [
+            {
+              "Website_ID": "healthy-01",
+              "Domain": "healthy-01.example.invalid",
+              "Keyword": "healthy-01 fixture",
+              "Date": "2026-12-15",
+              "Position": 3,
+              "Found": true
+            }
+          ],
+          "uptime": [],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:05.557+04:00",
+              "Websites_Processed": 2,
+              "Errors_Count": 0,
+              "Status": "Healthy"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:05.557+04:00\nWebsites processed: 2\nStatus: Healthy\nSites down: 0 | With errors: 0\n\nNo alerts."
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "healthy-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "healthy-02",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "healthy-01"
+          },
+          {
+            "provider": "uptime",
+            "site": "healthy-02"
+          },
+          {
+            "provider": "speed",
+            "site": "healthy-01"
+          },
+          {
+            "provider": "speed",
+            "site": "healthy-02"
+          },
+          {
+            "provider": "keyword",
+            "site": "healthy-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "healthy-02"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case": "no-data",
+        "expected_kpis": {
+          "websites_processed": 1,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "observed_kpis": {
+          "websites_processed": 1,
+          "sites_down": 0,
+          "sites_with_errors": 1,
+          "errors_count": 1,
+          "status": "Issues detected"
+        },
+        "expected_collector_writes": {
+          "ga4": 1,
+          "gsc": 0,
+          "speed": 1,
+          "keyword": 1,
+          "uptime": 0
+        },
+        "observed_collector_writes": {
+          "ga4": 1,
+          "gsc": 0,
+          "speed": 1,
+          "keyword": 1,
+          "uptime": 0
+        },
+        "collector_issues": {
+          "no-data-01": [
+            "gsc"
+          ]
+        },
+        "collector_statuses": [
+          {
+            "Website_ID": "no-data-01",
+            "uptime_status": "Up",
+            "collectors_ok": 4,
+            "collectors_error": 1,
+            "keyword_position": null
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "no-data-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [],
+          "speed": [
+            {
+              "Website_ID": "no-data-01",
+              "Domain": "no-data-01.example.invalid",
+              "Date": "2026-12-15",
+              "Performance_Score": 82,
+              "FCP": "",
+              "LCP": ""
+            }
+          ],
+          "keyword": [
+            {
+              "Website_ID": "no-data-01",
+              "Domain": "no-data-01.example.invalid",
+              "Keyword": "no-data-01 fixture",
+              "Date": "2026-12-15",
+              "Position": null,
+              "Found": false
+            }
+          ],
+          "uptime": [],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:16.145+04:00",
+              "Websites_Processed": 1,
+              "Errors_Count": 1,
+              "Status": "Issues detected"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:16.145+04:00\nWebsites processed: 1\nStatus: Issues detected\nSites down: 0 | With errors: 1\n\n*Alerts:*\n\u2022 [Warning] no-data-01 (no-data-01.example.invalid): 1 collector(s) reported an issue"
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "no-data-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "no-data-01"
+          },
+          {
+            "provider": "speed",
+            "site": "no-data-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "no-data-01"
+          }
+        ],
+        "passed": false
+      },
+      {
+        "case": "provider-errors",
+        "expected_kpis": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 2,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "observed_kpis": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 1,
+          "errors_count": 1,
+          "status": "Issues detected"
+        },
+        "expected_collector_writes": {
+          "ga4": 2,
+          "gsc": 1,
+          "speed": 2,
+          "keyword": 1,
+          "uptime": 0
+        },
+        "observed_collector_writes": {
+          "ga4": 2,
+          "gsc": 1,
+          "speed": 2,
+          "keyword": 2,
+          "uptime": 0
+        },
+        "collector_issues": {
+          "gsc-error-01": [
+            "gsc"
+          ]
+        },
+        "collector_statuses": [
+          {
+            "Website_ID": "gsc-error-01",
+            "uptime_status": "Up",
+            "collectors_ok": 4,
+            "collectors_error": 1,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "kw-error-01",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": null
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "gsc-error-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [
+            {
+              "Website_ID": "kw-error-01",
+              "Domain": "kw-error-01.example.invalid",
+              "Date": "2026-12-12",
+              "Clicks": 3,
+              "Impressions": 12,
+              "CTR": 0.25,
+              "Position": 2
+            }
+          ],
+          "speed": [
+            {
+              "Website_ID": "gsc-error-01",
+              "Domain": "gsc-error-01.example.invalid",
+              "Date": "2026-12-15",
+              "Performance_Score": 82,
+              "FCP": "",
+              "LCP": ""
+            }
+          ],
+          "keyword": [
+            {
+              "Website_ID": "gsc-error-01",
+              "Domain": "gsc-error-01.example.invalid",
+              "Keyword": "gsc-error-01 fixture",
+              "Date": "2026-12-15",
+              "Position": 3,
+              "Found": true
+            }
+          ],
+          "uptime": [],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:26.245+04:00",
+              "Websites_Processed": 2,
+              "Errors_Count": 1,
+              "Status": "Issues detected"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:26.245+04:00\nWebsites processed: 2\nStatus: Issues detected\nSites down: 0 | With errors: 1\n\n*Alerts:*\n\u2022 [Warning] gsc-error-01 (gsc-error-01.example.invalid): 1 collector(s) reported an issue"
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "gsc-error-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "kw-error-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "gsc-error-01"
+          },
+          {
+            "provider": "uptime",
+            "site": "kw-error-01"
+          },
+          {
+            "provider": "speed",
+            "site": "gsc-error-01"
+          },
+          {
+            "provider": "speed",
+            "site": "kw-error-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "gsc-error-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "kw-error-01"
+          }
+        ],
+        "passed": false
+      },
+      {
+        "case": "down-and-speed",
+        "expected_kpis": {
+          "websites_processed": 1,
+          "sites_down": 1,
+          "sites_with_errors": 1,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "observed_kpis": {
+          "websites_processed": 1,
+          "sites_down": 1,
+          "sites_with_errors": 1,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "expected_collector_writes": {
+          "ga4": 1,
+          "gsc": 1,
+          "speed": 0,
+          "keyword": 1,
+          "uptime": 1
+        },
+        "observed_collector_writes": {
+          "ga4": 1,
+          "gsc": 1,
+          "speed": 0,
+          "keyword": 1,
+          "uptime": 1
+        },
+        "collector_issues": {
+          "down-01": [
+            "pagespeed"
+          ]
+        },
+        "collector_statuses": [
+          {
+            "Website_ID": "down-01",
+            "uptime_status": "Down",
+            "collectors_ok": 4,
+            "collectors_error": 1,
+            "keyword_position": "3"
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "down-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [
+            {
+              "Website_ID": "down-01",
+              "Domain": "down-01.example.invalid",
+              "Date": "2026-12-12",
+              "Clicks": 3,
+              "Impressions": 12,
+              "CTR": 0.25,
+              "Position": 2
+            }
+          ],
+          "speed": [],
+          "keyword": [
+            {
+              "Website_ID": "down-01",
+              "Domain": "down-01.example.invalid",
+              "Keyword": "down-01 fixture",
+              "Date": "2026-12-15",
+              "Position": 3,
+              "Found": true
+            }
+          ],
+          "uptime": [
+            {
+              "Website_ID": "down-01",
+              "Domain": "down-01.example.invalid",
+              "Alert_Type": "Uptime",
+              "Severity": "Critical",
+              "Message": "Site is down (HTTP 503)",
+              "Date": "2026-12-15T01:07:36.557-05:00"
+            }
+          ],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:37.546+04:00",
+              "Websites_Processed": 1,
+              "Errors_Count": 2,
+              "Status": "Issues detected"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:37.546+04:00\nWebsites processed: 1\nStatus: Issues detected\nSites down: 1 | With errors: 1\n\n*Alerts:*\n\u2022 [Critical] down-01 (down-01.example.invalid): Site is DOWN\n\u2022 [Warning] down-01 (down-01.example.invalid): 1 collector(s) reported an issue"
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "down-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "down-01"
+          },
+          {
+            "provider": "speed",
+            "site": "down-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "down-01"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case": "multi-batch",
+        "expected_kpis": {
+          "websites_processed": 11,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "observed_kpis": {
+          "websites_processed": 11,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "expected_collector_writes": {
+          "ga4": 11,
+          "gsc": 11,
+          "speed": 11,
+          "keyword": 11,
+          "uptime": 0
+        },
+        "observed_collector_writes": {
+          "ga4": 11,
+          "gsc": 11,
+          "speed": 11,
+          "keyword": 11,
+          "uptime": 0
+        },
+        "collector_issues": {},
+        "collector_statuses": [
+          {
+            "Website_ID": "batch-01",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-02",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-03",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-04",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-05",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-06",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-07",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-08",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-09",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-10",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-11",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "batch-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [
+            {
+              "Website_ID": "batch-01",
+              "Domain": "batch-01.example.invalid",
+              "Date": "2026-12-12",
+              "Clicks": 3,
+              "Impressions": 12,
+              "CTR": 0.25,
+              "Position": 2
+            }
+          ],
+          "speed": [
+            {
+              "Website_ID": "batch-01",
+              "Domain": "batch-01.example.invalid",
+              "Date": "2026-12-15",
+              "Performance_Score": 82,
+              "FCP": "",
+              "LCP": ""
+            }
+          ],
+          "keyword": [
+            {
+              "Website_ID": "batch-01",
+              "Domain": "batch-01.example.invalid",
+              "Keyword": "batch-01 fixture",
+              "Date": "2026-12-15",
+              "Position": 3,
+              "Found": true
+            }
+          ],
+          "uptime": [],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:54.049+04:00",
+              "Websites_Processed": 11,
+              "Errors_Count": 0,
+              "Status": "Healthy"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:54.049+04:00\nWebsites processed: 11\nStatus: Healthy\nSites down: 0 | With errors: 0\n\nNo alerts."
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "batch-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-02",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-03",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-04",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-05",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-06",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-07",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-08",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-09",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-10",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-01"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-02"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-03"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-04"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-05"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-06"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-07"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-08"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-09"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-10"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-01"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-02"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-03"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-04"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-05"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-06"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-07"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-08"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-09"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-10"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-02"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-03"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-04"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-05"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-06"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-07"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-08"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-09"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-10"
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-11",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-11"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-11"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-11"
+          }
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "corrected_suite": {
+    "workflow_sha256": {
+      "source-0.json": "fd567948fb7c5a26309571283cdcd5d2098c89b6cfcc932806644d15d59fbe36",
+      "candidate-1.json": "cc01ccbc256ceb5097c676f30d96a2fe133fea14c53de53e4daed79672da19a9",
+      "source-2.json": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+      "source-3.json": "12ada8344c242be5513ed37af36438bdd4c6fa1be562a6b2713ed8611b5d1d04",
+      "candidate-4.json": "95f38d2da59c6164c6f56d689ed56379403844b9ff7f7c8991952d448655ef42",
+      "source-5.json": "978cf432c518c27d04ff5d655353767fce6142c603dd0899c0e409f32be7372e"
+    },
+    "scenarios": [
+      {
+        "case": "healthy",
+        "expected_kpis": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "observed_kpis": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "expected_collector_writes": {
+          "ga4": 2,
+          "gsc": 2,
+          "speed": 2,
+          "keyword": 2,
+          "uptime": 0
+        },
+        "observed_collector_writes": {
+          "ga4": 2,
+          "gsc": 2,
+          "speed": 2,
+          "keyword": 2,
+          "uptime": 0
+        },
+        "collector_issues": {},
+        "collector_statuses": [
+          {
+            "Website_ID": "healthy-01",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "healthy-02",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "healthy-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [
+            {
+              "Website_ID": "healthy-01",
+              "Domain": "healthy-01.example.invalid",
+              "Date": "2026-12-12",
+              "Clicks": 3,
+              "Impressions": 12,
+              "CTR": 0.25,
+              "Position": 2
+            }
+          ],
+          "speed": [
+            {
+              "Website_ID": "healthy-01",
+              "Domain": "healthy-01.example.invalid",
+              "Date": "2026-12-15",
+              "Performance_Score": 82,
+              "FCP": "",
+              "LCP": ""
+            }
+          ],
+          "keyword": [
+            {
+              "Website_ID": "healthy-01",
+              "Domain": "healthy-01.example.invalid",
+              "Keyword": "healthy-01 fixture",
+              "Date": "2026-12-15",
+              "Position": 3,
+              "Found": true
+            }
+          ],
+          "uptime": [],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:06.848+04:00",
+              "Websites_Processed": 2,
+              "Errors_Count": 0,
+              "Status": "Healthy"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:06.848+04:00\nWebsites processed: 2\nStatus: Healthy\nSites down: 0 | With errors: 0\n\nNo alerts."
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "healthy-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "healthy-02",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "healthy-01"
+          },
+          {
+            "provider": "uptime",
+            "site": "healthy-02"
+          },
+          {
+            "provider": "speed",
+            "site": "healthy-01"
+          },
+          {
+            "provider": "speed",
+            "site": "healthy-02"
+          },
+          {
+            "provider": "keyword",
+            "site": "healthy-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "healthy-02"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case": "no-data",
+        "expected_kpis": {
+          "websites_processed": 1,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "observed_kpis": {
+          "websites_processed": 1,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "expected_collector_writes": {
+          "ga4": 1,
+          "gsc": 0,
+          "speed": 1,
+          "keyword": 1,
+          "uptime": 0
+        },
+        "observed_collector_writes": {
+          "ga4": 1,
+          "gsc": 0,
+          "speed": 1,
+          "keyword": 1,
+          "uptime": 0
+        },
+        "collector_issues": {},
+        "collector_statuses": [
+          {
+            "Website_ID": "no-data-01",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": null
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "no-data-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [],
+          "speed": [
+            {
+              "Website_ID": "no-data-01",
+              "Domain": "no-data-01.example.invalid",
+              "Date": "2026-12-15",
+              "Performance_Score": 82,
+              "FCP": "",
+              "LCP": ""
+            }
+          ],
+          "keyword": [
+            {
+              "Website_ID": "no-data-01",
+              "Domain": "no-data-01.example.invalid",
+              "Keyword": "no-data-01 fixture",
+              "Date": "2026-12-15",
+              "Position": null,
+              "Found": false
+            }
+          ],
+          "uptime": [],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:17.386+04:00",
+              "Websites_Processed": 1,
+              "Errors_Count": 0,
+              "Status": "Healthy"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:17.386+04:00\nWebsites processed: 1\nStatus: Healthy\nSites down: 0 | With errors: 0\n\nNo alerts."
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "no-data-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "no-data-01"
+          },
+          {
+            "provider": "speed",
+            "site": "no-data-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "no-data-01"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case": "provider-errors",
+        "expected_kpis": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 2,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "observed_kpis": {
+          "websites_processed": 2,
+          "sites_down": 0,
+          "sites_with_errors": 2,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "expected_collector_writes": {
+          "ga4": 2,
+          "gsc": 1,
+          "speed": 2,
+          "keyword": 1,
+          "uptime": 0
+        },
+        "observed_collector_writes": {
+          "ga4": 2,
+          "gsc": 1,
+          "speed": 2,
+          "keyword": 1,
+          "uptime": 0
+        },
+        "collector_issues": {
+          "gsc-error-01": [
+            "gsc"
+          ],
+          "kw-error-01": [
+            "keyword"
+          ]
+        },
+        "collector_statuses": [
+          {
+            "Website_ID": "gsc-error-01",
+            "uptime_status": "Up",
+            "collectors_ok": 4,
+            "collectors_error": 1,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "kw-error-01",
+            "uptime_status": "Up",
+            "collectors_ok": 4,
+            "collectors_error": 1,
+            "keyword_position": null
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "gsc-error-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [
+            {
+              "Website_ID": "kw-error-01",
+              "Domain": "kw-error-01.example.invalid",
+              "Date": "2026-12-12",
+              "Clicks": 3,
+              "Impressions": 12,
+              "CTR": 0.25,
+              "Position": 2
+            }
+          ],
+          "speed": [
+            {
+              "Website_ID": "gsc-error-01",
+              "Domain": "gsc-error-01.example.invalid",
+              "Date": "2026-12-15",
+              "Performance_Score": 82,
+              "FCP": "",
+              "LCP": ""
+            }
+          ],
+          "keyword": [
+            {
+              "Website_ID": "gsc-error-01",
+              "Domain": "gsc-error-01.example.invalid",
+              "Keyword": "gsc-error-01 fixture",
+              "Date": "2026-12-15",
+              "Position": 3,
+              "Found": true
+            }
+          ],
+          "uptime": [],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:28.446+04:00",
+              "Websites_Processed": 2,
+              "Errors_Count": 2,
+              "Status": "Issues detected"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:28.446+04:00\nWebsites processed: 2\nStatus: Issues detected\nSites down: 0 | With errors: 2\n\n*Alerts:*\n\u2022 [Warning] gsc-error-01 (gsc-error-01.example.invalid): 1 collector(s) reported an issue\n\u2022 [Warning] kw-error-01 (kw-error-01.example.invalid): 1 collector(s) reported an issue"
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "gsc-error-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "kw-error-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "gsc-error-01"
+          },
+          {
+            "provider": "uptime",
+            "site": "kw-error-01"
+          },
+          {
+            "provider": "speed",
+            "site": "gsc-error-01"
+          },
+          {
+            "provider": "speed",
+            "site": "kw-error-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "gsc-error-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "kw-error-01"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case": "down-and-speed",
+        "expected_kpis": {
+          "websites_processed": 1,
+          "sites_down": 1,
+          "sites_with_errors": 1,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "observed_kpis": {
+          "websites_processed": 1,
+          "sites_down": 1,
+          "sites_with_errors": 1,
+          "errors_count": 2,
+          "status": "Issues detected"
+        },
+        "expected_collector_writes": {
+          "ga4": 1,
+          "gsc": 1,
+          "speed": 0,
+          "keyword": 1,
+          "uptime": 1
+        },
+        "observed_collector_writes": {
+          "ga4": 1,
+          "gsc": 1,
+          "speed": 0,
+          "keyword": 1,
+          "uptime": 1
+        },
+        "collector_issues": {
+          "down-01": [
+            "pagespeed"
+          ]
+        },
+        "collector_statuses": [
+          {
+            "Website_ID": "down-01",
+            "uptime_status": "Down",
+            "collectors_ok": 4,
+            "collectors_error": 1,
+            "keyword_position": "3"
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "down-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [
+            {
+              "Website_ID": "down-01",
+              "Domain": "down-01.example.invalid",
+              "Date": "2026-12-12",
+              "Clicks": 3,
+              "Impressions": 12,
+              "CTR": 0.25,
+              "Position": 2
+            }
+          ],
+          "speed": [],
+          "keyword": [
+            {
+              "Website_ID": "down-01",
+              "Domain": "down-01.example.invalid",
+              "Keyword": "down-01 fixture",
+              "Date": "2026-12-15",
+              "Position": 3,
+              "Found": true
+            }
+          ],
+          "uptime": [
+            {
+              "Website_ID": "down-01",
+              "Domain": "down-01.example.invalid",
+              "Alert_Type": "Uptime",
+              "Severity": "Critical",
+              "Message": "Site is down (HTTP 503)",
+              "Date": "2026-12-15T01:07:40.642-05:00"
+            }
+          ],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:41.117+04:00",
+              "Websites_Processed": 1,
+              "Errors_Count": 2,
+              "Status": "Issues detected"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:41.117+04:00\nWebsites processed: 1\nStatus: Issues detected\nSites down: 1 | With errors: 1\n\n*Alerts:*\n\u2022 [Critical] down-01 (down-01.example.invalid): Site is DOWN\n\u2022 [Warning] down-01 (down-01.example.invalid): 1 collector(s) reported an issue"
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "down-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "down-01"
+          },
+          {
+            "provider": "speed",
+            "site": "down-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "down-01"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "case": "multi-batch",
+        "expected_kpis": {
+          "websites_processed": 11,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "observed_kpis": {
+          "websites_processed": 11,
+          "sites_down": 0,
+          "sites_with_errors": 0,
+          "errors_count": 0,
+          "status": "Healthy"
+        },
+        "expected_collector_writes": {
+          "ga4": 11,
+          "gsc": 11,
+          "speed": 11,
+          "keyword": 11,
+          "uptime": 0
+        },
+        "observed_collector_writes": {
+          "ga4": 11,
+          "gsc": 11,
+          "speed": 11,
+          "keyword": 11,
+          "uptime": 0
+        },
+        "collector_issues": {},
+        "collector_statuses": [
+          {
+            "Website_ID": "batch-01",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-02",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-03",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-04",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-05",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-06",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-07",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-08",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-09",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-10",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          },
+          {
+            "Website_ID": "batch-11",
+            "uptime_status": "Up",
+            "collectors_ok": 5,
+            "collectors_error": 0,
+            "keyword_position": "3"
+          }
+        ],
+        "sheet_samples": {
+          "ga4": [
+            {
+              "Website_ID": "batch-01",
+              "Date": "2026-12-12",
+              "Sessions": 17,
+              "Users": 12,
+              "Views": 30,
+              "Engaged_Sessions": 9,
+              "Key_Events": 2
+            }
+          ],
+          "gsc": [
+            {
+              "Website_ID": "batch-01",
+              "Domain": "batch-01.example.invalid",
+              "Date": "2026-12-12",
+              "Clicks": 3,
+              "Impressions": 12,
+              "CTR": 0.25,
+              "Position": 2
+            }
+          ],
+          "speed": [
+            {
+              "Website_ID": "batch-01",
+              "Domain": "batch-01.example.invalid",
+              "Date": "2026-12-15",
+              "Performance_Score": 82,
+              "FCP": "",
+              "LCP": ""
+            }
+          ],
+          "keyword": [
+            {
+              "Website_ID": "batch-01",
+              "Domain": "batch-01.example.invalid",
+              "Keyword": "batch-01 fixture",
+              "Date": "2026-12-15",
+              "Position": 3,
+              "Found": true
+            }
+          ],
+          "uptime": [],
+          "log": [
+            {
+              "Run_At": "2026-12-15T10:07:57.867+04:00",
+              "Websites_Processed": 11,
+              "Errors_Count": 0,
+              "Status": "Healthy"
+            }
+          ],
+          "slack": [
+            {
+              "text": "*Daily Website Traffic Summary* \u2014 2026-12-15T10:07:57.867+04:00\nWebsites processed: 11\nStatus: Healthy\nSites down: 0 | With errors: 0\n\nNo alerts."
+            }
+          ]
+        },
+        "http_fixture_requests": [
+          {
+            "provider": "gsc",
+            "site": "batch-01",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-02",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-03",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-04",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-05",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-06",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-07",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-08",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-09",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-10",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-01"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-02"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-03"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-04"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-05"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-06"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-07"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-08"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-09"
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-10"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-01"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-02"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-03"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-04"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-05"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-06"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-07"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-08"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-09"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-10"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-01"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-02"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-03"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-04"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-05"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-06"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-07"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-08"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-09"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-10"
+          },
+          {
+            "provider": "gsc",
+            "site": "batch-11",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "provider": "uptime",
+            "site": "batch-11"
+          },
+          {
+            "provider": "speed",
+            "site": "batch-11"
+          },
+          {
+            "provider": "keyword",
+            "site": "batch-11"
+          }
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "collector_regression": {
+    "n8n_version": "2.50.6",
+    "environment": "local n8n with synthetic provider data",
+    "simulated_boundaries": [
+      "collector input",
+      "provider response",
+      "Google Sheets writer"
+    ],
+    "case_count": 13,
+    "collectors": {
+      "14-ga4-daily-collector": {
+        "source_sha256": "fd567948fb7c5a26309571283cdcd5d2098c89b6cfcc932806644d15d59fbe36",
+        "observations": [
+          {
+            "scenario": "valid",
+            "status": "Status OK",
+            "reached_sink": true,
+            "fields": {
+              "Date": "2026-12-01",
+              "Sessions": 17,
+              "Users": 12
+            }
+          },
+          {
+            "scenario": "missing-input",
+            "status": "Status Skipped",
+            "reached_sink": false,
+            "fields": {}
+          }
+        ]
+      },
+      "15-gsc-daily-collector": {
+        "source_sha256": "cc01ccbc256ceb5097c676f30d96a2fe133fea14c53de53e4daed79672da19a9",
+        "observations": [
+          {
+            "scenario": "valid",
+            "status": "Status OK",
+            "reached_sink": true,
+            "fields": {
+              "Date": "2026-12-01",
+              "Clicks": 3,
+              "Impressions": 12,
+              "CTR": 0.25,
+              "Position": 2
+            }
+          },
+          {
+            "scenario": "no-data",
+            "status": "GSC no data or error",
+            "reached_sink": false,
+            "fields": {}
+          },
+          {
+            "scenario": "upstream-error",
+            "status": "GSC no data or error",
+            "reached_sink": false,
+            "fields": {}
+          },
+          {
+            "scenario": "missing-input",
+            "status": "Status Skipped",
+            "reached_sink": false,
+            "fields": {}
+          }
+        ]
+      },
+      "17-pagespeed-monitor": {
+        "source_sha256": "12ada8344c242be5513ed37af36438bdd4c6fa1be562a6b2713ed8611b5d1d04",
+        "observations": [
+          {
+            "scenario": "valid",
+            "status": "Status OK",
+            "reached_sink": true,
+            "fields": {
+              "Performance_Score": 82
+            }
+          },
+          {
+            "scenario": "upstream-error",
+            "status": "Status Upstream Error",
+            "reached_sink": false,
+            "fields": {
+              "Performance_Score": null
+            }
+          },
+          {
+            "scenario": "missing-input",
+            "status": "Status Skipped",
+            "reached_sink": false,
+            "fields": {}
+          }
+        ]
+      },
+      "18-keyword-ranking": {
+        "source_sha256": "95f38d2da59c6164c6f56d689ed56379403844b9ff7f7c8991952d448655ef42",
+        "observations": [
+          {
+            "scenario": "valid",
+            "status": "Status OK",
+            "reached_sink": true,
+            "fields": {
+              "Position": 3,
+              "Found": true
+            }
+          },
+          {
+            "scenario": "absent",
+            "status": "Status OK",
+            "reached_sink": true,
+            "fields": {
+              "Position": null,
+              "Found": false
+            }
+          },
+          {
+            "scenario": "upstream-error",
+            "status": "Status Upstream Error",
+            "reached_sink": false,
+            "fields": {}
+          },
+          {
+            "scenario": "missing-input",
+            "status": "Status Skipped",
+            "reached_sink": false,
+            "fields": {}
+          }
+        ]
+      }
+    }
+  }
+}

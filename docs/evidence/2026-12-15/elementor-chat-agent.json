@@ -1,0 +1,814 @@
+{
+  "project": "09 - Elementor Chat Agent",
+  "runtime": "n8n 2.50.6",
+  "date": "2026-12-15",
+  "nodes": 11,
+  "connections": 14,
+  "scope": "Synthetic chat and upload items replaced the chat trigger. The native Anthropic model node called a loopback Anthropic Messages simulation, and the native Execute Sub-workflow node called a fixture builder. Real Anthropic model output, browser upload handling, WordPress rendering, and live page creation were outside verification.",
+  "original_export": {
+    "source_sha256": "3c3be626a3ac179b5bb0e9583d94e460ebbd9716c077ab90520dcf20b77e0b3e",
+    "scenarios": [
+      {
+        "scenario": "plan-only",
+        "passed": true,
+        "expected_status": "plan_ready",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "image-plan",
+        "passed": true,
+        "expected_status": "plan_ready",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 1,
+            "image_types": [
+              "image/png"
+            ],
+            "image_data_matched": true,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "draft-text",
+        "passed": false,
+        "expected_status": "draft_created",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "draft-image",
+        "passed": false,
+        "expected_status": "draft_created",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 1,
+            "image_types": [
+              "image/png"
+            ],
+            "image_data_matched": true,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "plain-publish-request",
+        "passed": true,
+        "expected_status": "plan_ready",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "model-invalid-json",
+        "passed": false,
+        "expected_status": "model_failed",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "This result is not JSON."
+          }
+        ]
+      },
+      {
+        "scenario": "model-extra-fields",
+        "passed": false,
+        "expected_status": "draft_created",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property <fixture>\", \"body\": \"Plain text <layout> & \\\"quotes\\\".\", \"widgetType\": \"html\"}], \"page_status\": \"publish\", \"page_id\": 999, \"elementor_data\": [{\"widgetType\": \"html\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "builder-failure",
+        "passed": false,
+        "expected_status": "draft_unconfirmed",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "wrong-builder-status",
+        "passed": false,
+        "expected_status": "draft_unconfirmed",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "empty-chat",
+        "passed": false,
+        "expected_status": "invalid_request",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "unsupported-upload",
+        "passed": false,
+        "expected_status": "invalid_request",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      },
+      {
+        "scenario": "multiple-images",
+        "passed": false,
+        "expected_status": "invalid_request",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 2,
+            "image_types": [
+              "image/png",
+              "image/png"
+            ],
+            "image_data_matched": true,
+            "tool_names": [
+              "Call_n8n_Workflow_Tool"
+            ]
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "{\"summary\": \"Hero and supporting sections with editable copy. Add the original photo in Elementor.\", \"pageTitle\": \"Fixture property page\", \"sections\": [{\"heading\": \"Property overview\", \"body\": \"An editable introduction.\"}]}"
+          }
+        ]
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "04cb7674488b7220d455bc4d55bb29cc75a31b9d198fba213c101bca34662e5a",
+    "scenarios": [
+      {
+        "scenario": "plan-only",
+        "passed": true,
+        "expected_status": "plan_ready",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": []
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "Hero and supporting sections with editable copy. Add the original photo in Elementor.",
+            "status": "plan_ready",
+            "page_id": null
+          }
+        ]
+      },
+      {
+        "scenario": "image-plan",
+        "passed": true,
+        "expected_status": "plan_ready",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 1,
+            "image_types": [
+              "image/png"
+            ],
+            "image_data_matched": true,
+            "tool_names": []
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "Hero and supporting sections with editable copy. Add the original photo in Elementor.",
+            "status": "plan_ready",
+            "page_id": null
+          }
+        ]
+      },
+      {
+        "scenario": "draft-text",
+        "passed": true,
+        "expected_status": "draft_created",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": []
+          },
+          {
+            "step": "builder",
+            "payload": {
+              "page_title": "Fixture property page",
+              "page_slug": "fixture-property-page-3",
+              "page_status": "draft",
+              "elementor_data": [
+                {
+                  "id": "a0000001",
+                  "elType": "container",
+                  "isInner": false,
+                  "settings": {},
+                  "elements": [
+                    {
+                      "id": "b0000001",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "isInner": false,
+                      "settings": {
+                        "title": "Property overview",
+                        "header_size": "h1"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "c0000001",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "isInner": false,
+                      "settings": {
+                        "editor": "<p>An editable introduction.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "WordPress draft 701 is ready for review.\n\nHero and supporting sections with editable copy. Add the original photo in Elementor.",
+            "status": "draft_created",
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "draft-image",
+        "passed": true,
+        "expected_status": "draft_created",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 1,
+            "image_types": [
+              "image/png"
+            ],
+            "image_data_matched": true,
+            "tool_names": []
+          },
+          {
+            "step": "builder",
+            "payload": {
+              "page_title": "Fixture property page",
+              "page_slug": "fixture-property-page-5",
+              "page_status": "draft",
+              "elementor_data": [
+                {
+                  "id": "a0000001",
+                  "elType": "container",
+                  "isInner": false,
+                  "settings": {},
+                  "elements": [
+                    {
+                      "id": "b0000001",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "isInner": false,
+                      "settings": {
+                        "title": "Property overview",
+                        "header_size": "h1"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "c0000001",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "isInner": false,
+                      "settings": {
+                        "editor": "<p>An editable introduction.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "WordPress draft 701 is ready for review.\n\nHero and supporting sections with editable copy. Add the original photo in Elementor.",
+            "status": "draft_created",
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "plain-publish-request",
+        "passed": true,
+        "expected_status": "plan_ready",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": []
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "Hero and supporting sections with editable copy. Add the original photo in Elementor.",
+            "status": "plan_ready",
+            "page_id": null
+          }
+        ]
+      },
+      {
+        "scenario": "model-invalid-json",
+        "passed": true,
+        "expected_status": "model_failed",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": []
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "The model did not return a usable Elementor plan.",
+            "status": "model_failed",
+            "page_id": null
+          }
+        ]
+      },
+      {
+        "scenario": "model-extra-fields",
+        "passed": true,
+        "expected_status": "draft_created",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": []
+          },
+          {
+            "step": "builder",
+            "payload": {
+              "page_title": "Fixture property page",
+              "page_slug": "fixture-property-page-3",
+              "page_status": "draft",
+              "elementor_data": [
+                {
+                  "id": "a0000001",
+                  "elType": "container",
+                  "isInner": false,
+                  "settings": {},
+                  "elements": [
+                    {
+                      "id": "b0000001",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "isInner": false,
+                      "settings": {
+                        "title": "Property &lt;fixture&gt;",
+                        "header_size": "h1"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "c0000001",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "isInner": false,
+                      "settings": {
+                        "editor": "<p>Plain text &lt;layout&gt; &amp; &quot;quotes&quot;.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "WordPress draft 701 is ready for review.\n\nHero and supporting sections with editable copy. Add the original photo in Elementor.",
+            "status": "draft_created",
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "builder-failure",
+        "passed": true,
+        "expected_status": "draft_unconfirmed",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": []
+          },
+          {
+            "step": "builder",
+            "payload": {
+              "page_title": "Fixture property page",
+              "page_slug": "fixture-property-page-5",
+              "page_status": "draft",
+              "elementor_data": [
+                {
+                  "id": "a0000001",
+                  "elType": "container",
+                  "isInner": false,
+                  "settings": {},
+                  "elements": [
+                    {
+                      "id": "b0000001",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "isInner": false,
+                      "settings": {
+                        "title": "Property overview",
+                        "header_size": "h1"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "c0000001",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "isInner": false,
+                      "settings": {
+                        "editor": "<p>An editable introduction.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "The builder returned page 701 but could not confirm the completed draft. Inspect that page before retrying.",
+            "status": "draft_unconfirmed",
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "wrong-builder-status",
+        "passed": true,
+        "expected_status": "draft_unconfirmed",
+        "service_requests": [
+          {
+            "step": "model",
+            "image_count": 0,
+            "image_types": [],
+            "image_data_matched": false,
+            "tool_names": []
+          },
+          {
+            "step": "builder",
+            "payload": {
+              "page_title": "Fixture property page",
+              "page_slug": "fixture-property-page-2",
+              "page_status": "draft",
+              "elementor_data": [
+                {
+                  "id": "a0000001",
+                  "elType": "container",
+                  "isInner": false,
+                  "settings": {},
+                  "elements": [
+                    {
+                      "id": "b0000001",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "isInner": false,
+                      "settings": {
+                        "title": "Property overview",
+                        "header_size": "h1"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "c0000001",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "isInner": false,
+                      "settings": {
+                        "editor": "<p>An editable introduction.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "chat_result": [
+          {
+            "output": "The builder returned page 701 but could not confirm the completed draft. Inspect that page before retrying.",
+            "status": "draft_unconfirmed",
+            "page_id": 701
+          }
+        ]
+      },
+      {
+        "scenario": "empty-chat",
+        "passed": true,
+        "expected_status": "invalid_request",
+        "service_requests": [],
+        "chat_result": [
+          {
+            "output": "Enter a brief of up to 6,000 characters or attach a screenshot.",
+            "status": "invalid_request",
+            "page_id": null
+          }
+        ]
+      },
+      {
+        "scenario": "unsupported-upload",
+        "passed": true,
+        "expected_status": "invalid_request",
+        "service_requests": [],
+        "chat_result": [
+          {
+            "output": "Attach one PNG, JPEG, WebP, or GIF screenshot.",
+            "status": "invalid_request",
+            "page_id": null
+          }
+        ]
+      },
+      {
+        "scenario": "multiple-images",
+        "passed": true,
+        "expected_status": "invalid_request",
+        "service_requests": [],
+        "chat_result": [
+          {
+            "output": "Attach one PNG, JPEG, WebP, or GIF screenshot.",
+            "status": "invalid_request",
+            "page_id": null
+          }
+        ]
+      }
+    ]
+  },
+  "rehearsal_note": "The first draft attempts used an unpublished fixture builder. n8n refused the subworkflow call. We published only the local fixture and repeated the same five draft scenarios with the same reviewed export. The standalone CLI used direct active-version lookup because no publication-service worker was running in the isolated instance.",
+  "unpublished_builder_attempts": [
+    {
+      "scenario": "draft-text",
+      "passed": false,
+      "expected_status": "draft_created",
+      "service_requests": [
+        {
+          "step": "model",
+          "image_count": 0,
+          "image_types": [],
+          "image_data_matched": false,
+          "tool_names": []
+        }
+      ],
+      "chat_result": [
+        {
+          "output": "The builder could not confirm a completed draft. Check the staging workflow before retrying.",
+          "status": "draft_unconfirmed",
+          "page_id": null
+        }
+      ]
+    },
+    {
+      "scenario": "draft-image",
+      "passed": false,
+      "expected_status": "draft_created",
+      "service_requests": [
+        {
+          "step": "model",
+          "image_count": 1,
+          "image_types": [
+            "image/png"
+          ],
+          "image_data_matched": true,
+          "tool_names": []
+        }
+      ],
+      "chat_result": [
+        {
+          "output": "The builder could not confirm a completed draft. Check the staging workflow before retrying.",
+          "status": "draft_unconfirmed",
+          "page_id": null
+        }
+      ]
+    },
+    {
+      "scenario": "model-extra-fields",
+      "passed": false,
+      "expected_status": "draft_created",
+      "service_requests": [
+        {
+          "step": "model",
+          "image_count": 0,
+          "image_types": [],
+          "image_data_matched": false,
+          "tool_names": []
+        }
+      ],
+      "chat_result": [
+        {
+          "output": "The builder could not confirm a completed draft. Check the staging workflow before retrying.",
+          "status": "draft_unconfirmed",
+          "page_id": null
+        }
+      ]
+    },
+    {
+      "scenario": "builder-failure",
+      "passed": false,
+      "expected_status": "draft_unconfirmed",
+      "service_requests": [
+        {
+          "step": "model",
+          "image_count": 0,
+          "image_types": [],
+          "image_data_matched": false,
+          "tool_names": []
+        }
+      ],
+      "chat_result": [
+        {
+          "output": "The builder could not confirm a completed draft. Check the staging workflow before retrying.",
+          "status": "draft_unconfirmed",
+          "page_id": null
+        }
+      ]
+    },
+    {
+      "scenario": "wrong-builder-status",
+      "passed": false,
+      "expected_status": "draft_unconfirmed",
+      "service_requests": [
+        {
+          "step": "model",
+          "image_count": 0,
+          "image_types": [],
+          "image_data_matched": false,
+          "tool_names": []
+        }
+      ],
+      "chat_result": [
+        {
+          "output": "The builder could not confirm a completed draft. Check the staging workflow before retrying.",
+          "status": "draft_unconfirmed",
+          "page_id": null
+        }
+      ]
+    }
+  ]
+}

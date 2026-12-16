@@ -2,7 +2,7 @@
 
 Google Sheets lead trigger, contacted-state check, ElevenLabs/Twilio outbound-call request, delayed conversation lookup and lead-row update.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive export. Nine local n8n scenarios passed with synthetic leads and a loopback ElevenLabs endpoint. The run verified the path up to a simulated sheet-update boundary. [Execution evidence](../../docs/evidence/2026-12-15/ai-outbound-call-agent.json).
 
 ## Architecture
 
@@ -20,14 +20,14 @@ Integrations: Google Sheets, ElevenLabs conversational AI, Twilio phone integrat
 ## Review before activation
 
 - Configure ELEVENLABS_AGENT_ID and ELEVENLABS_PHONE_NUMBER_ID workflow variables, API credentials and the lead spreadsheet schema.
-- A fixed delay precedes conversation lookup. Add completion polling, timeouts and explicit failed-call handling before relying on the summary.
-- Test loop continuation on contacted, successful and failed leads; a branch ending early can stop further lead processing.
+- After the fixed delay, the workflow checks the conversation once. A non-completed result stops the run for review. Configure polling and test real call timing before relying on scheduled calls.
+- An unconfirmed call or incomplete conversation stops the batch. Reconcile the provider result before replaying that lead. Test replay handling and sheet row matching with a test spreadsheet.
 - Validate phone normalization, duplicate-call prevention and row matching. Use only a consented test number for runtime verification.
-- Publishing this export does not execute calls; no call was made during preparation.
+- Configure a stable sheet row key and explicit output column mappings before activation.
 
 ## Validation
 
-8 nodes and 9 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+11 nodes and 13 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Local execution covered request construction and accepted, rejected, processing, and failed responses. Live calls and Google Sheets writing require separate tests.
 
 ## Node inventory
 
@@ -37,8 +37,11 @@ Integrations: Google Sheets, ElevenLabs conversational AI, Twilio phone integrat
 | Loop Over Leads | `n8n-nodes-base.splitInBatches` | default |
 | Already Contacted? | `n8n-nodes-base.if` | default |
 | Start AI Call (ElevenLabs + Twilio) | `n8n-nodes-base.httpRequest` | default |
+| Call accepted? | `n8n-nodes-base.if` | default |
 | Wait For Call To End | `n8n-nodes-base.wait` | default |
 | Get Call Summary & Outcome | `n8n-nodes-base.httpRequest` | default |
+| Conversation complete? | `n8n-nodes-base.if` | default |
+| Call outcome requires review | `n8n-nodes-base.stopAndError` | default |
 | Update Lead Row | `n8n-nodes-base.googleSheets` | update |
 | Skip This Lead | `n8n-nodes-base.noOp` | default |
 
@@ -50,7 +53,7 @@ Prepared from the owner-supplied export `AI Outbound Call Agent (ElevenLabs + Tw
 
 These owner-supplied visuals are documentation references. Historical canvases may differ from the current export. Diagrams and dashboard concepts are not runtime validation or evidence that all depicted features are implemented.
 
-**Outbound AI call architecture — Design reference.** Includes proposed knowledge-base and logging capabilities beyond the eight-node export; verify actual implementation in project 23.
+**Outbound AI call architecture — Design reference.** Includes proposed knowledge-base and logging capabilities beyond the workflow export; verify actual implementation in project 23.
 
 ![Outbound AI call architecture](../../docs/images/voice-designs/outbound-ai-call-design.jpeg)
 

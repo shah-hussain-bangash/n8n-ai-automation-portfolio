@@ -2,7 +2,7 @@
 
 Search Console and GA4 discovery/reporting branches, daily/weekly/monthly transformations, page/query performance, multi-account merging, sheet upserts and combined Slack summaries.
 
-**Status:** Sanitized workflow export for configuration and review. Inactive by default. Runtime behavior has not been verified in this publication process.
+**Status:** Inactive export. Local fixtures verified response association in 15 Search Console and five GA4 Code nodes. One daily Search Console transformer also attributed all 320 synthetic responses correctly in reverse order. [Execution evidence](../../docs/evidence/2026-12-15/multi-site-traffic-monitoring.json).
 
 ## Architecture
 
@@ -19,15 +19,15 @@ Integrations: Google Search Console, Google Analytics Data/Admin APIs, Google Sh
 
 ## Review before activation
 
-- The filename refers to 320 websites; this publication does not verify a tested website count, throughput or production performance.
+- The 320-row test exercised one daily Search Console transformer with synthetic responses. Verify provider quotas, API throughput, and downstream writes in a connected test environment.
 - Configure each Google account credential, spreadsheet destination and Slack target; verify that each branch uses the intended account and property.
 - Source-specific GA4 property IDs and preferred-domain mappings were replaced with placeholders. Configure the preferred-property map and the fixed-property diagnostic branch.
-- Inspect overlapping discovery/reporting branches, deduplication keys, index-based response association and disconnected diagnostic nodes before scheduling.
+- Inspect overlapping discovery/reporting branches, deduplication keys and disconnected diagnostic nodes before scheduling.
 - Verify date ranges, pagination, quotas, empty/error responses and daily/weekly/monthly upsert keys at a small scale before expanding coverage.
 
 ## Validation
 
-85 nodes and 89 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Static checks do not establish expression correctness, API compatibility, delivery success or production readiness. No service was contacted and no messages or calls were sent.
+85 nodes and 89 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Local n8n runs exercised ordered, reordered, and partial-response mapping. Connected Google APIs, sheet upserts, Slack delivery, and scheduled production runs remain to be tested.
 
 ## Node inventory
 

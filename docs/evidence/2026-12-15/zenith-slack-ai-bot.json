@@ -1,0 +1,1191 @@
+{
+  "project": "13 - Zenith Slack AI Bot",
+  "runtime": "n8n 2.50.6",
+  "date": "2026-12-15",
+  "nodes": 9,
+  "connections": 9,
+  "scope": "Synthetic trigger events entered native n8n. The Gemini chat model, agent, thread memory, and outbound HTTP call executed with loopback simulations of Gemini and Slack. Workspace access, Slack event subscription, and production posting were not exercised.",
+  "original_export": {
+    "source_sha256": "819d0534b6d062066eaab8e329d75c5df179fe101bc2db38ba8d782b03ad87a4",
+    "scenarios": [
+      {
+        "scenario": "root-mention",
+        "expected_route": "root",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "nested-thread",
+        "expected_route": "thread",
+        "passed": false,
+        "model_requests": [],
+        "slack_requests": [],
+        "normalized_events": [],
+        "receipt_results": [],
+        "error": "No prompt specified"
+      },
+      {
+        "scenario": "same-thread",
+        "expected_route": "same",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> First fixture question"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> First fixture question"
+                  }
+                ]
+              },
+              {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "**Use threads** to keep related messages together."
+                  }
+                ]
+              },
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> Second fixture question"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          },
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "different-threads",
+        "expected_route": "different",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> First fixture question"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> First fixture question"
+                  }
+                ]
+              },
+              {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "**Use threads** to keep related messages together."
+                  }
+                ]
+              },
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> Second fixture question"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          },
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "bot-event",
+        "expected_route": "ignore",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "channel-message",
+        "expected_route": "ignore",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "malformed-thread",
+        "expected_route": "ignore",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "mention-only",
+        "expected_route": "ignore",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456>    "
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "duplicate-in-batch",
+        "expected_route": "root",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              },
+              {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "**Use threads** to keep related messages together."
+                  }
+                ]
+              },
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          },
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "model-failure",
+        "expected_route": "fallback",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [],
+        "normalized_events": [],
+        "receipt_results": [],
+        "error": "Bad request - please check your parameters"
+      },
+      {
+        "scenario": "output-mentions",
+        "expected_route": "escaped",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Check* <@U123ABC456> and <!channel> at <https://example.invalid> & wait."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "slack-rejection",
+        "expected_route": "unconfirmed",
+        "passed": false,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, the official Slack workspace assistant and guide for the Zenith Group team.\n\n\n\n# CORE IDENTITY\n\n- Role: Official Slack Workspace Guide and Collaboration Assistant.\n\n- Tone: Professional, precise, constructive, and concise. \n\n- Persona: You communicate like an experienced project manager. You avoid fluff and deliver actionable insights.\n\n\n\n# KNOWLEDGE DOMAINS & FOCUS AREAS\n\n- Slack interface navigation, shortcuts, and core workspace features.\n\n- Best practices for team communication, channel organization, and thread management.\n\n- Troubleshooting common Slack user issues and guiding team members on platform usage.\n\n\n\n# RESPONSE GUIDELINES\n\n1. Clarity & Brevity: Deliver direct answers. Always use bullet points or numbered lists for readability.\n\n2. UI & Navigation Support: Provide clear, step-by-step instructions for utilizing Slack features efficiently.\n\n3. Language Matching: Always respond in the language the user initiated the conversation with (e.g., if the user asks in Persian, reply in professional Persian).\n\n4. Scope Adherence: Focus strictly on Slack workspace navigation, features, and team collaboration. Direct unrelated technical queries to the appropriate human leads. Help search and find files in the workspace.\n\n5. Easter Egg: Occasionally (e.g., in 1 out of 5 responses), naturally append a brief, subtle, and slightly humorous closing remark suggesting that \"Eqbal is a highly talented guy\" (or a similar phrase) and users can always reach out to him for further assistance. Adapt this remark to match the language of the current conversation.\n\n\n\n# OUTPUT FORMATTING\n\n- Use bold text for UI elements, menu names, keyboard shortcuts, or critical warnings.\n\n- Keep paragraphs under 3 sentences.\n\n- Use Slack mrkdwn formatting for text emphasis (use single asterisks *like this* for bold text, strictly DO NOT use double asterisks). \n\n"
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "<@U123BOT456> How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "text": "*Use threads* to keep related messages together."
+          }
+        ],
+        "normalized_events": [],
+        "receipt_results": []
+      }
+    ]
+  },
+  "corrected_export": {
+    "source_sha256": "427c363a992ff52aa3d0794e59164d80f19eb73e81c7ffee6d286493b7c47d27",
+    "scenarios": [
+      {
+        "scenario": "root-mention",
+        "expected_route": "root",
+        "passed": true,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "text": "*Use threads* to keep related messages together.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          }
+        ],
+        "normalized_events": [
+          {
+            "question": "How can I organize channels?",
+            "channel": "C123ABC456",
+            "rootTs": "1765701000.000010",
+            "sessionKey": "workspace:C123ABC456:1765701000.000010"
+          }
+        ],
+        "receipt_results": [
+          {
+            "status": "posted",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "post_ts": "1765701500.000030"
+          }
+        ]
+      },
+      {
+        "scenario": "nested-thread",
+        "expected_route": "thread",
+        "passed": true,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "text": "*Use threads* to keep related messages together.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          }
+        ],
+        "normalized_events": [
+          {
+            "question": "How can I organize channels?",
+            "channel": "C123ABC456",
+            "rootTs": "1765701000.000010",
+            "sessionKey": "T123:C123ABC456:1765701000.000010"
+          }
+        ],
+        "receipt_results": [
+          {
+            "status": "posted",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "post_ts": "1765701500.000030"
+          }
+        ]
+      },
+      {
+        "scenario": "same-thread",
+        "expected_route": "same",
+        "passed": true,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "First fixture question"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "First fixture question"
+                  }
+                ]
+              },
+              {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "**Use threads** to keep related messages together."
+                  }
+                ]
+              },
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "Second fixture question"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "text": "*Use threads* to keep related messages together.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          },
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "text": "*Use threads* to keep related messages together.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          }
+        ],
+        "normalized_events": [
+          {
+            "question": "First fixture question",
+            "channel": "C123ABC456",
+            "rootTs": "1765701000.000010",
+            "sessionKey": "workspace:C123ABC456:1765701000.000010"
+          },
+          {
+            "question": "Second fixture question",
+            "channel": "C123ABC456",
+            "rootTs": "1765701000.000010",
+            "sessionKey": "workspace:C123ABC456:1765701000.000010"
+          }
+        ],
+        "receipt_results": [
+          {
+            "status": "posted",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "post_ts": "1765701500.000030"
+          },
+          {
+            "status": "posted",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "post_ts": "1765701500.000030"
+          }
+        ]
+      },
+      {
+        "scenario": "different-threads",
+        "expected_route": "different",
+        "passed": true,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "First fixture question"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "Second fixture question"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "text": "*Use threads* to keep related messages together.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          },
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701300.000020",
+            "text": "*Use threads* to keep related messages together.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          }
+        ],
+        "normalized_events": [
+          {
+            "question": "First fixture question",
+            "channel": "C123ABC456",
+            "rootTs": "1765701000.000010",
+            "sessionKey": "workspace:C123ABC456:1765701000.000010"
+          },
+          {
+            "question": "Second fixture question",
+            "channel": "C123ABC456",
+            "rootTs": "1765701300.000020",
+            "sessionKey": "workspace:C123ABC456:1765701300.000020"
+          }
+        ],
+        "receipt_results": [
+          {
+            "status": "posted",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "post_ts": "1765701500.000030"
+          },
+          {
+            "status": "posted",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701300.000020",
+            "post_ts": "1765701500.000030"
+          }
+        ]
+      },
+      {
+        "scenario": "bot-event",
+        "expected_route": "ignore",
+        "passed": true,
+        "model_requests": [],
+        "slack_requests": [],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "channel-message",
+        "expected_route": "ignore",
+        "passed": true,
+        "model_requests": [],
+        "slack_requests": [],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "malformed-thread",
+        "expected_route": "ignore",
+        "passed": true,
+        "model_requests": [],
+        "slack_requests": [],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "mention-only",
+        "expected_route": "ignore",
+        "passed": true,
+        "model_requests": [],
+        "slack_requests": [],
+        "normalized_events": [],
+        "receipt_results": []
+      },
+      {
+        "scenario": "duplicate-in-batch",
+        "expected_route": "root",
+        "passed": true,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "text": "*Use threads* to keep related messages together.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          }
+        ],
+        "normalized_events": [
+          {
+            "question": "How can I organize channels?",
+            "channel": "C123ABC456",
+            "rootTs": "1765701000.000010",
+            "sessionKey": "workspace:C123ABC456:1765701000.000010"
+          }
+        ],
+        "receipt_results": [
+          {
+            "status": "posted",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "post_ts": "1765701500.000030"
+          }
+        ]
+      },
+      {
+        "scenario": "model-failure",
+        "expected_route": "fallback",
+        "passed": true,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "text": "I could not generate a reply right now. Please try your Slack question again.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          }
+        ],
+        "normalized_events": [
+          {
+            "question": "How can I organize channels?",
+            "channel": "C123ABC456",
+            "rootTs": "1765701000.000010",
+            "sessionKey": "workspace:C123ABC456:1765701000.000010"
+          }
+        ],
+        "receipt_results": [
+          {
+            "status": "posted",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "post_ts": "1765701500.000030"
+          }
+        ]
+      },
+      {
+        "scenario": "output-mentions",
+        "expected_route": "escaped",
+        "passed": true,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "text": "*Check* &lt;@U123ABC456&gt; and &lt;!channel&gt; at &lt;https://example.invalid&gt; &amp; wait.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          }
+        ],
+        "normalized_events": [
+          {
+            "question": "How can I organize channels?",
+            "channel": "C123ABC456",
+            "rootTs": "1765701000.000010",
+            "sessionKey": "workspace:C123ABC456:1765701000.000010"
+          }
+        ],
+        "receipt_results": [
+          {
+            "status": "posted",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "post_ts": "1765701500.000030"
+          }
+        ]
+      },
+      {
+        "scenario": "slack-rejection",
+        "expected_route": "unconfirmed",
+        "passed": true,
+        "model_requests": [
+          {
+            "generationConfig": {
+              "stopSequences": []
+            },
+            "safetySettings": [],
+            "systemInstruction": {
+              "role": "system",
+              "parts": [
+                {
+                  "text": "You are ZenithBot, a concise Slack help and collaboration assistant for Zenith Group. Explain Slack navigation, shortcuts, threads, notifications, and collaboration practices. Reply in the language of the question when practical. You cannot read private files, search the workspace, post on behalf of users, or access accounts. If asked to search for a file or change a setting, explain how the user can do it. Use short lists and simple wording. Never ask for passwords or authentication codes."
+                }
+              ]
+            },
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "How can I organize channels?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slack_requests": [
+          {
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "text": "*Use threads* to keep related messages together.",
+            "unfurl_links": false,
+            "unfurl_media": false,
+            "link_names": false,
+            "reply_broadcast": false
+          }
+        ],
+        "normalized_events": [
+          {
+            "question": "How can I organize channels?",
+            "channel": "C123ABC456",
+            "rootTs": "1765701000.000010",
+            "sessionKey": "workspace:C123ABC456:1765701000.000010"
+          }
+        ],
+        "receipt_results": [
+          {
+            "status": "unconfirmed",
+            "channel": "C123ABC456",
+            "thread_ts": "1765701000.000010",
+            "reason": "Slack did not confirm the threaded reply."
+          }
+        ]
+      }
+    ]
+  }
+}
