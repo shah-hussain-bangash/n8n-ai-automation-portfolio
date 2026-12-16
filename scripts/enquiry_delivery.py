@@ -20,6 +20,10 @@ def request_key(value):
         return None
 
 
+def valid_record_id(value):
+    return type(value) is int and value > 0
+
+
 def normalized(body):
     return canonical(body)
 
@@ -110,7 +114,9 @@ def submit(ledger, key, body, sender):
     # processing, never eligible for automatic retry, including after restart.
     try:
         code, result = sender({**body, 'message': crm_description(body) + '\n' + marker(key)})
-        if code in (200, 201) and isinstance(result, dict) and result.get('status') in ('created', 'updated'):
+        if (code in (200, 201) and isinstance(result, dict)
+                and result.get('status') in ('created', 'updated')
+                and valid_record_id(result.get('crm_record_id'))):
             response = {**result, 'request_id': key}
             ledger.finish(key, 'complete', code, response)
             return code, response
@@ -132,7 +138,8 @@ def reconcile(ledger, key, records):
         return {'status': 'unchanged', 'reason': 'Only an unknown request can be reconciled'}
     # An absence cannot prove that a delayed upstream transaction will not commit.
     # A record count of one alone is insufficient: this request's marker must match.
-    if len(records) != 1 or marker(key) not in (records[0].get('description') or ''):
+    if (len(records) != 1 or not valid_record_id(records[0].get('id'))
+            or marker(key) not in (records[0].get('description') or '')):
         return {'status': 'unknown', 'reason': 'No unique CRM record with this request marker'}
     return {'status': 'reconciled' if ledger.confirm(key, records[0]['id']) else 'unchanged',
             'request_id': key, 'crm_record_id': records[0]['id']}
