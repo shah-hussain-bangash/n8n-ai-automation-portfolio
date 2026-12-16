@@ -855,7 +855,8 @@
         832
       ],
       "id": "a7aab846-3267-4a0f-91ac-e591372b39cc",
-      "name": "Create a post1"
+      "name": "Create a post1",
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -1027,13 +1028,70 @@
     },
     {
       "parameters": {
-        "errorMessage": "LinkedIn returned no valid post reference. Check LinkedIn for an existing post before retrying."
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DOCUMENTID_1",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEETNAME_1",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Prepare LinkedIn Post').first().json.ID }}",
+            "Status": "Reconciliation Required"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        96,
+        1000
+      ],
+      "id": "168a20ee-db29-4a47-84d0-15eeb29512b2",
+      "name": "Hold row for LinkedIn reconciliation"
+    },
+    {
+      "parameters": {
+        "errorMessage": "LinkedIn returned no valid post reference. The sheet row requires reconciliation. Check LinkedIn for an existing post before retrying."
       },
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        96,
-        1002
+        304,
+        1000
       ],
       "id": "73273ebb-1e35-4ae4-b2ac-5d44c3d8dfaf",
       "name": "LinkedIn receipt missing"
@@ -1394,6 +1452,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Hold row for LinkedIn reconciliation",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -1408,7 +1473,7 @@
         ],
         [
           {
-            "node": "LinkedIn receipt missing",
+            "node": "Hold row for LinkedIn reconciliation",
             "type": "main",
             "index": 0
           }
@@ -1420,6 +1485,17 @@
         [
           {
             "node": "Create a post1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hold row for LinkedIn reconciliation": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn receipt missing",
             "type": "main",
             "index": 0
           }
