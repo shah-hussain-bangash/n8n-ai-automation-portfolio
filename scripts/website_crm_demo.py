@@ -122,7 +122,7 @@ def prepare():
         raise RuntimeError('Existing rehearsal state found. Stop it with down before preparing again.')
     STATE.mkdir(mode=0o700)
     c = {'project': 'portfolio-web-crm-' + secrets.token_hex(4),
-         'db': 'portfolio_rehearsal', 'postgres_password': secrets.token_urlsafe(28),
+         'db': 'portfolio_rehearsal', 'postgres_password': secrets.token_hex(28),
          'webhook_key': secrets.token_urlsafe(32), 'odoo_port': 18769, 'n8n_port': 18778,
          'form_port': 18779}
     save_state(c)
