@@ -60,6 +60,12 @@ Run `node --test scripts/rehearse_traffic_inventory.mjs` to evaluate the exporte
 
 The [native n8n result](../../docs/evidence/2026-12-16/traffic-inventory-native.json) was copied byte for byte from [GitHub Actions](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49727773030). The run tested commit `5024a25b00d430bfc8a5e633586186695f9f6706` and accepted the unique 11-row inventory, then rejected duplicate and missing IDs. Artifact SHA-256 `7986f6217c9c97782761bf6f972633acfbd4986b4e260e834db4feccafdc99f4`.
 
+## Reproduce the controller rehearsal
+
+With n8n 2.50.6 on `PATH`, run `python3 scripts/rehearse_traffic_inventory_controller.py` from the repository root. The script imports the controller into a disposable n8n instance and maps the five Execute Workflow nodes to synthetic subworkflows. It exercises the exported filter, inventory guard, batching, joins, and KPI logic. The exported Sheets and Slack expressions run against capture nodes.
+
+The cases cover an 11-site run over two batches, a healthy run, an inactive inventory and a failed log destination. The checks compare each website’s status, the final KPI and log mappings, and the single Slack summary. Connected providers, Google Sheets writes and Slack delivery are outside this rehearsal.
+
 ## Integrated collector test
 
 All five uploaded collector workflows ran as native n8n subworkflows with simulated providers. All five scenarios passed, including two batches, valid no-data responses, search provider errors, downtime, and a PageSpeed failure. An 11-site case exercised batching and skipped an inactive row. [Read the execution evidence](../../docs/evidence/2026-12-15/traffic-suite-integration.json).
