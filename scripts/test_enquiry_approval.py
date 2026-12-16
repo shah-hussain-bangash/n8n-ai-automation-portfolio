@@ -1,6 +1,7 @@
 """Verify the exact-draft approval contract without sending to a provider."""
 
 from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -9,6 +10,7 @@ from uuid import uuid4
 from enquiry_approval import ApprovalLedger, deliver
 from enquiry_delivery import Ledger, submit
 from enquiry_reviewer import reviewer_endpoint
+from enquiry_review_console import review_in_console
 from website_crm_demo import api
 
 
@@ -189,6 +191,52 @@ class ApprovalTests(unittest.TestCase):
             self.now = expired["expires_at"]
             self.assertEqual(api(port, f"/draft/{expired['draft_id']}", headers=headers),
                              (409, {"error": "draft_not_pending"}))
+
+
+    def test_review_console_shows_exact_draft_then_submits_decision(self):
+        draft = self.draft(body="عرض تجريبي\nSecond line")
+        presented = []
+
+        def approve(_prompt):
+            self.assertEqual(json.loads(presented[0]), draft)
+            self.assertEqual(self.approvals.read_draft(draft["draft_id"])["state"], "pending")
+            return "approve"
+
+        with reviewer_endpoint(self.approvals, "reviewer-1") as (port, credential):
+            result = review_in_console(port, credential, draft["draft_id"], ask=approve, show=presented.append)
+        self.assertEqual(result, "approved")
+        self.assertNotIn(credential, presented[0])
+
+    def test_review_console_cancel_and_reject_do_not_authorize_delivery(self):
+        draft = self.draft()
+        with reviewer_endpoint(self.approvals, "reviewer-1") as (port, credential):
+            for choice in ("", "   "):
+                self.assertIsNone(review_in_console(port, credential, draft["draft_id"],
+                                                   ask=lambda _: choice, show=lambda _: None))
+                self.assertEqual(self.approvals.read_draft(draft["draft_id"])["state"], "pending")
+            self.assertEqual(review_in_console(port, credential, draft["draft_id"],
+                                               ask=lambda _: "reject", show=lambda _: None), "rejected")
+        with self.assertRaises(ValueError):
+            deliver(self.approvals, draft["draft_id"], self.sender, **DRAFT)
+        self.assertEqual(self.sends, [])
+
+    def test_review_console_escapes_controls_and_blocks_a_changed_version(self):
+        draft = self.draft(body="Arabic نص and \x1b[31m and \u202e")
+        presented = []
+
+        def replace_then_approve(_prompt):
+            self.draft(body="New version")
+            return "approve"
+
+        with reviewer_endpoint(self.approvals, "reviewer-1") as (port, credential):
+            with self.assertRaisesRegex(ValueError, "HTTP 409"):
+                review_in_console(port, credential, draft["draft_id"],
+                                  ask=replace_then_approve, show=presented.append)
+        self.assertEqual(json.loads(presented[0]), draft)
+        self.assertIn("نص", presented[0])
+        self.assertNotIn("\x1b", presented[0])
+        self.assertNotIn("\u202e", presented[0])
+        self.assertEqual(self.approvals.read_draft(draft["draft_id"])["state"], "superseded")
 
 
 if __name__ == "__main__":

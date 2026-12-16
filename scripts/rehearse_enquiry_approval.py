@@ -17,6 +17,7 @@ from uuid import uuid4
 from enquiry_approval import ApprovalLedger, deliver
 from enquiry_delivery import Ledger
 from enquiry_reviewer import reviewer_endpoint
+from enquiry_review_console import review_in_console
 import website_crm_demo as demo
 
 
@@ -61,6 +62,7 @@ def verify_mailpit_capture(draft, message_id):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mailpit", action="store_true", help="Use a fresh loopback Mailpit inbox")
+    parser.add_argument("--interactive", action="store_true", help="Show the synthetic draft and ask for a decision")
     args = parser.parse_args()
     output = demo.ROOT / "examples/website-enquiry/approval-verification.json"
     output.unlink(missing_ok=True)
@@ -111,7 +113,20 @@ def main():
         assert demo.api(port, "/review", {**review, "reviewer": "spoofed-reviewer"}, headers)[0] == 400
         assert demo.api(port, "/review", {**review, "fingerprint": "different"}, headers)[0] == 409
         assert approvals.read_draft(draft["draft_id"])["state"] == "pending"
-        assert demo.api(port, "/review", review, headers) == (200, {"state": "approved"})
+        assert review_in_console(port, credential, draft["draft_id"], ask=lambda _: "", show=lambda _: None) is None
+        assert approvals.read_draft(draft["draft_id"])["state"] == "pending"
+        if args.interactive:
+            state = review_in_console(port, credential, draft["draft_id"])
+            if state in (None, "rejected"):
+                assert approvals.read_draft(draft["draft_id"])["state"] == ("pending" if state is None else "rejected")
+                assert not sent
+                print("Review cancelled or rejected. No email was sent.")
+                return
+        else:
+            presented = []
+            state = review_in_console(port, credential, draft["draft_id"], ask=lambda _: "approve", show=presented.append)
+            assert len(presented) == 1 and json.loads(presented[0]) == draft
+        assert state == "approved"
         assert demo.api(port, "/review", review, headers)[0] == 409
         assert demo.api(port, path, headers=headers) == (409, {"error": "draft_not_pending"})
     blocked({**payload, "body": payload["body"] + " changed"})
@@ -140,7 +155,8 @@ def main():
               "reviewer_authenticated": True, "reviewer_bound_by_server": True,
               "unauthenticated_preview_blocked": True, "wrong_preview_credential_blocked": True,
               "unknown_preview_not_found": True, "exact_pending_draft_preview_verified": True,
-              "preview_preserved_pending_state": True, "approval_bound_to_preview": True,
+              "preview_preserved_pending_state": True, "approval_bound_to_preview": True, "console_review_verified": True,
+              "cancelled_console_review_left_draft_pending": True,
               "decided_draft_preview_blocked": True,
               "unauthenticated_review_blocked": True, "wrong_credential_blocked": True,
               "client_reviewer_override_blocked": True, "changed_fingerprint_review_blocked": True,

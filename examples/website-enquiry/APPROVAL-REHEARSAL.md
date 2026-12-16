@@ -41,6 +41,14 @@ With the [disposable n8n and Odoo services running](README.md), run:
 python3 scripts/rehearse_enquiry_approval.py
 ```
 
+To step through a review yourself, add `--interactive`:
+
+```bash
+python3 scripts/rehearse_enquiry_approval.py --interactive
+```
+
+The terminal shows the synthetic request and Odoo IDs, recipient alias, channel, expiry, exact subject and body, and fingerprint before accepting a decision. Arabic text remains readable, and control characters are shown as escapes. Type `approve` or `reject`, or press Enter to cancel. Cancellation leaves the draft pending. Rejection records a denial. Both stop the rehearsal before any email is sent. Approval submits the fingerprint from the displayed preview and continues to the fixture transport.
+
 To verify the email at the SMTP boundary, start a fresh disposable Mailpit inbox with Docker:
 
 ```bash
