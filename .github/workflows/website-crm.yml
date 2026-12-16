@@ -11,6 +11,7 @@ on:
       - 'scripts/rehearse_elementor_fields.py'
       - 'scripts/enquiry_approval.py'
       - 'scripts/enquiry_reviewer.py'
+      - 'scripts/enquiry_review_console.py'
       - 'scripts/test_enquiry_approval.py'
       - 'scripts/rehearse_enquiry_approval.py'
       - 'examples/website-enquiry/**'

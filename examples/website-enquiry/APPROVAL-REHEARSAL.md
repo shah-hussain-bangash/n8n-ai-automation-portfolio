@@ -27,6 +27,10 @@ The reviewer and recipient were synthetic. Production identity, deployed staging
 
 The [connected rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49779865017) ran 31 local checks before the disposable n8n, Odoo and Mailpit journey. The authenticated preview returned the same pending draft that was staged for the independently verified Odoo record. Reading it left the state pending. The rehearsal submitted the preview's fingerprint, verified that a decided draft could no longer be previewed, and observed exactly one captured email after approval. The [archived result](authenticated-draft-preview-native.json) records these checks without the reviewer credential or message text.
 
+## Interactive review evidence
+
+The [connected rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49789492624) passed 34 local tests and used the same console code with controlled input. It independently verified the Odoo record, cancelled one review without changing the pending state, and displayed the exact stored draft before submitting its fingerprint for approval. The approved draft produced one matching Mailpit capture. The [archived JSON](interactive-review-native.json) records the outcome. The tests also cover rejection and supersession during preview.
+
 ## Reproduce
 
 From the repository root, run the local regression tests:
@@ -40,6 +44,14 @@ With the [disposable n8n and Odoo services running](README.md), run:
 ```bash
 python3 scripts/rehearse_enquiry_approval.py
 ```
+
+To step through a review yourself, add `--interactive`:
+
+```bash
+python3 scripts/rehearse_enquiry_approval.py --interactive
+```
+
+The terminal shows the synthetic request and Odoo IDs, recipient alias, channel, expiry, exact subject and body, and fingerprint before accepting a decision. Arabic text remains readable, and control characters are shown as escapes. Type `approve` or `reject`, or press Enter to cancel. Cancellation leaves the draft pending. Rejection records a denial. Both stop the rehearsal before any email is sent. Approval submits the fingerprint from the displayed preview and continues to the fixture transport.
 
 To verify the email at the SMTP boundary, start a fresh disposable Mailpit inbox with Docker:
 
