@@ -1,0 +1,29 @@
+name: Static n8n catalog audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n8n-catalog-audit.yml'
+      - 'scripts/audit_workflow_catalog.py'
+      - 'workflows/**/workflow.json'
+  pull_request:
+    paths:
+      - '.github/workflows/n8n-catalog-audit.yml'
+      - 'scripts/audit_workflow_catalog.py'
+      - 'workflows/**/workflow.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify inactive exports and compare evidence fingerprints
+        run: python3 scripts/audit_workflow_catalog.py
