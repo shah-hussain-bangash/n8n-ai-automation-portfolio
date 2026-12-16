@@ -32,7 +32,7 @@ To verify the email at the SMTP boundary, start a fresh disposable Mailpit inbox
 ```bash
 docker run --detach --rm --name approval-mailpit \
   -p 127.0.0.1:18125:1025 -p 127.0.0.1:18825:8025 axllent/mailpit:v1.27.4
-curl --fail --retry 15 --retry-connrefused --retry-delay 1 \
+curl --fail --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 \
   http://127.0.0.1:18825/api/v1/messages
 python3 scripts/rehearse_enquiry_approval.py --mailpit
 docker rm -f approval-mailpit
