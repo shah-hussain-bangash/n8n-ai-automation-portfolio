@@ -66,6 +66,12 @@ With n8n 2.50.6 on `PATH`, run `python3 scripts/rehearse_traffic_inventory_contr
 
 The cases cover an 11-site run over two batches, a healthy run, an inactive inventory and a failed log destination. The checks compare each website’s status, the final KPI and log mappings, and the single Slack summary. Connected providers, Google Sheets writes and Slack delivery are outside this rehearsal.
 
+## Reproduce the full collector suite
+
+Run `python3 scripts/rehearse_traffic_inventory_suite.py` with n8n 2.50.6 on `PATH`. It imports this controller and the five exported collectors into a disposable n8n instance. The collector graph and its transformations run unchanged. The harness replaces provider responses with deterministic fixtures and replaces external writes with capture nodes using the original field expressions.
+
+The mixed case checks a valid empty Search Console response, a quota failure, an HTTP 503 uptime alert, an invalid PageSpeed response, and keyword hostname matching and provider failure. The report records the SHA-256 of all six exports and the controller results.
+
 ## Integrated collector test
 
 All five uploaded collector workflows ran as native n8n subworkflows with simulated providers. All five scenarios passed, including two batches, valid no-data responses, search provider errors, downtime, and a PageSpeed failure. An 11-site case exercised batching and skipped an inactive row. [Read the execution evidence](../../docs/evidence/2026-12-15/traffic-suite-integration.json).
