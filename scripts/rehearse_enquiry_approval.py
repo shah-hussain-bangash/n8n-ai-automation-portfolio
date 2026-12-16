@@ -46,15 +46,65 @@ def send_to_mailpit(draft):
     return message_id
 
 
-def verify_mailpit_capture(draft, message_id):
+def verify_mailpit_capture(draft, message_id, expected_count):
     listing = json.loads(inbox("messages"))
-    assert listing["total"] == 1 and len(listing["messages"]) == 1
-    capture_id = quote(listing["messages"][0]["ID"], safe="")
-    captured = BytesParser(policy=policy.default).parsebytes(inbox(f"message/{capture_id}/raw"))
-    assert captured["Message-ID"] == message_id
+    assert listing["total"] == expected_count and len(listing["messages"]) == expected_count
+    matches = []
+    for summary in listing["messages"]:
+        capture_id = quote(summary["ID"], safe="")
+        captured = BytesParser(policy=policy.default).parsebytes(inbox(f"message/{capture_id}/raw"))
+        if captured["Message-ID"] == message_id:
+            matches.append(captured)
+    assert len(matches) == 1, "Expected exactly one SMTP capture for this draft"
+    captured = matches[0]
     assert captured["To"].addresses[0].addr_spec == RECIPIENT and len(captured["To"].addresses) == 1
     assert captured["Subject"] == draft["subject"]
     assert captured.get_content().replace("\r\n", "\n") == draft["body"] + "\n"
+
+
+def stage_fixture(config, approvals):
+    request_id = str(uuid4())
+    email = f"approval-{uuid4().hex}@example.invalid"
+    code, receipt = demo.api(config["form_port"], "/api/enquiry",
+                             {"name": "Synthetic approved enquiry", "email": email,
+                              "message": "Synthetic approval rehearsal"},
+                             {"Idempotency-Key": request_id})
+    records = demo.rows(config, email)
+    assert code == 201 and len(records) == 1 and receipt["crm_record_id"] == records[0]["id"]
+    payload = {"channel": "email", "recipient_alias": "fixture-recipient",
+               "subject": "Synthetic enquiry", "body": "Synthetic follow-up for the recorded request."}
+    draft = approvals.stage(request_id, int(time.time()) + 300, **payload)
+    assert draft["request_id"] == request_id and draft["crm_record_id"] == records[0]["id"]
+    return records[0]["id"], draft, payload
+
+
+def verify_acknowledgement_loss(config, approvals, ledger):
+    record_id, draft, payload = stage_fixture(config, approvals)
+    approvals.review(draft["draft_id"], draft["fingerprint"], "local-fixture-reviewer", "approve")
+    acknowledgements = []
+
+    def lose_acknowledgement(message):
+        assert message["crm_record_id"] == record_id
+        acknowledgements.append(send_to_mailpit(message))
+        raise TimeoutError("Injected loss after SMTP acceptance")
+
+    assert deliver(approvals, draft["draft_id"], lose_acknowledgement, **payload) == "unknown"
+    reopened = ApprovalLedger(Ledger(ledger.path), {"local-fixture-reviewer"}, {("email", "fixture-recipient")})
+    decision = reopened.read_draft(draft["draft_id"])
+    assert decision["state"] == "unknown" and decision["provider_receipt"] is None
+    try:
+        deliver(reopened, draft["draft_id"], lose_acknowledgement, **payload)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("An unknown approval authorized a second send")
+
+    assert len(acknowledgements) == 1
+    verify_mailpit_capture(draft, acknowledgements[0], expected_count=2)
+    return {"injection": "after SMTP acceptance and before recording the acknowledgement",
+            "crm_record_id": record_id, "durable_outcome": decision["state"],
+            "ledger_receipt_recorded": False, "matching_inbox_captures": 1,
+            "replay_blocked_after_reopen": True, "smtp_attempts": len(acknowledgements)}
 
 
 def main():
@@ -66,20 +116,9 @@ def main():
     if args.mailpit:
         assert json.loads(inbox("messages"))["total"] == 0, "Start with an empty disposable inbox"
     config = demo.config()
-    request_id = str(uuid4())
-    email = f"approval-{uuid4().hex}@example.invalid"
-    code, receipt = demo.api(config["form_port"], "/api/enquiry",
-                             {"name": "Synthetic approved enquiry", "email": email,
-                              "message": "Synthetic approval rehearsal"},
-                             {"Idempotency-Key": request_id})
-    records = demo.rows(config, email)
-    assert code == 201 and len(records) == 1 and receipt["crm_record_id"] == records[0]["id"]
     ledger = Ledger(demo.STATE / "requests.sqlite")
     approvals = ApprovalLedger(ledger, {"local-fixture-reviewer"}, {("email", "fixture-recipient")})
-    payload = {"channel": "email", "recipient_alias": "fixture-recipient",
-               "subject": "Synthetic enquiry", "body": "Synthetic follow-up for the recorded request."}
-    draft = approvals.stage(request_id, int(time.time()) + 300, **payload)
-    assert draft["request_id"] == request_id and draft["crm_record_id"] == records[0]["id"]
+    record_id, draft, payload = stage_fixture(config, approvals)
     sent = []
 
     def fixture_transport(message):
@@ -101,17 +140,17 @@ def main():
         assert json.loads(inbox("messages"))["total"] == 0
     assert deliver(approvals, draft["draft_id"], fixture_transport, **payload) == "accepted"
     blocked(payload)
-    assert len(sent) == 1 and sent[0]["crm_record_id"] == records[0]["id"]
+    assert len(sent) == 1 and sent[0]["crm_record_id"] == record_id
     reopened = ApprovalLedger(Ledger(ledger.path), {"local-fixture-reviewer"}, {("email", "fixture-recipient")})
     decision = reopened.read_draft(draft["draft_id"])
     assert decision["state"] == "accepted"
     if args.mailpit:
         assert decision["provider_receipt"] == f"<{draft['draft_id']}@example.invalid>"
-        verify_mailpit_capture(draft, decision["provider_receipt"])
+        verify_mailpit_capture(draft, decision["provider_receipt"], expected_count=1)
     transport = "loopback SMTP to Mailpit" if args.mailpit else "in-process fixture transport"
     result = {"recorded_at": datetime.now(timezone.utc).isoformat(),
               "scope": f"Native n8n and Odoo intake, simulated reviewer, {transport}",
-              "crm_record_id": records[0]["id"], "crm_receipt_verified_by_independent_read": True,
+              "crm_record_id": record_id, "crm_receipt_verified_by_independent_read": True,
               "draft_fingerprint": draft["fingerprint"], "draft_linked_to_crm_request": True,
               "unapproved_send_blocked": True, "changed_draft_send_blocked": True,
               "replay_blocked": True, "fixture_send_attempts": len(sent),
@@ -119,6 +158,8 @@ def main():
               "mailpit_capture_count": 1 if args.mailpit else None,
               "mailpit_recipient_subject_and_body_verified": args.mailpit,
               "reviewer_authenticated": False, "live_delivery_verified": False}
+    if args.mailpit:
+        result["acknowledgement_loss"] = verify_acknowledgement_loss(config, approvals, ledger)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
