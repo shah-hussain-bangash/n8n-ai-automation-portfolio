@@ -1,0 +1,144 @@
+{
+  "n8n_version": "2.50.6",
+  "source_sha256": "1d0aaefd914913b4cbfee7e1a08189014121add6ad22bdac8bf5d93f18b0d6d8",
+  "binary_storage": "filesystem",
+  "server_restarts": 1,
+  "scenarios": [
+    {
+      "execution_id": "1",
+      "scenario": "approve",
+      "decision": "yes",
+      "resumed": true,
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "sink": "/publish",
+      "writeback": true,
+      "post_urn": "urn:li:share:6844785523593134080",
+      "row_status": "Posted"
+    },
+    {
+      "execution_id": "2",
+      "scenario": "approve-ugc",
+      "decision": "yes",
+      "resumed": true,
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "sink": "/publish",
+      "writeback": true,
+      "post_urn": "urn:li:ugcPost:68447855235931240",
+      "row_status": "Posted"
+    },
+    {
+      "execution_id": "3",
+      "scenario": "deny",
+      "decision": "no",
+      "resumed": true,
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": null,
+      "sink": "/reject",
+      "writeback": false,
+      "row_status": "Pending"
+    },
+    {
+      "execution_id": "4",
+      "scenario": "missing-file",
+      "decision": "yes",
+      "resumed": true,
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": null,
+      "sink": null,
+      "blocked_at": "Verify Reviewed Image Bytes",
+      "row_status": "Pending"
+    },
+    {
+      "execution_id": "5",
+      "scenario": "wrong-receipt",
+      "decision": "yes",
+      "resumed": true,
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "sink": "/publish",
+      "writeback": false,
+      "blocked_at": "LinkedIn receipt missing",
+      "reconciliation": {
+        "ID": "fixture-wrong-receipt",
+        "Status": "Reconciliation Required"
+      },
+      "row_status": "Reconciliation Required"
+    },
+    {
+      "execution_id": "6",
+      "scenario": "missing-receipt",
+      "decision": "yes",
+      "resumed": true,
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "sink": "/publish",
+      "writeback": false,
+      "blocked_at": "LinkedIn receipt missing",
+      "reconciliation": {
+        "ID": "fixture-missing-receipt",
+        "Status": "Reconciliation Required"
+      },
+      "row_status": "Reconciliation Required"
+    },
+    {
+      "execution_id": "7",
+      "scenario": "publisher-error",
+      "decision": "yes",
+      "resumed": true,
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "sink": "/publish",
+      "writeback": false,
+      "blocked_at": "LinkedIn receipt missing",
+      "reconciliation": {
+        "ID": "fixture-publisher-error",
+        "Status": "Reconciliation Required"
+      },
+      "row_status": "Reconciliation Required"
+    },
+    {
+      "execution_id": "8",
+      "scenario": "claim-error",
+      "decision": "yes",
+      "resumed": true,
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": null,
+      "sink": null,
+      "blocked_at": "Mark row Publishing",
+      "writeback": false,
+      "row_status": "Pending"
+    },
+    {
+      "execution_id": "9",
+      "scenario": "writeback-error",
+      "decision": "yes",
+      "resumed": true,
+      "preview_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "publication_sha256": "cf60a6ce9a1770f8a8e5d0f3fda488b03d04eda37038e62b1d5c40979866ef3d",
+      "sink": "/publish",
+      "writeback": false,
+      "post_urn": "urn:li:share:6844785523593134080",
+      "blocked_at": "Writeback sink",
+      "row_status": "Publishing"
+    }
+  ],
+  "overlap": {
+    "attempts": 2,
+    "persisted_claims": 1,
+    "publish_requests": 1,
+    "winning_execution": "10",
+    "blocked_execution": "11",
+    "row_status": "Posted"
+  },
+  "scope": "Native n8n and PostgreSQL. Telegram, LinkedIn and Sheets were loopback fixtures.",
+  "provenance": {
+    "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49743751172",
+    "job_id": 153238316348,
+    "ci_head_sha": "93302529d1b95cab8d08e0a0417fa882355d9916",
+    "observed_on": "2026-12-16",
+    "artifact": "isolated-n8n-execution/linkedin-media-restart.json",
+    "reproduce": "python3 scripts/rehearse_linkedin_media_restart.py"
+  }
+}
