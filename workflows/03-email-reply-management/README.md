@@ -2,7 +2,7 @@
 
 IMAP email intake, lead lookup in Google Sheets, AI intent analysis, status routing, Slack notifications, meeting confirmation, and audit logging.
 
-**Status:** Inactive export. Eleven local n8n scenarios passed with synthetic messages and simulated services. [Execution evidence](../../docs/evidence/2026-12-15/ai-email-reply-management.json).
+**Status:** Inactive export. Eleven December 15 n8n scenarios passed with synthetic messages and simulated services. [Execution evidence](../../docs/evidence/2026-12-15/ai-email-reply-management.json).
 
 ## Architecture
 
@@ -25,7 +25,23 @@ Integrations: IMAP mailbox, Google Sheets, OpenAI, Slack.
 
 ## Validation
 
-27 nodes and 26 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Local n8n exercised reply filtering, model parsing, lead matching, routing, audit mapping, and manual meeting confirmation with simulated services.
+28 nodes and 27 connections inspected. JSON parsing, unique node names/IDs and connection targets checked. See [validation.json](validation.json). Local n8n exercised reply filtering, model parsing, lead matching, routing, audit mapping, and manual meeting confirmation with simulated services.
+
+## Reproduce the decision guards
+
+A reply reaches the CRM update only when one returned row has a usable lead ID and a matching sender email. An ambiguous or failed lookup goes to CRM review. Runs with multiple extracted replies go to review for individual handling.
+
+Keep Lead ID unique in the CRM sheet because the write nodes use that key. After a unique sender match, the workflow can record receipt metadata. Intent-based status updates require a supported intent and a valid confidence score of at least 80. The threshold is a conservative routing rule. Model-reported confidence has not been calibrated against real responses. Lower, invalid or missing confidence and provider errors take the audit and review path.
+
+With n8n 2.50.6 and Python 3 installed, run from the repository root.
+
+```bash
+python3 scripts/rehearse_email_reply_guards.py
+```
+
+The rehearsal uses native n8n routing with synthetic email and simulated Sheets, OpenAI and Slack. Test your mailbox and authorized destinations before connected use.
+
+All ten cases passed on n8n 2.50.6 at commit `c591087eea56ea3de84e10c4f04a41b3e284631f`. The archived JSON is the original output from the checksum-verified Actions artifact. [Execution report](../../docs/evidence/2026-12-16/email-reply-guards-native.json) · [CI run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49736908240)
 
 ## Node inventory
 
@@ -35,6 +51,7 @@ Integrations: IMAP mailbox, Google Sheets, OpenAI, Slack.
 | Extract Details | `n8n-nodes-base.code` | default |
 | Has Sender Email? | `n8n-nodes-base.if` | default |
 | Google Sheets Get Row(s) | `n8n-nodes-base.googleSheets` | default |
+| Validate Lead Lookup | `n8n-nodes-base.code` | verify one matching row |
 | IF (Lead Found?) | `n8n-nodes-base.if` | default |
 | Google Sheets Update Row | `n8n-nodes-base.googleSheets` | update |
 | OpenAI - Analyze Reply | `@n8n/n8n-nodes-langchain.openAi` | default |
