@@ -207,3 +207,25 @@ test('matching AED amounts support decimal, scaled and Arabic budget forms', () 
     assert.deepEqual(assess(message, { ...valid, budget }), [], message);
   }
 });
+
+test('explicit Arabic budget wording supports whole compounds and dual scales', () => {
+  for (const [message, budget] of [
+    ['سقف الشراء مليون وسبعمئة وخمسون ألف درهم.', 1750000],
+    ['ميزانية الشراء ٨٥٠ ألف درهم.', 850000],
+    ['والميزانية مليون وتسعمئة ألف درهم.', 1900000],
+    ['الحد الأقصى ثلاثة ملايين وسبعمئة وخمسون ألف درهم.', 3750000],
+    ['أبحث عن بيت بميزانية مليوني درهم.', 2000000],
+    ['ميزانيتي ٣ ملايين و٧٥٠ ألف درهم.', 3750000],
+  ]) assert.deepEqual(assess(message, { ...valid, budget }), [], message);
+});
+
+test('Arabic compounds reject partial, ambiguous, unsupported and competing amounts', () => {
+  for (const [message, budget] of [
+    ['سقف الشراء مليون وسبعمئة وخمسون ألف درهم.', 750000],
+    ['ميزانيتي مليون وسبعمئة وخمسون ألف درهم أو مليون آخر.', 1750000],
+    ['ميزانيتي مليون درهم ومليونان درهم.', 1000000],
+    ['ميزانيتي مليون ونصف ألف درهم.', 1000],
+    ['ميزانيتي ألف ومليون درهم.', 1000000],
+    ['الميزانية ليست مليون وتسعمئة ألف درهم.', 1900000],
+  ]) assert.deepEqual(assess(message, { ...valid, budget }), ['budget_amount_unverified'], message);
+});
