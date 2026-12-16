@@ -8,12 +8,14 @@ on:
       - 'scripts/rehearse_*.py'
       - 'scripts/check_*.mjs'
       - 'workflows/**/workflow.json'
+      - 'workflows/**/publish-claims.sql'
   pull_request:
     paths:
       - '.github/workflows/n8n-rehearsals.yml'
       - 'scripts/rehearse_*.py'
       - 'scripts/check_*.mjs'
       - 'workflows/**/workflow.json'
+      - 'workflows/**/publish-claims.sql'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,20 @@ jobs:
   fixture-rehearsals:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: linkedin_fixture
+          POSTGRES_USER: linkedin_fixture
+          POSTGRES_PASSWORD: ci_linkedin_fixture_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U linkedin_fixture -d linkedin_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -44,7 +60,9 @@ jobs:
           python3 scripts/rehearse_lead_intake.py > "$RUNNER_TEMP/n8n-evidence/lead-intake.json"
           python3 scripts/rehearse_lead_approval.py > "$RUNNER_TEMP/n8n-evidence/lead-approval.json"
           python3 scripts/rehearse_collectors.py > "$RUNNER_TEMP/n8n-evidence/collectors.json"
-      - name: Rehearse reviewed-media persistence across restart
+      - name: Rehearse reviewed media and overlapping approvals
+        env:
+          LINKEDIN_TEST_PG_PASSWORD: ci_linkedin_fixture_password
         shell: bash
         run: |
           set -euo pipefail
