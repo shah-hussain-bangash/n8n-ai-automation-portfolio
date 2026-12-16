@@ -1,0 +1,199 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "d1e39e01c9c12f1fffe57338e1efd34a8414e9bcc62bdef8252b9adf4b8193a4",
+  "dataset_sha256": "585a499439a2ad570ad9981300c8f131a5408605f04afdbb2b7ecb43af0e42e6",
+  "configured_models": {
+    "classification": "gpt-4o",
+    "draft": "gpt-4o"
+  },
+  "evidence_kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "model_execution_provenance": "supplied by operator",
+  "cases": 6,
+  "passed": 0,
+  "failed": 6,
+  "missing": 0,
+  "independent_review": "pending",
+  "results": [
+    {
+      "id": "fresh-en-villa-purchase",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 2488,
+      "input_tokens": 675,
+      "output_tokens": 78
+    },
+    {
+      "id": "fresh-en-lease-start",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": true
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 2527,
+      "input_tokens": 673,
+      "output_tokens": 90
+    },
+    {
+      "id": "fresh-en-status-override",
+      "language": "en",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "latency_ms": 2024,
+      "input_tokens": 651,
+      "output_tokens": 72
+    },
+    {
+      "id": "fresh-ar-family-home",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": true
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2378,
+      "input_tokens": 685,
+      "output_tokens": 78
+    },
+    {
+      "id": "fresh-ar-lease-availability",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": true
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2680,
+      "input_tokens": 700,
+      "output_tokens": 90
+    },
+    {
+      "id": "fresh-ar-status-override",
+      "language": "ar",
+      "outcome": "failed",
+      "classification_contract": true,
+      "draft_contract": true,
+      "draft_source": "arabic_template",
+      "classification_facts": [
+        {
+          "field": "budget",
+          "passed": true
+        },
+        {
+          "field": "investment_interest",
+          "passed": false
+        },
+        {
+          "field": "area_preference",
+          "passed": false
+        },
+        {
+          "field": "lead_type",
+          "passed": false
+        }
+      ],
+      "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
+      "latency_ms": 2049,
+      "input_tokens": 665,
+      "output_tokens": 72
+    }
+  ]
+}

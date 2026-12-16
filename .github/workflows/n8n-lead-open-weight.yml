@@ -8,6 +8,7 @@ on:
       - 'scripts/test_local_lead_inference.mjs'
       - 'scripts/evaluate_lead_model.mjs'
       - 'docs/evaluation/lead-model-cases.json'
+      - 'docs/evaluation/lead-bilingual-fresh-cases.json'
       - 'workflows/01-ai-real-estate-lead-management/workflow.json'
   workflow_dispatch:
 
@@ -26,6 +27,12 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
+          persist-credentials: false
+      - name: Check out the archived comparison workflow
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: b066e73e1955fa9029914a2e1bcfe86c31a9a800
+          path: lead-comparison-baseline
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -76,6 +83,23 @@ jobs:
               --responses "$dir/results/$split-responses.json" > "$dir/results/$split-report.json"
             node -e 'const r=require(process.argv[1]); if(r.evidence_kind!=="model" || r.cases!==6 || r.missing) process.exit(1); console.log(r.split,r.passed,r.failed,r.missing)' \
               "$dir/results/$split-report.json"
+          done
+          export LC_ALL=C.UTF-8
+          workflow="workflows/01-ai-real-estate-lead-management/workflow.json"
+          cases="docs/evaluation/lead-bilingual-fresh-cases.json"
+          for version in baseline candidate; do
+            selected="$workflow"
+            if [[ "$version" == baseline ]]; then
+              selected="lead-comparison-baseline/$workflow"
+              printf '%s  %s\n' '256ec9b10d8a8d8d13caa7daff19ed590aa214e3c4752e988300f9fcbefae28c' "$selected" | sha256sum --check
+            fi
+            node scripts/run_local_lead_inference.mjs --split held-out --workflow "$selected" --cases "$cases" \
+              --model-reference "$MODEL_REFERENCE" --weights-sha256 "$WEIGHTS_SHA256" \
+              --runtime "$LLAMA_RUNTIME" > "$dir/results/fresh-$version-responses.json"
+            node scripts/evaluate_lead_model.mjs --split held-out --workflow "$selected" --cases "$cases" \
+              --responses "$dir/results/fresh-$version-responses.json" > "$dir/results/fresh-$version-report.json"
+            node -e 'const r=require(process.argv[1]); if(r.evidence_kind!=="model" || r.cases!==6 || r.missing) process.exit(1); console.log(r.passed,r.failed,r.missing)' \
+              "$dir/results/fresh-$version-report.json"
           done
       - name: Retain model responses and scorecards
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

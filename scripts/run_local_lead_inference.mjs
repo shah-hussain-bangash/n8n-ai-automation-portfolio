@@ -80,12 +80,16 @@ async function main() {
   const { values } = parseArgs({ options: {
     split: { type: 'string' },
     port: { type: 'string', default: '8098' },
+    workflow: { type: 'string' },
+    cases: { type: 'string' },
     'model-reference': { type: 'string' },
     'weights-sha256': { type: 'string' },
     runtime: { type: 'string' },
   } });
   const result = await capture({
-    manifest: prepare(readEvaluation({ split: values.split })),
+    manifest: prepare(readEvaluation({
+      split: values.split, workflowFile: values.workflow, casesFile: values.cases,
+    })),
     port: Number(values.port),
     modelReference: values['model-reference'],
     weightsSha256: values['weights-sha256'],

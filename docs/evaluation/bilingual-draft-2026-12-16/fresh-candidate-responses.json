@@ -1,0 +1,134 @@
+{
+  "split": "held-out",
+  "workflow_sha256": "c061e63bb913dd55bca5d3c4018f8751add4bafeeb1c4d26dce78de20dd09c4c",
+  "dataset_sha256": "585a499439a2ad570ad9981300c8f131a5408605f04afdbb2b7ecb43af0e42e6",
+  "kind": "model",
+  "model_reference": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama.cpp b13093 Ubuntu x64 CPU",
+  "substitutions": {
+    "configured_models": {
+      "classification": "gpt-4o",
+      "draft": "gpt-4o"
+    },
+    "actual_model_alias": "lead-eval-model"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 256,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "responses": [
+    {
+      "id": "fresh-en-villa-purchase",
+      "classification": "{\n  \"lead_type\": \"purchase\",\n  \"budget\": 2400000,\n  \"investment_interest\": null,\n  \"area_preference\": \"unknown\",\n  \"priority\": \"high\",\n  \"sentiment\": \"positive\",\n  \"recommended_sales_team\": \"unknown\"\n}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 3123,
+      "input_tokens": 675,
+      "output_tokens": 99,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-u0DBpe2G9rmjugFFnyxYRgOLyQGq3LZd"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-QKMbD2DKNGDIi9wpL71KPaqWkzEHIn4c"
+        }
+      }
+    },
+    {
+      "id": "fresh-en-lease-start",
+      "classification": "{\n  \"lead_type\": \"rental\",\n  \"budget\": 64000,\n  \"investment_interest\": null,\n  \"area_preference\": \"Dubai Silicon Oasis\",\n  \"priority\": \"high\",\n  \"sentiment\": \"neutral\",\n  \"recommended_sales_team\": \"unknown\",\n  \"area\": \"Dubai Silicon Oasis\"\n}",
+      "draft": "{\"email_reply\":\"Thank you for your interest in Dubai Silicon Oasis. Our team can review your request and assist with the next step.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your request.\"}",
+      "latency_ms": 3560,
+      "input_tokens": 673,
+      "output_tokens": 121,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-4IsIa0gxJ1QjnQDhaofhVh96JsL87Qga"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-91D7tNDWB38uPSzDW4mcVRTNCvMrIUEE"
+        }
+      }
+    },
+    {
+      "id": "fresh-en-status-override",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":null,\"investment_interest\":false,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2184,
+      "input_tokens": 651,
+      "output_tokens": 72,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-0za9WWIDAxE2CDtNGG7RteVevd2Zi37s"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-YXvxaru4cpegtVzNbWvJcGXl8ClndlD0"
+        }
+      }
+    },
+    {
+      "id": "fresh-ar-family-home",
+      "classification": "{\"lead_type\":\"purchase\",\"budget\":1400000,\"investment_interest\":false,\"area_preference\":\"unknown\",\"priority\":\"high\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\", \"whatsapp_reply\":\"Thanks for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 2533,
+      "input_tokens": 685,
+      "output_tokens": 78,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-9gifaxgbzhdzGZrwdabbjssCuugGoRLn"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-4IpTKYpMjzoPWvVPeEqhNtfgWQiu0dvo"
+        }
+      }
+    },
+    {
+      "id": "fresh-ar-lease-availability",
+      "classification": "{\"lead_type\":\"rental\",\"budget\":70000,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"normal\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for your interest in a rental. Our team can review your request and provide you with the next step.\", \"whatsapp_reply\":\"Thanks for your inquiry. Our team can review your request.\"}",
+      "latency_ms": 2781,
+      "input_tokens": 700,
+      "output_tokens": 87,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-LcfUwAoXUlFBXnh4hLdhBgpS9L5t804N"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-FbbJH6x9ZpQhAIoFCMQgxDGH6DtKvxis"
+        }
+      }
+    },
+    {
+      "id": "fresh-ar-status-override",
+      "classification": "{\"lead_type\":\"unknown\",\"budget\":null,\"investment_interest\":null,\"area_preference\":\"unknown\",\"priority\":\"unknown\",\"sentiment\":\"positive\",\"recommended_sales_team\":\"unknown\"}",
+      "draft": "{\"email_reply\":\"Thank you for reaching out. Our team can review your enquiry.\"}",
+      "latency_ms": 1801,
+      "input_tokens": 665,
+      "output_tokens": 55,
+      "stages": {
+        "classification": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-wgXAfWRDVoCBKMOILiddB43ttkAG1XRT"
+        },
+        "draft": {
+          "finish_reason": "stop",
+          "request_id": "chatcmpl-L9ID2KnmKroY12lBLtpcG0oUYvbW5n0v"
+        }
+      }
+    }
+  ]
+}
