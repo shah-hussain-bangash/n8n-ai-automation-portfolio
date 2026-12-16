@@ -57,3 +57,5 @@ The report is written only after every check passes. The baseline and durability
 - A retained marker confirms CRM persistence, not AI correctness, approval or customer-message delivery.
 - Production identity, retention, rate limits, monitoring, backups and operational ownership need separate design and acceptance.
 - Live Site connection, real approval and outbound delivery remain unverified.
+
+Use the [staging acceptance plan](../../docs/STAGING-ACCEPTANCE.md) for the next connected phase. It separates existing local evidence from the still-required staging targets, request-bound approval implementation and actual test delivery receipts.
