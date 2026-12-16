@@ -3,6 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from email.message import EmailMessage
 import json
+import sqlite3
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,7 +14,8 @@ from enquiry_delivery import Ledger, submit
 from enquiry_reviewer import reviewer_endpoint
 from enquiry_review_console import review_in_console
 from website_crm_demo import api
-from rehearse_enquiry_approval import RECIPIENT, SENDER, observe_mailpit_receipt
+from enquiry_mailpit_evidence import RECIPIENT, SENDER, observe_mailpit_receipt
+from reconcile_rehearsal_delivery import list_held, reconcile_delivery
 
 
 DRAFT = {"subject": "Synthetic offer", "body": "Synthetic bilingual offer\nعقار تجريبي",
@@ -328,6 +330,40 @@ class ApprovalTests(unittest.TestCase):
             self.reopen().finish(draft["draft_id"], "different-receipt")
         self.assertEqual(self.reopen().read_draft(draft["draft_id"])["provider_receipt"], "observed-receipt")
         self.assertEqual(len(self.sends), 1)
+
+
+    def test_operator_list_and_inspect_hide_draft_text_and_leave_claim_held(self):
+        draft = self.draft()
+        self.approve(draft)
+        self.approvals.claim(draft["draft_id"], **DRAFT)
+        self.assertEqual(list_held(self.path), [
+            {"draft_id": draft["draft_id"], "crm_record_id": 42, "state": "claimed"}
+        ])
+        preview = reconcile_delivery(self.path, draft["draft_id"], observe=lambda _: "<observed>")
+        self.assertEqual(preview["evidence"], "exact_capture")
+        self.assertEqual(preview["state_after"], "claimed")
+        self.assertNotIn(DRAFT["body"], json.dumps(preview))
+        self.assertIsNone(self.reopen().read_draft(draft["draft_id"])["provider_receipt"])
+
+    def test_operator_apply_requires_evidence_and_does_not_reapply_acceptance(self):
+        draft = self.draft()
+        self.approve(draft)
+        self.assertEqual(deliver(self.approvals, draft["draft_id"], lambda _: None, **DRAFT), "unknown")
+        withheld = reconcile_delivery(self.path, draft["draft_id"], apply=True, observe=lambda _: None)
+        self.assertEqual((withheld["evidence"], withheld["state_after"]), ("no_exact_capture", "unknown"))
+        confirmed = reconcile_delivery(self.path, draft["draft_id"], apply=True, observe=lambda _: "<observed>")
+        self.assertEqual(confirmed["state_after"], "accepted")
+        self.assertEqual(self.reopen().read_draft(draft["draft_id"])["provider_receipt"], "<observed>")
+        self.assertEqual(list_held(self.path), [])
+        replay = reconcile_delivery(self.path, draft["draft_id"], apply=True,
+                                    observe=lambda _: self.fail("Unexpected mailbox lookup"))
+        self.assertEqual(replay["evidence"], "not_held")
+
+    def test_operator_inspection_does_not_create_a_missing_ledger(self):
+        missing = self.path.with_name("missing.sqlite")
+        with self.assertRaises(sqlite3.OperationalError):
+            list_held(missing)
+        self.assertFalse(missing.exists())
 
 
 if __name__ == "__main__":

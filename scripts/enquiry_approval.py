@@ -60,13 +60,16 @@ class ApprovalLedger:
             raise ValueError("Draft not found")
         return row
 
+    @classmethod
+    def snapshot(cls, row):
+        manifest = cls.manifest(row["draft_id"], row["request_id"], row["crm_record_id"],
+                                row["expires_at"], json.loads(row["payload"]))
+        return {**manifest, "fingerprint": row["fingerprint"], "state": row["state"],
+                "reviewer": row["reviewer"], "provider_receipt": row["provider_receipt"]}
+
     def read_draft(self, draft_id):
         with self.ledger.connect() as db:
-            row = self.get_row(db, draft_id)
-            snapshot = self.manifest(row["draft_id"], row["request_id"], row["crm_record_id"],
-                                     row["expires_at"], json.loads(row["payload"]))
-            return {**snapshot, "fingerprint": row["fingerprint"], "state": row["state"],
-                    "reviewer": row["reviewer"], "provider_receipt": row["provider_receipt"]}
+            return self.snapshot(self.get_row(db, draft_id))
 
     def stage(self, request_id, expires_at, **draft):
         payload = self.payload(**draft)
