@@ -44,6 +44,12 @@ jobs:
           python3 scripts/rehearse_lead_intake.py > "$RUNNER_TEMP/n8n-evidence/lead-intake.json"
           python3 scripts/rehearse_lead_approval.py > "$RUNNER_TEMP/n8n-evidence/lead-approval.json"
           python3 scripts/rehearse_collectors.py > "$RUNNER_TEMP/n8n-evidence/collectors.json"
+      - name: Rehearse reviewed-media persistence across restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          python3 scripts/rehearse_linkedin_media_restart.py | tee "$RUNNER_TEMP/n8n-evidence/linkedin-media-restart.json"
       - name: Retain execution evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
