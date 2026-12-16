@@ -36,7 +36,10 @@ test('the LinkedIn path publishes only after approval using the prior preview do
   assert.deepEqual(next('If'), ['Use Reviewed Image']);
   assert.deepEqual(next('If', 1), []);
   assert.deepEqual(next('Use Reviewed Image'), ['Verify Reviewed Image Bytes']);
-  assert.deepEqual(next('Verify Reviewed Image Bytes'), ['Mark row Publishing']);
+  assert.deepEqual(next('Verify Reviewed Image Bytes'), ['Acquire LinkedIn publication claim']);
+  assert.deepEqual(next('Acquire LinkedIn publication claim'), ['LinkedIn publication claim acquired?']);
+  assert.deepEqual(next('LinkedIn publication claim acquired?'), ['Mark row Publishing']);
+  assert.deepEqual(next('LinkedIn publication claim acquired?', 1), ['LinkedIn publication claim unavailable']);
   assert.deepEqual(next('Mark row Publishing'), ['Restore reviewed image for LinkedIn']);
   assert.deepEqual(next('Restore reviewed image for LinkedIn'), ['Create a post1']);
   assert.deepEqual(next('Create a post1'), ['LinkedIn post receipt valid?']);
@@ -162,4 +165,25 @@ test('publisher input requires acknowledgement for the same row and restores onl
   assert.throws(() => run({ ...confirmation, ID: 'other-row' }), /not confirmed as Publishing/);
   assert.throws(() => run({ ...confirmation, Status: 'Pending' }), /not confirmed as Publishing/);
   assert.throws(() => run({ ...confirmation, ID: '' }, ''), /not confirmed as Publishing/);
+});
+
+test('the publication claim binds a stable row key and the gate requires a boolean acknowledgment', () => {
+  const claim = node('Acquire LinkedIn publication claim');
+  assert.equal(claim.type, 'n8n-nodes-base.postgres');
+  assert.equal(claim.parameters.operation, 'executeQuery');
+  assert.match(claim.parameters.query, /ON CONFLICT \(queue_key, source_id\) DO NOTHING/);
+  assert.match(claim.parameters.query, /SELECT EXISTS \(SELECT 1 FROM claim\) AS acquired/);
+  const parameters = claim.parameters.options.queryReplacement.slice(3, -2);
+  const values = runInNewContext(parameters, {
+    $: () => ({ first: () => ({ json: { ID: 'stable-123' } }) }),
+    $execution: { id: 'run-5' },
+  });
+  assert.deepEqual(Array.from(values), ['REPLACE_WITH_LINKEDIN_QUEUE_KEY', 'stable-123', 'run-5']);
+
+  const gate = node('LinkedIn publication claim acquired?');
+  const expression = gate.parameters.conditions.conditions[0].leftValue.slice(3, -2);
+  for (const [acquired, expected] of [[true, true], [false, false], ['true', false], [undefined, false]]) {
+    assert.equal(runInNewContext(expression, { $json: { acquired } }), expected);
+  }
+  assert.deepEqual(next('LinkedIn publication claim unavailable'), []);
 });
