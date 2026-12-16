@@ -18,7 +18,10 @@ SOURCES = {
     "keyword": ("18-keyword-ranking", "SERP Search", "Upsert Keyword_Rankings"),
 }
 RESPONSES = {
-    "ga4": "return { date: '20261201', sessions: '17', totalUsers: '12' };",
+    "ga4": """
+if (id === 'site-21') throw new Error('Synthetic GA4 provider crash');
+return { date: '20261201', sessions: '17', totalUsers: '12' };
+""",
     "gsc": """
 if (id === 'site-01') return { statusCode: 200, body: {} };
 if (id === 'site-02') return { statusCode: 429, body: { error: { message: 'fixture quota' } } };
