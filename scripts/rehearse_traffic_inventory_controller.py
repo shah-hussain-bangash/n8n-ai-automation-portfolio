@@ -97,9 +97,14 @@ def website(row, active=True):
             "GA4_Property_ID": "12345", "GSC_Property": "sc-domain:example.invalid", "Keyword": "fixture search"}
 
 
-def check_execution(raw, case, expected_batches, expected, log_failure=False):
+def decode_execution(raw):
     lines = raw.strip().splitlines()
-    result = json.loads("\n".join(lines[lines.index("{"):]))
+    return json.loads("\n".join(lines[lines.index("{"):]))
+
+
+def check_execution(raw, case, expected_batches, expected, log_failure=False,
+                    keyword_error="Collector returned no status for this website"):
+    result = decode_execution(raw)
     data = result.get("data", result)["resultData"]
     if data.get("error"):
         raise RuntimeError(f"{case}: {data['error'].get('message')}")
@@ -141,7 +146,7 @@ def check_execution(raw, case, expected_batches, expected, log_failure=False):
         by_id = {row["Website_ID"]: row for batch in batches for row in batch}
         if by_id["site-01"]["collectors_error"] != 0 or by_id["site-02"]["details"]["gsc"]["ok"] is not False:
             raise RuntimeError("The controller confused valid no-data and provider errors.")
-        if by_id["site-11"]["details"]["keyword"]["message"] != "Collector returned no status for this website":
+        if by_id["site-11"]["details"]["keyword"]["message"] != keyword_error:
             raise RuntimeError("Missing keyword status did not remain associated with site-11.")
     elif alerts or "No alerts." not in message:
         raise RuntimeError(f"{case}: unexpected alerts")
@@ -151,26 +156,18 @@ def check_execution(raw, case, expected_batches, expected, log_failure=False):
             "slack_summary": "captured", "summary_count": 1}
 
 
-def main():
-    exe = shutil.which("n8n")
-    if not exe:
-        raise SystemExit("Install n8n 2.50.6 on PATH.")
-    source = WORKFLOW.read_bytes()
-    exported = json.loads(source)
-    nodes = {node["name"]: node for node in exported["nodes"]}
-    if exported["active"]:
-        raise SystemExit("Expected an inactive controller export.")
-    collectors = [
-        fixture_subworkflow(identifier, key, list(nodes[collector]["parameters"]["workflowInputs"]["value"]))
-        for collector, (identifier, key) in COLLECTORS.items()
-    ]
-    cases = [
+def controller_cases():
+    return [
         ("healthy", [website(1)], [["site-01"]], (1, 0, 0, 0, "Healthy"), False),
         ("mixed-two-batches", [*(website(row) for row in range(1, 12)), website(12, False)],
          [[f"site-{row:02}" for row in range(1, 11)], ["site-11"]], (11, 1, 2, 3, "Issues detected"), False),
         ("inactive", [website(1, False)], [], (0, 0, 0, 0, "No active websites"), False),
         ("log-failure", [website(1)], [["site-01"]], (1, 0, 0, 0, "Healthy"), True),
     ]
+
+
+def run_controller(exe, exported, collectors, check=check_execution):
+    cases = controller_cases()
     controllers = [fixture_controller(exported, case, rows, fail) for case, rows, _, _, fail in cases]
     results = []
     with tempfile.TemporaryDirectory(prefix="n8n-traffic-controller-") as folder:
@@ -186,11 +183,27 @@ def main():
             run_n8n(exe, env, "publish:workflow", f"--id={collector['id']}")
         for case, _, batches, expected, failure in cases:
             raw = run_n8n(exe, env, "execute", f"--id={case}", "--rawOutput")
-            results.append(check_execution(raw, case, batches, expected, failure))
+            results.append(check(raw, case, batches, expected, failure))
+    return version, results
+
+
+def main():
+    exe = shutil.which("n8n")
+    if not exe:
+        raise SystemExit("Install n8n 2.50.6 on PATH.")
+    source = WORKFLOW.read_bytes()
+    exported = json.loads(source)
+    if exported["active"]:
+        raise SystemExit("Expected an inactive controller export.")
+    nodes = {node["name"]: node for node in exported["nodes"]}
+    collectors = [
+        fixture_subworkflow(identifier, key, list(nodes[collector]["parameters"]["workflowInputs"]["value"]))
+        for collector, (identifier, key) in COLLECTORS.items()
+    ]
+    version, results = run_controller(exe, exported, collectors)
     print(json.dumps({"n8n_version": version, "workflow_sha256": hashlib.sha256(source).hexdigest(),
                       "scope": "Native controller and Execute Workflow calls to five synthetic collectors. Sheets and Slack are capture nodes.",
                       "cases": results}, indent=2))
-
 
 if __name__ == "__main__":
     main()
