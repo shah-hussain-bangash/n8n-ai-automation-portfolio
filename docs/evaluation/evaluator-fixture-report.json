@@ -1,6 +1,6 @@
 {
   "split": "held-out",
-  "workflow_sha256": "c061e63bb913dd55bca5d3c4018f8751add4bafeeb1c4d26dce78de20dd09c4c",
+  "workflow_sha256": "d1e39e01c9c12f1fffe57338e1efd34a8414e9bcc62bdef8252b9adf4b8193a4",
   "dataset_sha256": "dfb9ee8931ff9e51037f9861ea8ba548923cefc90e1f9fb1006235e37ba79401",
   "configured_models": {
     "classification": "gpt-4o",
@@ -49,7 +49,8 @@
       "language": "ar",
       "outcome": "failed",
       "classification_contract": false,
-      "draft_contract": false,
+      "draft_contract": true,
+      "draft_source": "arabic_template",
       "classification_facts": [
         {
           "field": "budget",
@@ -69,6 +70,7 @@
         }
       ],
       "draft_review": "pending",
+      "arabic_script_in_both_drafts": true,
       "latency_ms": null,
       "input_tokens": null,
       "output_tokens": null

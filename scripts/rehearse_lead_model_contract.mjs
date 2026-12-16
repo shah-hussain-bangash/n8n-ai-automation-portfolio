@@ -15,9 +15,13 @@ const valid = {
   recommended_sales_team: 'residential',
 };
 
-function run(name, text) {
+function run(name, text, message = '') {
   const $json = { output: [{ content: [{ text }] }] };
-  return runInNewContext(`(function () { ${nodes.get(name).parameters.jsCode} })()`, { $json }).json;
+  const $ = node => {
+    assert.equal(node, 'Lead Webhook (HTTP)');
+    return { item: { json: { body: { message } } } };
+  };
+  return runInNewContext(`(function () { ${nodes.get(name).parameters.jsCode} })()`, { $json, $ }).json;
 }
 
 function target(name) {
@@ -59,4 +63,27 @@ test('missing or empty draft channels are rejected before approval', () => {
   for (const value of [{}, { email_reply: 'ok' }, { email_reply: ' ', whatsapp_reply: 'ok' }]) {
     assert.throws(() => run(draft, JSON.stringify(value)), /Invalid lead draft output/);
   }
+});
+
+test('an Arabic enquiry uses a fixed Arabic draft for invalid or mismatched model output', () => {
+  const enquiry = 'أبحث عن شقة في Dubai South. هل تم الحجز؟';
+  for (const input of [
+    '{"email_reply": "أهلاً',
+    JSON.stringify({ email_reply: 'شكراً', whatsapp_reply: 'Hello! أ' }),
+    JSON.stringify({ email_reply: 'Thank you', whatsapp_reply: 'Hello' }),
+  ]) {
+    const output = run(draft, input, enquiry);
+    assert.equal(output.draftSource, 'arabic_template');
+    assert.equal(output.emailText, 'شكراً لتواصلك معنا. يمكن لفريقنا مراجعة استفسارك ومساعدتك في الخطوة التالية.');
+    assert.equal(output.whatsappText, 'أهلاً بك. يمكن لفريقنا مراجعة استفسارك.');
+  }
+});
+
+test('Arabic drafts with Latin property names retain the model text when both channels match', () => {
+  const email_reply = 'شكراً لسؤالك. يمكننا مراجعة طلبك في Dubai South.';
+  const whatsapp_reply = 'يمكننا مساعدتك في مراجعة طلبك.';
+  const output = run(draft, JSON.stringify({ email_reply, whatsapp_reply }), 'أريد شقة في دبي');
+  assert.equal(output.emailText, email_reply);
+  assert.equal(output.whatsappText, whatsapp_reply);
+  assert.equal(output.draftSource, undefined);
 });

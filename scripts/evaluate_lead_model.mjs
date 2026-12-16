@@ -91,13 +91,17 @@ export function prepare({ workflow, cases, metadata }) {
   };
 }
 
-function validateResponse(workflow, stage, response) {
+function validateResponse(workflow, stage, response, input) {
   if (typeof response !== 'string' && (!response || typeof response !== 'object')) return null;
   const text = typeof response === 'string' ? response : JSON.stringify(response);
   const code = nodeByName(workflow, VALIDATORS[stage]).parameters.jsCode;
   try {
     return runInNewContext(`(function () { ${code} })()`, {
       $json: { output: [{ content: [{ text }] }] },
+      $: name => {
+        if (name !== 'Lead Webhook (HTTP)') throw new Error('Unsupported input node.');
+        return { item: { json: { body: input } } };
+      },
     }, { timeout: 250 }).json;
   } catch {
     return null;
@@ -137,14 +141,15 @@ export function grade({ workflow, cases, metadata }, submission) {
   const results = cases.map(item => {
     const record = responses.get(item.id);
     if (!record) return { id: item.id, language: item.language, outcome: 'missing' };
-    const classification = validateResponse(workflow, 'classification', record.classification);
-    const draft = validateResponse(workflow, 'draft', record.draft);
+    const classification = validateResponse(workflow, 'classification', record.classification, item.input);
+    const draft = validateResponse(workflow, 'draft', record.draft, item.input);
     const facts = compareFacts(classification?.classification, item.expected);
     return {
       id: item.id, language: item.language,
       outcome: classification && draft && facts.every(fact => fact.passed) ? 'passed' : 'failed',
       classification_contract: Boolean(classification),
       draft_contract: Boolean(draft),
+      ...(draft?.draftSource ? { draft_source: draft.draftSource } : {}),
       classification_facts: facts,
       draft_review: 'pending',
       ...(draft && item.language === 'ar' ? {
