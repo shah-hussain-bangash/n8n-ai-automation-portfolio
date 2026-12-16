@@ -33,6 +33,10 @@ The classification node requires the expected fields and checks the budget and i
 
 Run `node --test scripts/rehearse_lead_model_contract.mjs` for the exported validation and graph checks, or `python3 scripts/rehearse_lead_approval.py` with n8n 2.50.6 for the loopback workflow rehearsal. [Local model contract test evidence](../../docs/evidence/2026-12-16/lead-model-contract.json)
 
+GitHub Actions ran the updated export in n8n 2.50.6. The original outputs are retained with the export fingerprint. [Intake report](../../docs/evidence/2026-12-16/lead-contract-intake-n8n.json) · [Approval report](../../docs/evidence/2026-12-16/lead-contract-approval-n8n.json) · [Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49728336349)
+
+The artifact from tested commit `995e7f7d822ea2b1e457590ea40cdb88d68e1f31` had SHA-256 `c7328918686cf61adda6ee0821ac0a277b6b2713751167fa94540de5b6d16e5d`. The ZIP digest was verified before copying the two reports.
+
 The archived native Odoo rehearsal covers the CRM slice before the model nodes. Real model quality, live provider acceptance and the complete approval journey remain open.
 
 ## Node inventory
