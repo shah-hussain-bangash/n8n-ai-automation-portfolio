@@ -1,0 +1,300 @@
+{
+  "provenance": {
+    "observed_on": "2026-12-16",
+    "head_commit": "910c8f19cba6cd99457782eaceaebf54949e68ce",
+    "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49756856540",
+    "run_id": 49756856540,
+    "job_id": 153281702260,
+    "artifact": "traffic-inventory-native",
+    "runtime": "n8n 2.50.6"
+  },
+  "source_files": {
+    "controller": "workflows/19-master-traffic-orchestrator/workflow.json",
+    "ga4": "workflows/14-ga4-daily-collector/workflow.json",
+    "gsc": "workflows/15-gsc-daily-collector/workflow.json",
+    "uptime": "workflows/16-uptime-monitor/workflow.json",
+    "pagespeed": "workflows/17-pagespeed-monitor/workflow.json",
+    "keyword": "workflows/18-keyword-ranking/workflow.json"
+  },
+  "controller_rehearsal": {
+    "n8n_version": "2.50.6",
+    "workflow_sha256": "e74954f08fd3711c08fdd115bf70367f0f0a7fe93854dccaafc4851050861d68",
+    "scope": "Native controller and Execute Workflow calls to five synthetic collectors. Sheets and Slack are capture nodes.",
+    "cases": [
+      {
+        "case": "healthy",
+        "website_ids_by_batch": [
+          [
+            "site-01"
+          ]
+        ],
+        "websites_processed": 1,
+        "sites_down": 0,
+        "sites_with_errors": 0,
+        "errors_count": 0,
+        "status": "Healthy",
+        "alert_sites": [],
+        "log_output": "mapped",
+        "slack_summary": "captured",
+        "summary_count": 1
+      },
+      {
+        "case": "mixed-two-batches",
+        "website_ids_by_batch": [
+          [
+            "site-01",
+            "site-02",
+            "site-03",
+            "site-04",
+            "site-05",
+            "site-06",
+            "site-07",
+            "site-08",
+            "site-09",
+            "site-10"
+          ],
+          [
+            "site-11"
+          ]
+        ],
+        "websites_processed": 11,
+        "sites_down": 1,
+        "sites_with_errors": 2,
+        "errors_count": 3,
+        "status": "Issues detected",
+        "alert_sites": [
+          {
+            "website_id": "site-11",
+            "type": "Uptime"
+          },
+          {
+            "website_id": "site-02",
+            "type": "Collector"
+          },
+          {
+            "website_id": "site-11",
+            "type": "Collector"
+          }
+        ],
+        "log_output": "mapped",
+        "slack_summary": "captured",
+        "summary_count": 1
+      },
+      {
+        "case": "collector-crash",
+        "website_ids_by_batch": [
+          [
+            "site-20",
+            "site-21",
+            "site-22"
+          ]
+        ],
+        "websites_processed": 3,
+        "sites_down": 0,
+        "sites_with_errors": 1,
+        "errors_count": 1,
+        "status": "Issues detected",
+        "alert_sites": [
+          {
+            "website_id": "site-21",
+            "type": "Collector"
+          }
+        ],
+        "log_output": "mapped",
+        "slack_summary": "captured",
+        "summary_count": 1
+      },
+      {
+        "case": "inactive",
+        "website_ids_by_batch": [],
+        "websites_processed": 0,
+        "sites_down": 0,
+        "sites_with_errors": 0,
+        "errors_count": 0,
+        "status": "No active websites",
+        "alert_sites": [],
+        "log_output": "mapped",
+        "slack_summary": "captured",
+        "summary_count": 1
+      },
+      {
+        "case": "log-failure",
+        "website_ids_by_batch": [
+          [
+            "site-01"
+          ]
+        ],
+        "websites_processed": 1,
+        "sites_down": 0,
+        "sites_with_errors": 0,
+        "errors_count": 0,
+        "status": "Healthy",
+        "alert_sites": [],
+        "log_output": "simulated failure",
+        "slack_summary": "captured",
+        "summary_count": 1
+      },
+      {
+        "case": "mismatched-identity",
+        "website_ids_by_batch": [
+          [
+            "site-30",
+            "site-31"
+          ]
+        ],
+        "websites_processed": 2,
+        "sites_down": 0,
+        "sites_with_errors": 1,
+        "errors_count": 1,
+        "status": "Issues detected",
+        "alert_sites": [
+          {
+            "website_id": "site-30",
+            "type": "Collector"
+          }
+        ],
+        "log_output": "mapped",
+        "slack_summary": "captured",
+        "summary_count": 1
+      }
+    ]
+  },
+  "exported_collector_rehearsal": {
+    "n8n_version": "2.50.6",
+    "workflow_sha256": "e74954f08fd3711c08fdd115bf70367f0f0a7fe93854dccaafc4851050861d68",
+    "source_sha256": {
+      "controller": "e74954f08fd3711c08fdd115bf70367f0f0a7fe93854dccaafc4851050861d68",
+      "ga4": "fd567948fb7c5a26309571283cdcd5d2098c89b6cfcc932806644d15d59fbe36",
+      "gsc": "cc01ccbc256ceb5097c676f30d96a2fe133fea14c53de53e4daed79672da19a9",
+      "uptime": "fc04010fab8bc8421d7c2343a4dfeadb2a9290a8a6ef5b0af8907857dbb90a2d",
+      "pagespeed": "12ada8344c242be5513ed37af36438bdd4c6fa1be562a6b2713ed8611b5d1d04",
+      "keyword": "95f38d2da59c6164c6f56d689ed56379403844b9ff7f7c8991952d448655ef42"
+    },
+    "scope": "Native controller and five native collector exports. Provider responses are fixtures; Sheets and Slack are capture nodes.",
+    "cases": [
+      {
+        "case": "healthy",
+        "website_ids_by_batch": [
+          [
+            "site-01"
+          ]
+        ],
+        "websites_processed": 1,
+        "sites_down": 0,
+        "sites_with_errors": 0,
+        "errors_count": 0,
+        "status": "Healthy",
+        "alert_sites": [],
+        "log_output": "mapped",
+        "slack_summary": "captured",
+        "summary_count": 1
+      },
+      {
+        "case": "mixed-two-batches",
+        "website_ids_by_batch": [
+          [
+            "site-01",
+            "site-02",
+            "site-03",
+            "site-04",
+            "site-05",
+            "site-06",
+            "site-07",
+            "site-08",
+            "site-09",
+            "site-10"
+          ],
+          [
+            "site-11"
+          ]
+        ],
+        "websites_processed": 11,
+        "sites_down": 1,
+        "sites_with_errors": 2,
+        "errors_count": 3,
+        "status": "Issues detected",
+        "alert_sites": [
+          {
+            "website_id": "site-11",
+            "type": "Uptime"
+          },
+          {
+            "website_id": "site-02",
+            "type": "Collector"
+          },
+          {
+            "website_id": "site-11",
+            "type": "Collector"
+          }
+        ],
+        "log_output": "mapped",
+        "slack_summary": "captured",
+        "summary_count": 1,
+        "collector_observations": {
+          "ga4_rows": 1,
+          "gsc_no_rows_is_success": true,
+          "gsc_error_is_failure": true,
+          "uptime_http_status": 503,
+          "pagespeed_score": 82,
+          "pagespeed_error_is_failure": true,
+          "keyword_position": 3,
+          "keyword_error_is_failure": true
+        }
+      },
+      {
+        "case": "collector-crash",
+        "website_ids_by_batch": [
+          [
+            "site-20",
+            "site-21",
+            "site-22"
+          ]
+        ],
+        "websites_processed": 3,
+        "sites_down": 0,
+        "sites_with_errors": 1,
+        "errors_count": 1,
+        "status": "Issues detected",
+        "alert_sites": [
+          {
+            "website_id": "site-21",
+            "type": "Collector"
+          }
+        ],
+        "log_output": "mapped",
+        "slack_summary": "captured",
+        "summary_count": 1
+      },
+      {
+        "case": "inactive",
+        "website_ids_by_batch": [],
+        "websites_processed": 0,
+        "sites_down": 0,
+        "sites_with_errors": 0,
+        "errors_count": 0,
+        "status": "No active websites",
+        "alert_sites": [],
+        "log_output": "mapped",
+        "slack_summary": "captured",
+        "summary_count": 1
+      },
+      {
+        "case": "log-failure",
+        "website_ids_by_batch": [
+          [
+            "site-01"
+          ]
+        ],
+        "websites_processed": 1,
+        "sites_down": 0,
+        "sites_with_errors": 0,
+        "errors_count": 0,
+        "status": "Healthy",
+        "alert_sites": [],
+        "log_output": "simulated failure",
+        "slack_summary": "captured",
+        "summary_count": 1
+      }
+    ]
+  }
+}
