@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/website_crm_demo.py'
       - 'scripts/enquiry_delivery.py'
+      - 'scripts/enquiry_backup.py'
+      - 'scripts/test_enquiry_backup.py'
       - 'scripts/test_enquiry_delivery.py'
       - 'scripts/rehearse_request_delivery.py'
       - 'scripts/enquiry_fields.py'
