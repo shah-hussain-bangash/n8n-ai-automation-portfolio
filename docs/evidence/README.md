@@ -1,8 +1,12 @@
 # Workflow execution evidence
 
-All **24 workflow exports** passed structural validation and matched the SHA-256 fingerprints recorded in their execution evidence. Projects **14–19** share one five-scenario integration report. The checks used synthetic data and simulated integrations. Live accounts and production delivery still require connected testing.
+All **24 workflow exports** passed structural validation and matched the SHA-256 fingerprints recorded in their execution evidence. Projects **14–19** share one five-scenario integration report. The catalog checks used synthetic data and simulated integrations. Live accounts and production delivery still require connected testing.
 
 ![Portfolio verification results across 24 workflow exports and the current n8n rehearsal suite](../images/execution-evidence/portfolio-verification.png)
+
+The [website enquiry and CRM archive](2026-12-16/website-crm-and-approval.json) records 27 unit tests, native Odoo verification, gateway recovery, the local Elementor bridge and one approved SMTP capture in Mailpit. The reviewer was simulated. [CI job](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971/job/153338153178)
+
+The [n8n Cloud intake dry run](2026-12-16/n8n-cloud-intake-dry-run.md) passed one valid enquiry through the inactive draft and rejected two invalid inputs. CRM and outbound messaging were disconnected.
 
 | ID | Workflow | Recorded evidence | Scope |
 | --- | --- | --- | --- |

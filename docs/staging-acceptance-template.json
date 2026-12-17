@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_type": "unexecuted_staging_acceptance_template",
+  "application_reference_revision": "b3d897042ffa7adc07c0d1e6a3a17e96e214533b",
+  "deployed_revision": null,
+  "imported_workflow_sha256": null,
+  "run_started_at": null,
+  "environment": {
+    "website_url": null,
+    "n8n_workflow_name": null,
+    "crm_workspace_name": null,
+    "gateway_topology": null,
+    "coordinator_persistence_verified": false
+  },
+  "people_and_delivery": {
+    "operating_owner": null,
+    "independent_reviewer": null,
+    "channel": null,
+    "recipient_alias": null,
+    "recipient_allowlist_configured": false
+  },
+  "prerequisites_status": "blocked",
+  "cases": [
+    {"id": "staging_browser_to_crm", "status": "not_run", "evidence": []},
+    {"id": "same_key_repeat_reload_and_concurrency", "status": "not_run", "evidence": []},
+    {"id": "changed_payload_and_invalid_intake", "status": "not_run", "evidence": []},
+    {"id": "uncertain_crm_delivery_and_reconciliation", "status": "not_run", "evidence": []},
+    {"id": "gateway_interruption_and_operator_recovery", "status": "not_run", "evidence": []},
+    {"id": "request_bound_approval_negative_cases", "status": "not_run", "evidence": []},
+    {"id": "independent_human_approval", "status": "not_run", "evidence": []},
+    {"id": "single_approved_provider_attempt", "status": "not_run", "evidence": []},
+    {"id": "provider_receipt_and_test_recipient_confirmation", "status": "not_run", "evidence": []},
+    {"id": "uncertain_provider_acknowledgement", "status": "not_run", "evidence": []}
+  ],
+  "faults_injected": [],
+  "go_live_status": "pending_owner_review"
+}

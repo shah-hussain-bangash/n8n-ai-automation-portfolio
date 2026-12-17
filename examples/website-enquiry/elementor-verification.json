@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-16T08:04:15.856398+00:00",
+  "scope": "Synthetic local JSON bridge with actual n8n and native Odoo CRM nodes",
+  "cases": [
+    {
+      "case": "six-fields-through-local-json-bridge",
+      "http": 201,
+      "crm_records": 1,
+      "phone_prefix_retained": true,
+      "exact_budget_retained": true,
+      "arabic_area_retained": true
+    },
+    {
+      "case": "same-request-replay",
+      "http": 201,
+      "crm_records": 1,
+      "cached": true
+    },
+    {
+      "case": "changed-budget-same-key",
+      "http": 409,
+      "crm_unchanged": true
+    },
+    {
+      "case": "unexpected-form",
+      "http": 400,
+      "crm_unchanged": true
+    }
+  ],
+  "reference_form_id": "5166235c",
+  "website_submitted": false,
+  "wordpress_plugin_installed": false,
+  "staging_connection_verified": false,
+  "crm_storage": "Phone in native phone field; exact AED budget and area in labeled description metadata"
+}

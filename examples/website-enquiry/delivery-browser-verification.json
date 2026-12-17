@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-12-16T07:15:47.816Z",
+  "synthetic_email": "durable-browser-20261216@example.invalid",
+  "first_submission": {
+    "status": "created",
+    "request_id": "d5437fb5-cf55-43f3-83fa-bc55e45f1ebf"
+  },
+  "repeated_submission": {
+    "status": "created",
+    "request_id": "d5437fb5-cf55-43f3-83fa-bc55e45f1ebf",
+    "replayed": true
+  },
+  "after_page_reload": {
+    "status": "created",
+    "request_id": "d5437fb5-cf55-43f3-83fa-bc55e45f1ebf",
+    "replayed": true
+  },
+  "independent_crm_records": [
+    {
+      "id": 4,
+      "description": "<p>Initial synthetic enquiry\n[rehearsal-request:d5437fb5-cf55-43f3-83fa-bc55e45f1ebf]</p>"
+    }
+  ],
+  "ledger_delivery_attempts": 1,
+  "screenshot_sha256": "dc7f34bf8eecee5c9f8e55f38e7610580f7890a5b98865a5e6a3b2c1312aa4d5"
+}

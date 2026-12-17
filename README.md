@@ -49,6 +49,36 @@ flowchart TD
 
 The [intake evidence](workflows/01-ai-real-estate-lead-management/intake-execution.json) and [approval evidence](workflows/01-ai-real-estate-lead-management/approval-execution.json) used synthetic enquiries and local stand-ins for the CRM, model, Slack, email and WhatsApp. For a connected demo, use the [configuration guide](workflows/01-ai-real-estate-lead-management/CONFIGURATION.md) with test accounts. Capture the n8n execution path, the Slack decision and the CRM result for the same enquiry, then replay it to check that the lead ID stays stable.
 
+### Verified execution · Native Odoo CRM
+
+The lead workflow's native Odoo nodes ran against a disposable Odoo Community 19 database. Three sequential cases verified missing-email rejection, creation of one CRM record and an update to the same record on replay. [Execution report](workflows/01-ai-real-estate-lead-management/odoo-crm-execution.json) · [Reproduction steps](workflows/01-ai-real-estate-lead-management/README.md#reproduce-the-native-odoo-crm-rehearsal)
+
+### Verified locally · Website form to native CRM
+
+A [standalone synthetic enquiry form](examples/website-enquiry/README.md) submits through an actual n8n production webhook to the exported native Odoo search/create/update nodes. Seven HTTP integration checks passed locally, including an independent CRM read after create and sequential replay. A separate browser submission returned `created`, then `updated`; the saved CRM description matched the replay.
+
+[Automated result](examples/website-enquiry/verification.json) · [Browser result](examples/website-enquiry/browser-verification.json) · [Reproduction instructions and limits](examples/website-enquiry/README.md)
+
+![Actual local browser replay result using synthetic data](examples/website-enquiry/browser-updated.jpg)
+
+The website form and CRM run in disposable local services. Direct-webhook concurrency, AI drafting quality, authenticated human approval and external delivery remain separate acceptance work.
+
+### Durable request tracking and uncertain-delivery recovery
+
+The local gateway now commits a request claim before calling n8n. Completed requests return a cached response; changed payloads conflict, and processing or unknown deliveries hold the same normalized email. Browser retries retain their request ID across a page reload. Independent CRM marker reconciliation can confirm an uncertain write without resending it.
+
+Eight controlled regression tests passed, together with seven real-service delivery/recovery scenarios and the seven baseline HTTP checks. A separate browser check retained one request ID and one CRM record through repeated submission and reload. Fault injection is identified explicitly; it is not evidence of a real provider outage.
+
+[Recovery contract and limits](examples/website-enquiry/DELIVERY-RECOVERY.md) · [Delivery report](examples/website-enquiry/delivery-verification.json) · [Browser retry evidence](examples/website-enquiry/delivery-browser-verification.json)
+
+Protection is limited to workers sharing this single-host gateway ledger. Direct n8n calls bypass it.
+
+### Verified in CI · Odoo lead to approved test email
+
+With a synthetic enquiry, n8n wrote to a disposable Odoo database and a separate read confirmed the CRM record ID. The approval ledger bound the draft text and recipient to that ID. GitHub Actions confirmed exactly one email in a disposable Mailpit inbox, matched its message ID, recipient, subject and body, and blocked unapproved, edited and replayed delivery attempts. The run also passed 27 enquiry unit tests. The reviewer was simulated. Authenticated staging approval and external delivery remain pending.
+
+[Archived JSON](docs/evidence/2026-12-16/website-crm-and-approval.json) · [CI run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971) · [Reproduce the workflow](examples/website-enquiry/APPROVAL-REHEARSAL.md)
+
 ## Getting started
 
 1. Choose a project below and read its README and `CONFIGURATION.md` for required credentials, destinations and mappings.
@@ -80,7 +110,7 @@ python3 scripts/rehearse_collectors.py
 
 ### Remaining verification
 
-- Live credentials and downstream receipts require connected tests in dedicated test accounts. Archived screenshots, reports and CI results cover synthetic inputs and simulated providers.
+- Live credentials and downstream receipts require connected tests in dedicated test accounts. Archived screenshots, reports and CI results cover synthetic inputs in disposable services and simulated providers.
 - The [multi-site traffic export](workflows/24-multi-site-traffic-monitoring/README.md) passed 20 fixture checks, and one transformer matched 320 synthetic rows. Live throughput at that scale remains open.
 - See the [workflow catalog review](docs/WORKFLOW_CATALOG_RECONCILIATION.md) for the checklist used to evaluate additional exports.
 
