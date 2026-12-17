@@ -52,6 +52,8 @@ The run used synthetic enquiries, a disposable Odoo database and a simulated rev
 
 ## Connected pilot and measurement
 
+Use the [team pilot measurement guide](WEBSITE-ENQUIRY-PILOT-MEASUREMENT.md) and its aggregate scorecard to compare manual and assisted handling with matched cases.
+
 Configure a dedicated Odoo test workspace using the [project configuration](../workflows/01-ai-real-estate-lead-management/CONFIGURATION.md). Use a separate inactive workflow copy and end the test path after the CRM create or update. Submit a new synthetic enquiry, replay it, and submit one with a missing required field. Capture the n8n execution and the Odoo result. Check that the new enquiry creates one record, the replay keeps the same Odoo record ID and the incomplete enquiry produces no CRM write. The staging reviewer and approved-recipient delivery use the [staging acceptance plan](STAGING-ACCEPTANCE.md).
 
 Post JSON to the Webhook node's **Test URL** while n8n is listening for a test event. Start with a unique email in the sandbox. Reuse that exact email for the replay.
