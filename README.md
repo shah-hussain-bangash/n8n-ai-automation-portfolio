@@ -79,6 +79,12 @@ With a synthetic enquiry, n8n wrote to a disposable Odoo database and a separate
 
 [Archived JSON](docs/evidence/2026-12-16/website-crm-and-approval.json) · [CI run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971) · [Reproduce the workflow](examples/website-enquiry/APPROVAL-REHEARSAL.md)
 
+### Verified recovery · Ledger backup and safe restore
+
+A restored enquiry ledger stays quarantined. Accepted receipts are preserved, unfinished work is held, and the application refuses to resume delivery from the restored copy. The reviewed revision passed **34 enquiry tests**, including **seven recovery cases**, plus a disposable CRM and SMTP rehearsal. The backup scope is the local SQLite enquiry ledger. Production recovery objectives and external reconciliation still require an operating-owner exercise.
+
+[Recovery guide](docs/LEDGER-BACKUP-RESTORE.md) · [PR #30](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/pull/30) · [Passing CI](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49995166916) · [Team pilot measurement guide](docs/WEBSITE-ENQUIRY-PILOT-MEASUREMENT.md)
+
 ### Verified in n8n Cloud · Enquiry intake validation
 
 One manual run in an unpublished n8n Cloud draft accepted a valid synthetic enquiry and rejected two inputs, one with a missing email and one outside the fixture domain. The Odoo nodes were disconnected during this run.
