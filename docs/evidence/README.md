@@ -57,3 +57,14 @@ python3 scripts/rehearse_lead_intake.py
 python3 scripts/rehearse_lead_approval.py
 python3 scripts/rehearse_collectors.py
 ```
+
+## 17 December review verification
+
+Both GitHub Actions checks passed for the website-to-Odoo review at commit `f060ecf`. The case study and implementation are under review in [pull request #29](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/pull/29). [Case study at the tested revision](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/blob/f060ecf5a04e986d92bb36f669817ab460db3958/examples/website-enquiry/CASE-STUDY.md)
+
+| Check | Recorded result | Evidence |
+| --- | --- | --- |
+| Website CRM integration | 48 automated enquiry tests passed. The disposable-service check passed for native Odoo persistence, authenticated fixture review, Mailpit delivery and held-send recovery. | [Job log](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/50005601869/job/154142222867) · [Run and artifact](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/50005601869) |
+| Isolated n8n execution | Workflow fixtures ran successfully and execution output was uploaded. | [Job log](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/50005601751/job/154142222927) · [Run and artifact](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/50005601751) |
+
+The review used synthetic lead data and disposable services. Connected staging approval and delivery to an external recipient remain unverified. GitHub listed both downloadable artifacts with a 24 December 2026 expiry.
