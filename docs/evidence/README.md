@@ -4,6 +4,8 @@ All **24 workflow exports** passed structural validation and matched the SHA-256
 
 ![Portfolio verification results across 24 workflow exports and the current n8n rehearsal suite](../images/execution-evidence/portfolio-verification.png)
 
+The [n8n Cloud intake run](2026-12-16/n8n-cloud-intake-dry-run.md) includes the saved output, two screenshots, and the replayable canvas. The [website enquiry case study](../../examples/website-enquiry/CASE-STUDY.md) links the separate disposable CRM and SMTP recovery runs.
+
 | ID | Workflow | Recorded evidence | Scope |
 | --- | --- | --- | --- |
 | 01 | [AI Real Estate Lead Management](../../workflows/01-ai-real-estate-lead-management/README.md) | [4 approval cases](../../workflows/01-ai-real-estate-lead-management/approval-execution.json) | Lead intake, Odoo create/update, approval and outreach routing. |

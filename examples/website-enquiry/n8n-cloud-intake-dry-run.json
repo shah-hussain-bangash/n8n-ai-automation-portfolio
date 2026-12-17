@@ -1,0 +1,288 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual test only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { case: 'valid', body: { name: 'Synthetic Dubai Enquiry', email: 'crm-staging@example.invalid', message: 'Synthetic staging test' } } },\n  { json: { case: 'missing_email', body: { name: 'Synthetic incomplete enquiry', email: '' } } },\n  { json: { case: 'non_fixture_domain', body: { name: 'Synthetic guard test', email: 'blocked@example.com' } } }\n];"
+      },
+      "name": "Synthetic enquiry fixtures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "has-name",
+              "leftValue": "={{ $json.body.name || $json[\"Full Name\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "has-email",
+              "leftValue": "={{ String($json.body.email || '').trim().toLowerCase().endsWith('@example.invalid') ? $json.body.email : '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "540acc67-0ef8-4a49-902e-7f119c5802bd",
+      "name": "Validate Required Fields",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        450,
+        160
+      ]
+    },
+    {
+      "parameters": {},
+      "name": "Valid synthetic enquiry",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        690,
+        60
+      ]
+    },
+    {
+      "parameters": {},
+      "name": "Rejected by fixture guard",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        690,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Website enquiry · staging draft\nRun with the manual trigger to check three invented inputs. The valid input must use `@example.invalid`.\n\nThe Odoo nodes below are disconnected, deactivated and have no assigned credentials. Reconnect only after selecting an approved test database and integration identity.",
+        "width": 720,
+        "height": 250
+      },
+      "name": "Staging scope",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "limit": 1,
+        "filters": {
+          "filter": [
+            {
+              "fieldName": "email_from",
+              "value": "={{ $json.body.email || $json.Email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "244ae1a6-e8f0-41a7-b257-aec6167da48c",
+      "name": "Duplicate Lead Check (Odoo)",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        250,
+        470
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dup",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "8fdb2f48-827f-44ea-9b34-7c6eb2f6cfd9",
+      "name": "Duplicate Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        495,
+        470
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "update",
+        "opportunityId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "fieldsToSend": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $(\"Synthetic enquiry fixtures\").item.json.body.phone }}",
+            "description": "={{ $(\"Synthetic enquiry fixtures\").item.json.body.message }}"
+          }
+        }
+      },
+      "id": "fc436879-e232-4ef7-a59d-17ba78fd384e",
+      "name": "Update Existing Lead in Odoo",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        740,
+        470
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "create",
+        "fieldsToSend": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ ($(\"Synthetic enquiry fixtures\").item.json.body.name || $json[\"Full Name\"]) + \" - Real Estate Lead\" }}",
+            "contact_name": "={{ $(\"Synthetic enquiry fixtures\").item.json.body.name }}",
+            "email_from": "={{ $(\"Synthetic enquiry fixtures\").item.json.body.email }}",
+            "phone": "={{ $(\"Synthetic enquiry fixtures\").item.json.body.phone }}",
+            "description": "={{ $(\"Synthetic enquiry fixtures\").item.json.body.message }}"
+          }
+        }
+      },
+      "id": "81c01d60-597b-405a-be9b-9ba21453d4af",
+      "name": "Create New Lead in Odoo",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        985,
+        650
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Manual test only": {
+      "main": [
+        [
+          {
+            "node": "Synthetic enquiry fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic enquiry fixtures": {
+      "main": [
+        [
+          {
+            "node": "Validate Required Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Required Fields": {
+      "main": [
+        [
+          {
+            "node": "Valid synthetic enquiry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejected by fixture guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Lead Check (Odoo)": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Found?": {
+      "main": [
+        [
+          {
+            "node": "Update Existing Lead in Odoo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create New Lead in Odoo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

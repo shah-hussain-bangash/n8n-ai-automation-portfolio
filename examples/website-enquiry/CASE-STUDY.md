@@ -40,6 +40,10 @@ These are separate synthetic runs. The latest run exercised both recovery paths 
 
 In the latest run, the inbox stayed at **two messages** during lost-receipt recovery and **three messages** during interrupted-sender recovery. Those totals include the earlier scenarios. Each held draft had exactly one matching capture.
 
+## n8n Cloud intake evidence
+
+A separate unpublished draft ran the intake check in n8n Cloud. One synthetic enquiry reached the accepted branch and two reached the rejected branch. Its CRM nodes were detached and deactivated. [Execution screenshots](../../docs/evidence/2026-12-16/n8n-cloud-intake-dry-run.md) · [Reproduce the same intake checks](README.md#reproduce-the-n8n-cloud-intake-dry-run)
+
 ## Reproduce the evidence
 
 1. Start the disposable gateway, n8n and Odoo using the [local setup](README.md#run-locally). Run the CRM verifier to confirm the native record ID.
