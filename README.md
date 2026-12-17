@@ -79,6 +79,12 @@ With a synthetic enquiry, n8n wrote to a disposable Odoo database and a separate
 
 [Archived JSON](docs/evidence/2026-12-16/website-crm-and-approval.json) · [CI run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971) · [Reproduce the workflow](examples/website-enquiry/APPROVAL-REHEARSAL.md)
 
+### Verified in n8n Cloud · Enquiry intake validation
+
+One manual run in an unpublished n8n Cloud draft accepted a valid synthetic enquiry and rejected two inputs, one with a missing email and one outside the fixture domain. The Odoo nodes were disconnected during this run.
+
+[Execution screenshots, test workflow and replay instructions](docs/evidence/2026-12-16/n8n-cloud-intake-dry-run.md)
+
 ## Getting started
 
 1. Choose a project below and read its README and `CONFIGURATION.md` for required credentials, destinations and mappings.
