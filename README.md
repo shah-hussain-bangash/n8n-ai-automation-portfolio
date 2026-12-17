@@ -77,6 +77,8 @@ Protection is limited to workers sharing this single-host gateway ledger. Direct
 
 The [connected approval and recovery case study](examples/website-enquiry/CASE-STUDY.md) links six successful native CRM rehearsal runs. The latest run passed 41 local tests and verified the `list`, `inspect`, and `apply` recovery commands. Both held drafts had one matching Mailpit capture, and the inbox count stayed unchanged during reconciliation. Production reviewer identity and external delivery remain unverified. [Latest JSON report](examples/website-enquiry/operator-reconciliation-native.json)
 
+The [earlier website CRM and approval archive](docs/evidence/2026-12-16/website-crm-and-approval.json) records the baseline native rehearsal and a separate local capture after a deliberately lost acknowledgement.
+
 ## Getting started
 
 1. Choose a project below and read its README and `CONFIGURATION.md` for required credentials, destinations and mappings.
@@ -108,7 +110,7 @@ python3 scripts/rehearse_collectors.py
 
 ### Remaining verification
 
-- Live credentials and downstream receipts require connected tests in dedicated test accounts. Archived screenshots, reports and CI results cover synthetic inputs and simulated providers.
+- Live credentials and downstream receipts require connected tests in dedicated test accounts. Archived screenshots, reports and CI results cover synthetic inputs in disposable services and simulated providers.
 - The [multi-site traffic export](workflows/24-multi-site-traffic-monitoring/README.md) passed 20 fixture checks, and one transformer matched 320 synthetic rows. Live throughput at that scale remains open.
 - See the [workflow catalog review](docs/WORKFLOW_CATALOG_RECONCILIATION.md) for the checklist used to evaluate additional exports.
 

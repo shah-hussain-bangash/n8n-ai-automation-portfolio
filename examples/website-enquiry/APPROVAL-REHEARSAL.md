@@ -72,6 +72,8 @@ The rehearsal independently reads the test record in Odoo, stages a synthetic me
 
 ## Lost SMTP receipt
 
+The [earlier hosted baseline](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49803495208) verified that a lost acknowledgement held the draft and blocked a resend. The baseline left the hold in place. [Archived result](../../docs/evidence/2026-12-16/website-crm-and-approval.json)
+
 The second Mailpit scenario records a fresh Odoo receipt, approves an exact draft, and sends it once to the disposable inbox. The rehearsal then simulates losing the local SMTP receipt before it is saved. The ledger records `unknown`, and replay of the approval cannot send again.
 
 Reconciliation reads the complete disposable inbox and requires one capture with the draft's deterministic Message-ID, exact sender, recipient, subject, and plain-text body. It records that observed ID in the existing approval ledger, without calling the sender. Missing, partial, conflicting or duplicate evidence leaves the hold in place. The rehearsal compares inbox counts before and after reconciliation and reopens SQLite to verify the accepted state.
