@@ -56,6 +56,8 @@ class Ledger:
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         try:
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='recovery_quarantine'").fetchone():
+                raise RuntimeError('Restored ledger is quarantined; reconcile externally before any delivery')
             with db:
                 yield db
         finally:

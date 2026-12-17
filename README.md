@@ -79,6 +79,12 @@ The [connected approval and recovery case study](examples/website-enquiry/CASE-S
 
 The [earlier website CRM and approval archive](docs/evidence/2026-12-16/website-crm-and-approval.json) records the baseline native rehearsal and a separate local capture after a deliberately lost acknowledgement.
 
+### Verified in n8n Cloud · Enquiry intake validation
+
+One manual run in an unpublished n8n Cloud draft accepted a valid synthetic enquiry and rejected two inputs, one with a missing email and one outside the fixture domain. The Odoo nodes were disconnected during this run.
+
+[Execution screenshots, test workflow and replay instructions](docs/evidence/2026-12-16/n8n-cloud-intake-dry-run.md)
+
 ## Getting started
 
 1. Choose a project below and read its README and `CONFIGURATION.md` for required credentials, destinations and mappings.
