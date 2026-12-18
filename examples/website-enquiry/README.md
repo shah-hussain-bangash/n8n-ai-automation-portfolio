@@ -18,6 +18,8 @@ flowchart LR
     Existing --> Odoo
 ```
 
+[Approval and recovery case study](CASE-STUDY.md) · [Approval rehearsal](APPROVAL-REHEARSAL.md) · [Staging acceptance](../../docs/STAGING-ACCEPTANCE.md)
+
 ## Run locally
 
 Requirements: Python 3.11+, Docker Compose, free loopback ports 18769/18778/18779. First initialization downloads Odoo 19.0, n8n 2.50.6 and PostgreSQL 16 images and may take several minutes. Docker must be available. The script allocates an unused /28 within 10.245.232.0/24; check local routing suitability if your environment uses that range.
@@ -61,7 +63,7 @@ The 16 December 2026 local run passed all seven HTTP checks. [Browser evidence](
 - The local gateway ledger coordinates repeated requests and holds unresolved email identities. This depends on a single shared SQLite database; the original direct-webhook search/create path still has a race under simultaneous requests.
 - An ambiguous timeout is held without automatic resend. Independent reconciliation requires exactly one CRM record bearing that request's marker. A processing claim left by a crashed process remains held for investigation.
 - This form is a local test entry point, not a deployed ChatGPT Site or production enquiry service.
-- AI classification, approvals, outbound email/WhatsApp, Power BI, live cloud credentials, customer adoption and business impact are excluded.
+- The intake run covers local CRM persistence. A separate [approval and Mailpit recovery rehearsal](CASE-STUDY.md) verifies synthetic review and controlled delivery. Live cloud credentials, external messages, customer adoption and business impact remain outside both rehearsals.
 
 ## Reproduce the n8n Cloud intake dry run
 
@@ -82,4 +84,4 @@ Choose an authorized site and staging CRM, define retention and consent, validat
 
 ## Draft approval rehearsal
 
-The [approval rehearsal](APPROVAL-REHEARSAL.md) binds a synthetic draft and test recipient alias to a confirmed Odoo record, then verifies one SMTP capture in a disposable Mailpit inbox through GitHub Actions. The reviewer is simulated.
+The [approval rehearsal](APPROVAL-REHEARSAL.md) binds an exact synthetic draft and recipient alias to a confirmed Odoo record. A synthetic reviewer authenticates on loopback. The [case study](CASE-STUDY.md#evidence-by-capability) links the separate preview, console review, lost receipt, interrupted sender, and operator recovery runs.

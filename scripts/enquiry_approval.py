@@ -60,13 +60,16 @@ class ApprovalLedger:
             raise ValueError("Draft not found")
         return row
 
+    @classmethod
+    def snapshot(cls, row):
+        manifest = cls.manifest(row["draft_id"], row["request_id"], row["crm_record_id"],
+                                row["expires_at"], json.loads(row["payload"]))
+        return {**manifest, "fingerprint": row["fingerprint"], "state": row["state"],
+                "reviewer": row["reviewer"], "provider_receipt": row["provider_receipt"]}
+
     def read_draft(self, draft_id):
         with self.ledger.connect() as db:
-            row = self.get_row(db, draft_id)
-            snapshot = self.manifest(row["draft_id"], row["request_id"], row["crm_record_id"],
-                                     row["expires_at"], json.loads(row["payload"]))
-            return {**snapshot, "fingerprint": row["fingerprint"], "state": row["state"],
-                    "reviewer": row["reviewer"], "provider_receipt": row["provider_receipt"]}
+            return self.snapshot(self.get_row(db, draft_id))
 
     def stage(self, request_id, expires_at, **draft):
         payload = self.payload(**draft)
@@ -133,8 +136,31 @@ class ApprovalLedger:
                                  "WHERE draft_id=? AND state='claimed'",
                                  (state, receipt if accepted else None, draft_id)).rowcount
             if updated != 1:
+                saved = self.get_row(db, draft_id)
+                if saved["state"] == "accepted" and (not accepted or saved["provider_receipt"] == receipt):
+                    return "accepted"
                 raise RuntimeError("Delivery claim could not be finalized")
         return state
+
+    def reconcile_held(self, draft_id, observe):
+        """Record positive evidence for a held attempt without invoking the sender."""
+        snapshot = self.read_draft(draft_id)
+        if snapshot["state"] not in ("claimed", "unknown"):
+            raise ValueError("Only a claimed or unknown delivery can be reconciled")
+        receipt = observe(snapshot)
+        if not isinstance(receipt, str) or not receipt.strip():
+            return self.read_draft(draft_id)["state"]
+        with self.ledger.connect() as db:
+            updated = db.execute(
+                "UPDATE outreach_drafts SET state='accepted',provider_receipt=? "
+                "WHERE draft_id=? AND state IN ('claimed','unknown') AND fingerprint=?",
+                (receipt, draft_id, snapshot["fingerprint"]),
+            ).rowcount
+            if updated != 1:
+                saved = self.get_row(db, draft_id)
+                if saved["state"] != "accepted" or saved["provider_receipt"] != receipt:
+                    raise ValueError("The held delivery changed during reconciliation")
+        return "accepted"
 
 
 def deliver(approvals, draft_id, sender, **outgoing):

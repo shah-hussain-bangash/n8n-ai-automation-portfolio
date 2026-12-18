@@ -8,7 +8,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 | ---: | ---: | ---: |
 | 24 | 24/24 | 23 cases across six workflows |
 
-[Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
+[Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Website-to-Odoo approval and recovery case study](examples/website-enquiry/CASE-STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Portfolio video
 
@@ -61,7 +61,7 @@ A [standalone synthetic enquiry form](examples/website-enquiry/README.md) submit
 
 ![Actual local browser replay result using synthetic data](examples/website-enquiry/browser-updated.jpg)
 
-The website form and CRM run in disposable local services. Direct-webhook concurrency, AI drafting quality, authenticated human approval and external delivery remain separate acceptance work.
+This result covers the local intake path. The [approval and recovery case study](examples/website-enquiry/CASE-STUDY.md) documents separate disposable tests for authenticated review, exact-draft approval, and Mailpit recovery. Live website integration and external delivery remain open.
 
 ### Durable request tracking and uncertain-delivery recovery
 
@@ -71,13 +71,13 @@ Eight controlled regression tests passed, together with seven real-service deliv
 
 [Recovery contract and limits](examples/website-enquiry/DELIVERY-RECOVERY.md) · [Delivery report](examples/website-enquiry/delivery-verification.json) · [Browser retry evidence](examples/website-enquiry/delivery-browser-verification.json)
 
-Protection is limited to workers sharing this single-host gateway ledger. Direct n8n calls bypass it.
+Protection is limited to workers sharing this single-host gateway ledger. Direct n8n calls bypass it. Distributed delivery remains outside the rehearsal.
 
-### Verified in CI · Odoo lead to approved test email
+### Website-to-Odoo approval and recovery
 
-With a synthetic enquiry, n8n wrote to a disposable Odoo database and a separate read confirmed the CRM record ID. The approval ledger bound the draft text and recipient to that ID. GitHub Actions confirmed exactly one email in a disposable Mailpit inbox, matched its message ID, recipient, subject and body, and blocked unapproved, edited and replayed delivery attempts. The run also passed 27 enquiry unit tests. The reviewer was simulated. Authenticated staging approval and external delivery remain pending.
+The [connected approval and recovery case study](examples/website-enquiry/CASE-STUDY.md) links six successful native CRM rehearsal runs. The latest run passed 41 local tests and verified the `list`, `inspect`, and `apply` recovery commands. Both held drafts had one matching Mailpit capture, and the inbox count stayed unchanged during reconciliation. Production reviewer identity and external delivery remain unverified. [Latest JSON report](examples/website-enquiry/operator-reconciliation-native.json)
 
-[Archived JSON](docs/evidence/2026-12-16/website-crm-and-approval.json) · [CI run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/49773546971) · [Reproduce the workflow](examples/website-enquiry/APPROVAL-REHEARSAL.md)
+The [earlier website CRM and approval archive](docs/evidence/2026-12-16/website-crm-and-approval.json) records the baseline native rehearsal and a separate local capture after a deliberately lost acknowledgement.
 
 ### Verified recovery · Ledger backup and safe restore
 

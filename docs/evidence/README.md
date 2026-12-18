@@ -8,6 +8,8 @@ The [website enquiry and CRM archive](2026-12-16/website-crm-and-approval.json) 
 
 The [n8n Cloud intake dry run](2026-12-16/n8n-cloud-intake-dry-run.md) passed one valid enquiry through the inactive draft and rejected two invalid inputs. CRM and outbound messaging were disconnected.
 
+The [website-to-Odoo case study](../../examples/website-enquiry/CASE-STUDY.md) collects the independent local approval and delivery recovery runs, including the operator walkthrough.
+
 | ID | Workflow | Recorded evidence | Scope |
 | --- | --- | --- | --- |
 | 01 | [AI Real Estate Lead Management](../../workflows/01-ai-real-estate-lead-management/README.md) | [4 approval cases](../../workflows/01-ai-real-estate-lead-management/approval-execution.json) | Lead intake, Odoo create/update, approval and outreach routing. |
