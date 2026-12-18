@@ -1,26 +1,31 @@
 # Website enquiry staging acceptance
 
-This is the next acceptance plan for the website-to-n8n-to-Odoo candidate in [PR #1](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/pull/1). It is a plan and record template, not evidence that a staging journey has passed.
+This plan records how to verify the website-to-n8n-to-Odoo journey in staging. The staging test has not run. The current review candidate is [PR #29](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/pull/29).
 
 ## Starting point
 
-Application revision `b3d897042ffa7adc07c0d1e6a3a17e96e214533b` passed eight controlled regression tests, seven baseline HTTP checks and seven delivery/recovery scenarios locally and on GitHub. The browser retry/reload check was verified separately. See the [local recovery contract](../examples/website-enquiry/DELIVERY-RECOVERY.md).
+| Verified environment | Result | Evidence |
+| --- | --- | --- |
+| Disposable n8n, Odoo and Mailpit | 48 automated enquiry tests and both hosted jobs passed on review commit `f060ecf`. The website CRM rehearsal used a fixture reviewer and a disposable inbox. | [Review verification](evidence/README.md#17-december-review-verification) |
+| n8n Cloud draft | One synthetic enquiry was accepted and two were rejected. Odoo and outbound messaging were disconnected. | [Execution screenshots and workflow](evidence/2026-12-16/n8n-cloud-intake-dry-run.md) |
 
-Those results cover disposable local/CI services. A catalogued live Site, real approval and outbound delivery remain unverified. The local gateway is a guest rehearsal server and is not a deployable public endpoint as supplied.
+Use the Cloud draft as the intake reference and the [local recovery contract](../examples/website-enquiry/DELIVERY-RECOVERY.md) for idempotency and hold behavior. The local gateway needs deployment controls before it can serve as an internet-facing endpoint.
 
 ## Inputs needed before a connected test
 
 | Input | Current state | Needed decision |
 | --- | --- | --- |
 | Non-production website/form URL | Not supplied | Identify one approved staging Site and the owner of its source. |
-| Non-production n8n workflow | Not supplied | Identify the test instance and inactive workflow copy. Keep the cloud production workflow unchanged. |
-| Test CRM database/workspace | Not supplied | Identify a disposable or approved test workspace and a test integration identity. |
+| Non-production n8n workflow | Intake-only Cloud draft verified | Identify or create a dedicated CRM-enabled staging copy for Phase A. |
+| Test CRM database/workspace | Approved staging target still required | Identify the disposable or approved Odoo test database and its test integration identity. |
 | Staging gateway host | Not selected | Define where the ledger persists and which workers share it. The current guarantee is single-host only. |
 | Approval reviewer | Not designated | Identify an independent reviewer for the actual test decision. Automated fixtures do not count as this review. |
-| Test delivery channel/recipient | Not designated | Choose one channel first and an explicitly approved recipient alias. Configure the real destination privately. |
+| Test delivery channel/recipient | Not designated | For Phase C, select one sandbox email provider and an approved test recipient alias. Configure the destination privately. |
 | Operating owner | Not designated | Assign the person responsible for alerts, holds and stopping the pilot. |
 
 Use names and service URLs to identify the environments. Provision keys through the approved host's secret configuration, not chat or a public repository. The public acceptance record uses a recipient alias and an allowlist-configured flag, not the person's address or number.
+
+Start with Phase A once the staging form URL, gateway host, staging workflow and Odoo test database are confirmed. The independent reviewer and approved test mailbox are needed for Phases B and C.
 
 ## Phase A · Staging intake and persistence
 
@@ -43,7 +48,7 @@ Controlled fault tests must stay within the approved test environment. Label del
 
 ## Phase B · Approval contract and connected verification
 
-The full export includes Slack approval routing, and existing fixtures check its boolean decision. That alone does **not** establish a request-bound approval for this connected staging journey. The [local approval rehearsal](../examples/website-enquiry/APPROVAL-REHEARSAL.md) evaluates this contract with a fixture reviewer and a disposable SMTP inbox. Before enabling any outbound adapter, integrate and verify the contract with the real staging reviewer and approved test destination:
+The staging pilot uses authenticated reviewer approval and skips Slack. The [local approval rehearsal](../examples/website-enquiry/APPROVAL-REHEARSAL.md) evaluates this contract with a fixture reviewer and a disposable SMTP inbox. Before enabling any outbound adapter, integrate and verify the contract with the real staging reviewer and approved test destination:
 
 - Save an immutable draft version linked to the request ID and CRM record ID.
 - Bind the approval to the exact draft fingerprint, channel and recipient alias, reviewer identity and expiry time.
