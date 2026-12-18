@@ -25,3 +25,7 @@ On 16 December 2026, a separate unpublished workflow in n8n Cloud completed one 
 The Odoo lookup, decision, create and update nodes were detached from the manual test route and deactivated. The draft had no public webhook, connected CRM credentials, or messaging nodes. The execution tested intake validation. A browser form, approved test CRM, authenticated reviewer, and external delivery remain pending under the [staging acceptance plan](../../STAGING-ACCEPTANCE.md).
 
 The workspace and execution links are private. The separate [hosted rehearsal archive](website-crm-and-approval.json) records the disposable native Odoo and SMTP checks.
+
+## 18 December rerun
+
+The same unpublished staging draft completed a manual run in **2.245 seconds**. The execution log showed **one accepted and two rejected synthetic enquiries**. The staging canvas still had only a manual trigger, and the Odoo nodes were disconnected, deactivated, and had no assigned credentials. This rerun confirms the intake result. A connected Landbot webhook and independent Odoo record lookup remain unverified.
