@@ -1,0 +1,212 @@
+{
+  "name": "DPD Organic Social Traffic - Phase 1 (Staging)",
+  "nodes": [
+    {
+      "id": "dpd-manual-review-run",
+      "name": "Manual review run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "dpd-prepare-channel-drafts",
+      "name": "Prepare channel drafts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Edit this list to add human-reviewed source content. No AI/API fees.\nconst drafts = [\n  {id:\"developer-directory-r1\",channel:\"linkedin\",url:\"https://dubaipropertydevelopment.com/\",copy:\"Researching Dubai property developers or exploring a development partnership? Our platform brings together property listings, developer directories and B2B collaboration options. Explore the available resources and compare opportunities before making a decision.\",destination:\"\"},\n  {id:\"property-investment-r1\",channel:\"facebook\",url:\"https://dubaipropertydevelopment.com/\",copy:\"Explore Dubai property opportunities at your own pace. Browse selected residences, compare available payment options and learn about investment routes. Confirm current prices, availability and terms before making a decision.\",destination:\"\"}\n];\nreturn drafts.map(d=>{\n if (!/^(linkedin|facebook)$/.test(d.channel)||!/^https:\\/\\/dubaipropertydevelopment\\.com\\/[a-z0-9\\/-]*$/i.test(d.url)||!/^[a-z0-9-]+$/.test(d.id)) throw new Error(\"Invalid campaign inputs\");\n const trackedUrl=d.url+\"?utm_source=\"+d.channel+\"&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=\"+d.id;\n const post=d.copy.trim()+\"\\n\\n\"+trackedUrl;\n const approval_key=JSON.stringify([d.id,d.channel,d.destination,post]);\n return {json:{...d,trackedUrl,post,approval_key,approval_status:\"PENDING_REVIEW\"}};\n});"
+      }
+    },
+    {
+      "id": "dpd-exact-human-approval-gate",
+      "name": "Exact human approval gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// HUMAN APPROVAL GATE. Review each exact draft + destination before approving.\n// Leave publishEnabled false while testing. For a real approval, first fill destination in Drafts, execute,\n// review the output, then paste the exact approval_key and your reviewer name below.\n// A new copy, URL, channel or destination invalidates the previous approval.\nconst publishEnabled=false;\nconst approvals=[]; // Example shape: {approval_key:\"<exact reviewed key>\",reviewer:\"<approved reviewer>\",decision:\"APPROVE\"}\nreturn $input.all().map(({json:d})=>{\n const a=approvals.find(a=>a.approval_key===d.approval_key && a.decision===\"APPROVE\" && typeof a.reviewer===\"string\" && a.reviewer.trim());\n const validDestination=d.channel===\"linkedin\"?/^urn:li:organization:\\d+$/.test(d.destination):/^\\d+$/.test(d.destination);\n const approved=Boolean(publishEnabled && a && validDestination);\n return {json:{...d,approved,approval_status:approved?\"APPROVED\":(!publishEnabled?\"BLOCKED_DRY_RUN\":!validDestination?\"BLOCKED_DESTINATION\":\"BLOCKED_NO_EXACT_APPROVAL\"),reviewer:a?a.reviewer:null}};\n});"
+      }
+    },
+    {
+      "id": "dpd-approved-linkedin-only",
+      "name": "Approved LinkedIn only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().filter(i=>i.json.approved===true && i.json.channel===\"linkedin\");"
+      }
+    },
+    {
+      "id": "dpd-approved-facebook-only",
+      "name": "Approved Facebook only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        140
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().filter(i=>i.json.approved===true && i.json.channel===\"facebook\");"
+      }
+    },
+    {
+      "id": "dpd-linkedin-publish-disabled",
+      "name": "LinkedIn publish - DISABLED",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/rest/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "LinkedIn-Version",
+              "value": "REPLACE_WITH_SUPPORTED_API_VERSION"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({author:$json.destination,commentary:$json.post,visibility:'PUBLIC',distribution:{feedDistribution:'MAIN_FEED',targetEntities:[],thirdPartyDistributionChannels:[]},lifecycleState:'PUBLISHED',isReshareDisabledByAuthor:false}) }}",
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "id": "dpd-facebook-publish-disabled",
+      "name": "Facebook publish - DISABLED",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        140
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ \"https://graph.facebook.com/REPLACE_WITH_SUPPORTED_API_VERSION/\"+$json.destination+\"/feed\" }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{$json.post}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "id": "dpd-review-and-launch-instructions",
+      "name": "Review and launch instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -330
+      ],
+      "parameters": {
+        "width": 1250,
+        "height": 260,
+        "content": "## DPD Organic Social | Phase 1 — staging\\nManual review run only. No SEO, fake visits, paid APIs or autopublishing.\\n1. Run draft preparation. Inspect each channel post and UTM link.\\n2. Verify the organization's LinkedIn URN and Facebook Page ID; set them in drafts.\\n3. Run again, review exact text + destination and enter explicit approval record in gate.\\n4. Before enabling publishing nodes, configure authorized account credentials, current API versions and platform permissions. Set publishEnabled true only for a specific approved post; disable/reset after success and record the external post ID to avoid duplicates. Do not retry an uncertain post.\\nPublishing nodes disabled; draft examples are not approved."
+      }
+    }
+  ],
+  "connections": {
+    "Manual review run": {
+      "main": [
+        [
+          {
+            "node": "Prepare channel drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare channel drafts": {
+      "main": [
+        [
+          {
+            "node": "Exact human approval gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exact human approval gate": {
+      "main": [
+        [
+          {
+            "node": "Approved LinkedIn only",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Approved Facebook only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved LinkedIn only": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn publish - DISABLED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved Facebook only": {
+      "main": [
+        [
+          {
+            "node": "Facebook publish - DISABLED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai"
+  },
+  "active": false,
+  "pinData": {}
+}
