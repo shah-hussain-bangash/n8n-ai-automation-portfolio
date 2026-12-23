@@ -44,6 +44,20 @@ Track genuine sessions, engaged sessions and qualified enquiry conversions after
 
 These are recorded staging checks, not an independent CI rehearsal or evidence of live social API delivery. The existing portfolio verification suite does not include this example.
 
+## Manual Facebook publishing fallback (no API credentials)
+
+If the existing Page is accessible in Meta Business Suite but no Page publishing credential is authorized, keep the workflow inactive and both HTTP nodes disabled. Do not modify an unrelated developer app or grant new permissions without the owner's authorization.
+
+1. Execute the existing manual draft-preparation workflow and inspect the Facebook item, including its full text and tracked URL.
+2. Verify the intended Page in the business suite and record its identity privately. Obtain explicit approval of the exact post text, destination and intended publication time; approval is invalidated by changes.
+3. Check a private publication ledger for the draft ID and exact link before opening the composer. If a matching post exists or delivery is uncertain, hold for reconciliation rather than duplicating it.
+4. An authorized Page operator can publish the approved text manually to that Page only. Do not select additional channels, boost the post or create ads.
+5. Verify the published Page post and record its permalink, draft ID, reviewer decision and actual publication time in the private ledger. Report campaign traffic in GA4 without generating synthetic visits.
+
+Example campaign URL: `https://dubaipropertydevelopment.com/?utm_source=facebook&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=property-investment-r1`.
+
+This is an operator runbook, not an implementation of automated publishing or a verified live delivery. The current workflow produces review drafts; the manual outgoing post and receipt recording are separate operator actions. Meta's [Page Feed API](https://developers.facebook.com/docs/graph-api/reference/page/feed/) and [Graph API Explorer guide](https://developers.facebook.com/docs/graph-api/guides/explorer/) describe the eventual authorized API path.
+
 ## Remaining acceptance work
 
 1. Confirm LinkedIn access is actually granted, then securely configure organization publishing authorization in n8n credentials.
