@@ -1,0 +1,137 @@
+{
+  "name": "DPD Facebook GA4 Monitor - Phase 5",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5f963004-3e24-4b64-a7d1-9e0f3d6b1a01",
+      "name": "Manual baseline",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 10,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "5f963004-3e24-4b64-a7d1-9e0f3d6b1a02",
+      "name": "Daily 10 AM Dubai",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const campaign = 'dpd_social_phase1';\nconst propertyId = 'SET_GA4_PROPERTY_ID';\nif (!/^\\d+$/.test(propertyId)) throw new Error('Set the verified numeric GA4 property ID before execution');\nreturn [{json:{propertyId,campaign,request:{dateRanges:[{startDate:'7daysAgo',endDate:'yesterday'}],dimensions:[{name:'date'},{name:'sessionManualAdContent'}],metrics:[{name:'sessions'},{name:'engagedSessions'},{name:'keyEvents'}],dimensionFilter:{andGroup:{expressions:[['sessionManualSource','facebook'],['sessionManualMedium','organic_social'],['sessionManualCampaignName',campaign]].map(([fieldName,value])=>({filter:{fieldName,stringFilter:{matchType:'EXACT',value,caseSensitive:true}}}))}},limit:1000}}}];"
+      },
+      "id": "5f963004-3e24-4b64-a7d1-9e0f3d6b1a03",
+      "name": "Build exact UTM report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://analyticsdata.googleapis.com/v1beta/properties/' + $json.propertyId + ':runReport' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAnalyticsOAuth2",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "5f963004-3e24-4b64-a7d1-9e0f3d6b1a04",
+      "name": "GA4 read-only campaign report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const allowed = [\"fb-w1-welcome-r1\",\"fb-w1-developer-directory-r1\",\"fb-w1-offplan-ready-r1\",\"fb-w1-dubai-south-r1\",\"fb-w1-property-collection-r1\",\"fb-w1-development-partnership-r1\",\"fb-w1-agency-network-r1\"];\nconst r = $input.first().json;\nif (!r || !Array.isArray(r.dimensionHeaders) || !Array.isArray(r.metricHeaders)) throw new Error('Invalid GA4 response');\nif (r.dimensionHeaders.map(x=>x.name).join(',') !== 'date,sessionManualAdContent' || r.metricHeaders.map(x=>x.name).join(',') !== 'sessions,engagedSessions,keyEvents') throw new Error('Unexpected report schema');\nconst rows = r.rows ?? [];\nif (!Array.isArray(rows) || (r.rowCount ?? rows.length) !== rows.length) throw new Error('Incomplete or invalid report');\nconst seen = new Set();\nconst result = rows.map(row=>{const [date,postId]=row.dimensionValues.map(x=>x.value); const [sessions,engagedSessions,keyEvents]=row.metricValues.map(x=>Number(x.value)); if(!/^\\d{8}$/.test(date)|| ![sessions,engagedSessions,keyEvents].every(x=>Number.isFinite(x)&&x>=0)||engagedSessions>sessions || seen.has(date+postId)) throw new Error('Invalid or duplicate attribution row'); seen.add(date+postId); return {date,postId,approvedPost:allowed.includes(postId),sessions,engagedSessions,keyEvents};});\nconst warnings = []; if(r.metadata?.subjectToThresholding) warnings.push('Thresholding may suppress data'); if(r.metadata?.dataLossFromOtherRow) warnings.push('Data loss from other row'); if(r.metadata?.samplingMetadatas?.length) warnings.push('Sampling present'); if(result.some(x=>!x.approvedPost)) warnings.push('Unrecognized utm_content; excluded from approved totals');\nconst approved=result.filter(x=>x.approvedPost);const totals=approved.reduce((a,x)=>({sessions:a.sessions+x.sessions,engagedSessions:a.engagedSessions+x.engagedSessions,keyEvents:a.keyEvents+x.keyEvents}),{sessions:0,engagedSessions:0,keyEvents:0});\nreturn [{json:{campaign:'dpd_social_phase1',status:warnings.length?'review_required':rows.length?'reported_rows':'no_report_rows',window:'previous 7 complete GA4 property days',timezone:r.metadata?.timeZone??null,reportRows:result,totals,engagementRate:totals.sessions?totals.engagedSessions/totals.sessions:null,warnings,note:'GA4 attribution is not proof of human identity; all key events are not necessarily leads. Empty rows do not establish zero human visits.'}}];"
+      },
+      "id": "5f963004-3e24-4b64-a7d1-9e0f3d6b1a05",
+      "name": "Validate and summarize approved posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Manual baseline": {
+      "main": [
+        [
+          {
+            "node": "Build exact UTM report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 10 AM Dubai": {
+      "main": [
+        [
+          {
+            "node": "Build exact UTM report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build exact UTM report": {
+      "main": [
+        [
+          {
+            "node": "GA4 read-only campaign report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GA4 read-only campaign report": {
+      "main": [
+        [
+          {
+            "node": "Validate and summarize approved posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai",
+    "saveManualExecutions": true
+  },
+  "active": false
+}
