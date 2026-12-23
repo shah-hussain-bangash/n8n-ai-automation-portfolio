@@ -64,6 +64,9 @@ Use a dedicated Dubai Property Development Page rather than a different brand's 
 
 Six local checks passed on the updated export: blank destination by default; dry-run denial; an exact approved fixture destination passes in an isolated enabled-code simulation; an explicitly approved but different fixture destination is denied; publishers remain disabled; workflow remains inactive. These checks use synthetic Page IDs, not live credentials. No live cloud deployment, authorization, or social publishing is implied by the export update.
 
+
+A subsequent n8n Cloud manual staging run using the configured dedicated destination completed successfully. Two draft items reached the approval gate; both were returned as `BLOCKED_DRY_RUN` with `approved=false`. The Facebook draft carried the expected destination and UTM parameters. Both HTTP publisher nodes remained disabled; no social post was sent. The public export continues to use blank destination configuration and no credentials.
+
 ## Remaining acceptance work
 
 1. Confirm LinkedIn access is actually granted, then securely configure organization publishing authorization in n8n credentials.
