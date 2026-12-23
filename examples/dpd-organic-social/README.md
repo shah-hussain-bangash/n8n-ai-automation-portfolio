@@ -179,3 +179,18 @@ A separate private n8n manual-review workflow was created and tested successfull
 The draft links use the previously verified landing paths and `utm_source=linkedin`, `utm_medium=organic_social`, `utm_campaign=dpd_social_phase1`. Local checks verified seven distinct tracked URLs and all items held; a live private n8n execution confirmed all seven held statuses. The exact unpublished copy and private workflow URL are excluded from the public repository. The existing Facebook campaign and active GA4 monitoring workflow were left unchanged. No new paid service, SEO edits, advertising, artificial traffic, or publishing occurred.
 
 Next: verify actual API access after LinkedIn completes review, review exact draft copy and destinations with the owner, then configure authorized company-page credentials and durable approval/delivery controls before any API publishing test. Alternatively, use the approved manual posting route if an authorized Page operator is available.
+
+
+## Phase 9 — automated weekly organic social measurement (23 December 2026)
+
+A separate [weekly GA4 reporting example](ga4-weekly-report.json) has been added. It performs a read-only GA4 Data API request with exact manual campaign and medium filters and an explicit Facebook/LinkedIn source list. The private n8n instance uses the existing authorized Analytics credential; the public export is inactive, contains no credentials, and fails closed until a verified property ID is configured.
+
+The report selects the previous two complete Monday–Sunday property-timezone weeks, compares sessions, engaged sessions, engagement rate and key events by source, and ranks known post IDs and actual GA4 landing paths by current-period sessions. Unknown content tags remain visible in channel totals but are excluded from rankings. LinkedIn draft IDs cannot establish publication; matching LinkedIn rows require independent delivery review. Zero baseline percentage change is null, as are engagement rates when no sessions exist. Warning flags are preserved, and malformed, incomplete, duplicate or wrong-timezone reports fail rather than appear as zero.
+
+The live private workflow executed successfully against the correct GA4 property and returned the expected schema and timezone. Its pre-launch comparison covered 7–13 and 14–20 December 2026, with no matching campaign rows and no reported quality warnings. No raw traffic metrics or account identifiers are published here. Six local checks passed: placeholder failure, empty result status, zero-baseline handling, percentage comparison, unknown-tag exclusion, incomplete response rejection.
+
+The weekly trigger was inspected in n8n (Wednesday at 10 AM, Asia/Dubai) and the measurement-only workflow published after the successful manual test. Wednesday timing provides additional processing time for the preceding complete week; results can still be provisional. Reports are available privately in n8n execution history under its retention policy, not sent to email or external recipients. Actual scheduled executions and post-launch attribution have not yet been observed.
+
+For setup, import the example, set the verified property ID privately, select the authorized Google Analytics OAuth2 credential, verify timezone and schedule, run manually, then publish only after the real query succeeds. Review warnings and reconcile post delivery before interpreting rankings. GA4 attribution is not proof of a unique human; all key events are not necessarily qualified enquiries.
+
+The daily Facebook monitor, inactive LinkedIn review drafts, and scheduled Facebook posts were unchanged. No SEO edits, social publication, paid promotion, or artificial traffic were performed.
