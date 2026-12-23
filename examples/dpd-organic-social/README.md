@@ -67,6 +67,24 @@ Six local checks passed on the updated export: blank destination by default; dry
 
 A subsequent n8n Cloud manual staging run using the configured dedicated destination completed successfully. Two draft items reached the approval gate; both were returned as `BLOCKED_DRY_RUN` with `approved=false`. The Facebook draft carried the expected destination and UTM parameters. Both HTTP publisher nodes remained disabled; no social post was sent. The public export continues to use blank destination configuration and no credentials.
 
+## Week-one Facebook review queue
+
+The private n8n Cloud staging workflow now contains seven organic Facebook review drafts in addition to the retained LinkedIn sample. All seven link to existing site pages and use distinct UTM content IDs; the proposed cadence is one per day after individual human approval. Draft texts and the real destination configuration are kept in the private staging workflow. The public importable example remains a two-draft fixture with blank destination settings.
+
+| Day | Topic | Landing page | utm_content |
+| --- | --- | --- | --- |
+| 1 | Welcome to Dubai Property Development | [Verified landing page](https://dubaipropertydevelopment.com/) | `fb-w1-welcome-r1` |
+| 2 | Research property developers | [Verified landing page](https://dubaipropertydevelopment.com/complete-list-of-developers-in-dubai/) | `fb-w1-developer-directory-r1` |
+| 3 | Off-plan or ready? | [Verified landing page](https://dubaipropertydevelopment.com/dubai-off-plan-vs-ready-property/) | `fb-w1-offplan-ready-r1` |
+| 4 | Discover Dubai South | [Verified landing page](https://dubaipropertydevelopment.com/dubai-south-apartment-investment/) | `fb-w1-dubai-south-r1` |
+| 5 | Browse the property collection | [Verified landing page](https://dubaipropertydevelopment.com/buy-sale-and-invest/) | `fb-w1-property-collection-r1` |
+| 6 | Development collaboration | [Verified landing page](https://dubaipropertydevelopment.com/property-development-services-2/) | `fb-w1-development-partnership-r1` |
+| 7 | Real estate agency partnerships | [Verified landing page](https://dubaipropertydevelopment.com/real-estate-agency/) | `fb-w1-agency-network-r1` |
+
+Shared parameters: `utm_source=facebook`, `utm_medium=organic_social`, `utm_campaign=dpd_social_phase1`.
+
+**Verified manual run:** eight items (seven Facebook drafts and one retained LinkedIn draft) reached the approval gate, and all eight returned `BLOCKED_DRY_RUN` and `approved=false`. Both publishing nodes were deactivated. No posts or paid promotions were sent, and no traffic uplift is claimed. Local generation checks confirmed the eight-item count, seven unique Facebook URLs, expected destination binding, and all outputs blocked. Publication still requires exact post, destination and timing approval, approved access and delivery reconciliation.
+
 ## Remaining acceptance work
 
 1. Confirm LinkedIn access is actually granted, then securely configure organization publishing authorization in n8n credentials.
