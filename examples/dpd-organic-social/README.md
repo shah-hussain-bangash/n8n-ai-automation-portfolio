@@ -58,6 +58,12 @@ Example campaign URL: `https://dubaipropertydevelopment.com/?utm_source=facebook
 
 This is an operator runbook, not an implementation of automated publishing or a verified live delivery. The current workflow produces review drafts; the manual outgoing post and receipt recording are separate operator actions. Meta's [Page Feed API](https://developers.facebook.com/docs/graph-api/reference/page/feed/) and [Graph API Explorer guide](https://developers.facebook.com/docs/graph-api/guides/explorer/) describe the eventual authorized API path.
 
+## Dedicated Facebook destination guard
+
+Use a dedicated Dubai Property Development Page rather than a different brand's official Page. The updated importable export requires `dedicatedFacebookPageId` in both the draft preparation node and the independent approval gate. Both values are blank by default and must be set to the same verified Page ID privately in n8n. Never substitute a personal profile, another brand's Page, or a Page that has not been explicitly authorized. Changing the destination requires a fresh approval.
+
+Six local checks passed on the updated export: blank destination by default; dry-run denial; an exact approved fixture destination passes in an isolated enabled-code simulation; an explicitly approved but different fixture destination is denied; publishers remain disabled; workflow remains inactive. These checks use synthetic Page IDs, not live credentials. No live cloud deployment, authorization, or social publishing is implied by the export update.
+
 ## Remaining acceptance work
 
 1. Confirm LinkedIn access is actually granted, then securely configure organization publishing authorization in n8n credentials.
