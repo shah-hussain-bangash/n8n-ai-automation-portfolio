@@ -85,6 +85,22 @@ Shared parameters: `utm_source=facebook`, `utm_medium=organic_social`, `utm_camp
 
 **Verified manual run:** eight items (seven Facebook drafts and one retained LinkedIn draft) reached the approval gate, and all eight returned `BLOCKED_DRY_RUN` and `approved=false`. Both publishing nodes were deactivated. No posts or paid promotions were sent, and no traffic uplift is claimed. Local generation checks confirmed the eight-item count, seven unique Facebook URLs, expected destination binding, and all outputs blocked. Publication still requires exact post, destination and timing approval, approved access and delivery reconciliation.
 
+## Week-one social scheduling evidence (23 December 2026)
+
+After explicit owner approval of the exact copy, tracked links, dedicated Page and timing, seven Facebook posts were manually scheduled in Meta Business Suite (not sent by n8n or the API). The Scheduled content list was independently reloaded and all seven campaign IDs and dates were present at 6:00 PM local Dubai time. All seven were public and marked Not currently boosted. No other channel was selected; no ad was created.
+
+| Date | Time | UTM content ID | Delivery state | Paid promotion |
+| --- | --- | --- | --- | --- |
+| 2026-12-24 | 18:00 GST (14:00 UTC) | `fb-w1-welcome-r1` | Scheduled | Not boosted |
+| 2026-12-25 | 18:00 GST (14:00 UTC) | `fb-w1-developer-directory-r1` | Scheduled | Not boosted |
+| 2026-12-26 | 18:00 GST (14:00 UTC) | `fb-w1-offplan-ready-r1` | Scheduled | Not boosted |
+| 2026-12-27 | 18:00 GST (14:00 UTC) | `fb-w1-dubai-south-r1` | Scheduled | Not boosted |
+| 2026-12-28 | 18:00 GST (14:00 UTC) | `fb-w1-property-collection-r1` | Scheduled | Not boosted |
+| 2026-12-29 | 18:00 GST (14:00 UTC) | `fb-w1-development-partnership-r1` | Scheduled | Not boosted |
+| 2026-12-30 | 18:00 GST (14:00 UTC) | `fb-w1-agency-network-r1` | Scheduled | Not boosted |
+
+The entries are recorded here as scheduled, not published. Actual delivery, public post permalinks and GA4 attribution must be reconciled after the scheduled times; no traffic uplift has been measured. Do not resend scheduled drafts through n8n. The workflow remains inactive with both publishing nodes disabled. Private account identifiers, post IDs, unpublished captions, credentials and screenshots are deliberately excluded.
+
 ## Remaining acceptance work
 
 1. Confirm LinkedIn access is actually granted, then securely configure organization publishing authorization in n8n credentials.
