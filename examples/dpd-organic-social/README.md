@@ -110,3 +110,25 @@ The entries are recorded here as scheduled, not published. Actual delivery, publ
 5. Obtain explicit approval for each exact post before any live publishing test. Record delivery receipts and verify campaign attribution; never retry an uncertain post without reconciliation.
 
 No secrets, account identifiers, private infrastructure URLs, application verification links, or private business-verification details are included. No new paid automation service was introduced; use an existing n8n instance or an appropriately configured self-hosted installation.
+
+
+## Phase 5 — campaign measurement (23 December 2026)
+
+A separate [GA4 monitoring workflow](ga4-monitoring.json) has been added; it contains no publishing nodes, analytics write operations, website visit generation, or advertising. The n8n Cloud draft was created and saved, and its scheduler timezone was confirmed as Asia/Dubai. The GA4 OAuth credential is not connected; the monitor is not published/active and no live API execution has been verified.
+
+### Pre-launch control
+
+The correct GA4 property was inspected in Traffic acquisition for 25 November–22 December 2026. Historical Facebook referral rows were present. Filtering by the Phase 1 session campaign returned no matching rows in that period, consistent with the scheduled launch. Actual campaign visits, delivery, and qualified enquiries are not yet verified. No raw traffic counts, private property identifier, credential details, or private workflow URL are included.
+
+### Setup and operations
+
+1. Import the example into n8n. Set the verified numeric GA4 property ID in Build exact UTM report; the placeholder intentionally fails closed.
+2. Connect the Google Analytics OAuth2 credential through n8n's credential UI, using only authorized analytics access. Keep credentials out of source control.
+3. Run the manual baseline trigger. Confirm the GA4 Data API response is complete, correctly scoped, and has expected headers; investigate API/authentication/quality warnings instead of treating failures as zero.
+4. After successful validation, publish the **monitor only**. Its proposed daily cadence is 10 AM Asia/Dubai; the schedule reads the preceding seven complete GA4 property days. GA4 data may still be provisional; reruns overlap, so use date plus post ID as the reconciliation key rather than summing successive reports. GA4 property timezone is returned in report metadata and should be checked.
+5. Review execution outputs privately: approved post IDs, daily sessions, engaged sessions, engagement rate and key events. Key events are not necessarily qualified leads. Empty report rows do not prove absence of visits. Investigate unrecognized campaign content IDs, thresholding, sampling and other-row loss.
+6. Reconcile the scheduled posts with actual Facebook delivery after launch and GA4 processing. Do not click tracked links to manufacture activity. Facebook reach/link clicks and GA4 sessions measure different things. GA4 cannot independently authenticate each visitor as human.
+
+The read-only Data API request filters `sessionManualSource=facebook`, `sessionManualMedium=organic_social`, `sessionManualCampaignName=dpd_social_phase1` and groups by date and `sessionManualAdContent`. It distinguishes the seven approved IDs from unknown tags. See [GA4 Data API schema](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema).
+
+Six isolated synthetic code checks passed: missing property refusal, exact campaign filters, empty-row status, unknown-content exclusion, thresholding warning, and incomplete response rejection. These are local fixture checks, not authenticated GA4 responses or part of the portfolio-wide CI suite. The existing publishing workflow and other social destinations were not changed.
