@@ -280,6 +280,10 @@ The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed 
 | 23 | [AI Outbound Call Agent](workflows/23-ai-outbound-call-agent/README.md) | Configure an outbound AI calling workflow. | [JSON](workflows/23-ai-outbound-call-agent/workflow.json) |
 | 24 | [Multi-site Traffic Monitoring](workflows/24-multi-site-traffic-monitoring/README.md) | Aggregate traffic and monitoring results for multiple sites. | [JSON](workflows/24-multi-site-traffic-monitoring/workflow.json) |
 
+### Staging example · DPD organic social traffic
+
+[Dubai Property Development organic social traffic](examples/dpd-organic-social/README.md) prepares LinkedIn and Facebook drafts with UTM links, an exact-content approval gate and disabled publishers. The manual staging run prepared two drafts without sending posts. This example is not part of the 24-export verification suite; authenticated delivery and traffic measurement remain unverified. [Importable JSON](examples/dpd-organic-social/workflow.json).
+
 ## Visual gallery
 
 Browse [35 architecture diagrams, dashboard concepts and historical screenshots](docs/GALLERY.md). The gallery labels the image types and explains where depicted capabilities extend beyond the workflow exports.
