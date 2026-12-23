@@ -132,3 +132,16 @@ The correct GA4 property was inspected in Traffic acquisition for 25 November–
 The read-only Data API request filters `sessionManualSource=facebook`, `sessionManualMedium=organic_social`, `sessionManualCampaignName=dpd_social_phase1` and groups by date and `sessionManualAdContent`. It distinguishes the seven approved IDs from unknown tags. See [GA4 Data API schema](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema).
 
 Six isolated synthetic code checks passed: missing property refusal, exact campaign filters, empty-row status, unknown-content exclusion, thresholding warning, and incomplete response rejection. These are local fixture checks, not authenticated GA4 responses or part of the portfolio-wide CI suite. The existing publishing workflow and other social destinations were not changed.
+
+
+## Phase 6 — authenticated measurement and activation (23 December 2026)
+
+This entry supersedes the Phase 5 connection/activation status (the public example remains inactive and credential-free by design).
+
+- Enabled Google Analytics Data API in the existing automation Cloud project, created a dedicated OAuth web client with the exact n8n callback, and connected the credential privately in n8n. Existing app branding, audience and test-user restrictions were left intact.
+- Executed the manual baseline in n8n Cloud successfully against the authorized GA4 property. Confirmed report schema, campaign filter and property timezone (Asia/Dubai). No matching campaign rows or data-quality warnings were returned before the scheduled launch. An empty result is not proof of absence of visits or human identity.
+- Published the measurement-only workflow after this authenticated execution. Daily trigger: 10 AM Asia/Dubai; rolling seven complete property days. Scheduled executions and post-launch delivery have not yet been observed.
+- Google OAuth app remains External/Testing. Analytics refresh-token expiration after seven days is a known operational limitation; reauthorize before expiry or assess an approved internal/production setup. See [Google OAuth refresh-token expiration](https://developers.google.com/identity/protocols/oauth2#expiration).
+- No paid promotion, website traffic generation, SEO changes, social publishing or changes to another brand's Page were performed. No credential values, Cloud project IDs, private account details, property IDs, raw analytics values, or private URLs are included here.
+
+The live authenticated baseline is separate evidence from the six earlier isolated synthetic checks. The public example intentionally retains a placeholder property ID and no credentials; it is not itself the live deployment.
