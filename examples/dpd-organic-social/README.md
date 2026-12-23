@@ -158,3 +158,24 @@ This supersedes the External/Testing limitation documented in Phase 6.
 - Internal authorization removes the seven-day refresh-token expiration condition associated with External/Testing apps; credentials can nevertheless expire or be revoked for other reasons. See [Google OAuth token expiration conditions](https://developers.google.com/identity/protocols/oauth2#expiration). If authorization fails, reconnect privately and revalidate before interpreting report results.
 
 No traffic generation, advertising, social publication, SEO edits, or changes to the publishing workflow were performed. The credential-free public example remains inactive and does not include property/account identifiers, OAuth secrets, private links, or raw traffic metrics.
+
+
+## Phase 8 — LinkedIn readiness and manual review queue (23 December 2026)
+
+The existing LinkedIn developer application was checked in its Products view. Community Management API Development Tier showed **Review in progress**; company-page API access was not granted or tested. No duplicate application or request, OAuth authorization, additional scopes or LinkedIn publishing was attempted.
+
+A separate private n8n manual-review workflow was created and tested successfully. It generated seven distinct educational and professional drafts, all marked `PENDING_HUMAN_APPROVAL`, `COMMUNITY_MANAGEMENT_REVIEW_PENDING`, and `publishEnabled=false`. The run returned seven items, all held. The workflow contains only a manual trigger and a draft-generation Code node: no schedule, API publishing endpoint, credentials, or outgoing social request. It was saved as an unpublished workflow.
+
+| Topic | UTM content ID |
+| --- | --- |
+| Introduction | `li-w1-welcome-r1` |
+| Developer research | `li-w1-developer-directory-r1` |
+| Off-plan vs ready | `li-w1-offplan-ready-r1` |
+| Dubai South | `li-w1-dubai-south-r1` |
+| Property selection | `li-w1-property-collection-r1` |
+| Development partnerships | `li-w1-development-partnership-r1` |
+| Agency collaboration | `li-w1-agency-network-r1` |
+
+The draft links use the previously verified landing paths and `utm_source=linkedin`, `utm_medium=organic_social`, `utm_campaign=dpd_social_phase1`. Local checks verified seven distinct tracked URLs and all items held; a live private n8n execution confirmed all seven held statuses. The exact unpublished copy and private workflow URL are excluded from the public repository. The existing Facebook campaign and active GA4 monitoring workflow were left unchanged. No new paid service, SEO edits, advertising, artificial traffic, or publishing occurred.
+
+Next: verify actual API access after LinkedIn completes review, review exact draft copy and destinations with the owner, then configure authorized company-page credentials and durable approval/delivery controls before any API publishing test. Alternatively, use the approved manual posting route if an authorized Page operator is available.
