@@ -145,3 +145,16 @@ This entry supersedes the Phase 5 connection/activation status (the public examp
 - No paid promotion, website traffic generation, SEO changes, social publishing or changes to another brand's Page were performed. No credential values, Cloud project IDs, private account details, property IDs, raw analytics values, or private URLs are included here.
 
 The live authenticated baseline is separate evidence from the six earlier isolated synthetic checks. The public example intentionally retains a placeholder property ID and no credentials; it is not itself the live deployment.
+
+
+## Phase 7 — organization-only OAuth and revalidation (23 December 2026)
+
+This supersedes the External/Testing limitation documented in Phase 6.
+
+- With owner approval, the existing OAuth app was confirmed as Internal (organization-only). No new public audience, extra scopes, Cloud project, or publishing integration was introduced.
+- Reauthorized the existing n8n Google Analytics credential under the Internal audience and confirmed its connected state.
+- Re-ran the live read-only campaign report successfully. The property timezone and campaign report schema remained correct; no matching campaign rows or data-quality warnings were returned before launch.
+- Confirmed the monitoring workflow remains published, with its existing 10 AM Asia/Dubai daily trigger. Actual scheduled execution and post-launch attribution are still unverified.
+- Internal authorization removes the seven-day refresh-token expiration condition associated with External/Testing apps; credentials can nevertheless expire or be revoked for other reasons. See [Google OAuth token expiration conditions](https://developers.google.com/identity/protocols/oauth2#expiration). If authorization fails, reconnect privately and revalidate before interpreting report results.
+
+No traffic generation, advertising, social publication, SEO edits, or changes to the publishing workflow were performed. The credential-free public example remains inactive and does not include property/account identifiers, OAuth secrets, private links, or raw traffic metrics.
