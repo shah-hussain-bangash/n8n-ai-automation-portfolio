@@ -194,3 +194,14 @@ The weekly trigger was inspected in n8n (Wednesday at 10 AM, Asia/Dubai) and the
 For setup, import the example, set the verified property ID privately, select the authorized Google Analytics OAuth2 credential, verify timezone and schedule, run manually, then publish only after the real query succeeds. Review warnings and reconcile post delivery before interpreting rankings. GA4 attribution is not proof of a unique human; all key events are not necessarily qualified enquiries.
 
 The daily Facebook monitor, inactive LinkedIn review drafts, and scheduled Facebook posts were unchanged. No SEO edits, social publication, paid promotion, or artificial traffic were performed.
+
+
+## Phase 10 — Pinterest and Instagram preparation (23 December 2026)
+
+The dedicated Dubai Property Development Meta business portfolio was inspected: it has no connected Instagram profiles. Pinterest account ownership and sign-in are not yet verified. No account creation, authorization, connection or modification of the official Zenith brand accounts was performed.
+
+A separate private manual-only draft workflow was created, executed and saved unpublished. It produced ten distinct review items: five Pinterest concepts and five Instagram concepts. Topics are developer due diligence, off-plan vs ready, Dubai South research, property shortlisting and development collaboration. Each item includes a title, proposed caption, visual brief, intended format and unique tracked website destination. It uses the existing verified landing paths, `utm_medium=organic_social`, `utm_campaign=dpd_social_phase1`, platform-specific source and distinct `pin-w1-...` / `ig-w1-...` IDs. For Instagram, the tracked link is intended for an eligible Story link sticker or profile link, rather than assuming a caption URL is clickable.
+
+Local checks verified ten unique links and that all ten items are held. A live n8n manual execution returned ten items, and the output showed each as `DEDICATED_ACCOUNT_UNVERIFIED`, `MEDIA_BRIEF_ONLY`, `PENDING_HUMAN_APPROVAL`, and `publishEnabled=false`. No network/publisher, schedule, credentials or media assets are present; exact unpublished copy and private workflow link are excluded from this repository.
+
+Remaining work: confirm authorized dedicated business accounts, make/approve appropriate original or licensed visual assets, review exact captions and links, approve intended posting dates and destinations, and extend the existing weekly GA4 report to the confirmed additional sources before launch. Do not use the Zenith official account or unsolicited community messages or broadcasts. Existing Facebook/LinkedIn workflows, scheduled posts and GA4 monitors remain unchanged. No SEO changes, paid promotion, artificial traffic or social publication occurred.
