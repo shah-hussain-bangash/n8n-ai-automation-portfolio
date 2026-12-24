@@ -1,0 +1,105 @@
+{
+  "name": "DPD Organic Social Phase 15 - Launch Reconciliation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c02d9000-9f2d-49e8-99a1-000000000001",
+      "name": "Manual launch reconciliation",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const propertyId='SET_GA4_PROPERTY_ID';\nif(!/^\\d+$/.test(propertyId))throw new Error('Set verified GA4 property ID privately');\nconst parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));\nconst today=new Date(Date.UTC(+parts.year,+parts.month-1,+parts.day));\nconst yesterday=new Date(today.getTime()-86400000).toISOString().slice(0,10);\nconst start='2026-12-17',end=yesterday<'2027-01-03'?yesterday:'2027-01-03';\nif(end<start)throw new Error('Campaign baseline has not started');\nconst match=(fieldName,value)=>({filter:{fieldName,stringFilter:{matchType:'EXACT',value,caseSensitive:true}}});\nconst request={dateRanges:[{startDate:start,endDate:end}],dimensions:['date','sessionManualSource','sessionManualAdContent','landingPage'].map(name=>({name})),metrics:['sessions','engagedSessions','keyEvents'].map(name=>({name})),dimensionFilter:{andGroup:{expressions:[{filter:{fieldName:'sessionManualSource',inListFilter:{values:['facebook','instagram','linkedin'],caseSensitive:true}}},match('sessionManualMedium','organic_social'),match('sessionManualCampaignName','dpd_social_phase1')]}},limit:10000};\nreturn [{json:{propertyId,start,end,request}}];"
+      },
+      "id": "c02d9000-9f2d-49e8-99a1-000000000002",
+      "name": "Build launch window",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://analyticsdata.googleapis.com/v1beta/properties/' + $json.propertyId + ':runReport' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAnalyticsOAuth2",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "c02d9000-9f2d-49e8-99a1-000000000003",
+      "name": "Read-only GA4 social report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const {start,end}=$('Build launch window').first().json;\nconst r=$input.first().json;\nif(!r||r.dimensionHeaders?.map(x=>x.name).join(',')!=='date,sessionManualSource,sessionManualAdContent,landingPage'||r.metricHeaders?.map(x=>x.name).join(',')!=='sessions,engagedSessions,keyEvents')throw new Error('Unexpected GA4 schema');\nif(r.metadata?.timeZone!=='Asia/Dubai')throw new Error('Unexpected or missing property timezone');\nconst rows=r.rows??[];\nif(!Array.isArray(rows)||!Number.isInteger(r.rowCount??0)||(r.rowCount??0)!==rows.length)throw new Error('Incomplete report; never interpret as zero');\nconst fb=['welcome','developer-directory','offplan-ready','dubai-south','property-collection','development-partnership','agency-network'];\nconst ig=['offplan-ready','dubai-south','property-shortlist','development-partners'];\nconst plan=[...fb.map((x,i)=>({source:'facebook',id:'fb-w1-'+x+'-r1',plannedDate:'2026-12-'+(24+i),plannedTime:'18:00'})),...ig.map((x,i)=>({source:'instagram',id:'ig-w1-'+x+'-r1',plannedDate:'2026-12-'+(25+i),plannedTime:'19:00'}))];\nconst blank=()=>({sessions:0,engagedSessions:0,keyEvents:0});\nconst add=(a,b)=>{for(const k of Object.keys(a))a[k]+=b[k];};\nconst result=plan.map(p=>({...p,deliveryState:'scheduled_at_last_observation_not_live_verified',preScheduledDate:blank(),onOrAfterScheduledDate:blank(),rowsOnOrAfterDate:0,landingPages:new Map()}));\nconst channelTotals=Object.fromEntries(['facebook','instagram','linkedin'].map(s=>[s,{baseline:blank(),launch:blank()}]));\nconst unmatched=new Map(),seen=new Set(),warnings=[];\nif(r.metadata?.subjectToThresholding)warnings.push('Thresholding may suppress data');\nif(r.metadata?.dataLossFromOtherRow)warnings.push('Other row data loss');\nif(r.metadata?.samplingMetadatas?.length)warnings.push('Sampling');\nfor(const row of rows){\n const d=row.dimensionValues?.map(x=>x.value),m=row.metricValues?.map(x=>x.value);\n if(d?.length!==4||m?.length!==3||!m.every(x=>typeof x==='string'&&x.trim()!==''))throw new Error('Invalid GA4 row shape');\n const [raw,source,id,path]=d;\n const date=raw.replace(/^(\\d{4})(\\d{2})(\\d{2})$/,'$1-$2-$3');\n const [sessions,engagedSessions,keyEvents]=m.map(Number),v={sessions,engagedSessions,keyEvents},key=JSON.stringify(d);\n if(!/^\\d{8}$/.test(raw)||date<start||date>end||!Object.hasOwn(channelTotals,source)||!Object.values(v).every(x=>Number.isFinite(x)&&x>=0)||!Number.isInteger(sessions)||!Number.isInteger(engagedSessions)||engagedSessions>sessions||seen.has(key))throw new Error('Invalid or duplicate GA4 row');\n seen.add(key);add(channelTotals[source][date<'2026-12-24'?'baseline':'launch'],v);\n const p=result.find(x=>x.source===source&&x.id===id);\n if(!p){const k=JSON.stringify([source,id]);if(!unmatched.has(k))unmatched.set(k,{source,id,...blank()});add(unmatched.get(k),v);continue;}\n if(date<p.plannedDate){add(p.preScheduledDate,v);continue;}\n add(p.onOrAfterScheduledDate,v);p.rowsOnOrAfterDate++;\n if(!p.landingPages.has(path))p.landingPages.set(path,blank());add(p.landingPages.get(path),v);\n}\nconst rate=x=>x.sessions?x.engagedSessions/x.sessions:null;\nconst posts=result.map(p=>({...p,measurementState:end<p.plannedDate?'not_yet_in_complete_day_window':p.rowsOnOrAfterDate?'reported_rows_delivery_not_verified':'no_report_rows',engagementRate:rate(p.onOrAfterScheduledDate),landingPages:[...p.landingPages].map(([path,metrics])=>({path,...metrics})).sort((a,b)=>b.sessions-a.sessions)}));\nif(posts.some(p=>p.preScheduledDate.sessions>0))warnings.push('Matching sessions before scheduled date; investigate attribution and delivery before crediting post');\nif(unmatched.size)warnings.push('Unmatched tags include held LinkedIn drafts or unverified Instagram placements; reconcile separately');\nreturn [{json:{status:warnings.length?'review_required':rows.length?'reported_rows':'no_report_rows',campaign:'dpd_social_phase1',window:{start,end},channelTotals,posts,unmatched:[...unmatched.values()],warnings,untrackedTeaser:{date:'2026-12-23',source:'instagram',note:'Published early without sticker; cannot claim tracked attribution'},note:'GA4 daily dates cannot distinguish clicks before/after the scheduled time on that same day. Data may be provisional; rows are not proof of delivery, distinct humans or qualified leads. No report rows do not prove zero visits. This report is read-only.'}}];"
+      },
+      "id": "c02d9000-9f2d-49e8-99a1-000000000004",
+      "name": "Reconcile scheduled campaign IDs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual launch reconciliation": {
+      "main": [
+        [
+          {
+            "node": "Build launch window",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build launch window": {
+      "main": [
+        [
+          {
+            "node": "Read-only GA4 social report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read-only GA4 social report": {
+      "main": [
+        [
+          {
+            "node": "Reconcile scheduled campaign IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai",
+    "saveManualExecutions": true
+  },
+  "active": false
+}
