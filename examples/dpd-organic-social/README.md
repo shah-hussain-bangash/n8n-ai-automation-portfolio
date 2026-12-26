@@ -2,7 +2,7 @@
 
 [Main portfolio](../../README.md#projects) · [Execution evidence index](../../docs/evidence/README.md#project-25--dpd-organic-social-traffic-and-campaign-measurement)
 
-**Latest recorded status (26 December 2026): Phases 1–24 documented.** Private daily and weekly GA4 measurement workflows are published; authenticated manual reconciliation and Pinterest measurement succeeded. Dedicated Facebook and Instagram content has been manually published or scheduled, with remaining approved items held by platform limits or media upload requirements. LinkedIn API review remains pending. In Phase 25 the owner approved the existing Zenith Developers Pinterest destination, five exact Pins and their schedules; the public board has been created, with five native uploads verified, owner-approved Business conversion completed and scheduling control enabled; exact approved copy recovery and scheduling pending. Public workflow examples are credential-free staging or measurement exports, not enabled production publishers. There is no verified traffic-growth claim.
+**Latest recorded status (26 December 2026): Phases 1–25 documented.** Private daily and weekly GA4 measurement workflows are published; authenticated manual reconciliation and Pinterest measurement succeeded. Dedicated Facebook and Instagram content has been manually published or scheduled, with remaining approved items held by platform limits or media upload requirements. LinkedIn API review remains pending. In Phase 25 the owner approved the existing Zenith Developers Pinterest destination, five exact Pins and their schedules; the public board has been created, with five native uploads verified, owner-approved Business conversion completed, final copy approved, and five future schedules individually confirmed. Public workflow examples are credential-free staging or measurement exports, not enabled production publishers. There is no verified traffic-growth claim.
 
 ## Phase 1 — original staging setup (23 December 2026)
 
@@ -368,3 +368,14 @@ Prepared five exact proposed titles, descriptions and tracked links for final ow
 | 2026-12-29 | 19:30 Asia/Dubai | Dubai South Apartment Research Checklist | `pin-w1-dubai-south-r1` | Awaiting final copy approval |
 | 2026-12-30 | 19:30 Asia/Dubai | Build Your Dubai Property Shortlist | `pin-w1-property-shortlist-r1` | Awaiting final copy approval |
 | 2026-12-31 | 19:30 Asia/Dubai | Dubai Property Development Collaboration: Planning Guide | `pin-w1-development-partners-r1` | Awaiting final copy approval |
+
+### Phase 25 continuation — all five Pinterest schedules confirmed (26 December 2026)
+The owner explicitly approved the final five exact titles, descriptions, URLs and dates. Matched each original uploaded graphic in the existing Zenith Developers Business account, populated the approved fields, selected the dedicated [public property research board](https://www.pinterest.com/zenithdevelopers/dubai-property-development-property-research/), used the native future publication control and applied the AI-modified disclosure. Pinterest's confirmation modal and success toast individually confirmed each date below at 07:30 PM. The original draft list reduced from five to zero. The account was configured in UAE and client context is Asia/Dubai; the composer itself provided no separate timezone label. The consolidated list was not independently obtained; all five individual receipts are verified. Future live publication, destination behavior and attributable human traffic must still be checked. No additional media, duplicate Pins, advertising, test visits, new n8n workflows, credentials, SEO changes or artificial traffic were introduced. The existing read-only GA4 reconciliation remains unchanged.
+
+| Date | Displayed time | Title | UTM content | Outcome |
+|---|---|---|---|---|
+| 2026-12-27 | 19:30 | Dubai Property Developer Verification Checklist | `pin-w1-developer-checklist-r1` | Pinterest scheduling confirmation received |
+| 2026-12-28 | 19:30 | Off-Plan vs Ready Property in Dubai: What to Compare | `pin-w1-offplan-ready-r1` | Pinterest scheduling confirmation received |
+| 2026-12-29 | 19:30 | Dubai South Apartment Research Checklist | `pin-w1-dubai-south-r1` | Pinterest scheduling confirmation received |
+| 2026-12-30 | 19:30 | Build Your Dubai Property Shortlist | `pin-w1-property-shortlist-r1` | Pinterest scheduling confirmation received |
+| 2026-12-31 | 19:30 | Dubai Property Development Collaboration: Planning Guide | `pin-w1-development-partners-r1` | Pinterest scheduling confirmation received |
