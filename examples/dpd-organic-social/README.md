@@ -307,3 +307,12 @@ Reviewed the existing private manual Pinterest and Instagram visual draft workfl
 - Wait for LinkedIn API review and confirm dedicated Pinterest destination before enabling any publishing.
 - Review complete-day measurement and independently reconcile attribution and delivery. Use the existing daily and weekly report schedules, without artificial sessions.
 - Public evidence excludes credentials, private identifiers and raw analytics. No SEO edits, paid promotion, test visits, artificial traffic, or changes to the official Zenith Group account were performed in Phases 19–21.
+
+
+## Phase 22 — Pinterest creative and measurement readiness (26 December 2026)
+
+Five original vertical draft Pin graphics were generated and visually reviewed for the five previously prepared topics: developer due diligence, off-plan versus ready homes, Dubai South apartment research, property shortlisting, and development collaboration. Creative uses a consistent navy, champagne and ivory visual direction and illustrative architecture, not evidence of specific available properties or named projects. Proposed captions should identify the imagery as illustrative. All assets and their publication dates remain subject to human approval; no destination account was selected, no Pin was uploaded or published, and no paid promotion was enabled.
+
+Added [ga4-pinterest-draft-measurement.json](ga4-pinterest-draft-measurement.json), a separate inactive credential-free manual example derived from the public GA4 reconciliation. It filters exact Pinterest source, organic-social medium and campaign, maps the five prepared Pinterest UTM tags and warns if report rows appear while all drafts remain held. It fails closed on missing private GA4 property configuration, incomplete responses, unexpected or duplicate rows, and invalid report shape. Seven synthetic checks passed: unique five-ID mapping, empty report, held attribution warning, incomplete and duplicate rejection, placeholder failure, and inactive credential-free state. This example has not been imported or run against live GA4; the existing production monitoring schedules were left unchanged.
+
+A proposed campaign cadence is one Pin per day after owner approval and destination confirmation. No live account authorization, new publishing credential, website visit generation, SEO work or official Zenith account change occurred. No raw analytics, private identifiers, or credentials are included in this public record.
