@@ -287,7 +287,7 @@ The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed 
 
 | Component | Last recorded implementation status |
 | --- | --- |
-| Facebook and Instagram | Dedicated DPD accounts; 22 planned content tags reconciled as 3 published, 9 scheduled, 6 held by the Facebook monthly link allowance and 4 awaiting Instagram media attachment. |
+| Facebook and Instagram | Dedicated DPD accounts; 22 planned content tags reconciled as 3 published, 9 scheduled, 6 held by the Facebook monthly link allowance and 4 awaiting Instagram media attachment. Phase 25 asset recovery located the original candidate batch; upload, creative/link verification and scheduling remain pending. |
 | LinkedIn | Company app verified; Community Management API review pending. Publishing remains held. |
 | Pinterest | Five draft concepts and graphics prepared; destination and exact content approval pending. Authenticated manual GA4 measurement succeeded twice; no Pinterest report rows returned through 25 December. No Pins published. |
 | GA4 and n8n | Daily Facebook scheduled monitor succeeded on 24–25 December; weekly organic-social report published with a Wednesday 10 AM Dubai trigger and successful manual runs. Authenticated two-week reconciliation returned preliminary campaign-attributed rows through 25 December. Phase 24 reviewed the saved report and independently rechecked published Meta content; platform link-click counts were unavailable, so attribution is not proof of distinct human visitors, qualified leads or sustained growth. |
