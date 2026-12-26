@@ -1,6 +1,6 @@
 # Workflow execution evidence
 
-All **24 workflow exports** passed structural validation and matched the SHA-256 fingerprints recorded in their execution evidence. Projects **14–19** share one five-scenario integration report. The catalog checks used synthetic data and simulated integrations. Live accounts and production delivery still require connected testing.
+All **24 core workflow exports (Projects 01–24)** passed structural validation and matched the SHA-256 fingerprints recorded in their execution evidence. Projects **14–19** share one five-scenario integration report. The catalog checks used synthetic data and simulated integrations. Live accounts and production delivery still require connected testing.
 
 ![Portfolio verification results across 24 workflow exports and the current n8n rehearsal suite](../images/execution-evidence/portfolio-verification.png)
 
@@ -34,6 +34,21 @@ The [n8n Cloud intake dry run](2026-12-16/n8n-cloud-intake-dry-run.md) passed on
 | 22 | [Social Media Post Automation](../../workflows/22-social-media-post-automation/README.md) | [8/8 cases](2026-12-15/social-media-post-automation.json) | LinkedIn approval, publication and status writeback. |
 | 23 | [AI Outbound Call Agent](../../workflows/23-ai-outbound-call-agent/README.md) | [9/9 cases](2026-12-15/ai-outbound-call-agent.json) | Outbound call eligibility and completion gating. |
 | 24 | [Multi-site Traffic Monitoring](../../workflows/24-multi-site-traffic-monitoring/README.md) | [20 checks and 320 linked rows](2026-12-15/multi-site-traffic-monitoring.json) | Ordered and reordered metrics plus a 320-row association check. |
+
+## Project 25 — DPD organic social traffic and campaign measurement
+
+[Implementation history, Phases 1–23](../../examples/dpd-organic-social/README.md) · [Main portfolio project list](../../README.md#projects)
+
+Separately recorded evidence through 26 December 2026 combines staging checks, authenticated read-only GA4 executions and manual platform scheduling observations. Project 25 is not included in the original 24/24 core export verification count or the six-workflow CI rehearsal.
+
+| Evidence | Recorded result and limits |
+| --- | --- |
+| [Approval-gated draft export](../../examples/dpd-organic-social/workflow.json) | Staging dry run prepared two drafts without publication; both social API publishers disabled. |
+| [Daily GA4 monitor](../../examples/dpd-organic-social/ga4-monitoring.json) and [weekly report](../../examples/dpd-organic-social/ga4-weekly-report.json) | Private daily scheduled executions succeeded on 24–25 December; private weekly report published with successful manual executions, next scheduled execution not yet observed. |
+| [Launch reconciliation](../../examples/dpd-organic-social/ga4-launch-reconciliation.json) and [two-week reconciliation](../../examples/dpd-organic-social/ga4-two-week-reconciliation.json) | Authenticated measurement succeeded; 22 planned campaign tags reconciled to three published, nine scheduled, six held by Facebook's link allowance and four awaiting Story media. Preliminary campaign attribution is not proof of unique human visitors or growth. |
+| [Pinterest draft-stage measurement](../../examples/dpd-organic-social/ga4-pinterest-draft-measurement.json) | Seven synthetic checks passed for the public example; the corresponding private manual read-only workflow ran successfully twice. No report rows through 25 December; all five drafts held, no Pins published. |
+
+The public exports omit credentials, private identifiers and raw analytics. The approved campaign excludes paid promotion, artificial traffic and SEO changes. LinkedIn API approval and Pinterest destination/content approval remain outstanding.
 
 ## Before-and-after CRM evidence
 
