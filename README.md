@@ -4,9 +4,9 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 [![Isolated n8n execution](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml/badge.svg?branch=main)](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml)
 
-| Importable exports | Structural checks and evidence fingerprints | Latest recorded repeatable suite |
-| ---: | ---: | ---: |
-| 24 | 24/24 | 23 cases across six workflows |
+| Documented projects | Core importable exports | Core structural checks and evidence fingerprints | Latest recorded repeatable suite |
+| ---: | ---: | ---: | ---: |
+| 25 | 24 | 24/24 | 23 cases across six workflows |
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
@@ -279,10 +279,23 @@ The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed 
 | 22 | [Social Media Post Automation](workflows/22-social-media-post-automation/README.md) | Prepare and publish social media posts. | [JSON](workflows/22-social-media-post-automation/workflow.json) |
 | 23 | [AI Outbound Call Agent](workflows/23-ai-outbound-call-agent/README.md) | Configure an outbound AI calling workflow. | [JSON](workflows/23-ai-outbound-call-agent/workflow.json) |
 | 24 | [Multi-site Traffic Monitoring](workflows/24-multi-site-traffic-monitoring/README.md) | Aggregate traffic and monitoring results for multiple sites. | [JSON](workflows/24-multi-site-traffic-monitoring/workflow.json) |
+| 25 | [DPD Organic Social Traffic & Campaign Measurement](examples/dpd-organic-social/README.md) | Prepare and approve organic social content, track campaign links, reconcile delivery and measure GA4 attribution without generating artificial traffic. | [Draft workflow](examples/dpd-organic-social/workflow.json) · [GA4 reconciliation](examples/dpd-organic-social/ga4-two-week-reconciliation.json) · [Pinterest measurement](examples/dpd-organic-social/ga4-pinterest-draft-measurement.json) |
 
-### Staging example · DPD organic social traffic
+### Project 25 · Dubai Property Development organic social traffic
 
-[Dubai Property Development organic social traffic](examples/dpd-organic-social/README.md) prepares LinkedIn and Facebook drafts with UTM links, an exact-content approval gate and disabled publishers. The manual staging run prepared two drafts without sending posts. This example is not part of the 24-export verification suite; authenticated delivery and traffic measurement remain unverified. [Importable JSON](examples/dpd-organic-social/workflow.json).
+**Implementation case study — Phases 1–23, recorded through 26 December 2026.** This project extends the portfolio with a real-world, human-approved organic social campaign for DubaiPropertyDevelopment.com. It combines n8n draft preparation and read-only GA4 measurement with manual platform scheduling and independently checked delivery states.
+
+| Component | Last recorded implementation status |
+| --- | --- |
+| Facebook and Instagram | Dedicated DPD accounts; 22 planned content tags reconciled as 3 published, 9 scheduled, 6 held by the Facebook monthly link allowance and 4 awaiting Instagram media attachment. |
+| LinkedIn | Company app verified; Community Management API review pending. Publishing remains held. |
+| Pinterest | Five draft concepts and graphics prepared; destination and exact content approval pending. Authenticated manual GA4 measurement succeeded twice; no Pinterest report rows returned through 25 December. No Pins published. |
+| GA4 and n8n | Daily Facebook scheduled monitor succeeded on 24–25 December; weekly organic-social report published with a Wednesday 10 AM Dubai trigger and successful manual runs. Authenticated two-week reconciliation returned preliminary campaign-attributed rows, not independently verified human visitors or sustained growth. |
+| Safety and portability | Exact-content human approval, distinct UTM tags, inactive credential-free public examples, disabled staging publishers and read-only reporting. No paid promotion, SEO changes, artificial traffic or public credentials, private identifiers or raw analytics. |
+
+[Full implementation history and evidence](examples/dpd-organic-social/README.md) · [Daily monitoring export](examples/dpd-organic-social/ga4-monitoring.json) · [Weekly report export](examples/dpd-organic-social/ga4-weekly-report.json) · [Launch reconciliation export](examples/dpd-organic-social/ga4-launch-reconciliation.json)
+
+The portfolio now documents 25 projects; the original 24 core exports remain the scope of the 24/24 structural verification suite. Project 25 has separately documented staging checks, authenticated measurement executions and manual platform evidence; it is not an additional core CI-verified export or proof of automated social API publishing or traffic uplift.
 
 ## Visual gallery
 
