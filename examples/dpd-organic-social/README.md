@@ -1,6 +1,12 @@
-# Dubai Property Development — organic social traffic (Phase 1)
+# Project 25 — Dubai Property Development organic social traffic and campaign measurement
 
-**Status: staging, not production.** Recorded 23 December 2026.
+[Main portfolio](../../README.md#projects) · [Execution evidence index](../../docs/evidence/README.md#project-25--dpd-organic-social-traffic-and-campaign-measurement)
+
+**Latest recorded status (26 December 2026): Phases 1–23 documented.** Private daily and weekly GA4 measurement workflows are published; authenticated manual reconciliation and Pinterest measurement succeeded. Dedicated Facebook and Instagram content has been manually published or scheduled, with remaining approved items held by platform limits or media upload requirements. LinkedIn API review and Pinterest publication approval remain pending. Public workflow examples are credential-free staging or measurement exports, not enabled production publishers. There is no verified traffic-growth claim.
+
+## Phase 1 — original staging setup (23 December 2026)
+
+The following initial staging record describes the original draft workflow; later phase entries supersede its initial operational status.
 
 A manual n8n workflow prepares LinkedIn and Facebook drafts linking to [DubaiPropertyDevelopment.com](https://dubaipropertydevelopment.com/). Its purpose is to attract genuine visitors through human-approved organic posts, not search-engine optimization, advertising, bots, artificial visits or inflated analytics.
 
@@ -31,7 +37,7 @@ The approval gate matches the exact draft ID, channel, destination and complete 
 
 Track genuine sessions, engaged sessions and qualified enquiry conversions after launch. No traffic uplift has yet been measured.
 
-## Recorded implementation evidence
+## Original Phase 1 staging evidence
 
 | Check | Outcome and scope |
 | --- | --- |
@@ -40,7 +46,7 @@ Track genuine sessions, engaged sessions and qualified enquiry conversions after
 | Local code check: exact approval | Allowed a hypothetical valid destination when enabled in the code check only. |
 | Local code check: changed content | Previous approval no longer matched. |
 | Publisher safety | Both HTTP publisher nodes disabled in the export. |
-| Live integration | No authenticated publishing test or external post receipt yet. |
+| Live integration at Phase 1 | No authenticated publishing test or external post receipt at that stage. See subsequent phases for manual delivery and authenticated measurement evidence. |
 
 These are recorded staging checks, not an independent CI rehearsal or evidence of live social API delivery. The existing portfolio verification suite does not include this example.
 
