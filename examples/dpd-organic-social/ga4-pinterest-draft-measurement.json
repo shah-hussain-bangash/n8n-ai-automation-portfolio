@@ -59,6 +59,43 @@
         780,
         0
       ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 10 28-31 12 *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 10 1-4 1 *"
+            }
+          ]
+        }
+      },
+      "id": "c02d9000-9f2d-49e8-99a1-000000000005",
+      "name": "Phase 27 daily schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Only the scheduled branch passes this guard. Manual reporting bypasses it.\nconst allowed=new Set(['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04']);\nconst parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));\nconst date=parts.year+'-'+parts.month+'-'+parts.day;\nif($execution.mode!=='production'||!allowed.has(date)||parts.hour!=='10'||parts.minute!=='00')return [];\nreturn [{json:{scheduledDate:date,scheduledTime:'10:00',timezone:'Asia/Dubai'}}];"
+      },
+      "id": "c02d9000-9f2d-49e8-99a1-000000000006",
+      "name": "Phase 27 approved dates only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        -240
+      ]
     }
   ],
   "connections": {
@@ -89,6 +126,28 @@
         [
           {
             "node": "Reconcile scheduled campaign IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Phase 27 daily schedule": {
+      "main": [
+        [
+          {
+            "node": "Phase 27 approved dates only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Phase 27 approved dates only": {
+      "main": [
+        [
+          {
+            "node": "Build launch window",
             "type": "main",
             "index": 0
           }
