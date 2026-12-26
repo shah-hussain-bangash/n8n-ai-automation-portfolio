@@ -392,3 +392,18 @@ The candidate n8n Schedule Trigger rules are `0 10 28-31 12 *` and `0 10 1-4 1 *
 Deployment is held pending owner selection of a date-guarded cron schedule with a confirmed shutdown step after the eighth execution, or a separately authorized finite scheduling mechanism. Do not publish an indefinitely recurring schedule or expose an unauthenticated webhook. Retain manual reconciliation as the fallback. Actual publication, attribution, and future monitoring executions must be independently verified. No paid services, test website visits, artificial traffic, publishing or SEO changes.
 
 Reference: [n8n Schedule Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/).
+
+### Phase 27 continuation — approved schedule published (26 December 2026)
+
+Owner accepted manual shutdown after the final check. Added only two nodes to the existing private workflow: a two-rule Schedule Trigger and a production-only exact date/time allowlist. Both cron rules were independently visible in the editor, and the workflow timezone was explicitly saved as `Asia/Dubai`. The scheduled branch connects through the guard to the existing request builder; the original manual trigger bypasses the guard. No property, credential, filter, campaign ID, or reconciliation logic was changed.
+
+The exact installed guard passed 14 offline checks (eight authorized production timestamps, five out-of-window timestamps, and one non-production timestamp). A live manually triggered schedule-branch test on 26 December succeeded and stopped before the GA4 request (2.593 s). An authenticated original manual-branch regression succeeded through all four existing nodes (4.013 s). n8n confirmed successful publication and activation of the schedule. The first future scheduled execution is not yet observed.
+
+| Approved dates | Time (Dubai) | Cron rule |
+|---|---|---|
+| 28–31 December 2026 | 10:00 | `0 10 28-31 12 *` |
+| 1–4 January 2027 | 10:00 | `0 10 1-4 1 *` |
+
+**Required shutdown:** On 4 January 2027 after verifying the 10:00 execution, unpublish the workflow in the n8n editor (or deactivate the Schedule Trigger and republish) to prevent annual cron executions. Keep the original manual reporting branch intact. Verify the inactive scheduled state and record sanitized evidence. The date guard prevents out-of-window report requests, but future cron invocations, if not shut down, could still consume execution quota. A delayed run outside 10:00–10:00:59 Dubai is intentionally skipped rather than widened or retried. There are eight planned scheduled checks, not eight verified successes.
+
+The [credential-free export](ga4-pinterest-draft-measurement.json) stays inactive for safe reuse. Actual Pinterest publication and future traffic remain unverified; no paid services, publishing nodes, SEO edits, synthetic website visits or artificial traffic were introduced.
