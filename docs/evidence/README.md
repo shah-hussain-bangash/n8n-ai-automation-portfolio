@@ -48,7 +48,7 @@ Separately recorded evidence through 26 December 2026 combines staging checks, a
 | [Launch reconciliation](../../examples/dpd-organic-social/ga4-launch-reconciliation.json) and [two-week reconciliation](../../examples/dpd-organic-social/ga4-two-week-reconciliation.json) | Authenticated measurement succeeded; 22 planned campaign tags reconciled to three published, nine scheduled, six held by Facebook's link allowance and four awaiting Story media. Phase 24 reviewed the saved authenticated report through 25 December and rechecked the two published Facebook posts and active Instagram Story in Meta. Facebook link-click figures were unavailable; preliminary attribution is not proof of unique human visitors or growth. |
 | [Pinterest draft-stage measurement](../../examples/dpd-organic-social/ga4-pinterest-draft-measurement.json) | Seven synthetic checks passed for the public example; the corresponding private manual read-only workflow ran successfully twice. No report rows through 25 December; all five drafts held, no Pins published. |
 
-The public exports omit credentials, private identifiers and raw analytics. The approved campaign excludes paid promotion, artificial traffic and SEO changes. LinkedIn API approval and Pinterest destination/content approval remain outstanding.
+The public exports omit credentials, private identifiers and raw analytics. The approved campaign excludes paid promotion, artificial traffic and SEO changes. LinkedIn API approval and Pinterest exact content, board and schedule approval remain outstanding. Phase 25 confirmed the owner-selected Pinterest destination, checked the profile's Boards view and prepared the five-item approval queue; no board or Pins were created.
 
 ## Before-and-after CRM evidence
 
