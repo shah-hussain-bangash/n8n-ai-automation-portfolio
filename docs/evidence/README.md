@@ -37,7 +37,7 @@ The [n8n Cloud intake dry run](2026-12-16/n8n-cloud-intake-dry-run.md) passed on
 
 ## Project 25 — DPD organic social traffic and campaign measurement
 
-[Implementation history, Phases 1–23](../../examples/dpd-organic-social/README.md) · [Main portfolio project list](../../README.md#projects)
+[Implementation history, Phases 1–24](../../examples/dpd-organic-social/README.md) · [Main portfolio project list](../../README.md#projects)
 
 Separately recorded evidence through 26 December 2026 combines staging checks, authenticated read-only GA4 executions and manual platform scheduling observations. Project 25 is not included in the original 24/24 core export verification count or the six-workflow CI rehearsal.
 
@@ -45,7 +45,7 @@ Separately recorded evidence through 26 December 2026 combines staging checks, a
 | --- | --- |
 | [Approval-gated draft export](../../examples/dpd-organic-social/workflow.json) | Staging dry run prepared two drafts without publication; both social API publishers disabled. |
 | [Daily GA4 monitor](../../examples/dpd-organic-social/ga4-monitoring.json) and [weekly report](../../examples/dpd-organic-social/ga4-weekly-report.json) | Private daily scheduled executions succeeded on 24–25 December; private weekly report published with successful manual executions, next scheduled execution not yet observed. |
-| [Launch reconciliation](../../examples/dpd-organic-social/ga4-launch-reconciliation.json) and [two-week reconciliation](../../examples/dpd-organic-social/ga4-two-week-reconciliation.json) | Authenticated measurement succeeded; 22 planned campaign tags reconciled to three published, nine scheduled, six held by Facebook's link allowance and four awaiting Story media. Preliminary campaign attribution is not proof of unique human visitors or growth. |
+| [Launch reconciliation](../../examples/dpd-organic-social/ga4-launch-reconciliation.json) and [two-week reconciliation](../../examples/dpd-organic-social/ga4-two-week-reconciliation.json) | Authenticated measurement succeeded; 22 planned campaign tags reconciled to three published, nine scheduled, six held by Facebook's link allowance and four awaiting Story media. Phase 24 reviewed the saved authenticated report through 25 December and rechecked the two published Facebook posts and active Instagram Story in Meta. Facebook link-click figures were unavailable; preliminary attribution is not proof of unique human visitors or growth. |
 | [Pinterest draft-stage measurement](../../examples/dpd-organic-social/ga4-pinterest-draft-measurement.json) | Seven synthetic checks passed for the public example; the corresponding private manual read-only workflow ran successfully twice. No report rows through 25 December; all five drafts held, no Pins published. |
 
 The public exports omit credentials, private identifiers and raw analytics. The approved campaign excludes paid promotion, artificial traffic and SEO changes. LinkedIn API approval and Pinterest destination/content approval remain outstanding.
