@@ -357,3 +357,14 @@ Owner completed the media upload; the native composer confirmed five stored Pin 
 
 ### Phase 25 continuation — Pinterest Business conversion verified (26 December 2026)
 With explicit owner approval, converted the existing Zenith Developers Personal account to a free Business account. Pinterest stated that profile, content and followers remain unchanged and conversion is reversible. Onboarding used Service provider, UAE, the campaign website, the website traffic objective, Home as the closest available brand focus, and no advertising intent. Verified the same profile URL, five original native drafts and the exact intended public board shown in the composer; the selected draft now offers an enabled Publish at a later date checkbox. No Pin has been scheduled or published because the exact owner-approved copy and UTM destinations have not yet been recovered. No new n8n workflows, paid promotion, artificial traffic or SEO changes were made. No private identifiers or credentials are published.
+
+### Phase 25 continuation — re-finalized Pinterest review package (26 December 2026)
+Prepared five exact proposed titles, descriptions and tracked links for final owner approval against the existing uploaded draft graphics. The five content IDs were recovered from the GA4 Pinterest measurement workflow; landing paths reuse those documented for the existing campaign. The exact previously approved copy was unavailable, so the newly finalized descriptions are explicitly held for approval. The link schema remains `utm_source=pinterest`, `utm_medium=organic_social`, `utm_campaign=dpd_social_phase1`. All dates remain as previously approved. No publication, new uploads, additional automation, paid promotion, or artificial visits were made. The proposed copy is in the owner review conversation, not the public record.
+
+| Date | Dubai time | Proposed title | Content ID | Status |
+|---|---|---|---|---|
+| 2026-12-27 | 19:30 Asia/Dubai | Dubai Property Developer Verification Checklist | `pin-w1-developer-checklist-r1` | Awaiting final copy approval |
+| 2026-12-28 | 19:30 Asia/Dubai | Off-Plan vs Ready Property in Dubai: What to Compare | `pin-w1-offplan-ready-r1` | Awaiting final copy approval |
+| 2026-12-29 | 19:30 Asia/Dubai | Dubai South Apartment Research Checklist | `pin-w1-dubai-south-r1` | Awaiting final copy approval |
+| 2026-12-30 | 19:30 Asia/Dubai | Build Your Dubai Property Shortlist | `pin-w1-property-shortlist-r1` | Awaiting final copy approval |
+| 2026-12-31 | 19:30 Asia/Dubai | Dubai Property Development Collaboration: Planning Guide | `pin-w1-development-partners-r1` | Awaiting final copy approval |
