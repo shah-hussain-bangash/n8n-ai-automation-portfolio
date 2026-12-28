@@ -306,6 +306,8 @@ Phase 27: the existing private Pinterest measurement workflow was published with
 | LinkedIn Organic Draft Queue | 7 held LinkedIn review items with distinct tracking links. | [JSON](examples/dpd-organic-social/linkedin-organic-draft-queue.json) |
 | Pinterest and Instagram Draft Review | 10 held visual briefs, five per platform, with distinct tracking links. | [JSON](examples/dpd-organic-social/pinterest-instagram-draft-review.json) |
 
+All four new exports passed an [n8n CLI import check](docs/evidence/README.md#social-draft-and-landbot-import-check). GitHub Actions imported them into a disposable database, exported them again, and verified matching node settings and connections with every workflow still inactive.
+
 The three imports preserve the source Code node logic and use synthetic copy in place of unpublished captions and creative briefs. A local run of the three Code nodes verified **28 held items** with unique IDs and tracking links within each workflow. These examples have no social publishing nodes.
 
 ### Project 26 · Landbot QA Webhook Receipt

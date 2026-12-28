@@ -89,3 +89,16 @@ The existing private manual-only Pinterest GA4 workflow was updated in place, pr
 
 ### Phase 27 — date-guarded Pinterest report schedule published (26 December 2026)
 After explicit owner approval of a manual shutdown, added two cron rules and an exact production-only date/time guard to the existing private Pinterest GA4 workflow. Set the workflow timezone explicitly to Asia/Dubai. Eight planned 10:00 Dubai runs cover 28 December 2026–4 January 2027. Fourteen offline guard cases passed; an early/manual schedule-branch test succeeded and stopped before GA4, and the original manual report passed its authenticated regression. n8n confirmed publication. Future scheduled executions have not yet been observed. The owner must unpublish after the final 4 January execution (or deactivate the Schedule Trigger and republish), because cron repeats annually and the guard alone does not prevent quota use. The [inactive sanitized export](../../examples/dpd-organic-social/ga4-pinterest-draft-measurement.json) preserves both branches and omits credentials, private identifiers and raw analytics. No posting, paid services, synthetic site visits, SEO changes or artificial traffic.
+
+## Social draft and Landbot import check
+
+GitHub Actions imported all four public exports into a disposable n8n 2.50.6 database and exported them again. The round trip preserved workflow names, node types and versions, parameters, and connections. All four remained inactive and credential-free. The check used the [repository import script](../../scripts/rehearse_portfolio_imports.py) with no live services connected. [GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52241186201)
+
+| Workflow | Import and export |
+| --- | --- |
+| [Week Two Draft Review](../../examples/dpd-organic-social/week-two-draft-review.json) | Passed |
+| [Pinterest and Instagram Draft Review](../../examples/dpd-organic-social/pinterest-instagram-draft-review.json) | Passed |
+| [LinkedIn Organic Draft Queue](../../examples/dpd-organic-social/linkedin-organic-draft-queue.json) | Passed |
+| [Landbot QA Synthetic Webhook Receipt](../../examples/landbot-qa-webhook/workflow.json) | Passed |
+
+This check verifies that n8n can load the public files and preserve their configurations. The [recorded Landbot Cloud execution](../../examples/landbot-qa-webhook/README.md#recorded-qa-evidence) covers the separately observed webhook request. The import check did not execute the workflows.
