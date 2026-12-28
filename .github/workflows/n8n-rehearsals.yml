@@ -7,11 +7,15 @@ on:
       - '.github/workflows/n8n-rehearsals.yml'
       - 'scripts/rehearse_*.py'
       - 'workflows/**/workflow.json'
+      - 'examples/dpd-organic-social/*draft*.json'
+      - 'examples/landbot-qa-webhook/workflow.json'
   pull_request:
     paths:
       - '.github/workflows/n8n-rehearsals.yml'
       - 'scripts/rehearse_*.py'
       - 'workflows/**/workflow.json'
+      - 'examples/dpd-organic-social/*draft*.json'
+      - 'examples/landbot-qa-webhook/workflow.json'
   workflow_dispatch:
 
 permissions:
@@ -30,6 +34,13 @@ jobs:
           node-version: '24.22.3'
       - name: Install the tested n8n version
         run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
+      - name: Import the social draft and Landbot QA exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          mkdir -p "$RUNNER_TEMP/n8n-evidence"
+          python3 scripts/rehearse_portfolio_imports.py > "$RUNNER_TEMP/n8n-evidence/portfolio-imports.json"
       - name: Execute local workflow fixtures
         shell: bash
         run: |
