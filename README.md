@@ -308,7 +308,7 @@ Phase 27: the existing private Pinterest measurement workflow was published with
 
 All four new exports passed an [n8n CLI import check](docs/evidence/README.md#social-draft-and-landbot-import-check). GitHub Actions imported them into a disposable database, exported them again, and verified matching node settings and connections with every workflow still inactive.
 
-The three imports preserve the source Code node logic and use synthetic copy in place of unpublished captions and creative briefs. A local run of the three Code nodes verified **28 held items** with unique IDs and tracking links within each workflow. These examples have no social publishing nodes.
+The three imports preserve the source Code node logic and use synthetic copy in place of unpublished captions and creative briefs. A [GitHub Actions execution in n8n](docs/evidence/README.md#social-draft-execution-check) verified **28 held items** with unique IDs and tracking links within each workflow. These examples have no social publishing nodes.
 
 ### Project 26 · Landbot QA Webhook Receipt
 

@@ -102,3 +102,15 @@ GitHub Actions imported all four public exports into a disposable n8n 2.50.6 dat
 | [Landbot QA Synthetic Webhook Receipt](../../examples/landbot-qa-webhook/workflow.json) | Passed |
 
 This check verifies that n8n can load the public files and preserve their configurations. The [recorded Landbot Cloud execution](../../examples/landbot-qa-webhook/README.md#recorded-qa-evidence) covers the separately observed webhook request. The import check did not execute the workflows.
+
+## Social draft execution check
+
+GitHub Actions executed the three imported manual workflows by their database IDs in a disposable n8n 2.50.6 instance. The checker read the actual terminal-node output and verified that draft identifiers and tracked URLs were unique within each workflow, every item held the approval status `PENDING_HUMAN_APPROVAL`, and publishing was disabled. [Passing GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52242539353)
+
+| Workflow | Items produced | Held for approval |
+| --- | ---: | ---: |
+| Week Two Draft Review | 11 | 11 |
+| Pinterest and Instagram Draft Review | 10 | 10 |
+| LinkedIn Organic Draft Queue | 7 | 7 |
+
+The run used synthetic copy and manual workflows without publishing nodes. The Landbot webhook passed the import check in this run. The separate Cloud QA execution remains the evidence for receiving a real test request.
