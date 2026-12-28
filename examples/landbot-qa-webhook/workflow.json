@@ -1,0 +1,28 @@
+{
+  "name": "Landbot QA - Synthetic Webhook Receipt",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "landbot-qa-synthetic-receipt",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "599d124d-aa24-42f6-8c2b-000000000007",
+      "name": "Webhook",
+      "webhookId": "599d124d-aa24-42f6-8c2b-000000000008"
+    }
+  ],
+  "connections": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

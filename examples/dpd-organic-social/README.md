@@ -4,6 +4,16 @@
 
 **Latest recorded status (26 December 2026): Phases 1–26 documented.** Private daily and weekly GA4 measurement workflows are published; authenticated manual reconciliation and Pinterest measurement succeeded. Dedicated Facebook and Instagram content has been manually published or scheduled, with remaining approved items held by platform limits or media upload requirements. LinkedIn API review remains pending. In Phase 25 the owner approved the existing Zenith Developers Pinterest destination, five exact Pins and their schedules; the public board has been created, with five native uploads verified, owner-approved Business conversion completed, final copy approved, and five future schedules individually confirmed. Public workflow examples are credential-free staging or measurement exports, not enabled production publishers. There is no verified traffic-growth claim.
 
+## Manual draft-review imports
+
+| Workflow | Preview output | Export |
+| --- | --- | --- |
+| Phase 8 LinkedIn Organic Draft Queue | 7 held LinkedIn items | [JSON](linkedin-organic-draft-queue.json) |
+| Phase 10 Pinterest and Instagram Draft Review | 5 Pinterest and 5 Instagram review items | [JSON](pinterest-instagram-draft-review.json) |
+| Phase 16 Week Two Draft Review | 11 held Facebook and Instagram items | [JSON](week-two-draft-review.json) |
+
+Import one file and run the **Manual Trigger** in a test workspace. Each workflow has a manual trigger and a single Code node. The examples retain the source logic, draft identifiers, tracked links and approval states. Captions and creative briefs are synthetic. Local execution of the public Code nodes confirmed the expected counts, unique links and held approval states.
+
 ## Phase 1 — original staging setup (23 December 2026)
 
 The following initial staging record describes the original draft workflow; later phase entries supersede its initial operational status.

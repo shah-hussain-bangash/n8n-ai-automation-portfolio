@@ -1,0 +1,49 @@
+{
+  "name": "DPD Organic Social Phase 16 - Week Two Draft Review",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "599d124d-aa24-42f6-8c2b-000000000001",
+      "name": "Manual draft review"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const drafts = [\n  {\n    \"id\": \"fb-w2-new-year-research-r1\",\n    \"source\": \"facebook\",\n    \"date\": \"2026-12-31\",\n    \"time\": \"18:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 1\",\n    \"caption\": \"Synthetic example caption 1\",\n    \"visualBrief\": \"Synthetic example visualBrief 1\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/?utm_source=facebook&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=fb-w2-new-year-research-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"TEXT_DRAFT\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"fb-w2-developer-checklist-r1\",\n    \"source\": \"facebook\",\n    \"date\": \"2027-01-01\",\n    \"time\": \"18:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 2\",\n    \"caption\": \"Synthetic example caption 2\",\n    \"visualBrief\": \"Synthetic example visualBrief 2\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/complete-list-of-developers-in-dubai/?utm_source=facebook&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=fb-w2-developer-checklist-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"TEXT_DRAFT\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"fb-w2-payment-term-questions-r1\",\n    \"source\": \"facebook\",\n    \"date\": \"2027-01-02\",\n    \"time\": \"18:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 3\",\n    \"caption\": \"Synthetic example caption 3\",\n    \"visualBrief\": \"Synthetic example visualBrief 3\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/dubai-off-plan-vs-ready-property/?utm_source=facebook&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=fb-w2-payment-term-questions-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"TEXT_DRAFT\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"fb-w2-community-research-r1\",\n    \"source\": \"facebook\",\n    \"date\": \"2027-01-03\",\n    \"time\": \"18:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 4\",\n    \"caption\": \"Synthetic example caption 4\",\n    \"visualBrief\": \"Synthetic example visualBrief 4\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/dubai-south-apartment-investment/?utm_source=facebook&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=fb-w2-community-research-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"TEXT_DRAFT\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"fb-w2-property-shortlist-r1\",\n    \"source\": \"facebook\",\n    \"date\": \"2027-01-04\",\n    \"time\": \"18:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 5\",\n    \"caption\": \"Synthetic example caption 5\",\n    \"visualBrief\": \"Synthetic example visualBrief 5\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/buy-sale-and-invest/?utm_source=facebook&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=fb-w2-property-shortlist-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"TEXT_DRAFT\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"fb-w2-partnership-questions-r1\",\n    \"source\": \"facebook\",\n    \"date\": \"2027-01-05\",\n    \"time\": \"18:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 6\",\n    \"caption\": \"Synthetic example caption 6\",\n    \"visualBrief\": \"Synthetic example visualBrief 6\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/property-development-services-2/?utm_source=facebook&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=fb-w2-partnership-questions-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"TEXT_DRAFT\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"fb-w2-agency-collaboration-r1\",\n    \"source\": \"facebook\",\n    \"date\": \"2027-01-06\",\n    \"time\": \"18:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 7\",\n    \"caption\": \"Synthetic example caption 7\",\n    \"visualBrief\": \"Synthetic example visualBrief 7\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/real-estate-agency/?utm_source=facebook&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=fb-w2-agency-collaboration-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"TEXT_DRAFT\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"ig-w2-new-year-research-r1\",\n    \"source\": \"instagram\",\n    \"date\": \"2026-12-31\",\n    \"time\": \"19:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 8\",\n    \"caption\": \"Synthetic example caption 8\",\n    \"visualBrief\": \"Synthetic example visualBrief 8\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=ig-w2-new-year-research-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"GRAPHIC_NOT_CREATED\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"ig-w2-payment-term-questions-r1\",\n    \"source\": \"instagram\",\n    \"date\": \"2027-01-02\",\n    \"time\": \"19:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 9\",\n    \"caption\": \"Synthetic example caption 9\",\n    \"visualBrief\": \"Synthetic example visualBrief 9\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/dubai-off-plan-vs-ready-property/?utm_source=instagram&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=ig-w2-payment-term-questions-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"GRAPHIC_NOT_CREATED\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"ig-w2-property-shortlist-r1\",\n    \"source\": \"instagram\",\n    \"date\": \"2027-01-04\",\n    \"time\": \"19:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 10\",\n    \"caption\": \"Synthetic example caption 10\",\n    \"visualBrief\": \"Synthetic example visualBrief 10\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/buy-sale-and-invest/?utm_source=instagram&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=ig-w2-property-shortlist-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"GRAPHIC_NOT_CREATED\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  },\n  {\n    \"id\": \"ig-w2-agency-collaboration-r1\",\n    \"source\": \"instagram\",\n    \"date\": \"2027-01-06\",\n    \"time\": \"19:00\",\n    \"timezone\": \"Asia/Dubai\",\n    \"destination\": \"Synthetic example destination 11\",\n    \"caption\": \"Synthetic example caption 11\",\n    \"visualBrief\": \"Synthetic example visualBrief 11\",\n    \"trackedUrl\": \"https://dubaipropertydevelopment.com/real-estate-agency/?utm_source=instagram&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content=ig-w2-agency-collaboration-r1\",\n    \"approvalStatus\": \"PENDING_HUMAN_APPROVAL\",\n    \"publishEnabled\": false,\n    \"mediaStatus\": \"GRAPHIC_NOT_CREATED\",\n    \"measurementStatus\": \"REVIEW_REQUIRED_BEFORE_LAUNCH\"\n  }\n];\nif (drafts.length !== 11 || new Set(drafts.map(d=>d.id)).size !== 11 || drafts.some(d=>d.publishEnabled!==false || d.approvalStatus!=='PENDING_HUMAN_APPROVAL')) throw new Error('Draft guard failed');\nreturn drafts.map(d=>({json:d}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "599d124d-aa24-42f6-8c2b-000000000002",
+      "name": "Prepare held week-two content"
+    }
+  ],
+  "connections": {
+    "Manual draft review": {
+      "main": [
+        [
+          {
+            "node": "Prepare held week-two content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

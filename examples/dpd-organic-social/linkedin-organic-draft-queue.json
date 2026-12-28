@@ -1,0 +1,49 @@
+{
+  "name": "DPD LinkedIn Organic Draft Queue - Phase 8",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "599d124d-aa24-42f6-8c2b-000000000003",
+      "name": "Manual draft review"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const drafts = [\n  {\n    \"id\": \"li-w1-welcome-r1\",\n    \"path\": \"/\",\n    \"body\": \"Synthetic example body 1\"\n  },\n  {\n    \"id\": \"li-w1-developer-directory-r1\",\n    \"path\": \"/complete-list-of-developers-in-dubai/\",\n    \"body\": \"Synthetic example body 2\"\n  },\n  {\n    \"id\": \"li-w1-offplan-ready-r1\",\n    \"path\": \"/dubai-off-plan-vs-ready-property/\",\n    \"body\": \"Synthetic example body 3\"\n  },\n  {\n    \"id\": \"li-w1-dubai-south-r1\",\n    \"path\": \"/dubai-south-apartment-investment/\",\n    \"body\": \"Synthetic example body 4\"\n  },\n  {\n    \"id\": \"li-w1-property-collection-r1\",\n    \"path\": \"/buy-sale-and-invest/\",\n    \"body\": \"Synthetic example body 5\"\n  },\n  {\n    \"id\": \"li-w1-development-partnership-r1\",\n    \"path\": \"/property-development-services-2/\",\n    \"body\": \"Synthetic example body 6\"\n  },\n  {\n    \"id\": \"li-w1-agency-network-r1\",\n    \"path\": \"/real-estate-agency/\",\n    \"body\": \"Synthetic example body 7\"\n  }\n];\nconst campaign='dpd_social_phase1';\nconst seen=new Set();\nreturn drafts.map(d=>{if(seen.has(d.id)||!/^li-w1-[a-z-]+-r1$/.test(d.id)||!d.path.startsWith('/')||d.path.startsWith('//')) throw new Error('Invalid draft ID or path');seen.add(d.id); const link='https://dubaipropertydevelopment.com'+d.path+'?utm_source=linkedin&utm_medium=organic_social&utm_campaign='+campaign+'&utm_content='+encodeURIComponent(d.id);return {json:{draftId:d.id,channel:'linkedin',destination:'Dubai Property Development company page — verify before posting',text:d.body+'\\n\\n'+link,trackedUrl:link,approvalStatus:'PENDING_HUMAN_APPROVAL',apiStatus:'COMMUNITY_MANAGEMENT_REVIEW_PENDING',publishEnabled:false}};});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "599d124d-aa24-42f6-8c2b-000000000004",
+      "name": "Seven LinkedIn review drafts"
+    }
+  ],
+  "connections": {
+    "Manual draft review": {
+      "main": [
+        [
+          {
+            "node": "Seven LinkedIn review drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

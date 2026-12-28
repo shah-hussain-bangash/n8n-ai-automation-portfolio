@@ -1,0 +1,49 @@
+{
+  "name": "DPD Pinterest and Instagram Draft Review - Phase 10",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "599d124d-aa24-42f6-8c2b-000000000005",
+      "name": "Manual review"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const drafts=[\n  {\n    \"channel\": \"pinterest\",\n    \"id\": \"pin-w1-developer-checklist-r1\",\n    \"path\": \"/complete-list-of-developers-in-dubai/\",\n    \"title\": \"Synthetic example title 1\",\n    \"description\": \"Synthetic example description 1\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 1\",\n    \"format\": \"Original vertical Pin; website destination link\"\n  },\n  {\n    \"channel\": \"instagram\",\n    \"id\": \"ig-w1-developer-checklist-r1\",\n    \"path\": \"/complete-list-of-developers-in-dubai/\",\n    \"title\": \"Synthetic example title 2\",\n    \"description\": \"Synthetic example description 2\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 2\",\n    \"format\": \"Original carousel or Story; Story link sticker or profile link\"\n  },\n  {\n    \"channel\": \"pinterest\",\n    \"id\": \"pin-w1-offplan-ready-r1\",\n    \"path\": \"/dubai-off-plan-vs-ready-property/\",\n    \"title\": \"Synthetic example title 3\",\n    \"description\": \"Synthetic example description 3\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 3\",\n    \"format\": \"Original vertical Pin; website destination link\"\n  },\n  {\n    \"channel\": \"instagram\",\n    \"id\": \"ig-w1-offplan-ready-r1\",\n    \"path\": \"/dubai-off-plan-vs-ready-property/\",\n    \"title\": \"Synthetic example title 4\",\n    \"description\": \"Synthetic example description 4\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 4\",\n    \"format\": \"Original carousel or Story; Story link sticker or profile link\"\n  },\n  {\n    \"channel\": \"pinterest\",\n    \"id\": \"pin-w1-dubai-south-r1\",\n    \"path\": \"/dubai-south-apartment-investment/\",\n    \"title\": \"Synthetic example title 5\",\n    \"description\": \"Synthetic example description 5\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 5\",\n    \"format\": \"Original vertical Pin; website destination link\"\n  },\n  {\n    \"channel\": \"instagram\",\n    \"id\": \"ig-w1-dubai-south-r1\",\n    \"path\": \"/dubai-south-apartment-investment/\",\n    \"title\": \"Synthetic example title 6\",\n    \"description\": \"Synthetic example description 6\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 6\",\n    \"format\": \"Original carousel or Story; Story link sticker or profile link\"\n  },\n  {\n    \"channel\": \"pinterest\",\n    \"id\": \"pin-w1-property-shortlist-r1\",\n    \"path\": \"/buy-sale-and-invest/\",\n    \"title\": \"Synthetic example title 7\",\n    \"description\": \"Synthetic example description 7\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 7\",\n    \"format\": \"Original vertical Pin; website destination link\"\n  },\n  {\n    \"channel\": \"instagram\",\n    \"id\": \"ig-w1-property-shortlist-r1\",\n    \"path\": \"/buy-sale-and-invest/\",\n    \"title\": \"Synthetic example title 8\",\n    \"description\": \"Synthetic example description 8\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 8\",\n    \"format\": \"Original carousel or Story; Story link sticker or profile link\"\n  },\n  {\n    \"channel\": \"pinterest\",\n    \"id\": \"pin-w1-development-partners-r1\",\n    \"path\": \"/property-development-services-2/\",\n    \"title\": \"Synthetic example title 9\",\n    \"description\": \"Synthetic example description 9\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 9\",\n    \"format\": \"Original vertical Pin; website destination link\"\n  },\n  {\n    \"channel\": \"instagram\",\n    \"id\": \"ig-w1-development-partners-r1\",\n    \"path\": \"/property-development-services-2/\",\n    \"title\": \"Synthetic example title 10\",\n    \"description\": \"Synthetic example description 10\",\n    \"mediaBrief\": \"Synthetic example mediaBrief 10\",\n    \"format\": \"Original carousel or Story; Story link sticker or profile link\"\n  }\n];\nconst unique=new Set();\nreturn drafts.map(d=>{if(!['pinterest','instagram'].includes(d.channel)||!/^([a-z]+)-w1-[a-z-]+-r1$/.test(d.id)||unique.has(d.id)||!d.path.startsWith('/')||d.path.startsWith('//'))throw new Error('Invalid or duplicate draft');unique.add(d.id);return {json:{draftId:d.id,channel:d.channel,title:d.title,caption:d.description,mediaBrief:d.mediaBrief,format:d.format,trackedUrl:'https://dubaipropertydevelopment.com'+d.path+'?utm_source='+d.channel+'&utm_medium=organic_social&utm_campaign=dpd_social_phase1&utm_content='+encodeURIComponent(d.id),accountStatus:'DEDICATED_ACCOUNT_UNVERIFIED',mediaStatus:'MEDIA_BRIEF_ONLY',approvalStatus:'PENDING_HUMAN_APPROVAL',publishEnabled:false}};});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "599d124d-aa24-42f6-8c2b-000000000006",
+      "name": "Build visual social review drafts"
+    }
+  ],
+  "connections": {
+    "Manual review": {
+      "main": [
+        [
+          {
+            "node": "Build visual social review drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
