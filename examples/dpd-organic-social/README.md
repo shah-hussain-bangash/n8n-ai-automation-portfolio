@@ -421,3 +421,7 @@ The [credential-free export](ga4-pinterest-draft-measurement.json) stays inactiv
 ### Repeatable Pinterest schedule and attribution check
 
 The public export passed 14 fixed-clock date-guard cases and five synthetic GA4 report cases. The test covers the Dubai schedule window, manual branch wiring, date-based attribution, landing-page mismatches and malformed reports. [Reproduction and scope](../../docs/evidence/README.md#pinterest-schedule-and-attribution-regression)
+
+### First scheduled Pinterest GA4 run (28 December 2026)
+
+On 28 December 2026 at 10:00:00 Dubai time, the n8n Cloud schedule triggered and succeeded in 3.896 seconds. The execution log shows the schedule, date guard, read-only GA4 request and reconciliation nodes ran. The reconciliation covered 17–27 December 2026 and returned `no_report_rows`. The result verifies scheduled report delivery for that window. Pinterest publication and subsequent campaign traffic still need independent verification. [Sanitized execution evidence](../../docs/evidence/README.md#first-scheduled-pinterest-ga4-run)

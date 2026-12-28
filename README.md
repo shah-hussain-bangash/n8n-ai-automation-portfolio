@@ -298,7 +298,7 @@ The evidence column links to the recorded scenario for each core project. Those 
 
 [Repeatable Pinterest evidence](docs/evidence/README.md#pinterest-schedule-and-attribution-regression) covers the eight allowed Dubai reporting slots, six blocked cases and five synthetic GA4 reconciliation cases.
 
-Phase 27: the existing private Pinterest measurement workflow was published with eight planned daily 10 AM Dubai checks (28 December 2026–4 January 2027), a production-only exact-date guard, and successful manual-report regression. Manual deactivation after the final check is required; future executions and traffic are not yet verified. [Inactive credential-free Pinterest export](examples/dpd-organic-social/ga4-pinterest-draft-measurement.json).
+Phase 27: the existing private Pinterest measurement workflow was published with eight planned daily 10 AM Dubai checks (28 December 2026–4 January 2027), a production-only exact-date guard, and successful manual-report regression. The first scheduled run succeeded on 28 December at 10:00 AM Dubai time and returned no GA4 report rows for 17–27 December. Manual deactivation is due after the final check. [Live execution evidence](docs/evidence/README.md#first-scheduled-pinterest-ga4-run). [Inactive credential-free Pinterest export](examples/dpd-organic-social/ga4-pinterest-draft-measurement.json).
 
 [Full implementation history and evidence](examples/dpd-organic-social/README.md) · [Daily monitoring export](examples/dpd-organic-social/ga4-monitoring.json) · [Weekly report export](examples/dpd-organic-social/ga4-weekly-report.json) · [Launch reconciliation export](examples/dpd-organic-social/ga4-launch-reconciliation.json)
 
