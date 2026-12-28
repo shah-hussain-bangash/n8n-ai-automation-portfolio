@@ -417,3 +417,7 @@ The exact installed guard passed 14 offline checks (eight authorized production 
 **Required shutdown:** On 4 January 2027 after verifying the 10:00 execution, unpublish the workflow in the n8n editor (or deactivate the Schedule Trigger and republish) to prevent annual cron executions. Keep the original manual reporting branch intact. Verify the inactive scheduled state and record sanitized evidence. The date guard prevents out-of-window report requests, but future cron invocations, if not shut down, could still consume execution quota. A delayed run outside 10:00–10:00:59 Dubai is intentionally skipped rather than widened or retried. There are eight planned scheduled checks, not eight verified successes.
 
 The [credential-free export](ga4-pinterest-draft-measurement.json) stays inactive for safe reuse. Actual Pinterest publication and future traffic remain unverified; no paid services, publishing nodes, SEO edits, synthetic website visits or artificial traffic were introduced.
+
+### Repeatable Pinterest schedule and attribution check
+
+The public export passed 14 fixed-clock date-guard cases and five synthetic GA4 report cases. The test covers the Dubai schedule window, manual branch wiring, date-based attribution, landing-page mismatches and malformed reports. [Reproduction and scope](../../docs/evidence/README.md#pinterest-schedule-and-attribution-regression)

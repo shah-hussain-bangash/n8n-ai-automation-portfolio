@@ -118,3 +118,9 @@ The run used synthetic copy and manual workflows without publishing nodes. The L
 ## Landbot receiver HTTP verification
 
 The public Landbot receiver passed the [isolated n8n HTTP rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52248910218). Two synthetic POST requests returned HTTP 200 and produced two successful executions with exact matching bodies. GET returned HTTP 404 and produced no execution. The receiver ran in a disposable loopback n8n instance. [Reproduction guide](../../examples/landbot-qa-webhook/README.md#isolated-http-replay)
+
+## Pinterest schedule and attribution regression
+
+The [public Pinterest GA4 export](../../examples/dpd-organic-social/ga4-pinterest-draft-measurement.json) passed 14 date-guard cases and five reconciliation cases using a fixed clock and synthetic data. The guard accepted all eight approved dates at 10:00 Dubai time and rejected dates outside the window, an annual repeat, adjacent minutes and manual execution through the scheduled branch. The report grouped attribution before, on and after the scheduled day, flagged an unmatched campaign ID and a landing-page mismatch, accepted an empty report, and rejected duplicate rows, incomplete results and a mismatched property timezone.
+
+Run `node scripts/rehearse_pinterest_measurement.mjs` from the repository root. The [GitHub Actions workflow](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml) retains the JSON results in its execution artifact. The harness checks export wiring and evaluates the two Code nodes in Node.js. Live n8n scheduling, GA4 delivery and Pinterest publication are outside the scope of this check.

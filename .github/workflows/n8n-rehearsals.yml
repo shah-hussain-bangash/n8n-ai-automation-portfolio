@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/n8n-rehearsals.yml'
       - 'scripts/rehearse_*.py'
+      - 'scripts/rehearse_pinterest_measurement.mjs'
       - 'workflows/**/workflow.json'
       - 'examples/dpd-organic-social/*draft*.json'
       - 'examples/landbot-qa-webhook/workflow.json'
@@ -13,6 +14,7 @@ on:
     paths:
       - '.github/workflows/n8n-rehearsals.yml'
       - 'scripts/rehearse_*.py'
+      - 'scripts/rehearse_pinterest_measurement.mjs'
       - 'workflows/**/workflow.json'
       - 'examples/dpd-organic-social/*draft*.json'
       - 'examples/landbot-qa-webhook/workflow.json'
@@ -32,6 +34,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.22.3'
+      - name: Check Pinterest measurement export
+        run: |
+          mkdir -p "$RUNNER_TEMP/n8n-evidence"
+          node scripts/rehearse_pinterest_measurement.mjs > "$RUNNER_TEMP/n8n-evidence/pinterest-measurement.json"
+          cat "$RUNNER_TEMP/n8n-evidence/pinterest-measurement.json"
       - name: Install the tested n8n version
         run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
       - name: Import and test the portfolio workflows
