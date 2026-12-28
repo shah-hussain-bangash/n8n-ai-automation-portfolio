@@ -110,6 +110,7 @@ def verify_webhook_run(workflow, workspace, env):
         "N8N_LISTEN_ADDRESS": "127.0.0.1",
         "N8N_PORT": str(port),
         "N8N_PROTOCOL": "http",
+        "N8N_LOG_LEVEL": "info",
         "EXECUTIONS_DATA_SAVE_ON_SUCCESS": "all",
     }
     run_n8n("publish:workflow", f"--id={workflow['id']}", env=local_env)
@@ -121,7 +122,9 @@ def verify_webhook_run(workflow, workspace, env):
         )
         try:
             wait_for_webhook_server(server, client, address)
-            url = f"{address}/webhook/{node['parameters']['path']}"
+            db = workspace / ".n8n" / "database.sqlite"
+            registered = wait_for_webhook_registration(db, workflow["id"])
+            url = f"{address}/webhook/{registered}"
             request = Request(
                 url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}
             )
@@ -136,7 +139,6 @@ def verify_webhook_run(workflow, workspace, env):
                 if error.code != 404:
                     raise
 
-            db = workspace / ".n8n" / "database.sqlite"
             verify_recorded_webhooks(db, workflow["id"], node["name"], body)
         except (OSError, ValueError):
             log.seek(0)
@@ -163,6 +165,22 @@ def wait_for_webhook_server(server, client, address):
         except URLError:
             time.sleep(0.5)
     raise ValueError("Timed out waiting for disposable n8n")
+
+
+def wait_for_webhook_registration(path, workflow_id):
+    with closing(sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)) as db:
+        for _ in range(60):
+            routes = db.execute(
+                "SELECT webhookPath FROM webhook_entity WHERE workflowId = ? AND method = 'POST'",
+                (workflow_id,),
+            ).fetchall()
+            if len(routes) == 1:
+                return routes[0][0].lstrip("/")
+            time.sleep(0.25)
+        state = db.execute(
+            "SELECT active, activeVersionId FROM workflow_entity WHERE id = ?", (workflow_id,)
+        ).fetchone()
+    raise ValueError(f"Disposable webhook registration did not finish: workflow state {state}")
 
 
 def verify_recorded_webhooks(path, workflow_id, node_name, expected):
