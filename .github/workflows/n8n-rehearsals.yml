@@ -34,7 +34,7 @@ jobs:
           node-version: '24.22.3'
       - name: Install the tested n8n version
         run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
-      - name: Import portfolio exports and execute the social drafts
+      - name: Import and test the portfolio workflows
         shell: bash
         run: |
           set -euo pipefail

@@ -1,12 +1,18 @@
 """Check public workflow imports and run the manual draft flows in n8n."""
 
+from contextlib import closing
 import json
 import os
 from pathlib import Path
 import shutil
+import socket
+import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import build_opener, ProxyHandler, Request
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -80,6 +86,112 @@ def verify_draft_run(workflow, count, env):
     return {"status": "passed", "items": count, "held_for_approval": count}
 
 
+def verify_webhook_run(workflow, workspace, env):
+    if [node["type"] for node in workflow["nodes"]] != ["n8n-nodes-base.webhook"]:
+        raise ValueError("Only the single-node QA receiver can be activated in this test")
+    node = workflow["nodes"][0]
+    if node["parameters"]["httpMethod"] != "POST" or workflow["connections"]:
+        raise ValueError("Expected a POST receiver with no downstream connections")
+
+    body = {
+        "marker": "LB-QA-PORTFOLIO-CI",
+        "name": "Synthetic Property Enquiry",
+        "email": "qa@example.invalid",
+        "phone": "+12025550146",
+        "source": "landbot-qa-form",
+    }
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        port = listener.getsockname()[1]
+    address = f"http://127.0.0.1:{port}"
+    local_env = {
+        **env,
+        "N8N_HOST": "127.0.0.1",
+        "N8N_LISTEN_ADDRESS": "127.0.0.1",
+        "N8N_PORT": str(port),
+        "N8N_PROTOCOL": "http",
+        "EXECUTIONS_DATA_SAVE_ON_SUCCESS": "all",
+    }
+    run_n8n("publish:workflow", f"--id={workflow['id']}", env=local_env)
+    client = build_opener(ProxyHandler({}))
+    log_path = workspace / "receiver.log"
+    with log_path.open("w+", encoding="utf-8") as log:
+        server = subprocess.Popen(
+            ["n8n", "start"], env=local_env, stdout=log, stderr=subprocess.STDOUT
+        )
+        try:
+            wait_for_webhook_server(server, client, address)
+            url = f"{address}/webhook/{node['parameters']['path']}"
+            request = Request(
+                url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}
+            )
+            for _ in range(2):
+                with client.open(request, timeout=10) as response:
+                    if response.status != 200 or json.load(response) != {"message": "Workflow was started"}:
+                        raise ValueError("Unexpected n8n webhook acknowledgement")
+            try:
+                with client.open(url, timeout=10):
+                    raise ValueError("QA POST webhook unexpectedly accepted GET")
+            except HTTPError as error:
+                if error.code != 404:
+                    raise
+
+            db = workspace / ".n8n" / "database.sqlite"
+            verify_recorded_webhooks(db, workflow["id"], node["name"], body)
+        except (OSError, ValueError):
+            log.seek(0)
+            print(log.read()[-3000:], file=sys.stderr)
+            raise
+        finally:
+            if server.poll() is None:
+                server.terminate()
+                try:
+                    server.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    server.kill()
+                    server.wait()
+    return {"status": "passed", "post_status": 200, "get_status": 404, "exact_payloads": 2}
+
+
+def wait_for_webhook_server(server, client, address):
+    for _ in range(80):
+        if server.poll() is not None:
+            raise ValueError("Disposable n8n exited before the webhook test")
+        try:
+            with client.open(f"{address}/healthz/readiness", timeout=2):
+                return
+        except URLError:
+            time.sleep(0.5)
+    raise ValueError("Timed out waiting for disposable n8n")
+
+
+def verify_recorded_webhooks(path, workflow_id, node_name, expected):
+    query = """
+        SELECT d.data
+        FROM execution_entity AS e JOIN execution_data AS d ON d.executionId = e.id
+        WHERE e.workflowId = ? AND e.status = 'success'
+        ORDER BY e.id
+    """
+    with closing(sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)) as db:
+        for _ in range(40):
+            executions = db.execute(query, (workflow_id,)).fetchall()
+            if len(executions) >= 2:
+                break
+            time.sleep(0.25)
+    if len(executions) != 2:
+        raise ValueError(f"Expected two successful webhook executions, got {len(executions)}")
+    for (serialized,) in executions:
+        # n8n stores execution data as a flatted reference table.
+        values = json.loads(serialized)
+        current = values[0]
+        for key in ("resultData", "runData", node_name, 0, "data", "main", 0, 0, "json", "body"):
+            ref = current[key]
+            current = values[int(ref)] if isinstance(ref, str) else ref
+        received = {key: values[int(ref)] if isinstance(ref, str) else ref for key, ref in current.items()}
+        if received != expected:
+            raise ValueError("Recorded webhook payload differs from the synthetic POST")
+
+
 def check_imports():
     expected = {path: read_json(REPOSITORY / path) for path in (*WORKFLOWS, *DRAFTS)}
     with tempfile.TemporaryDirectory(prefix="n8n-portfolio-import-") as folder:
@@ -117,9 +229,11 @@ def check_imports():
             record = {"path": path, "name": source["name"], "status": "passed"}
             if path in DRAFTS:
                 record["draft_execution"] = verify_draft_run(exported, DRAFTS[path], env)
+            else:
+                record["webhook_execution"] = verify_webhook_run(exported, workspace, env)
             results.append(record)
     return results
 
 
 if __name__ == "__main__":
-    print(json.dumps({"scope": "n8n imports and manual draft execution", "cases": check_imports()}, indent=2))
+    print(json.dumps({"scope": "n8n imports, social draft execution, and loopback webhook receipt", "cases": check_imports()}, indent=2))
