@@ -51,7 +51,7 @@ def verify_draft_run(workflow, count, env):
     completed = subprocess.run(
         ["n8n", "execute", "--id", workflow["id"], "--rawOutput"],
         check=True,
-        env=env,
+        env={**env, "N8N_LOG_LEVEL": "info"},
         stdout=subprocess.PIPE,
         text=True,
         timeout=120,
