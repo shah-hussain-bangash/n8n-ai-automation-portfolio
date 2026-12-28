@@ -56,7 +56,12 @@ def verify_draft_run(workflow, count, env):
         text=True,
         timeout=120,
     )
-    output = json.loads(completed.stdout)
+    # n8n can write startup notices before the raw execution JSON.
+    lines = completed.stdout.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.strip() == "{"), None)
+    if start is None:
+        raise ValueError(f"No execution JSON for {workflow['name']}: {completed.stdout[:700]}")
+    output, _ = json.JSONDecoder().raw_decode("\n".join(lines[start:]).lstrip())
     result = output["data"]["resultData"]
     terminal = workflow["nodes"][1]["name"]
     if result.get("error") or result.get("lastNodeExecuted") != terminal:
