@@ -45,3 +45,8 @@ Reviewed 15 December 2026. The 24 repository exports were inspected as JSON, not
 - Capture genuine execution output and label simulated integrations; link evidence from the project and portfolio index.
 
 No new source exports or live execution results are claimed by this inventory review. The second source inventory page and individual cloud workflow definitions were not accessible through the read-only browser interface.
+
+
+## Follow-up catalog review — 28 December 2026
+
+Both inventory pages were reviewed. The two existing core export names previously marked not visible (already listed above) were observed. Existing social campaign examples were checked for alternate titles before considering new additions. Further source-definition and sanitization checks are required before additional exports can be published. This review does not establish matching revisions, new project imports, or new execution results.

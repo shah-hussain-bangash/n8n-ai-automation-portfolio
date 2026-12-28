@@ -124,7 +124,7 @@ python3 scripts/rehearse_collectors.py
 
 - Live credentials and downstream receipts require connected tests in dedicated test accounts. Archived screenshots, reports and CI results cover synthetic inputs in disposable services and simulated providers.
 - The [multi-site traffic export](workflows/24-multi-site-traffic-monitoring/README.md) passed 20 fixture checks, and one transformer matched 320 synthetic rows. Live throughput at that scale remains open.
-- See the [workflow catalog review](docs/WORKFLOW_CATALOG_RECONCILIATION.md) for the checklist used to evaluate additional exports.
+- See the [workflow catalog review](docs/WORKFLOW_CATALOG_RECONCILIATION.md) for the checklist and latest name/alias reconciliation used to evaluate additional exports.
 
 <details>
 <summary>Archived execution results and screenshots</summary>

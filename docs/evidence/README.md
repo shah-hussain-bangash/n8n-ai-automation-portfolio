@@ -128,3 +128,8 @@ Run `node scripts/rehearse_pinterest_measurement.mjs` from the repository root. 
 ## First scheduled Pinterest GA4 run
 
 On 28 December 2026 at 10:00:00 Dubai time, the n8n Cloud schedule triggered and succeeded in 3.896 seconds. The execution log shows the schedule, date guard, read-only GA4 request and reconciliation nodes ran. The reconciliation covered 17–27 December 2026 and returned `no_report_rows`. The result verifies scheduled report delivery for that window. Pinterest publication and subsequent campaign traffic still need independent verification.
+
+
+## Catalog follow-up — 28 December 2026
+
+[Read-only catalog follow-up](../WORKFLOW_CATALOG_RECONCILIATION.md#follow-up-catalog-review--28-december-2026). This records a name/alias review, not new execution evidence or import validation.
