@@ -133,3 +133,8 @@ On 28 December 2026 at 10:00:00 Dubai time, the n8n Cloud schedule triggered and
 ## Catalog follow-up — 28 December 2026
 
 [Read-only catalog follow-up](../WORKFLOW_CATALOG_RECONCILIATION.md#follow-up-catalog-review--28-december-2026). This records a name/alias review, not new execution evidence or import validation.
+
+
+## AI editorial topic queue — local validation
+
+[Project README](../../examples/ai-editorial-topic-queue/README.md) · [15 passing local fixture and static checks](../../examples/ai-editorial-topic-queue/validation.json) · [Reproducible runner](../../examples/ai-editorial-topic-queue/test-topic-queue.mjs). The validation covers the exported Code nodes with synthetic model and sheet fixtures and the inactive workflow structure. Live Gemini and Sheets execution and n8n import remain unverified.

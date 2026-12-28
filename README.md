@@ -6,7 +6,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 | Documented projects | Core importable exports | Core structural checks and evidence fingerprints | Latest recorded repeatable suite |
 | ---: | ---: | ---: | ---: |
-| 26 | 24 | 24/24 | 23 cases across six workflows |
+| 27 | 24 | 24/24 | 23 cases across six workflows |
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
@@ -281,6 +281,7 @@ The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed 
 | 24 | [Multi-site Traffic Monitoring](workflows/24-multi-site-traffic-monitoring/README.md) | Associate GA4 and Search Console results with the original site even when upstream responses arrive out of order or omit a result. | [20 checks and 320 linked rows](docs/evidence/2026-12-15/multi-site-traffic-monitoring.json) | [JSON](workflows/24-multi-site-traffic-monitoring/workflow.json) |
 | 25 | [DPD Organic Social Traffic & Campaign Measurement](examples/dpd-organic-social/README.md) | Prepare approval-gated social drafts, reconcile real campaign schedules and delivery, and read GA4 attribution. | [Implementation history](examples/dpd-organic-social/README.md) | [Drafts and measurement exports](#project-25--dubai-property-development-organic-social-traffic) |
 | 26 | [Landbot QA Webhook Receipt](examples/landbot-qa-webhook/README.md) | Receive a synthetic POST from Landbot and inspect the captured body in n8n Cloud. | [Captured payload and replay](examples/landbot-qa-webhook/README.md#recorded-qa-evidence) | [JSON](examples/landbot-qa-webhook/workflow.json) |
+| 27 | [AI Editorial Topic Queue](examples/ai-editorial-topic-queue/README.md) | Generate structured, duplicate-checked topic candidates for a separate publishing workflow. | [15 local fixture and structural checks](examples/ai-editorial-topic-queue/validation.json) | [JSON](examples/ai-editorial-topic-queue/workflow.json) |
 
 The evidence column links to the recorded scenario for each core project. Those reports identify which integrations were simulated. The social campaign and Landbot sections also link to separately observed Cloud executions.
 
@@ -316,7 +317,7 @@ The three imports preserve the source Code node logic and use synthetic copy in 
 
 The test listener captured all four synthetic enquiry fields from the unpublished Landbot form, including the leading plus in the phone number. Replay sent the same values. A missing email stopped at the Landbot form. The public export separately passed a [loopback HTTP check](docs/evidence/README.md#landbot-receiver-http-verification) in n8n 2.50.6. Follow the [import and replay guide](examples/landbot-qa-webhook/README.md) to reproduce the controlled handoff.
 
-The portfolio documents **26 projects**. The original **24 core exports** retain their existing structural and CI evidence. The four new imports have separate checks and evidence.
+The portfolio documents **27 projects**. The original **24 core exports** retain their existing structural and CI evidence. The four previously checked example imports retain their separate evidence. The editorial topic queue has local Code-node fixtures and static checks; connected import and delivery are pending.
 
 ## Visual gallery
 

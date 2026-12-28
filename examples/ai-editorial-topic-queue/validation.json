@@ -1,0 +1,69 @@
+{
+  "scope": "Local Node.js code-node fixture and static structure checks; not n8n runtime, live Gemini, or Sheets delivery",
+  "node": "v24.24.0",
+  "workflow_sha256": "b9027cec7eb571fbc23e3eb9eb5af5dccb2075aece6646a90f3e731342e15cf7",
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive and credential-free",
+      "status": "pass"
+    },
+    {
+      "name": "six nodes and five connected main edges",
+      "status": "pass"
+    },
+    {
+      "name": "placeholder test spreadsheet on both sheet nodes",
+      "status": "pass"
+    },
+    {
+      "name": "empty prior-topic input",
+      "status": "pass"
+    },
+    {
+      "name": "prior-topic whitespace and case normalization",
+      "status": "pass"
+    },
+    {
+      "name": "eight valid suggestions map to unused rows",
+      "status": "pass"
+    },
+    {
+      "name": "fenced JSON accepted",
+      "status": "pass"
+    },
+    {
+      "name": "missing model text rejected",
+      "status": "pass"
+    },
+    {
+      "name": "malformed JSON rejected without echoing payload",
+      "status": "pass"
+    },
+    {
+      "name": "non-array rejected",
+      "status": "pass"
+    },
+    {
+      "name": "wrong count rejected",
+      "status": "pass"
+    },
+    {
+      "name": "bad pillar rejected",
+      "status": "pass"
+    },
+    {
+      "name": "blank topic rejected",
+      "status": "pass"
+    },
+    {
+      "name": "duplicate against prior rows rejected",
+      "status": "pass"
+    },
+    {
+      "name": "duplicate inside batch rejected",
+      "status": "pass"
+    }
+  ]
+}
