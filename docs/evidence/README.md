@@ -138,3 +138,6 @@ On 28 December 2026 at 10:00:00 Dubai time, the n8n Cloud schedule triggered and
 ## AI editorial topic queue — local validation
 
 [Project README](../../examples/ai-editorial-topic-queue/README.md) · [15 passing local fixture and static checks](../../examples/ai-editorial-topic-queue/validation.json) · [Reproducible runner](../../examples/ai-editorial-topic-queue/test-topic-queue.mjs). The validation covers the exported Code nodes with synthetic model and sheet fixtures and the inactive workflow structure. Live Gemini and Sheets execution and n8n import remain unverified.
+
+
+The isolated portfolio import runner includes the editorial topic queue in the round trip and checks the recorded local fixture fingerprint. See the [runner](../../scripts/rehearse_portfolio_imports.py); hosted results are reported by the corresponding Actions run, not assumed from configuration.

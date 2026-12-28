@@ -16,9 +16,9 @@ from urllib.request import build_opener, ProxyHandler, Request
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
-WORKFLOWS = (
-    "examples/landbot-qa-webhook/workflow.json",
-)
+WEBHOOK_WORKFLOW = "examples/landbot-qa-webhook/workflow.json"
+TOPIC_WORKFLOW = "examples/ai-editorial-topic-queue/workflow.json"
+WORKFLOWS = (WEBHOOK_WORKFLOW, TOPIC_WORKFLOW)
 DRAFTS = {
     "examples/dpd-organic-social/week-two-draft-review.json": 11,
     "examples/dpd-organic-social/pinterest-instagram-draft-review.json": 10,
@@ -210,15 +210,34 @@ def verify_recorded_webhooks(path, workflow_id, node_name, expected):
             raise ValueError("Recorded webhook payload differs from the synthetic POST")
 
 
+def verify_topic_queue():
+    project = REPOSITORY / "examples/ai-editorial-topic-queue"
+    completed = subprocess.run(
+        ["node", str(project / "test-topic-queue.mjs")],
+        check=True, stdout=subprocess.PIPE, text=True, timeout=30,
+    )
+    report = json.loads(completed.stdout)
+    archived = read_json(project / "validation.json")
+    if (
+        report["workflow_sha256"] != archived["workflow_sha256"]
+        or report["passed"] != archived["passed"]
+        or report["failed"] != 0
+        or report["results"] != archived["results"]
+    ):
+        raise ValueError("Editorial topic queue regression or evidence fingerprint mismatch")
+    return report
+
+
 def check_imports():
     expected = {path: read_json(REPOSITORY / path) for path in (*WORKFLOWS, *DRAFTS)}
     with tempfile.TemporaryDirectory(prefix="n8n-portfolio-import-") as folder:
         workspace = Path(folder)
         imports = workspace / "imports"
         imports.mkdir()
-        for path, workflow in expected.items():
+        for index, (path, workflow) in enumerate(expected.items()):
             assert_inactive_and_credential_free(workflow)
-            shutil.copyfile(REPOSITORY / path, imports / Path(path).name)
+            # Multiple public examples have the basename workflow.json.
+            shutil.copyfile(REPOSITORY / path, imports / f"{index:02d}-{Path(path).name}")
 
         env = {
             **os.environ,
@@ -247,11 +266,15 @@ def check_imports():
             record = {"path": path, "name": source["name"], "status": "passed"}
             if path in DRAFTS:
                 record["draft_execution"] = verify_draft_run(exported, DRAFTS[path], env)
-            else:
+            elif path == WEBHOOK_WORKFLOW:
                 record["webhook_execution"] = verify_webhook_run(exported, workspace, env)
+            elif path == TOPIC_WORKFLOW:
+                record["local_code_fixtures"] = verify_topic_queue()
+            else:
+                raise ValueError(f"No verification policy for {path}")
             results.append(record)
     return results
 
 
 if __name__ == "__main__":
-    print(json.dumps({"scope": "n8n imports, social draft execution, and loopback webhook receipt", "cases": check_imports()}, indent=2))
+    print(json.dumps({"scope": "n8n imports, social draft execution, loopback webhook receipt, and editorial topic queue code fixtures", "cases": check_imports()}, indent=2))

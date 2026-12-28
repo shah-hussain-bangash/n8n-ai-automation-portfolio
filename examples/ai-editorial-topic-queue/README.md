@@ -26,3 +26,6 @@ Derived from an owner-provided workflow export, retaining its six-node topology 
 ## Verified evidence
 
 [Validation report](validation.json) records 15 passing local Node.js fixture and static structure checks. [Reproduce](test-topic-queue.mjs) with `node test-topic-queue.mjs` from this folder. The report includes a SHA-256 fingerprint of the tested export. Tests execute the actual exported Code node strings with synthetic inputs and mocked n8n helpers. They are not proof of n8n runtime import, live model response quality, billing, scheduling, or spreadsheet delivery. Connected testing remains pending.
+
+
+The existing isolated repository rehearsal now includes this example in its inactive, credential-free n8n import/export round trip and checks the local fixtures against the archived fingerprint. Hosted execution evidence must be read from the matching GitHub Actions run; no connected Gemini or Sheets execution is performed.

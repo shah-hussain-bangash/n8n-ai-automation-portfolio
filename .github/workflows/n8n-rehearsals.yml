@@ -10,6 +10,7 @@ on:
       - 'workflows/**/workflow.json'
       - 'examples/dpd-organic-social/*draft*.json'
       - 'examples/landbot-qa-webhook/workflow.json'
+      - 'examples/ai-editorial-topic-queue/**'
   pull_request:
     paths:
       - '.github/workflows/n8n-rehearsals.yml'
@@ -18,6 +19,7 @@ on:
       - 'workflows/**/workflow.json'
       - 'examples/dpd-organic-social/*draft*.json'
       - 'examples/landbot-qa-webhook/workflow.json'
+      - 'examples/ai-editorial-topic-queue/**'
   workflow_dispatch:
 
 permissions:
