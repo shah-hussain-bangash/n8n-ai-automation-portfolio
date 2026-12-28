@@ -114,3 +114,7 @@ GitHub Actions executed the three imported manual workflows by their database ID
 | LinkedIn Organic Draft Queue | 7 | 7 |
 
 The run used synthetic copy and manual workflows without publishing nodes. The Landbot webhook passed the import check in this run. The separate Cloud QA execution remains the evidence for receiving a real test request.
+
+## Landbot receiver HTTP verification
+
+The public Landbot receiver passed the [isolated n8n HTTP rehearsal](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52248910218). Two synthetic POST requests returned HTTP 200 and produced two successful executions with exact matching bodies. GET returned HTTP 404 and produced no execution. The receiver ran in a disposable loopback n8n instance. [Reproduction guide](../../examples/landbot-qa-webhook/README.md#isolated-http-replay)

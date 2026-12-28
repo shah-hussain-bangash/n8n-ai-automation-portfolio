@@ -23,4 +23,14 @@ This inactive n8n example reproduces the single-node receiver used to check the 
 
 On 18 December 2026, the Landbot QA form sent the four mapped input fields to n8n Cloud. The captured phone retained its leading `+`, and replay delivered the same values. The missing-email case stopped at the form. The workflow contains just the receiver. CRM writes, deduplication, and outbound delivery were outside this run. [Case study and saved execution screenshot](https://github.com/shah-hussain-bangash/AI-Chatbot-Development-for-Real-Estate#full-contact-payload-and-replay)
 
-The public import uses an example webhook path and was checked for JSON structure and credential-free, inactive state.
+## Isolated HTTP replay
+
+GitHub Actions imported the public export into n8n 2.50.6 and temporarily activated only the single-node receiver in a disposable database. The server listened on loopback.
+
+| Request | Observed result |
+| --- | --- |
+| Synthetic POST | HTTP 200. The stored n8n execution matched all submitted fields. |
+| Replay of the same POST | HTTP 200. A second stored execution matched the same payload. |
+| GET on the same path | HTTP 404. The POST-only receiver created no execution. |
+
+The repository export remains inactive and credential-free. This check covered the webhook receiver without a CRM or outbound service. [GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52248910218)

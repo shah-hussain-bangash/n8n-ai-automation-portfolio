@@ -312,7 +312,7 @@ The three imports preserve the source Code node logic and use synthetic copy in 
 
 ### Project 26 · Landbot QA Webhook Receipt
 
-The test listener captured all four synthetic enquiry fields from the unpublished Landbot form, including the leading plus in the phone number. Replay sent the same values. A missing email stopped at the Landbot form. Follow the [import and replay guide](examples/landbot-qa-webhook/README.md) to reproduce the controlled handoff.
+The test listener captured all four synthetic enquiry fields from the unpublished Landbot form, including the leading plus in the phone number. Replay sent the same values. A missing email stopped at the Landbot form. The public export separately passed a [loopback HTTP check](docs/evidence/README.md#landbot-receiver-http-verification) in n8n 2.50.6. Follow the [import and replay guide](examples/landbot-qa-webhook/README.md) to reproduce the controlled handoff.
 
 The portfolio documents **26 projects**. The original **24 core exports** retain their existing structural and CI evidence. The four new imports have separate checks and evidence.
 
