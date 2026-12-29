@@ -134,3 +134,7 @@ The version history and publication timeline were inspected read-only. The publi
 | Current draft | 42 | 34 | 2 | 1 |
 
 The draft's connected schedule leads to a deactivated spreadsheet website-list retrieval node. Active-site filtering, monitoring log append and website row-update components are also marked deactivated. Do not publish the draft blindly. The published revision exposes a Download menu, but raw JSON was not obtained. Full parameter-level diff and native isolated validation still require both owner-provided exports. No production edit, restore, publication, unpublication or schedule change was performed.
+
+### Lead management error logging — 29 December 2026
+
+A separate lead-management error-handler design was observed with an error entry point, spreadsheet append for error details and an excluded notification component. No saved executions were found. [Project 02](../workflows/02-lead-management-and-reporting/README.md) already covers lead audit rows, and [Project 38](../examples/seo-reporting-error-fixtures/README.md) illustrates safe error normalization and grouping in another workflow family. Functional overlap is documented without asserting source equivalence. The source JSON, actual error routing and spreadsheet writes remain unverified; no duplicate project was added, no records were read or written, and Slack was excluded.

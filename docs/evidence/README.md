@@ -225,3 +225,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## Published versus draft monitoring topology — 29 December 2026
 
 [Version-history findings](2026-12-29/website-monitoring-trigger-review.json) · [Reconciliation and next steps](../WORKFLOW_CATALOG_RECONCILIATION.md#published-vs-draft-version-history--29-december-2026). The actual published version has one disconnected schedule; the draft has two schedules, one connected to a deactivated website-list retrieval component. Three other non-Slack intake/logging/update components are marked deactivated. Rendered topology is verified; downloaded source JSON and parameter-level diff remain unavailable. No production change was made.
+
+## Lead management error logging catalog review — 29 December 2026
+
+[Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#lead-management-error-logging--29-december-2026). An error-trigger and spreadsheet-append design had no saved executions. Notification integration was excluded. Original source JSON, connected error routing and writeback remain unverified, and no production run or change was initiated. No new project count or execution evidence is claimed.
