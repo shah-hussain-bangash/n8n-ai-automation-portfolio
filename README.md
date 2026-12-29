@@ -4,11 +4,13 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 [![Isolated n8n execution](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml/badge.svg?branch=main)](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml)
 
-| Documented projects | Core importable exports | Core structural checks and evidence fingerprints | Latest recorded repeatable suite |
+| Documented projects | Core importable exports | Core structural checks and evidence fingerprints | Earlier repeatable core suite |
 | ---: | ---: | ---: | ---: |
 | 42 | 24 | 24/24 | 23 cases across six workflows |
 
-[Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
+**Latest isolated follow-up evidence:** 35/35 native import and terminal cases across reliability, SEO/analytics and CRM review suites. See the [verification dashboard](docs/AUDIT_STATUS.md) for scope, pending tests and source-vs-production distinctions.
+
+[Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Portfolio video
 

@@ -261,3 +261,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native CRM review example rehearsal — 29 December 2026
 
 [Permanent sanitized evidence](2026-12-29/crm-review-native-n8n.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52509607679). Nine cases passed: three inactive round-trip imports and six seeded terminal executions with 46 assertions. The exact three workflow fingerprints match main. The earlier local reports record the initial test scope; this is subsequent limited native validation of Projects 39–41. No original source equivalence, actual contacts, real CRM activity, messages, provider access, writes, production schedules or cloud compatibility are claimed.
+
+## Consolidated audit status
+
+[Verification dashboard](../AUDIT_STATUS.md) — inventory classifications, validated suites and unresolved operational/connected-test gaps. Counts are scoped and do not imply production readiness.

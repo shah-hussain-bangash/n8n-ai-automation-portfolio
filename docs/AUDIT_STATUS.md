@@ -1,0 +1,58 @@
+# Automation portfolio verification dashboard
+
+**Audit snapshot: 29 December 2026 (Dubai time).** This is an evidence and readiness map, not a production activation or SEO performance score.
+
+## Inventory reconciliation
+
+| Source inventory classification | Entries |
+| --- | ---: |
+| Previously matched non-Slack core names | 22 |
+| Previously matched examples | 10 |
+| Staging inventory entry | 1 |
+| Follow-up design review | 32 |
+| Slack excluded from this audit | 2 |
+| Total | **67** |
+
+All 67 entries in the earlier inventory were classified by name/alias or selective editor review, including the two explicitly excluded entries. Of the 32 follow-up entries, 20 designs map to 16 additional portfolio projects (27–42), eight overlap existing functions, and four are generic or incomplete designs. Source equivalence is not inferred from naming or related functionality. [Detailed reconciliation](WORKFLOW_CATALOG_RECONCILIATION.md#reconciliation-snapshot--29-december-2026).
+
+```mermaid
+flowchart TD
+  S["67 inventory entries"] --> M["32 previously matched"]
+  S --> T["1 staging"]
+  S --> F["32 follow-up reviews"]
+  S --> X["2 Slack excluded"]
+  F --> A["20 designs → 16 additional projects"]
+  F --> B["8 overlapping designs"]
+  F --> C["4 generic / incomplete"]
+```
+
+The public portfolio currently contains **42 projects**: 24 historic core exports, two earlier projects (25–26), one source-derived sanitized example (27), and 15 independently authored illustrations (28–42). The historic portfolio includes existing Slack-related material; that material was not audited or newly modified as a Slack project in this pass.
+
+## Verified test evidence
+
+| Suite | Inactive import cases | Synthetic terminal cases | Total passed | Evidence |
+| --- | ---: | ---: | ---: | --- |
+| Reliability: monitor gate + Drive quota | 2 | 4 | 6/6 | [Run evidence](evidence/2026-12-29/reliability-native-n8n.json) |
+| SEO / analytics (Projects 29–38) | 10 | 10 | 20/20 | [Run evidence](evidence/2026-12-29/seo-analytics-native-n8n.json) |
+| CRM reviews (Projects 39–41) | 3 | 6 | 9/9 | [Run evidence](evidence/2026-12-29/crm-review-native-n8n.json) |
+| **Subtotal of these three suites** | **15** | **20** | **35/35** | Separate from earlier core suite |
+| Editorial and backup (Projects 27–28) | — | — | Pending | [Native run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52512026803) |
+
+The monitoring completion gate is a supplemental prototype, not a 43rd project. These three successful suites cover 14 numbered projects (29–42) plus that prototype. This counts import and execution **cases**, not live workflows. Project 27 previously passed a separate inactive import with 15 local checks; Project 28 has eight static configuration checks. The new editorial/backup test will execute only synthetic editorial Code-node copies, not a real backup webhook or provider upload.
+
+The 24 core workflows have previously recorded structural/fingerprint verification and their own execution evidence. See the [evidence index](evidence/README.md). Project 25 has read-only/operational campaign observations, and [Project 26](../examples/landbot-qa-webhook/README.md#recorded-qa-evidence) has a captured synthetic Landbot-to-n8n Cloud receipt and an isolated HTTP replay. Neither is a blanket production-delivery claim.
+
+## Operational findings and open verification
+
+| Area | Recorded observation | Remaining work |
+| --- | --- | --- |
+| Pinterest GA4 measurement | 29 Dec, 10:00 Dubai; scheduled run succeeded, complete-day window 17–28 Dec, reconciliation `no_report_rows`. [Evidence index](evidence/README.md#second-scheduled-pinterest-ga4-run--29-december-2026) | Independently verify publication; future scheduled read-only evidence. No inference of absent visitors. |
+| Website monitoring | Three saved schedules succeeded at the trigger only; published trigger disconnected. [Evidence](evidence/2026-12-29/website-monitoring-trigger-review.json) | Original source and version diff, approved repair, terminal result coverage. |
+| Drive routing | Inspected saved errors reported trigger quota exhaustion. [Evidence](evidence/2026-12-29/drive-trigger-quota-review.json) | Authorized quota/configuration review, source export and connected synthetic transfer. |
+| CRM backup receiver | An authenticated POST and Drive binary upload design was observed; no saved executions. [Project 28](../examples/crm-backup-file-receiver/README.md) | Authenticated multipart test, file existence/integrity and separate restore validation in a dedicated sandbox. |
+| Editorial topic queue | Sanitized source-derived inactive import and local fixture validation. [Project 27](../examples/ai-editorial-topic-queue/README.md) | Connected test Sheets/Gemini configuration, costs, review, append confirmation and retry control. |
+| Follow-up illustrative projects | Public examples have their own validation scope, not source equivalence. | Obtain authorized original exports if available; verify provider access and production readiness separately. |
+
+## Change controls
+
+No production workflows, schedules or provider quotas were changed during the audit. Public evidence excludes credentials, production webhook endpoints, private source identifiers, customer data and raw analytics. Connected testing and any repair require independently approved scope; the portfolio is not a claim of actual traffic, lead growth or live delivery.

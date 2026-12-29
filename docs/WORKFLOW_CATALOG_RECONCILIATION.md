@@ -190,3 +190,5 @@ The [successful isolated n8n 2.50.6 run](https://github.com/shah-hussain-bangash
 ## Native CRM reporting and review validation — 29 December 2026
 
 The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed nine isolated import/execution cases, with 46 terminal assertions for Projects 39–41. Representative fictional scenarios identify partial cohort coverage, duplicate and conflicting organizations, opt-out precedence and conflicting reply replay. No original source export or live integration was validated, and no production changes occurred. Portfolio count remains 42.
+
+[Consolidated verification dashboard](AUDIT_STATUS.md) — source classifications, evidence counts and remaining acceptance work.
