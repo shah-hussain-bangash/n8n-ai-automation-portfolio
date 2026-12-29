@@ -100,3 +100,7 @@ Related visuals:
 - [End-to-end lead management architecture](../../docs/images/lead-designs/end-to-end-lead-management.png) — Design reference. Diagram completion, production-readiness and benefit claims are source artwork labels, not validated publication results.
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Supplemental lead qualification and CRM reconciliation reference
+
+[Local reference and test scope](lead-safety-reference/README.md) covers normalized intake, transactional duplicate prevention, explicit revision-bound review, independent simulated CRM and won-state verification, and fixture-only conversion reporting. It does not alter the inactive n8n export or verify live provider operations. Notification and Slack paths remain outside the supplemental audit.

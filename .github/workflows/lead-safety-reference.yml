@@ -1,0 +1,35 @@
+name: Lead qualification and CRM reconciliation reference
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lead-safety-reference.yml'
+      - 'workflows/01-ai-real-estate-lead-management/lead-safety-reference/lead_ledger.py'
+      - 'workflows/01-ai-real-estate-lead-management/lead-safety-reference/test_lead_ledger.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-lead:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify synthetic qualification and reconciliation cases
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lead-evidence"
+          python3 'workflows/01-ai-real-estate-lead-management/lead-safety-reference/test_lead_ledger.py' > "$RUNNER_TEMP/lead-evidence/result.json"
+          cat "$RUNNER_TEMP/lead-evidence/result.json"
+      - name: Retain synthetic evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: lead-safety-reference-evidence
+          path: ${{ runner.temp }}/lead-evidence/
+          if-no-files-found: error
+          retention-days: 7
