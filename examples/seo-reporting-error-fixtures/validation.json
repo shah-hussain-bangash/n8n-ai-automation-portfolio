@@ -1,0 +1,68 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; no message delivery, database or native n8n execution",
+  "workflow_sha256": "7e9954613cb41c1bdbb196157a0042647be4c4227edcdcd5bb386ae1e788f623",
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "new and worsened critical issues eligible",
+      "status": "passed"
+    },
+    {
+      "name": "unchanged minor and nonimportant P1 suppressed",
+      "status": "passed"
+    },
+    {
+      "name": "downtime and major anomalies reviewed",
+      "status": "passed"
+    },
+    {
+      "name": "digest counts and score coverage",
+      "status": "passed"
+    },
+    {
+      "name": "not-rechecked issue not resolved",
+      "status": "passed"
+    },
+    {
+      "name": "test prefix and no email eligibility",
+      "status": "passed"
+    },
+    {
+      "name": "non-test eligibility remains draft only",
+      "status": "passed"
+    },
+    {
+      "name": "no content suppresses draft eligibility",
+      "status": "passed"
+    },
+    {
+      "name": "error grouping counts unique events only",
+      "status": "passed"
+    },
+    {
+      "name": "raw error payload and credential fields excluded",
+      "status": "passed"
+    },
+    {
+      "name": "important error candidate and independent site groups",
+      "status": "passed"
+    },
+    {
+      "name": "conflicting replay rejected",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate site or issue rejected",
+      "status": "passed"
+    },
+    {
+      "name": "empty portfolio has no synthetic score",
+      "status": "passed"
+    }
+  ]
+}

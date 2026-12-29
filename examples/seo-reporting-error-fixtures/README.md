@@ -1,0 +1,24 @@
+# Offline SEO Reporting and Error Handling
+
+A combined illustrative output boundary for reporting and error normalization, complementing [scoring and issue lifecycle](../seo-scoring-lifecycle/README.md) and [advisory/storage](../advisory-storage-contract/README.md).
+
+## Source review
+
+The remaining two unpublished SEO component designs were reviewed on 29 December 2026. One showed report-formatting and alert/digest/portfolio modes, changed critical-issue gating and outbound channel controls. The other showed a callable/error-triggered normalization branch, database logging and an important-failure notification gate. Both source execution histories displayed no saved executions. Original JSON was not obtained. Messaging integrations were excluded from this example and were not exercised.
+
+## Trigger, inputs, steps and outputs
+
+Manual trigger with optional normalized synthetic input:
+- `mode` (alert, digest, portfolio), boolean `testMode` (default true), boolean `emailEnabled` (default false).
+- `sites`: unique fixture site IDs, outcomes (successful, warning, critical, failed), optional 0–100 scores, issues with unique fixture IDs, P0–P4 severity and lifecycle state, optional explicit downtime/major-anomaly flags.
+- `errors`: fixture site/event IDs, whitelisted stage/kind, optional HTTP status, explicit important flag. Raw messages, tokens, stacks and arbitrary payload fields are not copied.
+
+Validate rows, aggregate site/outcome/new/resolved counts and average **reported** score with coverage count. Alert candidates consist of new/worsened P0, explicitly important P1, downtime, major-anomaly review and important normalized error groups. Existing/minor issues are suppressed; not rechecked does not count as resolved. Group errors by synthetic site/stage/kind/status, deduplicate matching event replays and reject conflicting event identities. The grouped occurrence count covers the supplied fixture batch only, not persistent history.
+
+Output: report preview, counts, candidates and sanitized error groups, plus draft-eligibility status. Test mode suppresses email eligibility and prefixes the title. No content means no alert draft. All output is review-only and `sendEnabled` is always false, regardless of configuration. No message, database write, external request, schedule or automatic action is implemented.
+
+## Setup and evidence
+
+Import [workflow.json](workflow.json) into a disposable n8n instance and keep inactive. This is an independently authored example, not either source export; it uses manual and Code nodes only. Inputs must be normalized fixtures; it is not confirmed to consume the other examples directly or implement the full source portfolio report, error trigger, database persistence or delivery retries.
+
+Run `node test-fixtures.mjs` to execute the actual Code-node text with mocked input. [Validation](validation.json) records 15 passing local checks, including alert suppression, test-mode gate, safe error normalization, duplicate replay, score coverage and rejection of invalid fixtures. Native n8n import/runtime, source equivalence, persistent logging and actual delivery remain unverified. No production configuration changed.

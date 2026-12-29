@@ -77,3 +77,6 @@ The [offline performance and Core Web Vitals example](../examples/pagespeed-cwv-
 
 
 Two separate downstream advisory and storage designs were reviewed. The [shared offline contract example](../examples/advisory-storage-contract/README.md) illustrates evidence-bound recommendations and replay-safe reporting persistence without duplicating adjacent audit projects. Original source definitions are unavailable; local SQLite is a stand-in, not verified PostgreSQL or live AI integration.
+
+
+The [offline reporting/error handling example](../examples/seo-reporting-error-fixtures/README.md) covers the final two observed SEO audit component designs, excluding messaging. All 13 SEO audit-family designs have been reviewed. The 10 illustrative portfolio projects numbered 29–38 represent selected concepts, not direct exports or proof of equivalent revisions. Original source and connected execution validation remain pending. The wider 67-workflow inventory reconciliation is not complete.

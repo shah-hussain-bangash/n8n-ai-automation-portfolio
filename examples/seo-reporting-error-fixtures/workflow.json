@@ -1,0 +1,49 @@
+{
+  "name": "Offline SEO Reporting and Error Handling",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000111"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst mode=input.mode??\"digest\",testMode=input.testMode??true,emailEnabled=input.emailEnabled??false;\nif(![\"alert\",\"digest\",\"portfolio\"].includes(mode)||typeof testMode!==\"boolean\"||typeof emailEnabled!==\"boolean\")throw Error(\"Invalid fixture reporting options\");\nconst id=v=>typeof v===\"string\"&&/^fixture-[A-Za-z0-9_-]{1,48}$/.test(v);\nconst sites=input.sites??[],errors=input.errors??[];\nif(!Array.isArray(sites)||!Array.isArray(errors)||sites.length>10000||errors.length>10000)throw Error(\"Invalid fixture lists\");\nconst counts={checked:0,successful:0,warning:0,critical:0,failed:0,newIssues:0,resolvedIssues:0};\nconst siteIds=new Set(),alertCandidates=[],seenIssues=new Set();let sum=0,scored=0;\nfor(const s of sites){\n if(!id(s?.siteId)||siteIds.has(s.siteId)||![\"successful\",\"warning\",\"critical\",\"failed\"].includes(s.outcome)||!Array.isArray(s.issues??[]))throw Error(\"Invalid or duplicate fixture site\");\n siteIds.add(s.siteId);counts.checked++;counts[s.outcome]++;\n if(s.score!==undefined&&s.score!==null){if(!Number.isFinite(s.score)||s.score<0||s.score>100)throw Error(\"Invalid fixture score\");sum+=s.score;scored++;}\n for(const i of s.issues??[]){\n  if(!id(i?.issueId)||!/^P[0-4]$/.test(i.severity)||![\"new\",\"worsened\",\"existing\",\"improved\",\"resolved\",\"not_rechecked\"].includes(i.state))throw Error(\"Invalid fixture issue\");\n  const key=JSON.stringify([s.siteId,i.issueId]);if(seenIssues.has(key))throw Error(\"Duplicate fixture issue\");seenIssues.add(key);\n  if(i.state===\"new\")counts.newIssues++;if(i.state===\"resolved\")counts.resolvedIssues++;\n  if([\"new\",\"worsened\"].includes(i.state)&&(i.severity===\"P0\"||i.severity===\"P1\"&&i.important===true))alertCandidates.push({siteId:s.siteId,issueId:i.issueId,reason:\"changed_critical_issue\",severity:i.severity});\n }\n if(s.downtime===true)alertCandidates.push({siteId:s.siteId,reason:\"downtime\"});\n if(s.majorAnomaly===true)alertCandidates.push({siteId:s.siteId,reason:\"major_anomaly_review\"});\n}\nconst groups=new Map(),eventIds=new Map();let repeatedEvents=0;\nconst kinds=[\"timeout\",\"provider_error\",\"configuration\",\"invalid_response\",\"storage_error\",\"unknown\"];\nconst stages=[\"health\",\"technical\",\"on_page\",\"search\",\"analytics\",\"performance\",\"scoring\",\"advisory\",\"storage\",\"reporting\"];\nfor(const e of errors){\n if(!id(e?.siteId)||!id(e.eventId)||!stages.includes(e.stage)||!kinds.includes(e.kind)||typeof e.important!==\"boolean\"||\n   !(e.httpStatus===undefined||Number.isInteger(e.httpStatus)&&e.httpStatus>=100&&e.httpStatus<=599))throw Error(\"Invalid fixture error\");\n const key=JSON.stringify([e.siteId,e.stage,e.kind,e.httpStatus??null]);\n const eventSignature=JSON.stringify([key,e.important]);\n if(eventIds.has(e.eventId)){if(eventIds.get(e.eventId)!==eventSignature)throw Error(\"Conflicting fixture event identity\");repeatedEvents++;continue;}\n eventIds.set(e.eventId,eventSignature);\n const record=groups.get(key)??{key,siteId:e.siteId,stage:e.stage,kind:e.kind,httpStatus:e.httpStatus??null,occurrences:0,important:false};\n record.occurrences++;record.important=record.important||e.important;groups.set(key,record);\n}\nfor(const e of groups.values())if(e.important)alertCandidates.push({siteId:e.siteId,reason:\"important_error\",errorKey:e.key});\nconst hasContent=mode===\"alert\"?alertCandidates.length>0:counts.checked>0||groups.size>0;\nreturn [{json:{scope:\"synthetic_offline_only\",mode,testMode,report:{title:(testMode?\"[TEST] \":\"\")+mode.toUpperCase()+\" SEO REPORT\",hasContent,counts,averageReportedScore:scored?sum/scored:null,scoredSites:scored,alertCandidates,errorGroups:[...groups.values()],repeatedEvents},delivery:{emailDraftEligible:hasContent&&emailEnabled&&!testMode,reviewRequired:true,sendEnabled:false}}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Prepare safe report fixtures",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000112"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Prepare safe report fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
