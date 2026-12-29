@@ -86,3 +86,5 @@ The [offline CRM activity reporting example](../examples/crm-activity-reporting/
 
 
 The [offline organization matching example](../examples/organization-criteria-matching/README.md) illustrates selected criteria-filtering concepts from a separate upstream lead-finder design, not the existing lead ingestion or outreach projects. Original source JSON was not obtained; external discovery, contact extraction, storage, and connected execution remain unverified and are not reproduced.
+
+The [offline cross-channel reply pool review example](../examples/reply-pool-review/README.md) documents selected combined-channel consent and review concepts from a separate reply-to-pool design, compared against existing Projects 02, 03, 04, 11, 21 and 40. The original source JSON was not obtained; real matching, classification and connected lead-pool writes remain unverified and are not reproduced.

@@ -1,0 +1,69 @@
+{
+  "scope": "Local Node.js Code-node fixture and static checks; not native n8n or live execution",
+  "verifiedDate": "2026-12-29",
+  "workflowSha256": "776c7363bb801942a4424f6e4496e08540aa592f09df79847efdda356d33c959",
+  "passed": 15,
+  "total": 15,
+  "cases": [
+    {
+      "name": "inactive and offline structure",
+      "status": "passed"
+    },
+    {
+      "name": "email interest held",
+      "status": "passed"
+    },
+    {
+      "name": "WhatsApp interest held",
+      "status": "passed"
+    },
+    {
+      "name": "cross-channel consent precedence",
+      "status": "passed"
+    },
+    {
+      "name": "pre-existing suppression",
+      "status": "passed"
+    },
+    {
+      "name": "negative conflict held",
+      "status": "passed"
+    },
+    {
+      "name": "unknown intent held",
+      "status": "passed"
+    },
+    {
+      "name": "unmatched lead excluded",
+      "status": "passed"
+    },
+    {
+      "name": "exact replay deduped",
+      "status": "passed"
+    },
+    {
+      "name": "conflicting replay fails closed",
+      "status": "passed"
+    },
+    {
+      "name": "malformed event rejected",
+      "status": "passed"
+    },
+    {
+      "name": "nonfixture identifier rejected",
+      "status": "passed"
+    },
+    {
+      "name": "batch bound",
+      "status": "passed"
+    },
+    {
+      "name": "extra fields excluded and no send or write",
+      "status": "passed"
+    },
+    {
+      "name": "stable output on event reorder",
+      "status": "passed"
+    }
+  ]
+}

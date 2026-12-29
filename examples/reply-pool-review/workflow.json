@@ -1,0 +1,47 @@
+{
+  "name": "Offline Cross-Channel Reply Pool Review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "373a9fe7-bd04-4bee-90aa-000000000141",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input=$input.first().json;\nconst validId=v=>typeof v==='string' && /^fixture-[a-z0-9-]{1,40}$/.test(v);\nconst list=v=>Array.isArray(v)&&v.length<=100&&v.every(validId);\nconst base={sendEnabled:false,writeEnabled:false,requiresHumanReview:true};\nconst fail=reason=>[{json:{...base,status:'rejected',reason,candidates:[],decisions:[]}}];\nif(!list(input.knownLeads)||!list(input.suppressedLeads)||!Array.isArray(input.events)||input.events.length>100)return fail('invalid_input');\nif(input.suppressedLeads.some(x=>!input.knownLeads.includes(x)))return fail('invalid_suppression');\nconst known=new Set(input.knownLeads), suppressed=new Set(input.suppressedLeads), seen=new Map(), groups=new Map();\nlet duplicates=0, unmatched=0;\nfor(const e of input.events){\n if(!e||!validId(e.eventId)||!validId(e.leadId)||!['email','whatsapp'].includes(e.channel)||!['interested','not_interested','opt_out','unknown'].includes(e.intent))return fail('invalid_event');\n const normalized=JSON.stringify([e.leadId,e.channel,e.intent]);\n if(seen.has(e.eventId)){if(seen.get(e.eventId)!==normalized)return fail('conflicting_replay');duplicates++;continue;}\n seen.set(e.eventId,normalized);\n if(!known.has(e.leadId)){unmatched++;continue;}\n if(!groups.has(e.leadId))groups.set(e.leadId,new Set());\n groups.get(e.leadId).add(e.intent);\n}\nconst decisions=[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([leadId,intents])=>{\n const reason=suppressed.has(leadId)||intents.has('opt_out')?'suppressed':intents.has('not_interested')?'negative_or_conflicting':intents.has('unknown')?'uncertain':intents.has('interested')?'interested_review':'uncertain';\n return {leadId,reason};\n});\nreturn [{json:{...base,status:'review_only',uniqueEvents:seen.size,duplicates,unmatched,decisions,candidates:decisions.filter(d=>d.reason==='interested_review').map(d=>d.leadId)}}];"
+      },
+      "id": "373a9fe7-bd04-4bee-90aa-000000000142",
+      "name": "Review Synthetic Replies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Review Synthetic Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

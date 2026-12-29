@@ -193,3 +193,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## Organization criteria matching — 29 December 2026
 
 [Offline example](../../examples/organization-criteria-matching/README.md) · [12 passing local checks](../../examples/organization-criteria-matching/validation.json). A separate unpublished upstream candidate-search design was observed with no saved executions. The illustrative implementation reviews only supplied fictional organization rows; tests cover criteria normalization, conflicts, deduplication, bounds and contact-field exclusion. Original export, actual provider search, native n8n runtime and connected execution remain unverified. No contact extraction, outreach, writes or production changes occurred.
+
+## Cross-channel reply pool review — 29 December 2026
+
+[Offline example](../../examples/reply-pool-review/README.md) · [15 passing local checks](../../examples/reply-pool-review/validation.json). A distinct unpublished cross-channel reply-to-pool design was observed with no saved executions. The example uses only fictional, caller-classified events and tests opt-out precedence, uncertainty, matching, replay and no-send/no-write behavior. Original source JSON, native n8n runtime and connected execution remain unverified. No messages, private data or production changes occurred.

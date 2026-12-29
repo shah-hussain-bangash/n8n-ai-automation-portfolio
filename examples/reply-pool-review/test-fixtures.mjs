@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const bytes=readFileSync(new URL('./workflow.json',import.meta.url));
+const w=JSON.parse(bytes);
+const run=(events=[],knownLeads=['fixture-a','fixture-b'],suppressedLeads=[])=>new Function('$input',w.nodes[1].parameters.jsCode)({first:()=>({json:{events,knownLeads,suppressedLeads}})})[0].json;
+const e=(id='1',lead='a',channel='email',intent='interested')=>({eventId:'fixture-'+id,leadId:'fixture-'+lead,channel,intent});
+const cases=[];
+function check(name,fn){fn();cases.push({name,status:'passed'});}
+check('inactive and offline structure',()=>{assert.equal(w.active,false);assert.deepEqual(w.nodes.map(n=>n.type),['n8n-nodes-base.manualTrigger','n8n-nodes-base.code']);assert.ok(w.nodes.every(n=>!n.credentials));assert.deepEqual(w.pinData,{});});
+check('email interest held',()=>assert.deepEqual(run([e()]).candidates,['fixture-a']));
+check('WhatsApp interest held',()=>assert.deepEqual(run([e('1','b','whatsapp')]).candidates,['fixture-b']));
+check('cross-channel consent precedence',()=>{const r=run([e(),e('2','a','whatsapp','opt_out')]);assert.deepEqual(r.candidates,[]);assert.equal(r.decisions[0].reason,'suppressed');});
+check('pre-existing suppression',()=>assert.equal(run([e()],['fixture-a'],['fixture-a']).decisions[0].reason,'suppressed'));
+check('negative conflict held',()=>assert.equal(run([e(),e('2','a','whatsapp','not_interested')]).decisions[0].reason,'negative_or_conflicting'));
+check('unknown intent held',()=>assert.equal(run([e(),e('2','a','email','unknown')]).decisions[0].reason,'uncertain'));
+check('unmatched lead excluded',()=>{const r=run([e('1','c')]);assert.equal(r.unmatched,1);assert.deepEqual(r.candidates,[]);});
+check('exact replay deduped',()=>{const r=run([e(),e()]);assert.equal(r.uniqueEvents,1);assert.equal(r.duplicates,1);});
+check('conflicting replay fails closed',()=>assert.equal(run([e(),e('1','a','email','opt_out')]).reason,'conflicting_replay'));
+check('malformed event rejected',()=>assert.equal(run([{...e(),intent:'other'}]).reason,'invalid_event'));
+check('nonfixture identifier rejected',()=>assert.equal(run([{...e(),leadId:'real-id'}]).reason,'invalid_event'));
+check('batch bound',()=>assert.equal(run(Array.from({length:101},(_,i)=>e(String(i)))).reason,'invalid_input'));
+check('extra fields excluded and no send or write',()=>{const r=run([{...e(),body:'SYNTHETIC-EXTRA'}]);assert.ok(!JSON.stringify(r).includes('SYNTHETIC-EXTRA'));assert.equal(r.sendEnabled,false);assert.equal(r.writeEnabled,false);assert.equal(r.requiresHumanReview,true);});
+check('stable output on event reorder',()=>assert.deepEqual(run([e(),e('2','b','whatsapp')]),run([e('2','b','whatsapp'),e()])));
+const result={scope:'Local Node.js Code-node fixture and static checks; not native n8n or live execution',verifiedDate:'2026-12-29',workflowSha256:createHash('sha256').update(bytes).digest('hex'),passed:cases.length,total:cases.length,cases};
+writeFileSync(new URL('./validation.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result));
