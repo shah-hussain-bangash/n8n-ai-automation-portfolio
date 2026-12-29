@@ -17,3 +17,7 @@ Classify known responses, distinguish absent results, reject invalid or cross-or
 Import [workflow.json](workflow.json) into disposable n8n, keeping it inactive. The example is authored from selected observed concepts, not a source export. It contains manual and Code nodes only; no credentials, schedules, HTTP fetches, sitemap XML parser, notifications or live integrations. Use synthetic inputs only.
 
 Run `node test-fixtures.mjs` from this directory to execute the actual exported Code-node text using a mocked input helper. [Validation](validation.json): nine passing local checks, including cap boundaries, deduplication, priority, invalid URLs, and missing versus failed status. Native import/runtime, robots directives, sitemap parsing, live response collection, and production execution remain unverified.
+
+### Native runner compatibility
+
+The first isolated native rehearsal rejected the default synthetic URL in the website-health example. The corrected Code node uses the Node standard URL parser if the global constructor is unavailable. For this **disposable self-hosted test only**, the JavaScript runner allows the `url` built-in module (`NODE_FUNCTION_ALLOW_BUILTIN=url`); no external modules, insecure mode, production settings or provider access are required. Re-run the local checks with `REHEARSE_URL_FALLBACK=1 node test-fixtures.mjs` to simulate the missing global constructor. Native re-verification is pending; cloud compatibility is not claimed.

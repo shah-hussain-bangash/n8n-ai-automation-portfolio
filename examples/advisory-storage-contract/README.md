@@ -27,3 +27,7 @@ Import [workflow.json](workflow.json) into disposable n8n and keep inactive. The
 - Run `python3 rehearse-storage.py`: [five passing actual local SQLite scenarios](storage-validation.json).
 
 The evidence is synthetic and local; native n8n import/runtime, connected OpenAI execution, PostgreSQL persistence, complete production schema, and source equivalence remain unverified. Nothing sends, publishes or changes audited websites.
+
+### Native runner compatibility
+
+The first isolated native rehearsal rejected the default synthetic URL in the website-health example. The corrected Code node uses the Node standard URL parser if the global constructor is unavailable. For this **disposable self-hosted test only**, the JavaScript runner allows the `url` built-in module (`NODE_FUNCTION_ALLOW_BUILTIN=url`); no external modules, insecure mode, production settings or provider access are required. Re-run the local checks with `REHEARSE_URL_FALLBACK=1 node test-fixtures.mjs` to simulate the missing global constructor. Native re-verification is pending; cloud compatibility is not claimed.

@@ -29,6 +29,8 @@ def main():
                "N8N_DIAGNOSTICS_ENABLED": "false", "N8N_VERSION_NOTIFICATIONS_ENABLED": "false",
                "N8N_TEMPLATES_ENABLED": "false", "N8N_LOG_LEVEL": "info",
                "N8N_RUNNERS_ENABLED": "true", "N8N_RUNNERS_BROKER_PORT": port,
+               "NODE_FUNCTION_ALLOW_BUILTIN": "url", "NODE_FUNCTION_ALLOW_EXTERNAL": "",
+               "N8N_RUNNERS_INSECURE_MODE": "false",
                "N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS": "true"}
         version = invoke(env, "--version").stdout.strip().splitlines()[-1]
         assert version == "2.50.6", version
@@ -77,8 +79,11 @@ def main():
                          "sha256": sha256(raw[path]).hexdigest(), "inactive": True})
             wf = actual[fixture["name"]]
             terminal = wf["nodes"][-1]["name"]
-            result = read_result(invoke(env, "execute", f"--id={wf['id']}", "--rawOutput").stdout)
-            assert result is not None and not result.get("error"), path
+            cli = invoke(env, "execute", f"--id={wf['id']}", "--rawOutput", allow_failure=True)
+            result = read_result(cli.stdout)
+            if cli.returncode or result is None or result.get("error"):
+                message = (result or {}).get("error", {}).get("message", "No successful terminal result")
+                raise RuntimeError(f"{path}: {message}")
             assert result.get("lastNodeExecuted") == terminal, path
             assert set(result["runData"]) == {n["name"] for n in wf["nodes"]}, path
             report = result["runData"][terminal][-1]["data"]["main"][0][0]["json"]

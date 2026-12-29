@@ -339,3 +339,7 @@ The portfolio documents **42 projects**, including **24 core exports** with thei
 ## Visual gallery
 
 Browse [35 architecture diagrams, dashboard concepts and historical screenshots](docs/GALLERY.md). The gallery labels the image types and explains where depicted capabilities extend beyond the workflow exports.
+
+### Native SEO and analytics compatibility review
+
+The first native test uncovered a synthetic URL parsing compatibility issue. The eight affected illustrative examples now pass 91 existing local checks in both normal Node and simulated missing-global modes. [Failure and regression evidence](docs/evidence/2026-12-29/seo-native-compatibility-review.json). Native retest pending; no actual provider integration or SEO impact is claimed.

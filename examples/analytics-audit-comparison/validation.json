@@ -1,6 +1,6 @@
 {
   "scope": "Offline synthetic fixtures of exported Code node; not native n8n or live audit",
-  "workflow_sha256": "b42acec4cd1a46325d029ca0864f0168917fbdf37cb57eb5e103787a26784519",
+  "workflow_sha256": "962b702d34fff73d83c97584d64109ef5357503b0d5507d1d3c0715fb90237c3",
   "passed": 13,
   "failed": 0,
   "results": [

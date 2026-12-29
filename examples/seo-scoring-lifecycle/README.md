@@ -20,3 +20,7 @@ Output: category status, score coverage, score delta where comparable, lifecycle
 ## Setup and evidence
 
 Import [workflow.json](workflow.json) into disposable n8n and keep inactive. It has manual and Code nodes only and is independently authored, not a direct source export. Use only synthetic fixtures. Without input it reports no coverage. Run `node test-fixtures.mjs` to execute the actual Code-node text with mocked input. [Validation](validation.json) records 14 passing local checks including unavailable/incomplete coverage, issue identity, severity transitions, thresholds and prevention of false resolution. Native n8n runtime, connected execution, and source equivalence remain unverified.
+
+### Native runner compatibility
+
+The first isolated native rehearsal rejected the default synthetic URL in the website-health example. The corrected Code node uses the Node standard URL parser if the global constructor is unavailable. For this **disposable self-hosted test only**, the JavaScript runner allows the `url` built-in module (`NODE_FUNCTION_ALLOW_BUILTIN=url`); no external modules, insecure mode, production settings or provider access are required. Re-run the local checks with `REHEARSE_URL_FALLBACK=1 node test-fixtures.mjs` to simulate the missing global constructor. Native re-verification is pending; cloud compatibility is not claimed.

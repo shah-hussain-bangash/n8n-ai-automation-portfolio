@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-29",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52506647553",
+    "job_id": 162441805705,
+    "tested_commit": "79dd6c75896a244e76d9b65d44710c4f94e3f180",
+    "conclusion": "failure",
+    "step": "Rehearse ten inactive examples",
+    "observed_error": "Invalid synthetic origin [line 4]",
+    "observed_at_utc": "2026-12-29T11:05:35Z"
+  },
+  "interpretation": "Likely missing global URL constructor in restricted runtime; not directly confirmed by the failed log. Eight illustrative exports use URL constructor.",
+  "remediation": "Use standard Node URL parser via restricted url built-in fallback; disposable runner allows url only; no insecure mode.",
+  "local_regression": {
+    "normal": 91,
+    "fallback_simulated_missing_global": 91,
+    "failed": 0,
+    "results_identical": true,
+    "files": [
+      {
+        "path": "examples/website-health-fixtures/validation.json",
+        "passed_each_mode": 9,
+        "failed_each_mode": 0,
+        "workflow_sha256": "a4f72b2e8a2524669478bf1b6f5904df6fc395734c4d5bf4cfea165bc82daabe"
+      },
+      {
+        "path": "examples/technical-seo-fixtures/validation.json",
+        "passed_each_mode": 11,
+        "failed_each_mode": 0,
+        "workflow_sha256": "4e30c93839804731848b3ec8e5959527e3be0697cb48e35fb2e4681293701e9f"
+      },
+      {
+        "path": "examples/on-page-seo-fixtures/validation.json",
+        "passed_each_mode": 9,
+        "failed_each_mode": 0,
+        "workflow_sha256": "4f1c6d27db76caf50381c5ac5c3d324c5334b40a14fb4625322277306047261e"
+      },
+      {
+        "path": "examples/content-keyword-fixtures/validation.json",
+        "passed_each_mode": 9,
+        "failed_each_mode": 0,
+        "workflow_sha256": "b26cb1069d7275dc2a9822bada5802e811cab4a25be7a3687785cb25c153a72a"
+      },
+      {
+        "path": "examples/analytics-audit-comparison/validation.json",
+        "passed_each_mode": 13,
+        "failed_each_mode": 0,
+        "workflow_sha256": "962b702d34fff73d83c97584d64109ef5357503b0d5507d1d3c0715fb90237c3"
+      },
+      {
+        "path": "examples/seo-scoring-lifecycle/validation.json",
+        "passed_each_mode": 14,
+        "failed_each_mode": 0,
+        "workflow_sha256": "26ba41899f9864c2b170ff8a24167febe2e3ab72f3e204031c5e659cff8e90b8"
+      },
+      {
+        "path": "examples/pagespeed-cwv-fixtures/validation.json",
+        "passed_each_mode": 15,
+        "failed_each_mode": 0,
+        "workflow_sha256": "9d8d2bcfc4f0872d121ae05724d5c6e91aaf64a24a16fea2ff60c6c6d0b330af"
+      },
+      {
+        "path": "examples/advisory-storage-contract/validation.json",
+        "passed_each_mode": 11,
+        "failed_each_mode": 0,
+        "workflow_sha256": "7b5ebb483f018ad8445fb0ce25e0dfa45cbc33073274c353e362d532813cf6c9"
+      }
+    ]
+  },
+  "native_retest": "pending",
+  "limitations": "No production workflow, schedule, credentials, provider access or site tests. No native pass claimed; failure log excerpt excludes transient tokens."
+}

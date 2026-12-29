@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const raw=readFileSync(new URL('./workflow.json',import.meta.url),'utf8');
 const w=JSON.parse(raw);const code=w.nodes[1].parameters.jsCode;
-const execute=input=>new Function('$input',code)({first:()=>({json:input})})[0].json;
+const execute=input=>{const env={first:()=>({json:input})};return process.env.REHEARSE_URL_FALLBACK==='1' ? new Function('URL','require','$input',code)(undefined,createRequire(import.meta.url),env)[0].json : new Function('$input',code)(env)[0].json;};
 const results=[];const check=(name,fn)=>{try{fn();results.push({name,status:'passed'});}catch(e){results.push({name,status:'failed',error:e.message});}};
 check('inactive credential-free offline nodes',()=>{assert.equal(w.active,false);assert.deepEqual(w.nodes.map(n=>n.type),['n8n-nodes-base.manualTrigger','n8n-nodes-base.code']);assert.ok(w.nodes.every(n=>!n.credentials));assert.deepEqual(w.pinData,{});});
 const i=(props={})=>({url:'https://demo.invalid/a',type:'index_issue',severity:'P2',...props});

@@ -182,3 +182,7 @@ The 32-entry follow-up includes 20 designs represented by 16 additional portfoli
 ## Native reliability example validation — 29 December 2026
 
 The [successful isolated n8n 2.50.6 run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52503435361) verified two inactive imports and four synthetic terminal-result cases for the monitoring completion gate and Drive quota guard. [Permanent evidence](evidence/2026-12-29/reliability-native-n8n.json). The source designs, connected provider behavior and production repairs remain unresolved; project count remains 42.
+
+## SEO native compatibility follow-up — 29 December 2026
+
+[Failure and regression evidence](evidence/2026-12-29/seo-native-compatibility-review.json): the first ten-example native run failed in website-health URL validation. Eight illustrative examples now use a standard URL fallback and pass existing local tests in both normal and simulated missing-global modes. Native retest remains pending; no source exports or production changes. Portfolio count remains 42.

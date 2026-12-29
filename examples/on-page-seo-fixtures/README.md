@@ -17,3 +17,7 @@ The 20–65 title, 70–160 description and 250-word review thresholds, per-page
 Import [workflow.json](workflow.json) into a disposable n8n instance and keep it inactive. It includes only manual and Code nodes; no credentials, schedule, network calls or live integrations. The file is independently authored from selected design concepts, not the source export. Use synthetic inputs only.
 
 Run `node test-fixtures.mjs` to execute the exported Code-node text with a mocked input helper. [Validation](validation.json) records nine passing local checks including duplicate detection, metadata absence, heading/alt handling and bounded link counts. Native n8n import/runtime and actual website checking remain unverified.
+
+### Native runner compatibility
+
+The first isolated native rehearsal rejected the default synthetic URL in the website-health example. The corrected Code node uses the Node standard URL parser if the global constructor is unavailable. For this **disposable self-hosted test only**, the JavaScript runner allows the `url` built-in module (`NODE_FUNCTION_ALLOW_BUILTIN=url`); no external modules, insecure mode, production settings or provider access are required. Re-run the local checks with `REHEARSE_URL_FALLBACK=1 node test-fixtures.mjs` to simulate the missing global constructor. Native re-verification is pending; cloud compatibility is not claimed.
