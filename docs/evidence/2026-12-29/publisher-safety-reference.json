@@ -1,0 +1,107 @@
+{
+  "scope": "Synthetic local SQLite transaction and simulated receipt/readback decisions; no actual platform calls",
+  "case_count": 21,
+  "cases": [
+    {
+      "case": "valid_lifecycle",
+      "status": "passed"
+    },
+    {
+      "case": "no_approval",
+      "status": "passed"
+    },
+    {
+      "case": "string_approval",
+      "status": "passed"
+    },
+    {
+      "case": "expire_before_claim",
+      "status": "passed"
+    },
+    {
+      "case": "modified_text",
+      "status": "passed"
+    },
+    {
+      "case": "modified_media",
+      "status": "passed"
+    },
+    {
+      "case": "modified_destination",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_topic",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_payload_other_topic",
+      "status": "passed"
+    },
+    {
+      "case": "approval_reuse",
+      "status": "passed"
+    },
+    {
+      "case": "distinct_destination",
+      "status": "passed"
+    },
+    {
+      "case": "concurrent_reservation",
+      "status": "passed"
+    },
+    {
+      "case": "concurrent_claim",
+      "status": "passed"
+    },
+    {
+      "case": "uncertain_no_resend",
+      "status": "passed"
+    },
+    {
+      "case": "crash_after_claim",
+      "status": "passed"
+    },
+    {
+      "case": "acknowledgement_not_delivery",
+      "status": "passed"
+    },
+    {
+      "case": "wrong_readback",
+      "status": "passed"
+    },
+    {
+      "case": "missing_receipt",
+      "status": "passed"
+    },
+    {
+      "case": "replay_after_verified",
+      "status": "passed"
+    },
+    {
+      "case": "receipt_reuse",
+      "status": "passed"
+    },
+    {
+      "case": "fixture_only",
+      "status": "passed"
+    }
+  ],
+  "implementation_sha256": "5fafd7a17b9444a77f07676cb2c04bd09bc16a2d4abd34f5ebcdb081535cb381",
+  "network_calls": 0,
+  "production_changes": false,
+  "verified_on": "2026-12-29",
+  "local_test_result": "21/21",
+  "github_actions_result": "21/21",
+  "comparison": "matching implementation fingerprint and all case results",
+  "run_id": 52517658202,
+  "job_id": 162478828833,
+  "artifact_id": 18142958052,
+  "commit": "0fbdcc1a37c64e15423cf4b9c6280d351ed9aea6",
+  "run_conclusion": "success",
+  "limitations": [
+    "Python/SQLite reference, not native n8n execution.",
+    "Simulated approvals and receipts only, no connected platform delivery.",
+    "Original n8n JSON and production schedules unchanged."
+  ]
+}

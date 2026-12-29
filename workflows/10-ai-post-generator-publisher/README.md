@@ -32,3 +32,5 @@ Prepared from the owner-supplied export `Post Generator & Publisher (Test - LLG)
 ## Supplemental transactional publication safety reference
 
 [Reference implementation and test scope](publisher-safety/README.md). The prototype exercises atomic SQLite reservation and dispatch claim, exact content-bound approval, duplicate payload rejection, uncertain outcome recovery and independent simulated delivery readback. It is separate from the n8n workflow; no live posting or integration is performed. The production Google Sheets concurrency limitation remains.
+
+[21/21 verified local and hosted reference cases](../../docs/evidence/2026-12-29/publisher-safety-reference.json) · [Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52517658202). Matching implementation fingerprints and results show the local transaction protections and simulated delivery readback; no real provider integration or posts. This evidence is separate from the previously recorded 12 native workflow cases.

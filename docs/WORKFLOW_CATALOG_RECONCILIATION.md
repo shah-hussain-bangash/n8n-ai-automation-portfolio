@@ -206,3 +206,8 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## Editorial safety review validation — 29 December 2026
 
 [21 passing advisory decisions](evidence/2026-12-29/editorial-safety-native-n8n.json) in two native executions and an inactive import round-trip extend Project 27 without altering its original source-derived example. The supplemental fixture-only gate covers duplicates, retry recommendations, uncertain append reconciliation and draft-specific approval. No actual reservation, provider calls or publishing were performed; portfolio remains 42 projects.
+
+
+## Publisher transactional safety reference — 29 December 2026
+
+[21/21 local and hosted SQLite reference tests](evidence/2026-12-29/publisher-safety-reference.json) supplement existing Project 10; the original inactive n8n export remains unchanged. Atomic local reservations and simulated delivery reconciliation are verified only in the fixture reference. Production integration and actual delivery remain unverified. Portfolio count remains 42.

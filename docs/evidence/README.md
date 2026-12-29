@@ -277,3 +277,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native editorial safety review — 29 December 2026
 
 [Permanent evidence](2026-12-29/editorial-safety-native-n8n.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52515428720). One inactive public round-trip and 21/21 synthetic decision cases across two native manual executions passed. Normalized duplicate and incomplete-ledger rejection, bounded model retry recommendations, uncertain append reconciliation and exact draft approval/reservation checks were verified. All writes, automatic retries and publication remained disabled. This is a separate advisory prototype; no real provider calls, durable reservation or approval service. Original example fingerprint unchanged.
+
+## Publisher transactional safety reference — 29 December 2026
+
+[Permanent evidence](2026-12-29/publisher-safety-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52517658202). All 21 local and hosted Python/SQLite synthetic cases passed with matching fingerprints and results. Verified real local transaction contention, exact intent approval, duplicate payload and topic checks, one claim, crash and uncertain-outcome hold, and simulated readback reconciliation. No n8n or platform integration, no real delivery or production changes. Counted separately from native n8n tests.

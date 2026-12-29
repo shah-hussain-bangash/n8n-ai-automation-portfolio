@@ -47,6 +47,8 @@ The separate [CRM backup authenticated loopback rehearsal](evidence/2026-12-29/c
 
 The supplemental [editorial safety decision rehearsal](evidence/2026-12-29/editorial-safety-native-n8n.json) passed **21/21 synthetic decision cases** in two native manual executions, with one public inactive round-trip check. The original example stayed unchanged. This adds advisory coverage, not production execution, provider integration or atomic reservation. The 47 prior native cases are tracked separately.
 
+The separate [publisher transactional reference](evidence/2026-12-29/publisher-safety-reference.json) passed **21/21 local and GitHub Actions synthetic SQLite tests**. It verifies atomic local reservation and claim, exact content-bound approval, duplicate prevention, uncertain outcome recovery and simulated receipt readback. It is not n8n execution or real platform delivery; do not add the two repeated runs as separate test cases.
+
 ## Operational findings and open verification
 
 | Area | Recorded observation | Remaining work |
@@ -55,6 +57,7 @@ The supplemental [editorial safety decision rehearsal](evidence/2026-12-29/edito
 | Website monitoring | Three saved schedules succeeded at the trigger only; published trigger disconnected. [Evidence](evidence/2026-12-29/website-monitoring-trigger-review.json) | Original source and version diff, approved repair, terminal result coverage. |
 | Drive routing | Inspected saved errors reported trigger quota exhaustion. [Evidence](evidence/2026-12-29/drive-trigger-quota-review.json) | Authorized quota/configuration review, source export and connected synthetic transfer. |
 | CRM backup receiver | An authenticated POST and Drive binary upload design was observed; no saved executions. [Project 28](../examples/crm-backup-file-receiver/README.md) | [Isolated authentication, multipart and local integrity/recovery: 6/6](evidence/2026-12-29/crm-backup-loopback-native-n8n.json). Dedicated Drive upload, independently retrieved file integrity and real CRM restore remain unverified. |
+| AI Post Generator and Publisher | Existing 12/12 native tests and [21/21 local transactional reference cases](evidence/2026-12-29/publisher-safety-reference.json). | Actual n8n integration, trusted approval, shared production storage and independent social delivery remain unverified. |
 | Editorial topic queue | Sanitized source-derived inactive import and local fixture validation. [Project 27](../examples/ai-editorial-topic-queue/README.md) | [21/21 advisory decision cases](evidence/2026-12-29/editorial-safety-native-n8n.json); real Sheets/Gemini costs, atomic reservation, trusted approval, independent append confirmation and actual retry controls remain unverified. |
 | Follow-up illustrative projects | Public examples have their own validation scope, not source equivalence. | Obtain authorized original exports if available; verify provider access and production readiness separately. |
 

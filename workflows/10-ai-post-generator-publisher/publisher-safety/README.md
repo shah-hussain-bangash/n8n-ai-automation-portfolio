@@ -26,3 +26,7 @@ flowchart LR
 Run `python3 test_publisher_ledger.py` from this directory (standard library, Python 3.12 tested). Every case creates a disposable SQLite database. The suite tests real concurrent local transactions and simulated provider receipt states. All identifiers and content are fictional. No provider credentials, production schedules, API requests or customer data.
 
 This is a reference implementation to evaluate before authorizing integration into the production publisher. The current n8n example still requires serialization and connected rehearsal.
+
+## Verified evidence — 29 December 2026
+
+[Permanent report](../../../docs/evidence/2026-12-29/publisher-safety-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52517658202). All 21 local and hosted cases passed with matching implementation fingerprints and case results. Two competing reservation attempts and two competing claims each produced exactly one accepted operation. Reopening an uncertain or in-flight record held redispatch; an independently supplied matching fictional readback could reconcile the record. No external delivery was attempted.
