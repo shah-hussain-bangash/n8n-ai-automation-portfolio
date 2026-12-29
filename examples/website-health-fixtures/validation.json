@@ -1,0 +1,44 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; not native n8n or live audit",
+  "workflow_sha256": "c2191f3a731059e4041370568b5f01e47fcf2f83a3feca0416d96a93d1bce128",
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "default test mode caps two",
+      "status": "passed"
+    },
+    {
+      "name": "daily 50 weekly 200 monthly 500",
+      "status": "passed"
+    },
+    {
+      "name": "priority descending",
+      "status": "passed"
+    },
+    {
+      "name": "duplicates and fragments collapsed with max priority",
+      "status": "passed"
+    },
+    {
+      "name": "cross-origin and invalid URLs rejected",
+      "status": "passed"
+    },
+    {
+      "name": "status failures and missing separated",
+      "status": "passed"
+    },
+    {
+      "name": "empty list",
+      "status": "passed"
+    },
+    {
+      "name": "invalid mode and nonfixture origin rejected",
+      "status": "passed"
+    }
+  ]
+}

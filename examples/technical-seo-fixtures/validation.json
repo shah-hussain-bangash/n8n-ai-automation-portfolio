@@ -1,0 +1,52 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; not native n8n or live audit",
+  "workflow_sha256": "85ffc57be15ae7562562d193d50398810b50d408f9c677d224164e5d3d0668a8",
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "server and client status independent",
+      "status": "passed"
+    },
+    {
+      "name": "redirect is review, content not checked",
+      "status": "passed"
+    },
+    {
+      "name": "indexing and sitemap flags distinct",
+      "status": "passed"
+    },
+    {
+      "name": "missing evidence not treated as finding",
+      "status": "passed"
+    },
+    {
+      "name": "alternate canonical review, not definitive error",
+      "status": "passed"
+    },
+    {
+      "name": "invalid canonical and JSON-LD",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP and mixed content",
+      "status": "passed"
+    },
+    {
+      "name": "markup fields only on explicit false",
+      "status": "passed"
+    },
+    {
+      "name": "invalid/nonfixture URLs rejected and missing status not success",
+      "status": "passed"
+    },
+    {
+      "name": "empty list",
+      "status": "passed"
+    }
+  ]
+}

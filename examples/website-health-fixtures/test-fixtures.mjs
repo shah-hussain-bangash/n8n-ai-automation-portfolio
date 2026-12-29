@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const raw=readFileSync(new URL('./workflow.json',import.meta.url),'utf8');
+const w=JSON.parse(raw);const code=w.nodes[1].parameters.jsCode;
+const execute=input=>new Function('$input',code)({first:()=>({json:input})})[0].json;
+const results=[];const check=(name,fn)=>{try{fn();results.push({name,status:'passed'});}catch(e){results.push({name,status:'failed',error:e.message});}};
+check('inactive credential-free offline nodes',()=>{assert.equal(w.active,false);assert.deepEqual(w.nodes.map(n=>n.type),['n8n-nodes-base.manualTrigger','n8n-nodes-base.code']);assert.ok(w.nodes.every(n=>!n.credentials));assert.deepEqual(w.pinData,{});});
+check('default test mode caps two',()=>{const r=execute({});assert.equal(r.crawlUrls.length,2);assert.equal(r.deferred,1);});
+check('daily 50 weekly 200 monthly 500',()=>{const sitemapEntries=Array.from({length:550},(_,i)=>({url:'https://demo.invalid/'+i}));for(const [runType,n] of [['daily',50],['weekly',200],['monthly',500]])assert.equal(execute({runType,testMode:false,sitemapEntries}).crawlUrls.length,n);});
+check('priority descending',()=>{const r=execute({sitemapEntries:[{url:'https://demo.invalid/a',priority:0.1},{url:'https://demo.invalid/b',priority:1}]});assert.equal(r.crawlUrls[0].url,'https://demo.invalid/b');});
+check('duplicates and fragments collapsed with max priority',()=>{const r=execute({sitemapEntries:[{url:'https://demo.invalid/a#b',priority:0.3},{url:'https://demo.invalid/a',priority:0.9}]});assert.equal(r.duplicates,1);assert.equal(r.unique,1);assert.equal(r.crawlUrls[0].priority,0.9);});
+check('cross-origin and invalid URLs rejected',()=>{const r=execute({sitemapEntries:[{url:'https://other.invalid/a'},{url:'wrong'},{url:'https://demo.invalid/a',priority:2}]});assert.equal(r.rejected,3);});
+check('status failures and missing separated',()=>{const r=execute({responses:{homepage:503,robots:301}});assert.deepEqual(r.checks,{homepage:'failed',robots:'redirect',sitemap:'not_supplied'});assert.deepEqual(r.failedChecks,['homepage']);});
+check('empty list',()=>assert.equal(execute({sitemapEntries:[]}).crawlUrls.length,0));
+check('invalid mode and nonfixture origin rejected',()=>{assert.throws(()=>execute({runType:'bad'}));assert.throws(()=>execute({origin:'https://example.com'}));});
+const report={scope:'Offline synthetic fixtures of exported Code node; not native n8n or live audit',workflow_sha256:createHash('sha256').update(raw).digest('hex'),passed:results.filter(r=>r.status==='passed').length,failed:results.filter(r=>r.status==='failed').length,results};console.log(JSON.stringify(report,null,2));if(report.failed)process.exitCode=1;

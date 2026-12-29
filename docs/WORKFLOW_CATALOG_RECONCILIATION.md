@@ -59,3 +59,6 @@ The [CRM Backup File Receiver](../examples/crm-backup-file-receiver/README.md) i
 
 
 The [Offline SEO Audit Orchestration Rehearsal](../examples/seo-audit-orchestration-rehearsal/README.md) represents selected coordination concepts from a separate observed SEO audit design rather than Project 19's traffic collector orchestration. The source and child exports remain unavailable; the local fixtures verify only the new offline example, not the original workflow or live providers.
+
+
+Two additional distinct SEO component designs were observed: the [health/crawl planning example](../examples/website-health-fixtures/README.md) extends basic uptime monitoring and the [technical findings example](../examples/technical-seo-fixtures/README.md) is separate from traffic collection. Both are illustrative fixture implementations rather than source exports; original source definitions remain unverified.
