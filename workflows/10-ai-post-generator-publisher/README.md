@@ -28,3 +28,7 @@ The corrected workflow passed **12 of 12** isolated scenarios in n8n 2.50.6. The
 ## Source
 
 Prepared from the owner-supplied export `Post Generator & Publisher (Test - LLG).json`. It retains the board-game editorial prompt and uses the LinkedIn node for image upload and post creation.
+
+## Supplemental transactional publication safety reference
+
+[Reference implementation and test scope](publisher-safety/README.md). The prototype exercises atomic SQLite reservation and dispatch claim, exact content-bound approval, duplicate payload rejection, uncertain outcome recovery and independent simulated delivery readback. It is separate from the n8n workflow; no live posting or integration is performed. The production Google Sheets concurrency limitation remains.

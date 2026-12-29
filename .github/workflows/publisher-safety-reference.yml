@@ -1,0 +1,35 @@
+name: Publisher transactional safety reference
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publisher-safety-reference.yml'
+      - 'workflows/10-ai-post-generator-publisher/publisher-safety/publisher_ledger.py'
+      - 'workflows/10-ai-post-generator-publisher/publisher-safety/test_publisher_ledger.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Execute isolated transaction and receipt tests
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/publisher-evidence"
+          python3 'workflows/10-ai-post-generator-publisher/publisher-safety/test_publisher_ledger.py' > "$RUNNER_TEMP/publisher-evidence/result.json"
+          cat "$RUNNER_TEMP/publisher-evidence/result.json"
+      - name: Retain synthetic evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: publisher-safety-reference-evidence
+          path: ${{ runner.temp }}/publisher-evidence/
+          if-no-files-found: error
+          retention-days: 7
