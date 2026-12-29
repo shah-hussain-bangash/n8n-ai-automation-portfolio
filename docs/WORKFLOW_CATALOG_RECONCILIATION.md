@@ -80,3 +80,6 @@ Two separate downstream advisory and storage designs were reviewed. The [shared 
 
 
 The [offline reporting/error handling example](../examples/seo-reporting-error-fixtures/README.md) covers the final two observed SEO audit component designs, excluding messaging. All 13 SEO audit-family designs have been reviewed. The 10 illustrative portfolio projects numbered 29–38 represent selected concepts, not direct exports or proof of equivalent revisions. Original source and connected execution validation remain pending. The wider 67-workflow inventory reconciliation is not complete.
+
+
+The [offline CRM activity reporting example](../examples/crm-activity-reporting/README.md) documents selected aggregation concepts from a separate periodic reporting design rather than existing lead ingestion and outreach projects. Original source JSON and connected execution remain pending. The example deliberately omits ranking, live data and writes.

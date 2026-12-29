@@ -185,3 +185,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## SEO reporting and error handling — 29 December 2026
 
 [Shared offline example](../../examples/seo-reporting-error-fixtures/README.md) · [15 passing checks](../../examples/seo-reporting-error-fixtures/validation.json). Two unpublished component designs were reviewed with no saved executions. The fixture demonstrates critical-alert gating, test-mode suppression, safe error grouping and replay handling. No messages, database writes, source exports, native n8n runtime or production executions are claimed. The design review of the 13-workflow SEO audit family is complete; 10 illustrative projects (29–38) document selected distinct concepts, including consolidated related components. Original source exports and connected validation remain outstanding. This is design-review completion, not production deployment or live SEO progress.
+
+## CRM activity reporting — 29 December 2026
+
+[Offline example](../../examples/crm-activity-reporting/README.md) · [12 passing local checks](../../examples/crm-activity-reporting/validation.json). A distinct unpublished periodic CRM reporting design was observed with no saved executions. The illustrative workflow tests synthetic calendar periods, coverage-aware cohort rates and stable replay keys, with no individual ranking or actual records. Original export, native n8n runtime and live EspoCRM execution remain unverified. No production changes or private data are included.

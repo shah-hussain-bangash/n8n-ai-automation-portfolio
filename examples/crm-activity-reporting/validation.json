@@ -1,0 +1,56 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; no native n8n, CRM calls, employee data or writes",
+  "workflow_sha256": "46be62fe98bd3cdc285a72dfd4c324fea54a38cf85bb0d403cad7618ad0ab6ed",
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "complete weekly window accepted",
+      "status": "passed"
+    },
+    {
+      "name": "monthly boundaries and leap day",
+      "status": "passed"
+    },
+    {
+      "name": "invalid date and non-seven-day windows rejected",
+      "status": "passed"
+    },
+    {
+      "name": "active only and distinct identities",
+      "status": "passed"
+    },
+    {
+      "name": "cohort weighted team rate not average of individual rates",
+      "status": "passed"
+    },
+    {
+      "name": "partial source does not imply complete rate",
+      "status": "passed"
+    },
+    {
+      "name": "empty successful cohort zero but rate null",
+      "status": "passed"
+    },
+    {
+      "name": "missing and invalid metric remain unavailable",
+      "status": "passed"
+    },
+    {
+      "name": "stable record key on replay, period changes identity",
+      "status": "passed"
+    },
+    {
+      "name": "nonfixture ID rejected and raw fields stripped",
+      "status": "passed"
+    },
+    {
+      "name": "no ranking or writes and no data on empty cohort",
+      "status": "passed"
+    }
+  ]
+}

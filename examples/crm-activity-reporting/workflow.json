@@ -1,0 +1,49 @@
+{
+  "name": "Offline CRM Activity Reporting",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000121"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst rawPeriod=input.period??{type:\"weekly\",start:\"2026-12-21\",end:\"2026-12-27\"};\nconst period={type:rawPeriod.type,start:rawPeriod.start,end:rawPeriod.end};\nconst day=v=>{if(typeof v!==\"string\"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))throw Error(\"Invalid period date\");const d=new Date(v+\"T00:00:00Z\");if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==v)throw Error(\"Invalid period date\");return d;};\nconst start=day(period.start),end=day(period.end);\nif(period.type===\"weekly\"){if((end-start)/86400000!==6)throw Error(\"Expected seven-day fixture period\");}\nelse if(period.type===\"monthly\"){const next=new Date(start);next.setUTCMonth(next.getUTCMonth()+1);if(start.getUTCDate()!==1||end.getTime()!==next.getTime()-86400000)throw Error(\"Expected complete calendar-month fixture period\");}\nelse throw Error(\"Invalid fixture period type\");\nconst names=[\"leads\",\"calls\",\"meetings\",\"tasks\",\"opportunities\"];\nconst rows=input.agents??[];\nif(!Array.isArray(rows)||rows.length>10000)throw Error(\"Invalid fixture list\");\nconst seen=new Set(),records=[];let inactive=0;\nfunction metric(value){\n if(value===undefined)return {status:\"not_supplied\"};\n if(value?.status===\"error\")return {status:\"data_unavailable\"};\n if(value?.status===\"empty\")return {status:\"empty\",total:0,completed:0,rate:null};\n if(value?.status!==\"ok\"||!Number.isSafeInteger(value.total)||!Number.isSafeInteger(value.completed)||value.total<0||value.total>1000000000||value.completed<0||value.completed>value.total)\n  return {status:\"invalid\"};\n return {status:\"ok\",total:value.total,completed:value.completed,rate:value.total?value.completed/value.total:null};\n}\nfor(const row of rows){\n if(typeof row?.agentId!==\"string\"||!/^fixture-[A-Za-z0-9_-]{1,48}$/.test(row.agentId)||typeof row.active!==\"boolean\"||seen.has(row.agentId))throw Error(\"Invalid or duplicate fixture identity\");\n seen.add(row.agentId);if(!row.active){inactive++;continue;}\n const metrics=Object.fromEntries(names.map(name=>[name,metric(row.metrics?.[name])]));\n records.push({agentId:row.agentId,period:{...period},key:JSON.stringify([row.agentId,period.type,period.start,period.end]),metrics,writeEnabled:false});\n}\nconst team={};\nfor(const name of names){\n const available=records.map(r=>r.metrics[name]).filter(m=>[\"ok\",\"empty\"].includes(m.status));\n const total=available.reduce((s,m)=>s+m.total,0),completed=available.reduce((s,m)=>s+m.completed,0);\n const complete=records.length>0&&available.length===records.length;\n team[name]={reportedParticipants:available.length,expectedParticipants:records.length,status:complete?\"complete\":available.length?\"partial\":\"not_available\",\n   reportedTotal:available.length?total:null,reportedCompleted:available.length?completed:null,completeCohortRate:complete&&total?completed/total:null};\n}\nreturn [{json:{scope:\"synthetic_offline_only\",period,activeFixtures:records.length,inactiveFixtures:inactive,team,records,reviewRequired:true,writeEnabled:false}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Aggregate synthetic activity records",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000122"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Aggregate synthetic activity records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
