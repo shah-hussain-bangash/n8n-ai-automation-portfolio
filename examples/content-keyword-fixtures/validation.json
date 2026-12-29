@@ -1,0 +1,44 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; not native n8n or live audit",
+  "workflow_sha256": "829b7927c2425f71e2d57d9f5e65b0e832f7651f7ba3bd31762a1b6d4ec01c16",
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "content-only when GSC absent",
+      "status": "passed"
+    },
+    {
+      "name": "empty and invalid GSC reported separately",
+      "status": "passed"
+    },
+    {
+      "name": "high-impression low CTR and quick win",
+      "status": "passed"
+    },
+    {
+      "name": "decimal position bands are continuous",
+      "status": "passed"
+    },
+    {
+      "name": "zero impressions has null CTR",
+      "status": "passed"
+    },
+    {
+      "name": "query across distinct URLs marked possible only",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate row and invalid metrics excluded",
+      "status": "passed"
+    },
+    {
+      "name": "unknown content flags not treated as findings",
+      "status": "passed"
+    }
+  ]
+}

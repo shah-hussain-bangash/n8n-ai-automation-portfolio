@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const raw=readFileSync(new URL('./workflow.json',import.meta.url),'utf8');
+const w=JSON.parse(raw);const code=w.nodes[1].parameters.jsCode;
+const execute=input=>new Function('$input',code)({first:()=>({json:input})})[0].json;
+const results=[];const check=(name,fn)=>{try{fn();results.push({name,status:'passed'});}catch(e){results.push({name,status:'failed',error:e.message});}};
+check('inactive credential-free offline nodes',()=>{assert.equal(w.active,false);assert.deepEqual(w.nodes.map(n=>n.type),['n8n-nodes-base.manualTrigger','n8n-nodes-base.code']);assert.ok(w.nodes.every(n=>!n.credentials));assert.deepEqual(w.pinData,{});});
+const p=(props={})=>({url:'https://demo.invalid/a',...props});const q=(props={})=>({query:'fixture query',url:'https://demo.invalid/a',clicks:1,impressions:100,position:6,...props});
+check('content-only when GSC absent',()=>{const r=execute({pages:[p({wordCount:120,introWeak:true})]});assert.equal(r.dataState,'not_supplied');assert.deepEqual(r.candidates,[]);assert.ok(r.pageResults[0].findings.includes('short_content_review'));});
+check('empty and invalid GSC reported separately',()=>{assert.equal(execute({gsc:[]}).dataState,'empty');assert.equal(execute({gsc:{}}).dataState,'invalid');});
+check('high-impression low CTR and quick win',()=>{const r=execute({gsc:[q()]});assert.equal(r.candidates[0].ctr,0.01);assert.ok(r.candidates[0].tags.includes('high_impression_low_ctr_review'));assert.ok(r.candidates[0].tags.includes('quick_win_review'));});
+check('decimal position bands are continuous',()=>{for(const [position,tag] of [[3.9,'position_4_10_review'],[10.2,'position_11_20_review'],[20.5,'position_21_30_review']])assert.ok(execute({gsc:[q({position})]}).candidates[0].tags.includes(tag));});
+check('zero impressions has null CTR',()=>{const r=execute({gsc:[q({impressions:0,clicks:0})]}).candidates[0];assert.equal(r.ctr,null);assert.ok(!r.tags.includes('high_impression_low_ctr_review'));});
+check('query across distinct URLs marked possible only',()=>{const r=execute({gsc:[q(),q({url:'https://demo.invalid/b',query:' FIXTURE  QUERY '})]});assert.ok(r.candidates.every(c=>c.tags.includes('possible_cannibalization_review')));});
+check('duplicate row and invalid metrics excluded',()=>{const r=execute({gsc:[q(),q(),q({clicks:101}),q({url:'https://example.com'})]});assert.equal(r.rejectedRows,3);assert.equal(r.candidates.length,1);assert.ok(!r.candidates[0].tags.includes('possible_cannibalization_review'));});
+check('unknown content flags not treated as findings',()=>{const r=execute({pages:[p()]});assert.equal(r.pageResults[0].findings.length,0);assert.ok(r.pageResults[0].unknown.includes('introWeak'));});
+const report={scope:'Offline synthetic fixtures of exported Code node; not native n8n or live audit',workflow_sha256:createHash('sha256').update(raw).digest('hex'),passed:results.filter(r=>r.status==='passed').length,failed:results.filter(r=>r.status==='failed').length,results};console.log(JSON.stringify(report,null,2));if(report.failed)process.exitCode=1;

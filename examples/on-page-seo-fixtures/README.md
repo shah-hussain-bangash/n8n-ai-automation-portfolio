@@ -1,0 +1,19 @@
+# Offline On-Page SEO Findings
+
+An illustrative audit classifier for already-extracted page elements and link-status fixtures. It complements the [technical findings example](../technical-seo-fixtures/README.md), which focuses on HTTP, indexability and canonical signals.
+
+## Source review
+
+The separate unpublished callable source design showed crawl-list expansion, page retrieval, extraction, on-page analysis, link collection and status checking, and result aggregation. Its notes describe a read-only check of metadata, headings, word count, images, links and social metadata, and a bounded internal/external link sample. Its execution history displayed no saved executions. Original JSON was not obtained; the design is not proof of live retrieval or parsing.
+
+## Trigger, input, steps and output
+
+A manual trigger starts built-in synthetic fixtures. Optional Code-node input: `pages`, containing HTTPS `.invalid` URLs, extracted title/description, H1 count, word count, normalized image alt/decorative fields and link kind/status. Null or empty metadata can be reviewed separately from omitted fields. The classifier normalizes duplicate titles/descriptions, identifies H1/content/alt review signals, and samples up to 60 internal and 30 external link fixtures **per page**. It distinguishes failed, redirected, unavailable and deferred links. Output: per-page findings and unknown fields, link tallies and rejected count.
+
+The 20–65 title, 70–160 description and 250-word review thresholds, per-page sampling and duplicate normalization are illustrative choices, not verified source settings or universal SEO requirements. Multiple H1s, short copy or empty nondecorative alt text warrant context review. The example does not parse HTML or determine orphan pages, anchors, social metadata or canonical consistency.
+
+## Setup and evidence
+
+Import [workflow.json](workflow.json) into a disposable n8n instance and keep it inactive. It includes only manual and Code nodes; no credentials, schedule, network calls or live integrations. The file is independently authored from selected design concepts, not the source export. Use synthetic inputs only.
+
+Run `node test-fixtures.mjs` to execute the exported Code-node text with a mocked input helper. [Validation](validation.json) records nine passing local checks including duplicate detection, metadata absence, heading/alt handling and bounded link counts. Native n8n import/runtime and actual website checking remain unverified.

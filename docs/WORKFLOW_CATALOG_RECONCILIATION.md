@@ -62,3 +62,6 @@ The [Offline SEO Audit Orchestration Rehearsal](../examples/seo-audit-orchestrat
 
 
 Two additional distinct SEO component designs were observed: the [health/crawl planning example](../examples/website-health-fixtures/README.md) extends basic uptime monitoring and the [technical findings example](../examples/technical-seo-fixtures/README.md) is separate from traffic collection. Both are illustrative fixture implementations rather than source exports; original source definitions remain unverified.
+
+
+Two separate on-page and content audit designs were observed. The [on-page fixture example](../examples/on-page-seo-fixtures/README.md) covers extracted metadata and link findings; the [content and keyword fixture example](../examples/content-keyword-fixtures/README.md) covers quality flags and search-performance review categories, not merely rank retrieval. Original source exports were not obtained; the examples verify their own offline classification logic only.

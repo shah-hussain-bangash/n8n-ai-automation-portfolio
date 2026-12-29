@@ -1,0 +1,44 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; not native n8n or live audit",
+  "workflow_sha256": "62fd6429d55bb56dbe51506407f8b0c38060609375420a052b79dd9787dbe3fd",
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "unknown distinct from empty metadata",
+      "status": "passed"
+    },
+    {
+      "name": "title and description duplicate normalized",
+      "status": "passed"
+    },
+    {
+      "name": "H1 and word count review",
+      "status": "passed"
+    },
+    {
+      "name": "decorative images excluded and empty alt reviewed",
+      "status": "passed"
+    },
+    {
+      "name": "bounded link sampling 60 internal and 30 external",
+      "status": "passed"
+    },
+    {
+      "name": "link status distinguishes failure redirect unknown",
+      "status": "passed"
+    },
+    {
+      "name": "nonfixture and duplicate URLs rejected",
+      "status": "passed"
+    },
+    {
+      "name": "empty list safe",
+      "status": "passed"
+    }
+  ]
+}

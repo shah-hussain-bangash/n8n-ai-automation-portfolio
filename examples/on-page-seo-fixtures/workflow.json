@@ -1,0 +1,49 @@
+{
+  "name": "Offline On-Page SEO Findings",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000051"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst pages=input.pages??[{url:\"https://demo.invalid/a\",title:\"Example title\",description:\"\",h1Count:1,wordCount:180,images:[{alt:\"\"}],links:[{kind:\"internal\",status:404}]}];\nif(!Array.isArray(pages)||pages.length>10000)throw Error(\"Invalid fixture list\");\nconst rows=[],seen=new Set(),titles=new Map(),descriptions=new Map();let rejected=0;\nconst normalize=s=>s.trim().replace(/\\s+/g,\" \").toLowerCase();\nfor(const p of pages){let u;try{u=new URL(p?.url);if(u.protocol!==\"https:\"||!u.hostname.endsWith(\".invalid\")||u.username||u.password||seen.has(u.href))throw Error();}catch{rejected++;continue;}seen.add(u.href);\n const findings=[],unknown=[];\n const textCheck=(key,short,long,groups)=>{const v=p[key];if(v===null||typeof v===\"string\"&&!v.trim())findings.push(key+\"_missing\");else if(typeof v!==\"string\")unknown.push(key);else{const k=normalize(v);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(u.href);if(v.trim().length<short)findings.push(key+\"_short_review\");if(v.trim().length>long)findings.push(key+\"_long_review\");}};\n textCheck(\"title\",20,65,titles);textCheck(\"description\",70,160,descriptions);\n if(Number.isInteger(p.h1Count)&&p.h1Count>=0){if(p.h1Count===0)findings.push(\"h1_missing\");if(p.h1Count>1)findings.push(\"multiple_h1_review\");}else unknown.push(\"h1Count\");\n if(Number.isInteger(p.wordCount)&&p.wordCount>=0){if(p.wordCount<250)findings.push(\"short_content_review\");}else unknown.push(\"wordCount\");\n if(Array.isArray(p.images)){const missing=p.images.filter(i=>i?.decorative!==true&&i?.alt===null).length;const empty=p.images.filter(i=>i?.decorative!==true&&i?.alt===\"\").length;if(missing)findings.push(\"alt_missing\");if(empty)findings.push(\"alt_empty_review\");if(p.images.some(i=>i?.decorative!==true&&i?.alt===undefined))unknown.push(\"imageAlt\");}else unknown.push(\"images\");\n let checked={internal:0,external:0},broken=0,redirected=0,unavailable=0,deferred=0;\n if(Array.isArray(p.links)){for(const l of p.links){if(![\"internal\",\"external\"].includes(l?.kind)){unavailable++;continue;}if(checked[l.kind]>=(l.kind===\"internal\"?60:30)){deferred++;continue;}checked[l.kind]++;if(!Number.isInteger(l.status)||l.status<100||l.status>599)unavailable++;else if(l.status>=400)broken++;else if(l.status>=300&&l.status<400)redirected++;}if(broken)findings.push(\"broken_link_review\");if(redirected)findings.push(\"redirected_link_review\");}else unknown.push(\"links\");\n rows.push({url:u.href,findings,unknown,links:{checked,broken,redirected,unavailable,deferred}});\n}\nfor(const [groups,key] of [[titles,\"title\"],[descriptions,\"description\"]])for(const list of groups.values())if(list.length>1)for(const r of rows)if(list.includes(r.url))r.findings.push(key+\"_duplicate_review\");\nreturn [{json:{scope:\"synthetic_offline_only\",processed:rows.length,rejected,pages:rows}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Evaluate synthetic fixtures",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000052"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Evaluate synthetic fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

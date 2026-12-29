@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const raw=readFileSync(new URL('./workflow.json',import.meta.url),'utf8');
+const w=JSON.parse(raw);const code=w.nodes[1].parameters.jsCode;
+const execute=input=>new Function('$input',code)({first:()=>({json:input})})[0].json;
+const results=[];const check=(name,fn)=>{try{fn();results.push({name,status:'passed'});}catch(e){results.push({name,status:'failed',error:e.message});}};
+check('inactive credential-free offline nodes',()=>{assert.equal(w.active,false);assert.deepEqual(w.nodes.map(n=>n.type),['n8n-nodes-base.manualTrigger','n8n-nodes-base.code']);assert.ok(w.nodes.every(n=>!n.credentials));assert.deepEqual(w.pinData,{});});
+const p=(props={})=>({url:'https://demo.invalid/a',...props});const find=(r)=>r.pages[0].findings;
+check('unknown distinct from empty metadata',()=>{const r=execute({pages:[p({title:'',description:null})]});assert.ok(find(r).includes('title_missing'));assert.ok(find(r).includes('description_missing'));assert.ok(r.pages[0].unknown.includes('h1Count'));});
+check('title and description duplicate normalized',()=>{const r=execute({pages:[p({title:'Example Title',description:'Same description'}),p({url:'https://demo.invalid/b',title:' example  title ',description:'SAME DESCRIPTION'})]});assert.ok(r.pages.every(x=>x.findings.includes('title_duplicate_review')&&x.findings.includes('description_duplicate_review')));});
+check('H1 and word count review',()=>{const r=execute({pages:[p({h1Count:2,wordCount:100})]});assert.ok(find(r).includes('multiple_h1_review'));assert.ok(find(r).includes('short_content_review'));});
+check('decorative images excluded and empty alt reviewed',()=>{const r=execute({pages:[p({images:[{decorative:true,alt:''},{alt:''},{alt:null}]})]});assert.ok(find(r).includes('alt_empty_review'));assert.ok(find(r).includes('alt_missing'));assert.equal(find(execute({pages:[p({images:[{decorative:true,alt:''}]})]})).length,0);});
+check('bounded link sampling 60 internal and 30 external',()=>{const links=[...Array.from({length:65},()=>({kind:'internal',status:200})),...Array.from({length:35},()=>({kind:'external',status:200}))];const r=execute({pages:[p({links})]}).pages[0].links;assert.deepEqual(r.checked,{internal:60,external:30});assert.equal(r.deferred,10);});
+check('link status distinguishes failure redirect unknown',()=>{const r=execute({pages:[p({links:[{kind:'internal',status:404},{kind:'external',status:301},{kind:'internal'}]})]}).pages[0].links;assert.equal(r.broken,1);assert.equal(r.redirected,1);assert.equal(r.unavailable,1);});
+check('nonfixture and duplicate URLs rejected',()=>{const r=execute({pages:[p(),p(),{url:'https://example.com'}]});assert.equal(r.processed,1);assert.equal(r.rejected,2);});
+check('empty list safe',()=>assert.equal(execute({pages:[]}).processed,0));
+const report={scope:'Offline synthetic fixtures of exported Code node; not native n8n or live audit',workflow_sha256:createHash('sha256').update(raw).digest('hex'),passed:results.filter(r=>r.status==='passed').length,failed:results.filter(r=>r.status==='failed').length,results};console.log(JSON.stringify(report,null,2));if(report.failed)process.exitCode=1;

@@ -1,0 +1,21 @@
+# Offline Content and Keyword Opportunities
+
+An illustrative classification workflow for normalized content-quality evidence and synthetic search-performance rows. It complements rather than duplicates the [keyword ranking collector](../../workflows/18-keyword-ranking/README.md), which retrieves ranks.
+
+## Source review
+
+A separate unpublished callable source design showed content-quality checks followed by a deterministic keyword-opportunity engine using extracted content and Search Console data. Source notes describe quality signals, ranking bands, low-CTR opportunities, potential multi-page query overlap, and content-only degradation when Search Console data is missing. Its execution history displayed no saved executions. Original source JSON was not obtained; source behavior was not validated.
+
+## Trigger, inputs, steps and outputs
+
+A manual trigger starts synthetic defaults. Optional Code-node input: `pages` of normalized HTTPS `.invalid` page records, word counts and boolean review flags; optional `gsc` array of synthetic query, URL, clicks, impressions and average position rows.
+
+The classifier preserves content-only output if GSC is absent, distinguishes empty and invalid GSC input, rejects malformed or duplicate query-page rows, computes CTR only with impressions, and categorizes review candidates. Output includes data state, rejected counts, normalized candidates, tags and per-page quality findings.
+
+Illustrative thresholds: 250 words for short-content review, at least 100 impressions for quick-win or low-CTR review, CTR below 2%, and average-position bands greater than 3 through 10, greater than 10 through 20, greater than 20 through 30. These are configurable design choices in the code, not verified source settings or universal benchmarks. Multiple URLs for the same normalized query indicate **possible overlap for review**, not confirmed cannibalization; do not infer causality or merge pages solely on this signal. The example does not implement actual content extraction, similarity analysis, a scoring model or connected analytics.
+
+## Setup and evidence
+
+Import [workflow.json](workflow.json) into a disposable n8n instance and keep it inactive. This is a manually authored illustrative workflow, not a source export. It uses only manual and Code nodes; no credentials, schedule, network, AI or live integrations. Use synthetic input only.
+
+Run `node test-fixtures.mjs` to evaluate the exact Code-node text with a mocked input helper. [Validation](validation.json) records nine passing local checks, including content-only mode, low CTR, position boundaries, zero impressions, duplicate rejection and possible overlap. Native n8n runtime, actual Search Console retrieval and production execution remain unverified.
