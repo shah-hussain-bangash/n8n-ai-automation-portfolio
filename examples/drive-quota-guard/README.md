@@ -33,3 +33,7 @@ node test-fixtures.mjs
 ## Production follow-up
 
 Review authorized Google Cloud quota usage and trigger polling configuration, coordinate retry/backoff and avoid duplicate event polling. Verify least-privilege credentials, folder mapping and one isolated synthetic transfer before seeking approval for any production change. Do not treat the alternate deactivated design as a verified repair. No live calls, transfers, quotas or schedules were changed.
+
+## Supplemental quota-aware transfer reference
+
+[Local reference and tests](transfer-reference/README.md). This separate synthetic Python/SQLite implementation extends the advisory gate with durable duplicate reservations, shared cooldown, byte staging, uncertain-transfer reconciliation and destination SHA-256 readback. It does not connect to Drive or change the original inactive n8n example.

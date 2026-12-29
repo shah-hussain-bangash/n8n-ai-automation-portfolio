@@ -1,0 +1,35 @@
+name: Drive transfer safety reference
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/drive-transfer-reference.yml'
+      - 'examples/drive-quota-guard/transfer-reference/transfer_ledger.py'
+      - 'examples/drive-quota-guard/transfer-reference/test_transfer_ledger.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify quota, file staging and readback cases
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/drive-transfer-evidence"
+          python3 'examples/drive-quota-guard/transfer-reference/test_transfer_ledger.py' > "$RUNNER_TEMP/drive-transfer-evidence/result.json"
+          cat "$RUNNER_TEMP/drive-transfer-evidence/result.json"
+      - name: Retain synthetic evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: drive-transfer-reference-evidence
+          path: ${{ runner.temp }}/drive-transfer-evidence/
+          if-no-files-found: error
+          retention-days: 7
