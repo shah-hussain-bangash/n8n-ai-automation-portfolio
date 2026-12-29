@@ -1,0 +1,111 @@
+{
+  "recorded_date": "2026-12-29",
+  "observed_at_utc": "2026-12-29T10:45:20Z",
+  "observed_at_dubai": "2026-12-29T14:45:20+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52503435361",
+    "job_id": 162430867731,
+    "tested_commit": "f597b0fd6a7b31a2f77132140170a72f5a606fde",
+    "job_conclusion": "success",
+    "artifact_id": 18137183028,
+    "artifact_zip_sha256": "c5cd39569dd8c222d4eefdb8786704815e7ad5f617e88ce93f3306280e45a865",
+    "method": "Sanitized JSON extracted from successful job log; artifact presence independently verified"
+  },
+  "scope": "Native isolated n8n round-trip imports and synthetic execution; no production validation",
+  "n8n_version": "2.50.6",
+  "cases": [
+    {
+      "case": "round_trip_import",
+      "path": "examples/monitoring-completion-gate/workflow.json",
+      "status": "passed",
+      "sha256": "28860f643222b18ac9e886c704d44238b68cccb8946a1dd93abcb6ff2e1a89ce",
+      "inactive": true
+    },
+    {
+      "case": "round_trip_import",
+      "path": "examples/drive-quota-guard/workflow.json",
+      "status": "passed",
+      "sha256": "8225ee6336d7143825415c2ce9e616f7e048ae014d1e31eb80bf5c70b188654b",
+      "inactive": true
+    },
+    {
+      "case": "monitoring_complete_seeded",
+      "status": "passed",
+      "report": {
+        "fixtureOnly": true,
+        "checked": 2,
+        "up": 1,
+        "down": 1,
+        "missing": [],
+        "errors": [],
+        "complete": true,
+        "rehearsalStatus": "complete",
+        "productionValidated": false,
+        "externalRequests": 0
+      }
+    },
+    {
+      "case": "drive_bare_trigger_rejected",
+      "status": "passed",
+      "report": {
+        "fixtureOnly": true,
+        "transferEnabled": false,
+        "writeEnabled": false,
+        "requiresHumanReview": true,
+        "status": "rejected",
+        "reason": "invalid_fixture",
+        "decisions": []
+      }
+    },
+    {
+      "case": "drive_available",
+      "status": "passed",
+      "report": {
+        "fixtureOnly": true,
+        "transferEnabled": false,
+        "writeEnabled": false,
+        "requiresHumanReview": true,
+        "status": "review_only",
+        "providerState": "available",
+        "uniqueEvents": 1,
+        "duplicates": 0,
+        "decisions": [
+          {
+            "eventId": "fixture-event-a",
+            "fileId": "fixture-file-a",
+            "reason": "held_for_review"
+          }
+        ],
+        "automaticRetries": 0
+      }
+    },
+    {
+      "case": "drive_quota_exceeded",
+      "status": "passed",
+      "report": {
+        "fixtureOnly": true,
+        "transferEnabled": false,
+        "writeEnabled": false,
+        "requiresHumanReview": true,
+        "status": "review_only",
+        "providerState": "quota_exceeded",
+        "uniqueEvents": 1,
+        "duplicates": 0,
+        "decisions": [
+          {
+            "eventId": "fixture-event-a",
+            "fileId": "fixture-file-a",
+            "reason": "defer_quota"
+          }
+        ],
+        "automaticRetries": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Illustrative workflows, not original production exports; both imported inactive.",
+    "Drive available and quota cases used temporary seeded copies of the exact original Code node.",
+    "Synthetic input only; no provider requests, transfers, writes, or production schedule changes. No production repair or connected validation.",
+    "Pinned disposable npm runtime installed successfully with dependency deprecation warnings; this is not a security audit."
+  ]
+}

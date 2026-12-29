@@ -29,7 +29,7 @@ The workflow is inactive and credential-free. For the verified offline checks, r
 node test-fixtures.mjs
 ```
 
-The test runner executes the exact Code-node JavaScript from [workflow.json](workflow.json) and validates the expected four-node serial topology. It fails if a required connection or the gate is missing or disabled. [Validation JSON](validation.json) includes the 18 passing checks and the workflow SHA-256 fingerprint. Native n8n import/run has not been performed. For optional future isolated n8n execution, import into a disposable instance and execute manually; keep it inactive.
+The test runner executes the exact Code-node JavaScript from [workflow.json](workflow.json) and validates the expected four-node serial topology. It fails if a required connection or the gate is missing or disabled. [Validation JSON](validation.json) includes the 18 passing checks and the workflow SHA-256 fingerprint. A subsequent [native n8n rehearsal](../../docs/evidence/2026-12-29/reliability-native-n8n.json) verified the inactive round-trip import and complete seeded terminal report in disposable n8n 2.50.6. Keep the example inactive; no connected monitoring or production repair has been performed.
 
 ## Production repair acceptance checklist
 

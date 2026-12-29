@@ -220,7 +220,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 
 ## Website monitoring completion-gate rehearsal — 29 December 2026
 
-[Inactive prototype](../../examples/monitoring-completion-gate/README.md) · [18 passing local checks](../../examples/monitoring-completion-gate/validation.json). The exact Code-node JS and structural preflight were exercised locally. The test rejects disconnected and disabled paths, missing/duplicate/unexpected records, transport errors and malformed results; the complete fixture contains one up and one down observation. No native n8n execution, provider calls or production repair occurred. This supplements the saved trigger-only audit and does not increase the portfolio project count.
+[Inactive prototype](../../examples/monitoring-completion-gate/README.md) · [18 passing local checks](../../examples/monitoring-completion-gate/validation.json). The exact Code-node JS and structural preflight were exercised locally. The test rejects disconnected and disabled paths, missing/duplicate/unexpected records, transport errors and malformed results; the complete fixture contains one up and one down observation. No native n8n execution occurred during the original offline checks; the subsequent native rehearsal is documented below. No provider calls or production repair occurred. This supplements the saved trigger-only audit and does not increase the portfolio project count.
 
 ## Published versus draft monitoring topology — 29 December 2026
 
@@ -236,7 +236,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 
 ## Drive file-routing quota review — 29 December 2026
 
-[Sanitized saved error review](2026-12-29/drive-trigger-quota-review.json) · [Offline example](../../examples/drive-quota-guard/README.md) · [15 passing local checks](../../examples/drive-quota-guard/validation.json). Two inspected saved published executions reported Drive API requests-per-minute quota exhaustion at the file-created trigger; downstream transfer did not execute. A related alternate design had a deactivated trigger and no saved executions. The example validates fictional metadata and quota/permission deferral decisions without accessing Drive. Original source, live repair, native n8n runtime and actual file transfers remain unverified. No production changes.
+[Sanitized saved error review](2026-12-29/drive-trigger-quota-review.json) · [Offline example](../../examples/drive-quota-guard/README.md) · [15 passing local checks](../../examples/drive-quota-guard/validation.json). Two inspected saved published executions reported Drive API requests-per-minute quota exhaustion at the file-created trigger; downstream transfer did not execute. A related alternate design had a deactivated trigger and no saved executions. The example validates fictional metadata and quota/permission deferral decisions without accessing Drive. Original source, live repair and actual file transfers remain unverified. The subsequent isolated native runtime rehearsal is documented below. No production changes.
 
 ## WhatsApp matched-lead reply catalog review — 29 December 2026
 
@@ -245,3 +245,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## Unnamed workflow inventory review — 29 December 2026
 
 [Four-entry review and inventory reconciliation snapshot](../WORKFLOW_CATALOG_RECONCILIATION.md#unnamed-workflow-and-sub-workflow-review--29-december-2026). The four generic entries showed WhatsApp model reply, Elementor orchestration with image analysis, a placeholder callable scaffold, and manual HTTP/SQL components; none had saved executions. Source JSON and connected behavior remain unverified. No added project or execution claim, no production changes.
+
+## Native reliability rehearsal — 29 December 2026
+
+[Permanent sanitized evidence](2026-12-29/reliability-native-n8n.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52503435361). Six of six checks passed in disposable n8n 2.50.6: two inactive round-trip imports, one complete monitoring fixture, one invalid Drive input rejection, one available-provider review hold, and one quota deferral with no automatic retries. Actual terminal results are recorded; the two seeded Drive copies retain the original Code-node parameters. No external provider requests, transfers, writes, production repairs or schedule changes. The original source exports and connected validation remain pending. The package installation emitted dependency deprecation warnings; this is not a security audit.

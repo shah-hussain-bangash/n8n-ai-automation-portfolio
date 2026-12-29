@@ -20,7 +20,7 @@ Manual only. Supply a synthetic fixture to the Code node: `fixtureOnly: true`, `
 
 ## Integrations, setup and outputs
 
-This independent illustrative example uses Manual Trigger and Code nodes, not Drive or any real provider. It does not retrieve metadata, persist deduplication between runs, inspect file contents, implement retry timing, or determine current quota. No personal data, folder IDs or credentials are included. Keep [workflow.json](workflow.json) inactive and import only into a disposable instance if desired; native import/runtime remains unverified.
+This independent illustrative example uses Manual Trigger and Code nodes, not Drive or any real provider. It does not retrieve metadata, persist deduplication between runs, inspect file contents, implement retry timing, or determine current quota. No personal data, folder IDs or credentials are included. Keep [workflow.json](workflow.json) inactive and import only into a disposable instance if desired; the [native n8n rehearsal](../../docs/evidence/2026-12-29/reliability-native-n8n.json) verified the inactive round-trip import, rejection of bare input, and available/quota-exhausted decisions in temporary seeded copies. No connected provider behavior was tested.
 
 Run the verified local checks:
 

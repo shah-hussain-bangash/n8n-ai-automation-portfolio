@@ -122,7 +122,7 @@ flowchart LR
 
 #### Isolated repair rehearsal
 
-The [offline completion-gate prototype](../examples/monitoring-completion-gate/README.md) verifies the expected serial graph and requires explicit, complete result coverage, including distinction between up and down observations. All 18 local structural and Code-node checks passed; the disconnected trigger regression is rejected by preflight. This prototype is not a source export or production repair. Independent terminal-node verification remains essential because a disconnected gate cannot execute. No native n8n run, external requests or production changes occurred.
+The [offline completion-gate prototype](../examples/monitoring-completion-gate/README.md) verifies the expected serial graph and requires explicit, complete result coverage, including distinction between up and down observations. All 18 local structural and Code-node checks passed; the disconnected trigger regression is rejected by preflight. This prototype is not a source export or production repair. Independent terminal-node verification remains essential because a disconnected gate cannot execute. No native n8n run occurred during the initial local checks. A subsequent [native reliability rehearsal](evidence/2026-12-29/reliability-native-n8n.json) passed six import/execution cases across both reliability examples. No external requests or production changes occurred.
 
 #### Published vs. draft version history — 29 December 2026
 
@@ -178,3 +178,7 @@ The earlier 67-entry inventory has now received a name/alias or selective editor
 | Total | 67 |
 
 The 32-entry follow-up includes 20 designs represented by 16 additional portfolio projects (27–42), eight related/overlapping designs documented without duplicate projects, and the four generic entries above. Project 27 has an owner-source export and separately recorded import validation; Projects 28–42 are clearly labeled illustrative examples. The original source JSON of most follow-up designs remains outstanding. Distinct operational findings include trigger-only website monitoring and Drive quota failures; production repairs remain unapproved and unverified. The portfolio count of 42 projects is not a count of verified production workflows.
+
+## Native reliability example validation — 29 December 2026
+
+The [successful isolated n8n 2.50.6 run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52503435361) verified two inactive imports and four synthetic terminal-result cases for the monitoring completion gate and Drive quota guard. [Permanent evidence](evidence/2026-12-29/reliability-native-n8n.json). The source designs, connected provider behavior and production repairs remain unresolved; project count remains 42.
