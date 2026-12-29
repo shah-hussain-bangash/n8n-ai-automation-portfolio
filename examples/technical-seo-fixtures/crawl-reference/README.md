@@ -21,3 +21,7 @@ flowchart LR
 The implementation checks nested sitemap indexes, duplicates, cycles, missing documents and malformed XML; rejects DTD/entities and out-of-scope URLs; checks response status, bounded redirect chains, head canonicals, robots metadata and supplied crawl permission. Limits: 20 sitemap documents, 500 discovered URLs, 250,000-character bodies and ten redirect hops. Findings use illustrative P0–P2 priorities, not guaranteed ranking impact.
 
 A self-canonical 200 HTML page with known allowed crawl status and no noindex directive is merely an eligible candidate. Coverage concerns only the bounded fixtures. There is no live crawl, robots.txt parser, rendering, search engine inspection, Google indexing or ranking verification. Header directive handling is simplified; canonical target checks use supplied status only. No n8n configuration is changed.
+
+## Verified evidence
+
+[Permanent test report](../../../docs/evidence/2026-12-29/technical-crawl-reference.json) · [Hosted CI](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52522485662). All 35 cases passed locally and in GitHub Actions; identical case results and implementation fingerprint were checked. The two environments repeat the same suite, not 70 separate cases.

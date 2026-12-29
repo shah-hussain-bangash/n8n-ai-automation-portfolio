@@ -1,0 +1,167 @@
+{
+  "scope": "Offline synthetic raw sitemap XML and HTML technical SEO audit",
+  "case_count": 35,
+  "cases": [
+    {
+      "case": "valid_coverage",
+      "status": "passed"
+    },
+    {
+      "case": "sitemap_index",
+      "status": "passed"
+    },
+    {
+      "case": "sitemap_duplicate",
+      "status": "passed"
+    },
+    {
+      "case": "sitemap_child_missing",
+      "status": "passed"
+    },
+    {
+      "case": "sitemap_root_error",
+      "status": "passed"
+    },
+    {
+      "case": "sitemap_bad_xml",
+      "status": "passed"
+    },
+    {
+      "case": "sitemap_dtd_rejected",
+      "status": "passed"
+    },
+    {
+      "case": "sitemap_cross_origin",
+      "status": "passed"
+    },
+    {
+      "case": "sitemap_real_url_rejected",
+      "status": "passed"
+    },
+    {
+      "case": "sitemap_cycle",
+      "status": "passed"
+    },
+    {
+      "case": "crawl_cap",
+      "status": "passed"
+    },
+    {
+      "case": "missing_page",
+      "status": "passed"
+    },
+    {
+      "case": "server_error",
+      "status": "passed"
+    },
+    {
+      "case": "client_error",
+      "status": "passed"
+    },
+    {
+      "case": "invalid_http",
+      "status": "passed"
+    },
+    {
+      "case": "redirect_loop",
+      "status": "passed"
+    },
+    {
+      "case": "redirect_healthy",
+      "status": "passed"
+    },
+    {
+      "case": "redirect_unobserved",
+      "status": "passed"
+    },
+    {
+      "case": "redirect_cross_origin",
+      "status": "passed"
+    },
+    {
+      "case": "meta_noindex",
+      "status": "passed"
+    },
+    {
+      "case": "header_noindex",
+      "status": "passed"
+    },
+    {
+      "case": "googlebot_noindex",
+      "status": "passed"
+    },
+    {
+      "case": "robots_disallowed",
+      "status": "passed"
+    },
+    {
+      "case": "robots_unknown",
+      "status": "passed"
+    },
+    {
+      "case": "header_unknown",
+      "status": "passed"
+    },
+    {
+      "case": "missing_head",
+      "status": "passed"
+    },
+    {
+      "case": "canonical_self_relative",
+      "status": "passed"
+    },
+    {
+      "case": "canonical_nonself",
+      "status": "passed"
+    },
+    {
+      "case": "canonical_target_error",
+      "status": "passed"
+    },
+    {
+      "case": "canonical_target_unknown",
+      "status": "passed"
+    },
+    {
+      "case": "canonical_cross_origin",
+      "status": "passed"
+    },
+    {
+      "case": "canonical_missing",
+      "status": "passed"
+    },
+    {
+      "case": "canonical_duplicate",
+      "status": "passed"
+    },
+    {
+      "case": "no_fixture",
+      "status": "passed"
+    },
+    {
+      "case": "priority_sort",
+      "status": "passed"
+    }
+  ],
+  "implementation_sha256": "6a9b8d7238c7518dae731cf8b8d3cb2df87c044af84cd52e22418dfc306b3b19",
+  "external_requests": 0,
+  "actual_indexing_verified": false,
+  "production_changes": false,
+  "verified_on": "2026-12-29",
+  "local_and_hosted_results_match": true,
+  "github_actions": {
+    "run_id": 52522485662,
+    "job_id": 162495167114,
+    "artifact_id": 18145975021,
+    "head_sha": "5d0efdbc16895c228d7ad740e67d7f068bf855df",
+    "conclusion": "success",
+    "url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52522485662"
+  },
+  "limitations": [
+    "Synthetic supplied XML, HTML and response metadata only",
+    "No live HTTP or robots.txt parser; crawl permission supplied",
+    "Simplified robots directives and canonical target status",
+    "No actual indexing or ranking verification",
+    "Not original n8n source or production integration"
+  ]
+}

@@ -297,3 +297,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## SEO analytics reconciliation reference — 29 December 2026
 
 [Permanent evidence](2026-12-29/seo-reconciliation-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52521322432). All 32 local and hosted Python cases passed with matching implementation SHA-256 and case results. Covers adjacent equal complete-day windows, property/timezone/scope mismatches, coverage and zero versus missing values, separate GA4 organic sessions and GSC clicks, matched query-page review and independently supplied synthetic CRM cohort counts. Zero production conversions or analytics events; no provider access or actual ranking or traffic claim. Separate from the native n8n suite.
+
+## Raw sitemap and technical SEO crawl reference — 29 December 2026
+
+[Permanent evidence](2026-12-29/technical-crawl-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52522485662). All 35 local and hosted Python fixture cases passed with matching implementation SHA-256 and results. Covers bounded sitemap discovery, malformed XML and rejected DTD, missing and duplicate URLs, HTTP status, redirects, canonical and robots metadata, supplied crawl permission and prioritized findings. Zero external requests; no actual indexing or ranking verification; separate from the native n8n suite.

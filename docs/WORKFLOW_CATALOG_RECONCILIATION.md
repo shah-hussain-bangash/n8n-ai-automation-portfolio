@@ -231,3 +231,7 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## SEO analytics reconciliation reference — 29 December 2026
 
 [32/32 local and hosted synthetic analysis cases](evidence/2026-12-29/seo-reconciliation-reference.json) supplement Projects 14, 15, 33 and 34 without modifying their inactive exports. The reference enforces the supplied reporting contract, preserves independent metrics and separates CRM cohort evidence. Actual provider access, source exports and production performance remain outside this rehearsal. Portfolio remains 42 projects.
+
+## Raw sitemap and technical SEO crawl reference — 29 December 2026
+
+[35/35 local and hosted synthetic cases](evidence/2026-12-29/technical-crawl-reference.json) supplement projects 30, 31 and 35 without modifying their inactive examples. Raw sitemap XML, HTML and response metadata are synthetic; no live crawl, Google indexing, source equivalence or production integration is established. Portfolio remains 42 projects.

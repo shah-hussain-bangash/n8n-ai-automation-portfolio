@@ -71,6 +71,8 @@ The separate [SEO analytics reconciliation reference](evidence/2026-12-29/seo-re
 | Editorial topic queue | Sanitized source-derived inactive import and local fixture validation. [Project 27](../examples/ai-editorial-topic-queue/README.md) | [21/21 advisory decision cases](evidence/2026-12-29/editorial-safety-native-n8n.json); real Sheets/Gemini costs, atomic reservation, trusted approval, independent append confirmation and actual retry controls remain unverified. |
 | Follow-up illustrative projects | Public examples have their own validation scope, not source equivalence. | Obtain authorized original exports if available; verify provider access and production readiness separately. |
 
+| Technical SEO raw crawl reference | [35/35 local and hosted Python fixture cases](evidence/2026-12-29/technical-crawl-reference.json) for bounded sitemap XML, HTML and response checks. | Live crawling, full robots.txt processing, actual indexing, ranking and production integration remain unverified. |
+
 ## Change controls
 
 No production workflows, schedules or provider quotas were changed during the audit. Public evidence excludes credentials, production webhook endpoints, private source identifiers, customer data and raw analytics. Connected testing and any repair require independently approved scope; the portfolio is not a claim of actual traffic, lead growth or live delivery.
