@@ -235,3 +235,7 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## Raw sitemap and technical SEO crawl reference — 29 December 2026
 
 [35/35 local and hosted synthetic cases](evidence/2026-12-29/technical-crawl-reference.json) supplement projects 30, 31 and 35 without modifying their inactive examples. Raw sitemap XML, HTML and response metadata are synthetic; no live crawl, Google indexing, source equivalence or production integration is established. Portfolio remains 42 projects.
+
+## Audit close-out — 29 December 2026
+
+[Project provenance and open acceptance gates](PRODUCTION_READINESS.md). Inventory classification is complete within the stated scope; source exports, production blockers, connected tests and the Pinterest shutdown remain open. No new workflow or execution is claimed.

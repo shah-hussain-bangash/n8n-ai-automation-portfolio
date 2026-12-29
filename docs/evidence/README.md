@@ -301,3 +301,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Raw sitemap and technical SEO crawl reference — 29 December 2026
 
 [Permanent evidence](2026-12-29/technical-crawl-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52522485662). All 35 local and hosted Python fixture cases passed with matching implementation SHA-256 and results. Covers bounded sitemap discovery, malformed XML and rejected DTD, missing and duplicate URLs, HTTP status, redirects, canonical and robots metadata, supplied crawl permission and prioritized findings. Zero external requests; no actual indexing or ranking verification; separate from the native n8n suite.
+
+## Consolidated readiness plan — 29 December 2026
+
+[Audit close-out and acceptance gates](../PRODUCTION_READINESS.md). Consolidates existing evidence by project and priority; no new execution, source export or production change claimed.

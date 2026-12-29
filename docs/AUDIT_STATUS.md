@@ -70,8 +70,11 @@ The separate [SEO analytics reconciliation reference](evidence/2026-12-29/seo-re
 | AI Post Generator and Publisher | Existing 12/12 native tests and [21/21 local transactional reference cases](evidence/2026-12-29/publisher-safety-reference.json). | Actual n8n integration, trusted approval, shared production storage and independent social delivery remain unverified. |
 | Editorial topic queue | Sanitized source-derived inactive import and local fixture validation. [Project 27](../examples/ai-editorial-topic-queue/README.md) | [21/21 advisory decision cases](evidence/2026-12-29/editorial-safety-native-n8n.json); real Sheets/Gemini costs, atomic reservation, trusted approval, independent append confirmation and actual retry controls remain unverified. |
 | Follow-up illustrative projects | Public examples have their own validation scope, not source equivalence. | Obtain authorized original exports if available; verify provider access and production readiness separately. |
-
 | Technical SEO raw crawl reference | [35/35 local and hosted Python fixture cases](evidence/2026-12-29/technical-crawl-reference.json) for bounded sitemap XML, HTML and response checks. | Live crawling, full robots.txt processing, actual indexing, ranking and production integration remain unverified. |
+
+## Readiness and next steps
+
+The [consolidated close-out and readiness plan](PRODUCTION_READINESS.md) prioritizes production blockers and the time-bound Pinterest shutdown, with separate connected acceptance gates for all portfolio projects. No production repair is authorized by this report.
 
 ## Change controls
 
