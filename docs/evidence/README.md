@@ -213,3 +213,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## WhatsApp spreadsheet campaign catalog review — 29 December 2026
 
 [Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#whatsapp-spreadsheet-campaign-design--29-december-2026). Manual entry, spreadsheet lookup, normalization, phone/consent validation, deduplication, loop, template send, row update and wait components were observed; no saved executions were found. Project 04 retains its [eight existing isolated scenarios](2026-12-15/whatsapp-template-campaigns.json), not newly executed tests. The separate source export, provider delivery and writeback are unverified; neither sends nor writes were performed. No production changes or new project count.
+
+## Website monitoring trigger-only executions — 29 December 2026
+
+[Sanitized saved execution review](2026-12-29/website-monitoring-trigger-review.json) · [Catalog reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#website-monitoring-execution-gap--29-december-2026). Three saved scheduled runs succeeded (00:00:04, 06:00:04, and 12:00:04 Dubai time; 79, 58, and 47 ms respectively). All three execution trees contained only the schedule trigger. This verifies scheduler activity, not downstream website health, ranking, traffic or report completeness. Source revision and root cause remain unverified; no reconfiguration or new run was performed.
