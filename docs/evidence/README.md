@@ -241,3 +241,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## WhatsApp matched-lead reply catalog review — 29 December 2026
 
 [Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#whatsapp-matched-lead-reply-design--29-december-2026). Inbound processing, normalization, lookup, match branch, update and ignore design were observed without saved executions. Notification excluded. Source export, identity matching, consent and connected updates remain unverified. No message, write, new project count or production change is claimed.
+
+## Unnamed workflow inventory review — 29 December 2026
+
+[Four-entry review and inventory reconciliation snapshot](../WORKFLOW_CATALOG_RECONCILIATION.md#unnamed-workflow-and-sub-workflow-review--29-december-2026). The four generic entries showed WhatsApp model reply, Elementor orchestration with image analysis, a placeholder callable scaffold, and manual HTTP/SQL components; none had saved executions. Source JSON and connected behavior remain unverified. No added project or execution claim, no production changes.

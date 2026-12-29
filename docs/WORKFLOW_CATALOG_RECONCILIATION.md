@@ -150,3 +150,31 @@ Two similarly titled source designs were reviewed. A separate published construc
 ### WhatsApp matched-lead reply design — 29 December 2026
 
 A separate WhatsApp reply editor design showed an inbound trigger, mobile-number normalization, existing-lead spreadsheet lookup, match decision, row update, ignore branch and an excluded notification component. History showed no saved executions. [Project 06](../workflows/06-google-sheets-lead-crm/README.md) covers stable lead-row identity and response status, [Project 11](../workflows/11-whatsapp-customer-service-agent/README.md) covers inbound provider events, and [Project 41](../examples/reply-pool-review/README.md) illustrates matched reply handling and suppression safeguards. These provide functional overlap, not equivalent source revision. Source JSON, actual normalized matching, ambiguous-match behavior, opt-out handling and connected row updates remain unverified. No new duplicate project, notification, customer records, writes or production changes were introduced.
+
+### Unnamed workflow and sub-workflow review — 29 December 2026
+
+Four generically titled entries were inspected in the editor and execution history; none had saved executions.
+
+| Observed design | Classification |
+| --- | --- |
+| Inbound WhatsApp trigger, model response and send component | Existing inbound/AI reply overlap (Projects 11 and 41); no connected delivery proof |
+| Manual orchestration calling the existing Elementor builder, model chains, structured parsers, image analysis and crop | Related upstream experiment (Projects 08 and 09); original source and connected behavior unverified |
+| Callable trigger with a replace-me logic placeholder | Unimplemented scaffold, not a portfolio project |
+| Manual HTTP request and SQL query | Unclassified experiment; purpose, query behavior, source and connected execution unverified |
+
+No endpoints, embedded query text, source IDs, payloads or credentials are included. No workflow was executed, published, modified or assigned an unsupported project claim.
+
+## Reconciliation snapshot — 29 December 2026
+
+The earlier 67-entry inventory has now received a name/alias or selective editor-design classification. This does not establish full source equivalence or production readiness.
+
+| Classification | Source inventory entries |
+| --- | ---: |
+| Previously matched non-Slack core export names | 22 |
+| Previously matched examples | 10 |
+| Staging entry | 1 |
+| Previously unresolved entries reviewed in the follow-up pass | 32 |
+| Slack entries excluded as requested | 2 |
+| Total | 67 |
+
+The 32-entry follow-up includes 20 designs represented by 16 additional portfolio projects (27–42), eight related/overlapping designs documented without duplicate projects, and the four generic entries above. Project 27 has an owner-source export and separately recorded import validation; Projects 28–42 are clearly labeled illustrative examples. The original source JSON of most follow-up designs remains outstanding. Distinct operational findings include trigger-only website monitoring and Drive quota failures; production repairs remain unapproved and unverified. The portfolio count of 42 projects is not a count of verified production workflows.
