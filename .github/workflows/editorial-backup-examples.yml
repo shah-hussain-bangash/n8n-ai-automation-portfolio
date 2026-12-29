@@ -1,0 +1,44 @@
+name: Editorial and backup example rehearsal
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/editorial-backup-examples.yml'
+      - 'scripts/check_editorial_backup_runtime.py'
+      - 'scripts/check_reliability_runtime.py'
+      - 'examples/ai-editorial-topic-queue/workflow.json'
+      - 'examples/crm-backup-file-receiver/workflow.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-editorial-backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Install pinned n8n version
+        run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
+      - name: Import two examples and rehearse editorial Code nodes
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          mkdir -p "$RUNNER_TEMP/editorial-backup-evidence"
+          python3 scripts/check_editorial_backup_runtime.py > "$RUNNER_TEMP/editorial-backup-evidence/native.json"
+          cat "$RUNNER_TEMP/editorial-backup-evidence/native.json"
+      - name: Retain synthetic execution evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: editorial-backup-native-evidence
+          path: ${{ runner.temp }}/editorial-backup-evidence/
+          if-no-files-found: error
+          retention-days: 7
