@@ -1,0 +1,459 @@
+[
+  {
+    "path": "examples/seo-audit-orchestration-rehearsal/workflow.json",
+    "fixture": {
+      "config": {
+        "batchSize": 20,
+        "testMode": false
+      }
+    },
+    "assertions": [
+      [
+        "processed",
+        320
+      ],
+      [
+        "batches",
+        16
+      ],
+      [
+        "sitesWithErrors",
+        1
+      ],
+      [
+        "tally.health.ok",
+        319
+      ]
+    ]
+  },
+  {
+    "path": "examples/website-health-fixtures/workflow.json",
+    "fixture": {
+      "responses": {
+        "homepage": 200,
+        "robots": 503
+      },
+      "sitemapEntries": [
+        {
+          "url": "https://demo.invalid/",
+          "priority": 1
+        },
+        {
+          "url": "https://demo.invalid/#x",
+          "priority": 0.8
+        },
+        {
+          "url": "https://demo.invalid/a"
+        },
+        {
+          "url": "https://demo.invalid/b"
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "checks.robots",
+        "failed"
+      ],
+      [
+        "checks.sitemap",
+        "not_supplied"
+      ],
+      [
+        "duplicates",
+        1
+      ],
+      [
+        "cap",
+        2
+      ],
+      [
+        "deferred",
+        1
+      ]
+    ]
+  },
+  {
+    "path": "examples/technical-seo-fixtures/workflow.json",
+    "fixture": {
+      "pages": [
+        {
+          "url": "https://demo.invalid/a",
+          "status": 503
+        },
+        {
+          "url": "https://demo.invalid/b",
+          "status": 404
+        },
+        {
+          "url": "https://demo.invalid/c",
+          "status": 200
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "processed",
+        3
+      ],
+      [
+        "counts.high",
+        2
+      ],
+      [
+        "results.0.findings.0.code",
+        "server_error"
+      ],
+      [
+        "results.1.findings.0.code",
+        "client_error"
+      ]
+    ]
+  },
+  {
+    "path": "examples/on-page-seo-fixtures/workflow.json",
+    "fixture": {
+      "pages": [
+        {
+          "url": "https://demo.invalid/a",
+          "title": "Same title",
+          "description": "",
+          "h1Count": 0,
+          "links": [
+            {
+              "kind": "internal",
+              "status": 404
+            }
+          ]
+        },
+        {
+          "url": "https://demo.invalid/b",
+          "title": "Same title"
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "processed",
+        2
+      ],
+      [
+        "pages.0.links.broken",
+        1
+      ],
+      [
+        "pages.0.findings",
+        [
+          "title_short_review",
+          "description_missing",
+          "h1_missing",
+          "broken_link_review",
+          "title_duplicate_review"
+        ]
+      ]
+    ]
+  },
+  {
+    "path": "examples/content-keyword-fixtures/workflow.json",
+    "fixture": {
+      "pages": [],
+      "gsc": [
+        {
+          "url": "https://demo.invalid/a",
+          "query": "fixture keyword",
+          "impressions": 1000,
+          "clicks": 5,
+          "position": 5
+        },
+        {
+          "url": "https://demo.invalid/b",
+          "query": "fixture keyword",
+          "impressions": 200,
+          "clicks": 1,
+          "position": 14
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "dataState",
+        "supplied"
+      ],
+      [
+        "candidates.0.tags",
+        [
+          "quick_win_review",
+          "high_impression_low_ctr_review",
+          "position_4_10_review",
+          "possible_cannibalization_review"
+        ]
+      ],
+      [
+        "candidates.1.tags",
+        [
+          "high_impression_low_ctr_review",
+          "position_11_20_review",
+          "content_expansion_review",
+          "possible_cannibalization_review"
+        ]
+      ]
+    ]
+  },
+  {
+    "path": "examples/analytics-audit-comparison/workflow.json",
+    "fixture": {
+      "endDate": "2026-12-28",
+      "gsc": {
+        "current": {
+          "status": "ok",
+          "rows": [
+            {
+              "page": "https://demo.invalid/a",
+              "query": "fixture",
+              "clicks": 5,
+              "impressions": 100,
+              "position": 5
+            }
+          ]
+        },
+        "previous": {
+          "status": "ok",
+          "rows": [
+            {
+              "page": "https://demo.invalid/a",
+              "query": "fixture",
+              "clicks": 10,
+              "impressions": 100,
+              "position": 3
+            }
+          ]
+        }
+      },
+      "ga4": {
+        "summary": {
+          "status": "ok",
+          "sessions": 10,
+          "engagedSessions": 6
+        },
+        "landingPages": {
+          "status": "error"
+        }
+      }
+    },
+    "assertions": [
+      [
+        "gsc.comparison.clickDelta",
+        -5
+      ],
+      [
+        "gsc.comparison.clickPercentChange",
+        -50
+      ],
+      [
+        "gsc.comparison.matched.0.positionDelta",
+        2
+      ],
+      [
+        "ga4.summary.engagementRate",
+        0.6
+      ],
+      [
+        "ga4.landingPages.status",
+        "data_unavailable"
+      ]
+    ]
+  },
+  {
+    "path": "examples/seo-scoring-lifecycle/workflow.json",
+    "fixture": {
+      "current": {
+        "categories": {
+          "technical": {
+            "status": "error"
+          }
+        },
+        "metrics": {
+          "clicks": 50
+        }
+      },
+      "previous": {
+        "categories": {
+          "technical": {
+            "status": "ok",
+            "complete": true,
+            "score": 50,
+            "issues": [
+              {
+                "url": "https://demo.invalid/a",
+                "type": "server_error",
+                "severity": "P1"
+              }
+            ]
+          }
+        },
+        "metrics": {
+          "clicks": 100
+        }
+      }
+    },
+    "assertions": [
+      [
+        "current.coverageWeight",
+        0
+      ],
+      [
+        "previous.coverageWeight",
+        25
+      ],
+      [
+        "scoreDelta",
+        null
+      ],
+      [
+        "change.0.state",
+        "not_rechecked"
+      ],
+      [
+        "anomalies.0.status",
+        "drop_review"
+      ]
+    ]
+  },
+  {
+    "path": "examples/pagespeed-cwv-fixtures/workflow.json",
+    "fixture": {
+      "urls": [
+        "https://demo.invalid/a"
+      ],
+      "responses": [
+        {
+          "url": "https://demo.invalid/a",
+          "device": "mobile",
+          "status": "ok",
+          "field": {
+            "scope": "origin",
+            "percentile": 75,
+            "metrics": {
+              "lcpMs": 2000,
+              "inpMs": 100,
+              "cls": 0.05
+            }
+          },
+          "lab": {
+            "performanceScore": 90
+          }
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "expectedRequests",
+        2
+      ],
+      [
+        "results.0.field.assessment",
+        "pass"
+      ],
+      [
+        "results.0.field.pageAssessment",
+        "not_comparable"
+      ],
+      [
+        "results.1.status",
+        "not_supplied"
+      ]
+    ]
+  },
+  {
+    "path": "examples/advisory-storage-contract/workflow.json",
+    "fixture": {
+      "findings": [
+        {
+          "url": "https://demo.invalid/a",
+          "code": "server_error",
+          "severity": "P1"
+        }
+      ],
+      "model": {
+        "status": "ok",
+        "recommendations": [
+          {
+            "findingId": "[\"fixture-site-001\",\"https://demo.invalid/a\",\"server_error\"]",
+            "suggestion": "Review fictional server response"
+          }
+        ]
+      }
+    },
+    "assertions": [
+      [
+        "advisoryStatus",
+        "advisory_review_required"
+      ],
+      [
+        "recommendations.0.reviewRequired",
+        true
+      ],
+      [
+        "recommendations.0.execute",
+        false
+      ],
+      [
+        "storageBundle.issues.0.code",
+        "server_error"
+      ]
+    ]
+  },
+  {
+    "path": "examples/seo-reporting-error-fixtures/workflow.json",
+    "fixture": {
+      "mode": "alert",
+      "testMode": true,
+      "emailEnabled": true,
+      "sites": [
+        {
+          "siteId": "fixture-a",
+          "outcome": "critical",
+          "downtime": true
+        }
+      ],
+      "errors": [
+        {
+          "siteId": "fixture-a",
+          "eventId": "fixture-e",
+          "stage": "health",
+          "kind": "timeout",
+          "important": true
+        },
+        {
+          "siteId": "fixture-a",
+          "eventId": "fixture-e",
+          "stage": "health",
+          "kind": "timeout",
+          "important": true
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "report.counts.critical",
+        1
+      ],
+      [
+        "report.repeatedEvents",
+        1
+      ],
+      [
+        "report.errorGroups.0.occurrences",
+        1
+      ],
+      [
+        "delivery.emailDraftEligible",
+        false
+      ],
+      [
+        "delivery.sendEnabled",
+        false
+      ]
+    ]
+  }
+]
