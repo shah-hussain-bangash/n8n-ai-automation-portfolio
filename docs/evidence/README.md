@@ -281,3 +281,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Publisher transactional safety reference — 29 December 2026
 
 [Permanent evidence](2026-12-29/publisher-safety-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52517658202). All 21 local and hosted Python/SQLite synthetic cases passed with matching fingerprints and results. Verified real local transaction contention, exact intent approval, duplicate payload and topic checks, one claim, crash and uncertain-outcome hold, and simulated readback reconciliation. No n8n or platform integration, no real delivery or production changes. Counted separately from native n8n tests.
+
+## Independent monitoring watchdog reference — 29 December 2026
+
+[Permanent evidence](2026-12-29/monitoring-watchdog-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52519037219). All 27 local and hosted Python/SQLite cases passed with matching results and implementation fingerprint. Covers missing and trigger-only schedules, incomplete and uncertain observations, two consecutive failures/recoveries, monitoring gaps versus site incidents, duplicate-event prevention, conflicting replay, restart and concurrent local transactions. No real probes, alerts or production modifications. Separate from native n8n cases and the earlier production trigger review.

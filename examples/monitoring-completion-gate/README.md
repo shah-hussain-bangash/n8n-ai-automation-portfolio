@@ -45,3 +45,5 @@ No production workflow, schedule, credentials, reports, or live integrations cha
 ## Independent watchdog reference
 
 [Reference implementation and tests](watchdog-reference/README.md) model an independent expected-slot check, durable monitoring-gap and site-incident transitions, repeated event suppression and verified recovery. This is a separate synthetic Python/SQLite reference, not a production repair or an actual monitoring integration.
+
+[Verified 27/27 local and hosted reference cases](../../docs/evidence/2026-12-29/monitoring-watchdog-reference.json) · [Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52519037219). The synthetic watchdog detects missing/trigger-only/partial execution, keeps site incidents open through uncertain observations, confirms recovery only on consecutive complete checks, and records local events once. Original inactive n8n gate and production schedules unchanged.

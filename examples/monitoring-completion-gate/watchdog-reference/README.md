@@ -31,3 +31,7 @@ python3 test_monitoring_watchdog.py
 ```
 
 Python standard library only; each test uses a disposable SQLite database. Tests cover reference state transitions, coverage failure, alert-event deduplication, replay, restart and actual concurrent local transactions. No websites are visited and no production schedule changes.
+
+## Verified evidence — 29 December 2026
+
+[Permanent evidence](../../../docs/evidence/2026-12-29/monitoring-watchdog-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52519037219). All 27 cases passed locally and on the hosted runner with matching implementation SHA-256 and case results. Concurrent identical slot closure returned one evaluation and one replay, with one gap event. No alerts were delivered and no site probes were performed.

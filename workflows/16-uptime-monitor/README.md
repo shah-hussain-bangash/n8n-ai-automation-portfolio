@@ -44,3 +44,7 @@ Integrations: HTTP website checks, Google Sheets, Parent n8n workflow.
 ## Source
 
 Prepared from the owner-supplied export `WF-06 Uptime Monitor.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+
+## Supplemental monitoring watchdog reference (29 December 2026)
+
+[27/27 isolated SQLite reference cases](../../docs/evidence/2026-12-29/monitoring-watchdog-reference.json) · [Reference implementation](../../examples/monitoring-completion-gate/watchdog-reference/README.md). This is a separate fixture-only follow-up to the observed disconnected trigger in another monitoring workflow, not evidence that Project 16 or the separate production graph was repaired. It tests missing terminal checks, gap versus incident decisions and recovery events. No connected site probes or alert delivery were performed.

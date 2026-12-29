@@ -49,12 +49,14 @@ The supplemental [editorial safety decision rehearsal](evidence/2026-12-29/edito
 
 The separate [publisher transactional reference](evidence/2026-12-29/publisher-safety-reference.json) passed **21/21 local and GitHub Actions synthetic SQLite tests**. It verifies atomic local reservation and claim, exact content-bound approval, duplicate prevention, uncertain outcome recovery and simulated receipt readback. It is not n8n execution or real platform delivery; do not add the two repeated runs as separate test cases.
 
+The separate [independent monitoring watchdog reference](evidence/2026-12-29/monitoring-watchdog-reference.json) passed **27/27 local and hosted SQLite tests** with matching evidence. It verifies synthetic missing-slot and terminal/coverage detection, incident and recovery thresholds, event deduplication, replay and restart. No actual sites, schedules or notification providers were used; these tests are separate from native n8n counts.
+
 ## Operational findings and open verification
 
 | Area | Recorded observation | Remaining work |
 | --- | --- | --- |
 | Pinterest GA4 measurement | 29 Dec, 10:00 Dubai; scheduled run succeeded, complete-day window 17–28 Dec, reconciliation `no_report_rows`. [Evidence index](evidence/README.md#second-scheduled-pinterest-ga4-run--29-december-2026) | Independently verify publication; future scheduled read-only evidence. No inference of absent visitors. |
-| Website monitoring | Three saved schedules succeeded at the trigger only; published trigger disconnected. [Evidence](evidence/2026-12-29/website-monitoring-trigger-review.json) | Original source and version diff, approved repair, terminal result coverage. |
+| Website monitoring | Three saved schedules succeeded at the trigger only; published trigger disconnected. [Evidence](evidence/2026-12-29/website-monitoring-trigger-review.json) | [27/27 supplemental watchdog cases](evidence/2026-12-29/monitoring-watchdog-reference.json); original source/version diff, authorized production repair, real terminal coverage and alert delivery remain open. |
 | Drive routing | Inspected saved errors reported trigger quota exhaustion. [Evidence](evidence/2026-12-29/drive-trigger-quota-review.json) | Authorized quota/configuration review, source export and connected synthetic transfer. |
 | CRM backup receiver | An authenticated POST and Drive binary upload design was observed; no saved executions. [Project 28](../examples/crm-backup-file-receiver/README.md) | [Isolated authentication, multipart and local integrity/recovery: 6/6](evidence/2026-12-29/crm-backup-loopback-native-n8n.json). Dedicated Drive upload, independently retrieved file integrity and real CRM restore remain unverified. |
 | AI Post Generator and Publisher | Existing 12/12 native tests and [21/21 local transactional reference cases](evidence/2026-12-29/publisher-safety-reference.json). | Actual n8n integration, trusted approval, shared production storage and independent social delivery remain unverified. |

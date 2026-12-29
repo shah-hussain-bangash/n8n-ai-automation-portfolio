@@ -211,3 +211,8 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## Publisher transactional safety reference — 29 December 2026
 
 [21/21 local and hosted SQLite reference tests](evidence/2026-12-29/publisher-safety-reference.json) supplement existing Project 10; the original inactive n8n export remains unchanged. Atomic local reservations and simulated delivery reconciliation are verified only in the fixture reference. Production integration and actual delivery remain unverified. Portfolio count remains 42.
+
+
+## Independent monitoring watchdog reference — 29 December 2026
+
+[27/27 local and hosted synthetic SQLite tests](evidence/2026-12-29/monitoring-watchdog-reference.json) supplement the separate monitoring completion-gate example and related Project 16 documentation without adding a project. The reference demonstrates independent slot checks, durable incident transitions and deduplicated event records. Original source export, actual monitoring coverage, notification delivery and approved production repair remain unverified. Portfolio remains 42 projects.

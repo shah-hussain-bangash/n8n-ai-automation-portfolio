@@ -1,0 +1,135 @@
+{
+  "scope": "Synthetic independent slot watchdog and local incident/event ledger",
+  "case_count": 27,
+  "cases": [
+    {
+      "case": "initial_healthy",
+      "status": "passed"
+    },
+    {
+      "case": "one_failure",
+      "status": "passed"
+    },
+    {
+      "case": "two_failures",
+      "status": "passed"
+    },
+    {
+      "case": "repeated_failure",
+      "status": "passed"
+    },
+    {
+      "case": "recovery_two_checks",
+      "status": "passed"
+    },
+    {
+      "case": "flapping_recovery",
+      "status": "passed"
+    },
+    {
+      "case": "trigger_only",
+      "status": "passed"
+    },
+    {
+      "case": "missing_schedule",
+      "status": "passed"
+    },
+    {
+      "case": "repeated_gaps",
+      "status": "passed"
+    },
+    {
+      "case": "gap_recovered_not_site",
+      "status": "passed"
+    },
+    {
+      "case": "incomplete_coverage",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_results",
+      "status": "passed"
+    },
+    {
+      "case": "unexpected_site",
+      "status": "passed"
+    },
+    {
+      "case": "transport_not_outage",
+      "status": "passed"
+    },
+    {
+      "case": "forbidden_not_outage",
+      "status": "passed"
+    },
+    {
+      "case": "content_not_verified",
+      "status": "passed"
+    },
+    {
+      "case": "gap_breaks_failure_streak",
+      "status": "passed"
+    },
+    {
+      "case": "gap_breaks_recovery_streak",
+      "status": "passed"
+    },
+    {
+      "case": "late_completion",
+      "status": "passed"
+    },
+    {
+      "case": "before_deadline",
+      "status": "passed"
+    },
+    {
+      "case": "out_of_order",
+      "status": "passed"
+    },
+    {
+      "case": "replay_idempotent",
+      "status": "passed"
+    },
+    {
+      "case": "conflicting_replay",
+      "status": "passed"
+    },
+    {
+      "case": "restart_persistence",
+      "status": "passed"
+    },
+    {
+      "case": "inventory_change",
+      "status": "passed"
+    },
+    {
+      "case": "no_nonfixture",
+      "status": "passed"
+    },
+    {
+      "case": "concurrent_same_cycle",
+      "status": "passed"
+    }
+  ],
+  "implementation_sha256": "6a6ffd91f3eff0af48d544e65d9b5da210606ef9aaeb47da3328bef4c8930f84",
+  "period_seconds": 3600,
+  "grace_seconds": 300,
+  "failure_threshold": 2,
+  "recovery_threshold": 2,
+  "external_requests": 0,
+  "alerts_delivered": 0,
+  "production_changes": false,
+  "verified_on": "2026-12-29",
+  "local_test_result": "27/27",
+  "github_actions_result": "27/27",
+  "run_id": 52519037219,
+  "job_id": 162483484387,
+  "artifact_id": 18144405421,
+  "commit": "bf3013f8526228e9d8e6cb0904d6a715819b0051",
+  "run_conclusion": "success",
+  "limitations": [
+    "Synthetic Python/SQLite reference, not a native n8n execution.",
+    "Illustrative thresholds and timing only; production schedule not changed.",
+    "No actual site check, outage, alert delivery or recovery verified; original disconnected workflow remains unrepaired."
+  ]
+}
