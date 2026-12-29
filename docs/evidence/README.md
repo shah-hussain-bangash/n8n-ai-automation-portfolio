@@ -201,3 +201,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## Weekday email/WhatsApp sender catalog review — 29 December 2026
 
 [Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#weekday-emailwhatsapp-sender--29-december-2026). The unpublished editor design had weekday/manual entry points, batch preparation, per-prospect iteration and a send/result group; no saved executions were observed. Functional overlap with Projects 02 and 04 is documented without asserting source equality. Original export, connected scheduling and actual delivery remain unverified. No new execution evidence or project count is claimed, and no production changes were made.
+
+## LinkedIn prospect outreach catalog review — 29 December 2026
+
+[Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#linkedin-prospect-outreach-design--29-december-2026). A separate unpublished design showed form and periodic entry points, saved criteria, matching, messaging and interested-reply groups. No saved executions were observed. Related portfolio functionality was reconciled without conflating prospect messaging and social post publishing. Source JSON, provider authorization, connected search, message delivery and inbox capture remain unverified. No contact data was accessed, no messages sent and no production changes made.
