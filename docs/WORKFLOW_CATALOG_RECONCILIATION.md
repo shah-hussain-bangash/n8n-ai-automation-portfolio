@@ -68,3 +68,6 @@ Two separate on-page and content audit designs were observed. The [on-page fixtu
 
 
 Two separate search and analytics audit designs were observed, related to the existing daily collectors (14–15) and multi-site monitor (24). A [shared offline comparison example](../examples/analytics-audit-comparison/README.md) documents selected analysis concepts without duplicating collection projects. The original two source exports and connected executions remain pending; the example's local evidence does not establish source revision or live behavior.
+
+
+The [offline scoring and issue lifecycle example](../examples/seo-scoring-lifecycle/README.md) illustrates a distinct downstream design for weighting supplied scores and comparing issue states. The original source definition is unavailable and no saved executions were observed; the example demonstrates local fixture behavior only.

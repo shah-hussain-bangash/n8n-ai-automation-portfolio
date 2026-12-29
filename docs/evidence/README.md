@@ -169,3 +169,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## Search and analytics audit comparison — 29 December 2026
 
 [Shared offline example](../../examples/analytics-audit-comparison/README.md) · [13 passing local checks](../../examples/analytics-audit-comparison/validation.json). Two unpublished analytics audit designs had no saved executions. Existing projects already cover collection; the added example tests reported query/page period comparisons and independent engagement/landing-page states using synthetic fixtures only. No actual provider calls, original exports, native n8n runtime or production executions are claimed.
+
+## SEO scoring and issue lifecycle — 29 December 2026
+
+[Offline example](../../examples/seo-scoring-lifecycle/README.md) · [14 passing checks](../../examples/seo-scoring-lifecycle/validation.json). An unpublished scoring/change design was observed with no saved executions. The illustrative implementation tests weighted coverage and issue lifecycle transitions using synthetic snapshots, including not rechecked rather than resolved when coverage fails. Original export, native n8n/runtime, persistent history and connected execution remain unverified. No production change or live data is included.

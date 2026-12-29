@@ -1,0 +1,22 @@
+# Offline SEO Scoring and Issue Lifecycle
+
+A standalone illustrative classifier for comparing synthetic audit snapshots and prioritizing issue changes, complementary to the [audit orchestration rehearsal](../seo-audit-orchestration-rehearsal/README.md).
+
+## Source review
+
+A separate unpublished callable scoring and change-detection design was observed in the source editor on 29 December 2026. Its documented architecture describes deterministic category scoring, exclusion of unavailable categories, severity and issue identifiers, previous-run comparison and anomaly checks. The execution history displayed no saved executions; original source JSON was not obtained. This documentation describes the observed design, not verified deployed logic.
+
+## Trigger, inputs, steps and outputs
+
+Manual trigger with no schedule. Optional Code-node input: `siteId` beginning with `fixture-`, `current` and `previous` snapshots. Each snapshot contains `categories`, with category entries having `status: "ok"`, `complete: true`, supplied 0–100 `score`, and normalized `issues` (HTTPS `.invalid` URL, issue type, P0–P4 severity). Optional `metrics` provide synthetic clicks and impressions.
+
+- Validate category status, score, complete-coverage assertion and issue identity. A malformed/duplicate issue invalidates the affected category.
+- Compute weighted mean of eligible scores and disclose the represented weight. Example weights: technical 25, indexability 20, on-page 15, performance 15, search visibility 10, content 10, conversion 5. All unavailable categories yield null, not zero. Compare scores only when eligible categories match.
+- Compare stable issue keys across snapshots and distinguish newly observed, existing, improved, worsened, baseline unavailable, not rechecked, and resolved **only in a complete fixture**. P0 has highest severity. This assumes an equivalent complete inspection scope; real implementations must verify URL coverage independently.
+- Identify click drops greater than 25% and impression drops greater than 30% as review signals only. Missing or zero prior baselines are not comparable.
+
+Output: category status, score coverage, score delta where comparable, lifecycle changes and metric review flags. No storage, notifications or provider calls. This example accepts already supplied scores/severities; it does not derive them from raw findings, track occurrences/reopen history, or implement all documented anomaly types. Weights and thresholds are example design parameters; they are not objective SEO grades or verified deployed logic.
+
+## Setup and evidence
+
+Import [workflow.json](workflow.json) into disposable n8n and keep inactive. It has manual and Code nodes only and is independently authored, not a direct source export. Use only synthetic fixtures. Without input it reports no coverage. Run `node test-fixtures.mjs` to execute the actual Code-node text with mocked input. [Validation](validation.json) records 14 passing local checks including unavailable/incomplete coverage, issue identity, severity transitions, thresholds and prevention of false resolution. Native n8n runtime, connected execution, and source equivalence remain unverified.

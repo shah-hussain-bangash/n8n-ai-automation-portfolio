@@ -1,0 +1,49 @@
+{
+  "name": "Offline SEO Scoring and Issue Lifecycle",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000081"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst weights={technical:25,indexability:20,on_page:15,performance:15,search_visibility:10,content:10,conversion:5};\nconst categories=Object.keys(weights);\nconst siteId=input.siteId??\"fixture-demo\";\nif(typeof siteId!==\"string\"||!/^fixture-[A-Za-z0-9_-]{1,40}$/.test(siteId))throw Error(\"Invalid synthetic site identifier\");\nconst safeUrl=v=>{try{const u=new URL(v);return u.protocol===\"https:\"&&u.hostname.endsWith(\".invalid\")&&!u.username&&!u.password?u.href:null;}catch{return null;}};\nfunction evaluate(snapshot){\n const entries=snapshot?.categories??{},states={},issues=new Map();let weighted=0,coverage=0;\n for(const c of categories){const x=entries[c];\n  if(!x||x.status!==\"ok\"||x.complete!==true||!Number.isFinite(x.score)||x.score<0||x.score>100||!Array.isArray(x.issues)||x.issues.length>10000){states[c]={status:x?.status===\"error\"?\"data_unavailable\":\"not_comparable\"};continue;}\n  const local=new Map();let malformed=false;\n  for(const i of x.issues){const url=safeUrl(i?.url);if(!url||typeof i.type!==\"string\"||!/^[-a-z0-9_]{1,60}$/.test(i.type)||!/^P[0-4]$/.test(i.severity)){malformed=true;break;}\n   const key=JSON.stringify([siteId,url,i.type]);if(local.has(key)||issues.has(key)){malformed=true;break;}local.set(key,{key,category:c,url,type:i.type,severity:i.severity});\n  }\n  if(malformed){states[c]={status:\"invalid_issues\"};continue;}\n  states[c]={status:\"ok\",score:x.score};weighted+=x.score*weights[c];coverage+=weights[c];for(const [k,v] of local)issues.set(k,v);\n }\n return {states,issues,coverageWeight:coverage,overallScore:coverage?weighted/coverage:null};\n}\nconst current=evaluate(input.current),previous=evaluate(input.previous);\nconst change=[];\nfor(const [k,i] of current.issues){const old=previous.issues.get(k);let state;\n if(previous.states[i.category]?.status!==\"ok\")state=\"baseline_unavailable\";\n else if(!old)state=\"newly_observed\";\n else if(old.category!==i.category)state=\"category_changed_review\";\n else if(i.severity===old.severity)state=\"existing\";\n else state=Number(i.severity[1])<Number(old.severity[1])?\"worsened\":\"improved\";\n change.push({...i,state,...(old?{previousSeverity:old.severity}:{})});\n}\nfor(const [k,i] of previous.issues)if(!current.issues.has(k))change.push({...i,state:current.states[i.category]?.status===\"ok\"?\"resolved_in_complete_fixture\":\"not_rechecked\"});\nconst anomalies=[];\nfor(const [metric,threshold] of [[\"clicks\",25],[\"impressions\",30]]){\n const c=input.current?.metrics?.[metric],p=input.previous?.metrics?.[metric];\n if(!Number.isFinite(c)||!Number.isFinite(p)||c<0||p<=0){anomalies.push({metric,status:\"not_comparable\"});continue;}\n const drop=(p-c)/p*100;\n anomalies.push({metric,status:drop>threshold?\"drop_review\":\"no_threshold_breach\",dropPercent:drop});\n}\nconst publicScore=s=>({categories:s.states,coverageWeight:s.coverageWeight,overallScore:s.overallScore});\nconst sameCoverage=categories.every(k=>(current.states[k].status===\"ok\")===(previous.states[k].status===\"ok\"));\nreturn [{json:{scope:\"synthetic_offline_only\",current:publicScore(current),previous:publicScore(previous),scoreDelta:sameCoverage&&current.overallScore!==null&&previous.overallScore!==null?current.overallScore-previous.overallScore:null,change,anomalies}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Score synthetic audit snapshots",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000082"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Score synthetic audit snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

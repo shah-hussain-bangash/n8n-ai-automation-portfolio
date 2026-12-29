@@ -1,0 +1,64 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; not native n8n or live audit",
+  "workflow_sha256": "28fa48c6eb2744c6edb13cb1f99b71f879f6e4d54255942ffae7de914f00856b",
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "weighted score excludes unavailable categories",
+      "status": "passed"
+    },
+    {
+      "name": "zero coverage is null not zero",
+      "status": "passed"
+    },
+    {
+      "name": "explicit verified zero remains zero",
+      "status": "passed"
+    },
+    {
+      "name": "different coverage suppresses score delta",
+      "status": "passed"
+    },
+    {
+      "name": "same coverage score delta",
+      "status": "passed"
+    },
+    {
+      "name": "unavailable current is not resolution",
+      "status": "passed"
+    },
+    {
+      "name": "incomplete current is not resolution",
+      "status": "passed"
+    },
+    {
+      "name": "complete matching coverage can resolve fixture issue",
+      "status": "passed"
+    },
+    {
+      "name": "no baseline is not new",
+      "status": "passed"
+    },
+    {
+      "name": "new and existing severity transitions",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate issue invalidates category",
+      "status": "passed"
+    },
+    {
+      "name": "strict anomaly threshold and zero baseline",
+      "status": "passed"
+    },
+    {
+      "name": "nonfixture site rejected",
+      "status": "passed"
+    }
+  ]
+}
