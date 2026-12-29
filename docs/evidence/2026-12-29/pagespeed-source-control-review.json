@@ -1,0 +1,88 @@
+{
+  "reviewDate": "2026-12-29",
+  "scope": "Read-only editor and execution-history inspection; no PageSpeed request, website visit or sheet write",
+  "sources": [
+    {
+      "workflowName": "WF-07 PageSpeed Monitor",
+      "publication": "Unpublished",
+      "savedExecutionsVisible": 0,
+      "activeExecutionsVisible": 0,
+      "request": {
+        "method": "GET",
+        "strategy": "mobile"
+      },
+      "visibleExtraction": {
+        "lighthousePerformanceScore": "round score * 100 if non-null, otherwise null",
+        "fcp": "displayValue or empty string",
+        "lcp": "displayValue or empty string"
+      },
+      "graph": {
+        "nodeLabels": [
+          "Execute Workflow Trigger",
+          "Has Domain?",
+          "PageSpeed Insights",
+          "Extract Scores",
+          "Upsert PageSpeed",
+          "Status OK",
+          "Status Skipped"
+        ]
+      },
+      "fieldDataAndProviderFailureHandlingVerified": false
+    },
+    {
+      "workflowName": "SEO - PageSpeed & Core Web Vitals Audit",
+      "publication": "Unpublished",
+      "unpublishControlDisabled": true,
+      "savedExecutionsVisible": 0,
+      "activeExecutionsVisible": 0,
+      "designNotes": {
+        "strategies": [
+          "mobile",
+          "desktop"
+        ],
+        "fieldData": "CrUX where available",
+        "labData": "Lighthouse",
+        "cadenceUrlSamples": {
+          "daily": 4,
+          "weekly": 10,
+          "monthly": 25
+        },
+        "capField": "pagespeed_limit"
+      },
+      "visibleRequestCodeVerified": {
+        "urlSampleCaps": true,
+        "emptyInputSentinel": true
+      },
+      "request": {
+        "method": "GET",
+        "itemsPerBatch": 1,
+        "batchIntervalMs": 1500,
+        "includeResponseHeadersAndStatus": true
+      },
+      "visibleParser": {
+        "non2xxOrMissingStatus": "data_unavailable",
+        "numericAuditMissing": null,
+        "lighthousePerformanceMissing": null
+      },
+      "visibleAggregator": {
+        "filter": "items.filter(function(r){ return !r.skipped; })",
+        "status": "results.length ? 'ok' : 'skipped'",
+        "risk": "Non-skipped unavailable results can count toward ok status; the visible condition does not require any valid measurement"
+      }
+    }
+  ],
+  "finding": "Keep missing score distinct from zero and lab observations distinct from field measurements. The detailed audit visibly guards non-success responses at parse time but aggregate status is based on non-skipped row count, not independently validated URL/device coverage. This is a static logic finding, not a measured runtime failure.",
+  "acceptanceGates": [
+    "Obtain exact source definitions; use synthetic response fixtures with explicit URL/device expectation and provider status",
+    "Reject empty/malformed successful payloads, record timeouts and quota failures distinctly, preserve URL/device identity, and classify partial/all-unavailable coverage without false ok",
+    "Verify finite positive sample caps, dedupe, bounded batch and retry behavior; measure provider costs only within authorized connected scope",
+    "Keep Lighthouse lab score and timing separate from independently verified CrUX field metrics; no field metric inference from lab data",
+    "Only after approved connected validation, compare a bounded actual URL/device sample and validate stale versus fresh values"
+  ],
+  "limitations": [
+    "The detailed audit notes describe mobile/desktop and field-data design; complete source code and actual provider output not verified",
+    "No raw source JSON, keys, URLs, website identifiers, raw scores or private data included",
+    "No live performance, indexing, Core Web Vitals pass or ranking improvement verified",
+    "No production edits, schedules or provider calls initiated"
+  ]
+}

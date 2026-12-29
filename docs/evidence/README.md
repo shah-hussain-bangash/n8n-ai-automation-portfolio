@@ -325,3 +325,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Daily GA4 and Search Console source review — 29 December 2026
 
 [Read-only evidence](2026-12-29/daily-collector-source-review.json) for **WF-02 GA4 Daily Collector** and **WF-04 GSC Daily Collector**: both unpublished with no visible saved executions; both preview 26–28 December, date dimension and sheet upsert. GA4 row code maps totalUsers and visible numeric zero fallbacks; GSC has an empty-array fallback and zero numeric fallbacks. A calendar window alone does not establish provider data finality or coverage. Actual property identity, source timezone, composite match behavior and runtime errors remain unverified. No provider requests or writes.
+
+## PageSpeed and Core Web Vitals source controls — 29 December 2026
+
+[Read-only evidence](2026-12-29/pagespeed-source-control-review.json). Both **WF-07 PageSpeed Monitor** and **SEO - PageSpeed & Core Web Vitals Audit** are unpublished with no visible saved executions. Basic request uses mobile and null missing score. Detailed design notes specify mobile/desktop and field-data separation; sample caps and one-item batching with 1,500 ms interval were inspected. Parser returns data_unavailable for non-2xx or absent status; aggregate ok is based on the count of non-skipped results, not valid measurement coverage. Static finding only; no provider, performance, field-data or actual SEO claim.

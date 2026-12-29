@@ -43,3 +43,7 @@ Integrations: Google PageSpeed Insights, Google Sheets, Parent n8n workflow.
 ## Source
 
 Prepared from the owner-supplied export `WF-07 PageSpeed Monitor.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+
+### Source configuration follow-up
+
+[Read-only PageSpeed/CWV source review](../../docs/evidence/2026-12-29/pagespeed-source-control-review.json) records the mobile basic monitor, detailed audit sample caps and the visible non-skipped-row aggregate status risk. The detailed source design notes describe mobile/desktop and CrUX field data; actual provider results and real-user performance remain unverified. Require expected URL/device coverage, explicit partial/unavailable states and separate field/lab evidence before connected deployment. The inactive public export is unchanged.

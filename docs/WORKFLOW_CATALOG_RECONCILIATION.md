@@ -259,3 +259,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## Daily collector source review — 29 December 2026
 
 [Exact source-name review](evidence/2026-12-29/daily-collector-source-review.json) confirms both daily collector configurations and identifies missing-versus-zero risk. Projects 14–15 already cover the functions; original source equivalence and actual connected report coverage remain unverified. No new project, production execution or change.
+
+## PageSpeed and Core Web Vitals source review — 29 December 2026
+
+[Exact-name source evidence](evidence/2026-12-29/pagespeed-source-control-review.json) for **WF-07 PageSpeed Monitor** and **SEO - PageSpeed & Core Web Vitals Audit**. Projects 17 and 36 cover the related designs; original source equivalence, field-data extraction and runtime coverage remain unverified. No additional project, execution or production change.

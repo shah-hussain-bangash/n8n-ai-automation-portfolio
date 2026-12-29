@@ -27,3 +27,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ### Native n8n execution evidence
 
 [Successful native rehearsal](../../docs/evidence/2026-12-29/seo-analytics-native-n8n.json) verified the inactive round-trip import and one terminal execution in a temporary seeded copy preserving the exact Code-node parameters: origin-level field pass does not imply page-level pass; desktop response absent. The source fingerprint was verified against main. This is synthetic, isolated n8n 2.50.6 evidence only, not an original source export or connected production validation.
+
+### Source configuration follow-up
+
+[Read-only PageSpeed/CWV source review](../../docs/evidence/2026-12-29/pagespeed-source-control-review.json) records the mobile basic monitor, detailed audit sample caps and the visible non-skipped-row aggregate status risk. The detailed source design notes describe mobile/desktop and CrUX field data; actual provider results and real-user performance remain unverified. Require expected URL/device coverage, explicit partial/unavailable states and separate field/lab evidence before connected deployment. The inactive public export is unchanged.
