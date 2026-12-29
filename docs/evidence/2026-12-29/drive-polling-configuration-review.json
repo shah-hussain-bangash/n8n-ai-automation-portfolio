@@ -1,0 +1,54 @@
+{
+  "reviewDate": "2026-12-29",
+  "scope": "Read-only browser inspection of trigger parameters; no test events, provider calls, edits or production changes initiated",
+  "published": {
+    "workflowName": "Google Drive Construct Update",
+    "status": "Published",
+    "fileCreatedTriggers": 8,
+    "triggerParametersIndividuallyInspected": 8,
+    "pollModeObserved": "Every Minute",
+    "distinctDisplayedCredentialLabels": 1
+  },
+  "alternate": {
+    "workflowName": "Google Drive Update",
+    "status": "Unpublished",
+    "fileCreatedTriggers": 1,
+    "triggerDeactivated": true,
+    "pollModeObserved": "Every Minute",
+    "displayedCredentialLabelMatchesPublished": true
+  },
+  "calculation": {
+    "assumptions": [
+      "Each observed trigger schedule polls once per configured interval continuously for 24 hours",
+      "Only the eight observed every-minute rules counted; actual polling and API calls can differ"
+    ],
+    "scenarios": [
+      {
+        "intervalMinutes": 1,
+        "triggers": 8,
+        "configuredPollsPerDay": 11520,
+        "reductionFromCurrentPercent": 0
+      },
+      {
+        "intervalMinutes": 5,
+        "triggers": 8,
+        "configuredPollsPerDay": 2304,
+        "reductionFromCurrentPercent": 80
+      },
+      {
+        "intervalMinutes": 15,
+        "triggers": 8,
+        "configuredPollsPerDay": 768,
+        "reductionFromCurrentPercent": 93.33
+      }
+    ]
+  },
+  "priorErrorEvidence": "drive-trigger-quota-review.json",
+  "recommended": "Evaluate 5-minute cadence, staggering only if supported and independently verified, with backlog/cursor and dedicated test-file acceptance; do not activate alternate blindly.",
+  "limitations": [
+    "Displayed credential label equality is not identity or provider-project verification",
+    "No API request totals, actual quota usage, per-poll call multiplicity, pagination or concurrent workflows measured",
+    "No verified change or quota resolution; raw workflow exports remain outstanding",
+    "Folder/project IDs, credential labels, file contents and private account data excluded"
+  ]
+}

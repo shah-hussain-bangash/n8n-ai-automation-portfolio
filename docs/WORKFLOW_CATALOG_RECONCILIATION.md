@@ -239,3 +239,7 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## Audit close-out — 29 December 2026
 
 [Project provenance and open acceptance gates](PRODUCTION_READINESS.md). Inventory classification is complete within the stated scope; source exports, production blockers, connected tests and the Pinterest shutdown remain open. No new workflow or execution is claimed.
+
+## Drive trigger polling follow-up — 29 December 2026
+
+Exact source names **Google Drive Construct Update** (published) and **Google Drive Update** (unpublished) verified; [eight every-minute configurations plus disabled alternate](evidence/2026-12-29/drive-polling-configuration-review.json). Both are already represented by Project 42; no additional project or production change. Actual quota and original source definitions remain unverified.

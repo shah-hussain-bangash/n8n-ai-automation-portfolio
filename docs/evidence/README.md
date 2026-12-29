@@ -305,3 +305,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Consolidated readiness plan — 29 December 2026
 
 [Audit close-out and acceptance gates](../PRODUCTION_READINESS.md). Consolidates existing evidence by project and priority; no new execution, source export or production change claimed.
+
+## Drive trigger polling configuration — 29 December 2026
+
+[Read-only evidence](2026-12-29/drive-polling-configuration-review.json): all eight file-created triggers in **Google Drive Construct Update** were individually inspected and show Every Minute with one common displayed credential label. The separate **Google Drive Update** is unpublished with a deactivated every-minute trigger. Nominal eight-rule workload is 11,520 polls/day; a hypothetical five-minute interval is 2,304/day (80% lower), not actual API requests or measured quota savings. No settings or files changed; no test event fetched.

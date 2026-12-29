@@ -39,3 +39,7 @@ Review authorized Google Cloud quota usage and trigger polling configuration, co
 [Local reference and tests](transfer-reference/README.md). This separate synthetic Python/SQLite implementation extends the advisory gate with durable duplicate reservations, shared cooldown, byte staging, uncertain-transfer reconciliation and destination SHA-256 readback. It does not connect to Drive or change the original inactive n8n example.
 
 [29/29 verified local and hosted cases](../../docs/evidence/2026-12-29/drive-transfer-reference.json) · [Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52519590879). Byte staging persisted across a restart, concurrent duplicate reservations produced one accepted operation, uncertain partial outcomes required reconciliation, and actual local destination corruption invalidated verification. No Drive integration or production repair was performed.
+
+### Read-only polling configuration follow-up
+
+[Verified review](../../docs/evidence/2026-12-29/drive-polling-configuration-review.json) of the published Google Drive Construct Update and unpublished Google Drive Update: eight individual Every Minute rules in the published workflow use one displayed credential label; the alternate trigger is disabled. A hypothetical five-minute cadence reduces configured poll frequency by 80%, but actual quota requests, provider limits, backlog recovery and transfer integrity must be measured before any approved repair. This inactive example and production remained unchanged.
