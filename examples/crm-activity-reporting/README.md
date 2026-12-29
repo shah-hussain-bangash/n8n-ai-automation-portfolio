@@ -18,4 +18,8 @@ Output: period, coverage-aware team activity summary and fictional row previews 
 
 ## Setup and evidence
 
-Import [workflow.json](workflow.json) into disposable n8n and keep inactive. The independent illustration contains only manual and Code nodes; it is not a direct source export. Use synthetic counts exclusively. Run `node test-fixtures.mjs` to execute the exported Code-node text with mocked input. [Validation](validation.json) records 12 passing local checks including calendar boundaries, cohort-weighted rates, missing data, stable replay identity and sensitive-field exclusion. Native n8n import/runtime, source equivalence, connected EspoCRM operations and production runs remain unverified.
+Import [workflow.json](workflow.json) into disposable n8n and keep inactive. The independent illustration contains only manual and Code nodes; it is not a direct source export. Use synthetic counts exclusively. Run `node test-fixtures.mjs` to execute the exported Code-node text with mocked input. [Validation](validation.json) records 12 passing local checks including calendar boundaries, cohort-weighted rates, missing data, stable replay identity and sensitive-field exclusion. Source equivalence, connected EspoCRM operations and production runs remain unverified.
+
+### Native n8n execution evidence
+
+[Successful native rehearsal](../../docs/evidence/2026-12-29/crm-review-native-n8n.json) verified the inactive round-trip import and two terminal executions in temporary seeded copies preserving the original Code-node parameters: partial cohort suppression and a complete monthly empty-count case. The source fingerprint was verified against main. Synthetic evidence only; no production or connected provider validation.

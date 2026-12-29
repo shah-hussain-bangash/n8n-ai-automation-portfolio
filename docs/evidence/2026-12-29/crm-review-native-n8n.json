@@ -1,0 +1,147 @@
+{
+  "recorded_date": "2026-12-29",
+  "observed_at_utc": "2026-12-29T11:23:12.1817393Z",
+  "observed_at_dubai": "2026-12-29T15:23:12+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52509607679",
+    "job_id": 162451750084,
+    "tested_commit": "474fcafcda63fd4dd5e60de623180e669a3abcb8",
+    "job_conclusion": "success",
+    "artifact_id": 18140810042,
+    "artifact_zip_sha256": "349336ac8b9216328175c0f7207aca470af91595c356d5a2df4f493fb4216cb2",
+    "method": "Sanitized JSON from successful job log; artifact presence and all three source workflow fingerprints independently verified"
+  },
+  "scope": "Isolated native n8n CRM review synthetic rehearsal; no connected provider or production validation",
+  "n8n_version": "2.50.6",
+  "cases": [
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/crm-activity-reporting/workflow.json",
+      "status": "passed",
+      "sha256": "46be62fe98bd3cdc285a72dfd4c324fea54a38cf85bb0d403cad7618ad0ab6ed",
+      "inactive": true
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/organization-criteria-matching/workflow.json",
+      "status": "passed",
+      "sha256": "759c5c5f623d1f560df055b95e864f65bb209bd2a72822fc911cfc4f863f5424",
+      "inactive": true
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/reply-pool-review/workflow.json",
+      "status": "passed",
+      "sha256": "776c7363bb801942a4424f6e4496e08540aa592f09df79847efdda356d33c959",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/crm-activity-reporting/workflow.json",
+      "scenario": "partial_cohort",
+      "status": "passed",
+      "terminal_node": "Aggregate synthetic activity records",
+      "assertions": {
+        "activeFixtures": 2,
+        "inactiveFixtures": 1,
+        "team.calls.status": "partial",
+        "team.calls.completeCohortRate": null,
+        "team.leads.completeCohortRate": 0.5,
+        "writeEnabled": false,
+        "reviewRequired": true
+      }
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/crm-activity-reporting/workflow.json",
+      "scenario": "monthly_empty",
+      "status": "passed",
+      "terminal_node": "Aggregate synthetic activity records",
+      "assertions": {
+        "period.type": "monthly",
+        "team.calls.status": "complete",
+        "team.calls.reportedTotal": 0,
+        "team.calls.completeCohortRate": null,
+        "team.leads.status": "not_available",
+        "records.0.key": "[\"fixture-a\",\"monthly\",\"2026-12-01\",\"2026-12-31\"]",
+        "writeEnabled": false
+      }
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/organization-criteria-matching/workflow.json",
+      "scenario": "review_only",
+      "status": "passed",
+      "terminal_node": "Match synthetic organization criteria",
+      "assertions": {
+        "candidateCount": 2,
+        "selected.0.domain": "a.invalid",
+        "counts.duplicate": 1,
+        "counts.existing": 1,
+        "counts.notApproved": 1,
+        "counts.unavailable": 1,
+        "counts.deferred": 1,
+        "contactExtractionEnabled": false,
+        "outreachEnabled": false,
+        "writeEnabled": false
+      }
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/organization-criteria-matching/workflow.json",
+      "scenario": "conflict_exclusion",
+      "status": "passed",
+      "terminal_node": "Match synthetic organization criteria",
+      "assertions": {
+        "candidateCount": 1,
+        "counts.conflict": 1,
+        "counts.invalid": 1,
+        "selected.0.domain": "b.invalid",
+        "selected.0.reviewRequired": true,
+        "selected.0.outreachEnabled": false
+      }
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/reply-pool-review/workflow.json",
+      "scenario": "opt_out_precedence",
+      "status": "passed",
+      "terminal_node": "Review Synthetic Replies",
+      "assertions": {
+        "status": "review_only",
+        "decisions.0.reason": "suppressed",
+        "decisions.2.reason": "uncertain",
+        "decisions.3.reason": "suppressed",
+        "candidates": [
+          "fixture-b"
+        ],
+        "duplicates": 1,
+        "unmatched": 1,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "requiresHumanReview": true
+      }
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/reply-pool-review/workflow.json",
+      "scenario": "conflicting_replay",
+      "status": "passed",
+      "terminal_node": "Review Synthetic Replies",
+      "assertions": {
+        "status": "rejected",
+        "reason": "conflicting_replay",
+        "candidates": [],
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "requiresHumanReview": true
+      }
+    }
+  ],
+  "assertion_count": 46,
+  "limitations": [
+    "Three independent illustrative examples, not original private source exports.",
+    "Round-trip imports and temporary seeded copies preserving the original Code-node parameters.",
+    "Synthetic fixture records only. No live CRM queries, contact extraction, provider access, messaging, data writes, schedules or production changes. No connected or hosted cloud validation. Functional test, not security audit."
+  ]
+}

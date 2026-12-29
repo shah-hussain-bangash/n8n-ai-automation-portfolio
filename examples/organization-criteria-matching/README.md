@@ -21,4 +21,8 @@ The example does not browse, search, scrape, enrich people, extract addresses, o
 
 ## Setup and evidence
 
-Import [workflow.json](workflow.json) into disposable n8n and keep inactive. It contains manual and Code nodes only and is independently authored, not a direct source export. Use synthetic inputs only. Run `node test-fixtures.mjs` to execute the exported Code-node text with mocked input. [Validation](validation.json) records 12 passing local checks including normalized criteria, duplicate/conflict handling, review eligibility, bounds and private-field exclusion. Native n8n/runtime, provider configuration, source equivalence and actual prospect search/storage remain unverified.
+Import [workflow.json](workflow.json) into disposable n8n and keep inactive. It contains manual and Code nodes only and is independently authored, not a direct source export. Use synthetic inputs only. Run `node test-fixtures.mjs` to execute the exported Code-node text with mocked input. [Validation](validation.json) records 12 passing local checks including normalized criteria, duplicate/conflict handling, review eligibility, bounds and private-field exclusion. Provider configuration, source equivalence and actual prospect search/storage remain unverified.
+
+### Native n8n execution evidence
+
+[Successful native rehearsal](../../docs/evidence/2026-12-29/crm-review-native-n8n.json) verified the inactive round-trip import and two terminal executions in temporary seeded copies preserving the original Code-node parameters: approved fictional organization selection, conflict exclusion and no extraction/no outreach/no writes. The source fingerprint was verified against main. Synthetic evidence only; no production or connected provider validation.

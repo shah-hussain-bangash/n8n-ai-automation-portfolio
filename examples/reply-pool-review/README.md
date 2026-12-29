@@ -20,7 +20,7 @@ Manual trigger; supply a synthetic JSON fixture to the Code node (the bare trigg
 No input message body is needed or returned. The example does not infer intent, verify identity, persist suppression between runs or deliver messages. A real integration would require authenticated source adapters, durable consent and identity checks, and separate approval and data-handling controls.
 
 ## Integrations and setup
-The observed private editor showed email/WhatsApp normalization, matching/classification and lead-pool update groups. This independent example uses only a Manual Trigger and Code node; it has no Gmail, WhatsApp or CRM connections. Import [workflow.json](workflow.json) into a disposable n8n instance if desired, keep it inactive, and supply fictional fixture input to the Code node. Native import/runtime has not been verified. For the verified offline reproduction, use Node.js:
+The observed private editor showed email/WhatsApp normalization, matching/classification and lead-pool update groups. This independent example uses only a Manual Trigger and Code node; it has no Gmail, WhatsApp or CRM connections. Import [workflow.json](workflow.json) into a disposable n8n instance if desired, keep it inactive, and supply fictional fixture input to the Code node. For the verified offline reproduction, use Node.js:
 ```sh
 node test-fixtures.mjs
 ```
@@ -29,3 +29,7 @@ node test-fixtures.mjs
 A separate unpublished source design was observed in a read-only editor review; its execution history showed no saved executions. The original source JSON was not obtained. This is a newly authored illustrative workflow, not a sanitized source export.
 
 [Validation report](validation.json) records 15 passing local fixture/static checks on the exact Code-node JavaScript (including opt-out precedence, replay conflict, unknown intent, unmatched lead, bounds and no send/write). It includes a SHA-256 fingerprint of the example JSON. No connected test, provider call, actual message, lead-pool write or production change is claimed.
+
+### Native n8n execution evidence
+
+[Successful native rehearsal](../../docs/evidence/2026-12-29/crm-review-native-n8n.json) verified the inactive round-trip import and two terminal executions in temporary seeded copies preserving the original Code-node parameters: opt-out and suppression precedence, uncertainty, replay handling, conflict rejection and no-send/no-write. The source fingerprint was verified against main. Synthetic evidence only; no production or connected provider validation.

@@ -186,3 +186,7 @@ The [successful isolated n8n 2.50.6 run](https://github.com/shah-hussain-bangash
 ## SEO native compatibility follow-up — 29 December 2026
 
 [Failure and regression evidence](evidence/2026-12-29/seo-native-compatibility-review.json): the first ten-example native run failed in website-health URL validation. Eight illustrative examples now use a standard URL fallback and pass existing local tests in both normal and simulated missing-global modes. The [corrected native retest](evidence/2026-12-29/seo-analytics-native-n8n.json) passed 20/20 import and seeded execution cases, including 42 terminal-output assertions. No source exports or production changes. Portfolio count remains 42.
+
+## Native CRM reporting and review validation — 29 December 2026
+
+The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed nine isolated import/execution cases, with 46 terminal assertions for Projects 39–41. Representative fictional scenarios identify partial cohort coverage, duplicate and conflicting organizations, opt-out precedence and conflicting reply replay. No original source export or live integration was validated, and no production changes occurred. Portfolio count remains 42.
