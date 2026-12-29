@@ -1,0 +1,60 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; not native n8n or live audit",
+  "workflow_sha256": "b42acec4cd1a46325d029ca0864f0168917fbdf37cb57eb5e103787a26784519",
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "adjacent exact 28-day windows",
+      "status": "passed"
+    },
+    {
+      "name": "invalid calendar date rejected",
+      "status": "passed"
+    },
+    {
+      "name": "unavailable versus empty prevents comparison",
+      "status": "passed"
+    },
+    {
+      "name": "weighted position and CTR from observed rows",
+      "status": "passed"
+    },
+    {
+      "name": "zero baseline percentage remains null",
+      "status": "passed"
+    },
+    {
+      "name": "matched by query and page not row order",
+      "status": "passed"
+    },
+    {
+      "name": "newly and no longer observed versus matched",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate or malformed search rows fail closed",
+      "status": "passed"
+    },
+    {
+      "name": "GA4 summary independent of landing failure",
+      "status": "passed"
+    },
+    {
+      "name": "GA4 zero denominator no fabricated rate",
+      "status": "passed"
+    },
+    {
+      "name": "landing rows bounded and no aggregate user totals",
+      "status": "passed"
+    },
+    {
+      "name": "invalid GA4 row not treated as zero",
+      "status": "passed"
+    }
+  ]
+}

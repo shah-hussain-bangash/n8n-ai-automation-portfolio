@@ -1,0 +1,49 @@
+{
+  "name": "Offline Search and Analytics Audit Comparison",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000071"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst end=input.endDate??\"2026-12-28\";\nif(typeof end!==\"string\"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(end))throw Error(\"Invalid completed-day end date\");\nconst anchor=new Date(end+\"T00:00:00Z\");\nif(!Number.isFinite(anchor.getTime())||anchor.toISOString().slice(0,10)!==end)throw Error(\"Invalid completed-day end date\");\nconst date=offset=>new Date(anchor.getTime()+offset*86400000).toISOString().slice(0,10);\nconst windows={current:{start:date(-27),end:date(0)},previous:{start:date(-55),end:date(-28)}};\nconst safeUrl=v=>{try{const u=new URL(v);return u.protocol===\"https:\"&&u.hostname.endsWith(\".invalid\")&&!u.username&&!u.password?u.href:null;}catch{return null;}};\nfunction search(report){\n if(report===undefined)return {status:\"not_supplied\"};\n if(report?.status===\"error\")return {status:\"data_unavailable\"};\n if(report?.status!==\"ok\"||!Array.isArray(report.rows)||report.rows.length>10000)return {status:\"invalid\"};\n const rows=new Map();let rejected=0;\n for(const r of report.rows){const page=safeUrl(r?.page);const query=typeof r?.query===\"string\"?r.query.trim().toLowerCase().replace(/\\s+/g,\" \"):\"\";\n  if(!page||!query||!Number.isInteger(r.clicks)||!Number.isInteger(r.impressions)||r.clicks<0||r.impressions<0||r.clicks>r.impressions||!Number.isFinite(r.position)||r.position<1){rejected++;continue;}\n  const key=JSON.stringify([query,page]);if(rows.has(key)){rejected++;continue;}rows.set(key,{query,page,clicks:r.clicks,impressions:r.impressions,position:r.position});\n }\n if(rejected)return {status:\"invalid_rows\",rejected};\n const all=[...rows.values()],clicks=all.reduce((s,r)=>s+r.clicks,0),impressions=all.reduce((s,r)=>s+r.impressions,0);\n return {status:all.length?\"ok\":\"empty\",rows,totals:{clicks,impressions,ctr:impressions?clicks/impressions:null,weightedPosition:impressions?all.reduce((s,r)=>s+r.position*r.impressions,0)/impressions:null}};\n}\nconst cur=search(input.gsc?.current),prev=search(input.gsc?.previous);\nconst valid=r=>[\"ok\",\"empty\"].includes(r.status);\nconst summary=r=>({status:r.status,...(r.totals?{reportedRowTotals:r.totals}:{}),...(r.rejected?{rejected:r.rejected}:{})});\nconst comparison={status:\"not_comparable\"};\nif(valid(cur)&&valid(prev)){\n comparison.status=\"comparable_reported_rows\";\n comparison.clickDelta=cur.totals.clicks-prev.totals.clicks;\n comparison.impressionDelta=cur.totals.impressions-prev.totals.impressions;\n comparison.clickPercentChange=prev.totals.clicks?(comparison.clickDelta/prev.totals.clicks)*100:null;\n comparison.ctrPointChange=cur.totals.ctr!==null&&prev.totals.ctr!==null?(cur.totals.ctr-prev.totals.ctr)*100:null;\n comparison.newlyObserved=[...cur.rows].filter(([k])=>!prev.rows.has(k)).map(([,v])=>({query:v.query,page:v.page}));\n comparison.notObservedInCurrent=[...prev.rows].filter(([k])=>!cur.rows.has(k)).map(([,v])=>({query:v.query,page:v.page}));\n comparison.matched=[...cur.rows].filter(([k])=>prev.rows.has(k)).map(([k,v])=>({query:v.query,page:v.page,clickDelta:v.clicks-prev.rows.get(k).clicks,positionDelta:v.position-prev.rows.get(k).position}));\n}\nfunction gaSummary(report){\n if(report===undefined)return {status:\"not_supplied\"};\n if(report?.status===\"error\")return {status:\"data_unavailable\"};\n if(report?.status===\"empty\")return {status:\"empty\"};\n if(report?.status!==\"ok\"||!Number.isInteger(report.sessions)||report.sessions<0||!Number.isInteger(report.engagedSessions)||report.engagedSessions<0||report.engagedSessions>report.sessions)return {status:\"invalid\"};\n return {status:\"ok\",sessions:report.sessions,engagedSessions:report.engagedSessions,engagementRate:report.sessions?report.engagedSessions/report.sessions:null};\n}\nfunction landing(report){\n if(report===undefined)return {status:\"not_supplied\"};\n if(report?.status===\"error\")return {status:\"data_unavailable\"};\n if(report?.status!==\"ok\"||!Array.isArray(report.rows)||report.rows.length>10000)return {status:\"invalid\"};\n const rows=[],seen=new Set();\n for(const r of report.rows){const page=safeUrl(r?.page);if(!page||seen.has(page)||!Number.isInteger(r.sessions)||r.sessions<0||!Number.isInteger(r.engagedSessions)||r.engagedSessions<0||r.engagedSessions>r.sessions)return {status:\"invalid_rows\"};seen.add(page);rows.push({page,sessions:r.sessions,engagedSessions:r.engagedSessions,engagementRate:r.sessions?r.engagedSessions/r.sessions:null});}\n return {status:rows.length?\"ok\":\"empty\",rows:rows.sort((a,b)=>b.sessions-a.sessions||a.page.localeCompare(b.page)).slice(0,20)};\n}\nreturn [{json:{scope:\"synthetic_offline_only\",windows,gsc:{current:summary(cur),previous:summary(prev),comparison},ga4:{summary:gaSummary(input.ga4?.summary),landingPages:landing(input.ga4?.landingPages)}}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Compare synthetic reports",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000072"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Compare synthetic reports",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

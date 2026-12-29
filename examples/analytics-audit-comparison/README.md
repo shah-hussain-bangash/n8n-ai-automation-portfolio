@@ -1,0 +1,26 @@
+# Offline Search and Analytics Audit Comparison
+
+One shared illustrative analysis layer, complementing the existing [GA4 daily collector](../../workflows/14-ga4-daily-collector/README.md), [GSC daily collector](../../workflows/15-gsc-daily-collector/README.md), [multi-site traffic monitor](../../workflows/24-multi-site-traffic-monitoring/README.md) and [keyword opportunities example](../content-keyword-fixtures/README.md). It does not duplicate their retrieval or storage integrations.
+
+## Source review
+
+Two separate unpublished callable source audit designs were observed on 29 December 2026. The search audit describes current and previous 28-day query/page reports, ranking movement, opportunities and new/unobserved rows. The analytics audit describes summary and landing-page reports, engagement findings and downstream comparison against prior runs. Both describe read-only provider access and explicitly distinguish API failure from zero data. Their execution histories displayed no saved executions. Original source exports were not obtained. The observable designs do not establish live behavior.
+
+## Trigger, inputs, steps and outputs
+
+Manual trigger, no network calls. Optional Code-node input:
+
+- `endDate`: explicitly selected latest complete **fixture** day (default fixed 2026-12-28).
+- `gsc.current` and `gsc.previous`: normalized response objects with status `ok` and synthetic rows (query, page, clicks, impressions, position), or status `error`.
+- `ga4.summary`: normalized summary with status `ok`, sessions and engagedSessions, or `empty`/`error`.
+- `ga4.landingPages`: normalized response with status `ok`, synthetic landing-page rows with sessions and engagedSessions, or `error`. All URL fields must be HTTPS `.invalid` fixtures.
+
+Build exact adjacent 28-day calendar labels, validate and match observed query-page pairs, calculate reported-row totals, impression-weighted position, CTR and comparable-period changes. Return observed additions/absences and matched movement without treating missing rows as proof of keyword disappearance. Missing, empty, malformed and provider-error states are distinct. Duplicate normalized query-page rows invalidate the comparison rather than inflate totals.
+
+Validate the GA4 summary independently of landing-page results, compute engagement rate only with a positive denominator, and sort up to 20 fixture landing pages by sessions. Do not derive property-wide unique users or totals from landing pages. Output is one synthetic report; no storage or messaging.
+
+## Limits and setup
+
+This independently authored inactive example is not either original source export. It does not query APIs, validate that supplied data actually corresponds to the date labels, guarantee exhaustive Search Console rows, prove ranking loss, or compare GA4 against a persisted prior run. GSC subtotals are **reported query/page rows**, not property-wide totals. GA4 conversion/user metrics from the source design are not implemented here. In connected reporting, verify property timezones, complete-day availability, date filters, report dimensions, pagination, privacy thresholding and query coverage separately.
+
+Import [workflow.json](workflow.json) into a disposable n8n instance and keep inactive. The only integrations are manual and Code nodes. Without fixture input, the report displays not-supplied statuses. Run `node test-fixtures.mjs` to execute the exported Code-node text with mocked n8n input. [Validation](validation.json) records 13 passing checks, including period boundaries, matching, invalid and unavailable states, engagement denominator handling and bounded landing rows. Native n8n runtime, source export verification and connected provider execution remain pending.

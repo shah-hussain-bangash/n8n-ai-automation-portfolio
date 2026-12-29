@@ -65,3 +65,6 @@ Two additional distinct SEO component designs were observed: the [health/crawl p
 
 
 Two separate on-page and content audit designs were observed. The [on-page fixture example](../examples/on-page-seo-fixtures/README.md) covers extracted metadata and link findings; the [content and keyword fixture example](../examples/content-keyword-fixtures/README.md) covers quality flags and search-performance review categories, not merely rank retrieval. Original source exports were not obtained; the examples verify their own offline classification logic only.
+
+
+Two separate search and analytics audit designs were observed, related to the existing daily collectors (14–15) and multi-site monitor (24). A [shared offline comparison example](../examples/analytics-audit-comparison/README.md) documents selected analysis concepts without duplicating collection projects. The original two source exports and connected executions remain pending; the example's local evidence does not establish source revision or live behavior.

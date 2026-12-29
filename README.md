@@ -6,7 +6,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 | Documented projects | Core importable exports | Core structural checks and evidence fingerprints | Latest recorded repeatable suite |
 | ---: | ---: | ---: | ---: |
-| 33 | 24 | 24/24 | 23 cases across six workflows |
+| 34 | 24 | 24/24 | 23 cases across six workflows |
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
@@ -288,6 +288,7 @@ The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed 
 | 31 | [Offline Technical SEO Findings](examples/technical-seo-fixtures/README.md) | Classify normalized synthetic technical audit evidence and aggregate findings. | [11 local checks](examples/technical-seo-fixtures/validation.json) | [Illustrative JSON](examples/technical-seo-fixtures/workflow.json) |
 | 32 | [Offline On-Page SEO Findings](examples/on-page-seo-fixtures/README.md) | Classify normalized metadata, heading, alt and bounded link-status fixtures. | [9 local checks](examples/on-page-seo-fixtures/validation.json) | [Illustrative JSON](examples/on-page-seo-fixtures/workflow.json) |
 | 33 | [Offline Content and Keyword Opportunities](examples/content-keyword-fixtures/README.md) | Classify content review signals and synthetic search-performance opportunities. | [9 local checks](examples/content-keyword-fixtures/validation.json) | [Illustrative JSON](examples/content-keyword-fixtures/workflow.json) |
+| 34 | [Offline Search and Analytics Audit Comparison](examples/analytics-audit-comparison/README.md) | Compare reported synthetic search periods and distinguish analytics summary and landing-page outcomes. | [13 local checks](examples/analytics-audit-comparison/validation.json) | [Illustrative JSON](examples/analytics-audit-comparison/workflow.json) |
 
 The evidence column links to the recorded scenario for each core project. Those reports identify which integrations were simulated. The social campaign and Landbot sections also link to separately observed Cloud executions.
 

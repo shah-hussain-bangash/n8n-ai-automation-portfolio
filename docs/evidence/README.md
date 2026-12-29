@@ -165,3 +165,7 @@ This verifies successful scheduled GA4 reporting for that window, not proof of a
 ## On-page and content audit fixtures — 29 December 2026
 
 Two distinct unpublished source designs were reviewed in the editor; their execution histories displayed no saved executions. [On-page findings](../../examples/on-page-seo-fixtures/README.md) passed [nine local checks](../../examples/on-page-seo-fixtures/validation.json), while [content and keyword opportunities](../../examples/content-keyword-fixtures/README.md) passed [nine local checks](../../examples/content-keyword-fixtures/validation.json). These inactive illustrative workflows use normalized synthetic fixtures and are not direct source exports. No live site retrieval, Search Console calls, native n8n runtime or production executions are claimed.
+
+## Search and analytics audit comparison — 29 December 2026
+
+[Shared offline example](../../examples/analytics-audit-comparison/README.md) · [13 passing local checks](../../examples/analytics-audit-comparison/validation.json). Two unpublished analytics audit designs had no saved executions. Existing projects already cover collection; the added example tests reported query/page period comparisons and independent engagement/landing-page states using synthetic fixtures only. No actual provider calls, original exports, native n8n runtime or production executions are claimed.
