@@ -321,3 +321,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Social publisher source control review — 29 December 2026
 
 [Read-only evidence](2026-12-29/publisher-source-control-review.json): exact unpublished **Post Generator & Publisher (Test - LLG)** configures a daily 4 PM schedule inheriting Asia/Dubai, an approval response compared to true, and a post-create node with no outgoing edges. A parallel HTTP branch originates at image download rather than post creation. Attempt-counter nodes are visible but durable atomic deduplication is unverified. No saved executions visible; no actual provider receipt, real publication or production change established.
+
+## Daily GA4 and Search Console source review — 29 December 2026
+
+[Read-only evidence](2026-12-29/daily-collector-source-review.json) for **WF-02 GA4 Daily Collector** and **WF-04 GSC Daily Collector**: both unpublished with no visible saved executions; both preview 26–28 December, date dimension and sheet upsert. GA4 row code maps totalUsers and visible numeric zero fallbacks; GSC has an empty-array fallback and zero numeric fallbacks. A calendar window alone does not establish provider data finality or coverage. Actual property identity, source timezone, composite match behavior and runtime errors remain unverified. No provider requests or writes.

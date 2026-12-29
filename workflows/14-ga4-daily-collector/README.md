@@ -48,3 +48,7 @@ Prepared from the owner-supplied export `WF-02 GA4 Daily Collector.json`. Existi
 ## Supplemental analytics reconciliation reference (29 December 2026)
 
 [32/32 verified synthetic Python cases](../../docs/evidence/2026-12-29/seo-reconciliation-reference.json) · [Reference implementation](../../examples/analytics-audit-comparison/reconciliation-reference/README.md). This separate analysis layer checks supplied date/property/timezone and coverage contracts, zero versus missing reports, query-page opportunities and synthetic CRM cohort counts. It does not execute this collector or modify its inactive export, verify live API data, or claim production traffic gains.
+
+### Daily source configuration review
+
+[Read-only source evidence](../../docs/evidence/2026-12-29/daily-collector-source-review.json) confirms unpublished callable collectors with a three-day calendar window ending yesterday, date-grain data and upsert match-field labels. Visible normalization can default missing metrics to zero. Require verified property/metric identity, finalized coverage, explicit missing/partial/error states and composite site/date upsert acceptance before connected deployment. The public inactive export is unchanged; real traffic and attribution are unverified.

@@ -255,3 +255,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## Social publishing source control follow-up — 29 December 2026
 
 [Exact-name source review](evidence/2026-12-29/publisher-source-control-review.json) of **Post Generator & Publisher (Test - LLG)** records inactive publication, schedule and approval configuration, and terminal post-creation topology. Existing Project 10 covers related functionality; raw source equivalence and independent live receipt remain pending. No new project, external post or production change.
+
+## Daily collector source review — 29 December 2026
+
+[Exact source-name review](evidence/2026-12-29/daily-collector-source-review.json) confirms both daily collector configurations and identifies missing-versus-zero risk. Projects 14–15 already cover the functions; original source equivalence and actual connected report coverage remain unverified. No new project, production execution or change.

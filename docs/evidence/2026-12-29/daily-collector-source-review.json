@@ -1,0 +1,101 @@
+{
+  "reviewDate": "2026-12-29",
+  "scope": "Read-only selected collector editor parameters and execution history; no provider requests, sheet writes or production changes initiated",
+  "collectors": [
+    {
+      "workflowName": "WF-02 GA4 Daily Collector",
+      "publication": "Unpublished",
+      "trigger": "Execute Workflow Trigger",
+      "savedExecutionsVisible": 0,
+      "activeExecutionsVisible": 0,
+      "report": {
+        "resource": "Report",
+        "operation": "Get",
+        "range": "Custom",
+        "start": "today minus 3 days",
+        "end": "today minus 1 day",
+        "previewStart": "2026-12-26",
+        "previewEnd": "2026-12-28",
+        "dimension": "Date",
+        "metricSlotsVisible": 5,
+        "returnAll": true
+      },
+      "normalization": {
+        "visibleFallbacks": [
+          "Number(j.sessions || 0)",
+          "Number(j.totalUsers || 0)",
+          "Number(j.screenPageViews || 0)"
+        ],
+        "mappedUserMetric": "totalUsers (visible source row code; not proof of provider-returned activeUsers)"
+      },
+      "storage": {
+        "operation": "Append or Update Row",
+        "visibleUsingToMatchFields": [
+          "Date",
+          "Website_ID"
+        ],
+        "actualCompositeMatchingVerified": false
+      }
+    },
+    {
+      "workflowName": "WF-04 GSC Daily Collector",
+      "publication": "Unpublished",
+      "trigger": "Execute Workflow Trigger",
+      "savedExecutionsVisible": 0,
+      "activeExecutionsVisible": 0,
+      "report": {
+        "start": "today minus 3 days",
+        "end": "today minus 1 day",
+        "previewStart": "2026-12-26",
+        "previewEnd": "2026-12-28",
+        "dimensions": [
+          "date"
+        ],
+        "rowLimit": 100,
+        "explicitDataStateInVisibleBody": false
+      },
+      "normalization": {
+        "visibleArrayFallback": "Array.isArray(resp.rows) ? resp.rows : []",
+        "visibleNumericFallbacks": [
+          "clicks",
+          "impressions",
+          "ctr",
+          "position"
+        ]
+      },
+      "storage": {
+        "operation": "Append or Update Row",
+        "visibleUsingToMatchFields": [
+          "Date",
+          "Website_ID"
+        ],
+        "actualCompositeMatchingVerified": false
+      },
+      "renderedGraph": {
+        "propertyBranchTargets": [
+          "GSC Search Analytics",
+          "Status Skipped"
+        ],
+        "successPath": [
+          "GSC Search Analytics",
+          "Build GSC Rows",
+          "Upsert GSC_Daily",
+          "Status OK"
+        ],
+        "explicitSeparateErrorNodeOnShownGraph": false
+      }
+    }
+  ],
+  "finding": "Both date expressions exclude today, but complete calendar dates are not proof that source data are finalized. Visible numeric fallback converts missing/falsy fields into zero; GSC also falls back to an empty array for non-array rows. Confirm upstream success and date-level coverage before upsert; do not equate missing, incomplete or errored reports with measured zero.",
+  "acceptanceGates": [
+    "Confirm authorized property identity and timezone; explicitly document GA4 user metric semantics and distinct GSC clicks versus sessions",
+    "Require provider success, freshness/finality and expected date coverage; return typed missing/partial/error status and only accept independently confirmed zero",
+    "Prove date plus site upsert identity using fictional rows, separate sites, collisions and replays; never overwrite verified historical records with missing data",
+    "Use current source export and isolated stubs before separate read-only connected acceptance; verify actual row coverage and error propagation"
+  ],
+  "limitations": [
+    "No raw source JSON or historical export equivalence established",
+    "No actual analytics rows, private IDs, endpoints, credentials, or customer data published",
+    "No connected evidence of property timezone, freshness, complete data, error runtime, composite sheet matching or attribution; no SEO ranking or traffic outcome claimed"
+  ]
+}
