@@ -1,0 +1,64 @@
+{
+  "scope": "Offline synthetic fixtures using the exported Code node, not n8n runtime or provider execution",
+  "workflow_sha256": "a3193a5fab42f41d07419b769bb581c3666ced999cba3a44726a072fda1eab1b",
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive and credential-free",
+      "status": "passed"
+    },
+    {
+      "name": "no live integrations or schedule",
+      "status": "passed"
+    },
+    {
+      "name": "default synthetic fixture",
+      "status": "passed"
+    },
+    {
+      "name": "test mode capped at two",
+      "status": "passed"
+    },
+    {
+      "name": "320 synthetic sites in sixteen batches",
+      "status": "passed"
+    },
+    {
+      "name": "inactive and invalid rows excluded",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate IDs rejected",
+      "status": "passed"
+    },
+    {
+      "name": "error isolated across checks and sites",
+      "status": "passed"
+    },
+    {
+      "name": "empty and missing results are distinct",
+      "status": "passed"
+    },
+    {
+      "name": "disabled stages not counted as success",
+      "status": "passed"
+    },
+    {
+      "name": "unknown fixture result flagged as error",
+      "status": "passed"
+    },
+    {
+      "name": "last partial batch processed",
+      "status": "passed"
+    },
+    {
+      "name": "empty list produces bounded zero report",
+      "status": "passed"
+    },
+    {
+      "name": "invalid batch and flags rejected",
+      "status": "passed"
+    }
+  ]
+}

@@ -147,3 +147,7 @@ On 28 December 2026 at 10:00:00 Dubai time, the n8n Cloud schedule triggered and
 ## CRM backup file receiver — configuration review (29 December 2026)
 
 [Example README](../../examples/crm-backup-file-receiver/README.md) · [Eight static checks](../../examples/crm-backup-file-receiver/validation.json). An editor review confirmed the authenticated POST and file-upload pattern. The source execution history displayed no executions. The illustrative inactive JSON was authored from the observed core pattern rather than obtained as a direct source export; no provider or n8n runtime execution is claimed. The notification step was excluded and no deployed configuration was changed.
+
+## SEO audit orchestration — local fixture rehearsal (29 December 2026)
+
+[Illustrative example](../../examples/seo-audit-orchestration-rehearsal/README.md) · [14 passing checks](../../examples/seo-audit-orchestration-rehearsal/validation.json) · [Reproducible runner](../../examples/seo-audit-orchestration-rehearsal/test-orchestration.mjs). An editor review observed a separate SEO audit orchestration design and no saved executions. The manually authored offline example exercised 320 synthetic rows across sixteen batches, a two-site test cap, configuration validation and failure isolation. This is not a source export, native n8n runtime check or live audit. No private site identifiers, external calls, production schedule or notifications are included.

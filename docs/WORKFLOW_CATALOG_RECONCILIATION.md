@@ -56,3 +56,6 @@ The [AI Editorial Topic Queue](../examples/ai-editorial-topic-queue/README.md) i
 
 
 The [CRM Backup File Receiver](../examples/crm-backup-file-receiver/README.md) is a documented illustrative example of a distinct backup-ingestion pattern, not a verified direct source export. The source editor configuration was reviewed, but original JSON and connected backup/restore execution remain unverified. The notification was excluded.
+
+
+The [Offline SEO Audit Orchestration Rehearsal](../examples/seo-audit-orchestration-rehearsal/README.md) represents selected coordination concepts from a separate observed SEO audit design rather than Project 19's traffic collector orchestration. The source and child exports remain unavailable; the local fixtures verify only the new offline example, not the original workflow or live providers.

@@ -1,0 +1,49 @@
+{
+  "name": "Offline SEO Audit Orchestration Rehearsal",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "8382d48b-a04f-4d57-b2ac-4d1b762a0001"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Offline fixtures only: never calls websites or providers.\nconst stages = [\"health\", \"technical\", \"on_page\", \"search_console\", \"analytics\", \"content_keywords\", \"pagespeed\", \"scoring\", \"ai_analysis\", \"storage\", \"reporting\"];\nconst input = $input.first()?.json ?? {};\nconst config = input.config ?? {};\nconst batchSize = config.batchSize ?? 20;\nconst testMode = config.testMode ?? true;\nconst disabled = config.disabledStages ?? [];\nif (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 100 || typeof testMode !== \"boolean\" ||\n    !Array.isArray(disabled) || disabled.some(stage => !stages.includes(stage))) {\n  throw new Error(\"Invalid fixture configuration\");\n}\nconst rows = input.sites ?? [\n  {id:\"fixture-001\",active:true,results:{health:\"ok\",technical:\"ok\",analytics:\"empty\"}},\n  {id:\"fixture-002\",active:true,results:{health:\"error\",technical:\"ok\"}},\n  {id:\"fixture-003\",active:false,results:{}}\n];\nif (!Array.isArray(rows) || rows.length > 10000) throw new Error(\"Invalid fixture list\");\nconst seen = new Set(), eligible = [];\nlet invalid = 0, inactive = 0;\nfor (const row of rows) {\n  if (!row || typeof row.id !== \"string\" || !/^fixture-[A-Za-z0-9_-]{1,40}$/.test(row.id) ||\n      typeof row.active !== \"boolean\" || seen.has(row.id) ||\n      (row.results !== undefined && (!row.results || typeof row.results !== \"object\" || Array.isArray(row.results)))) {\n    invalid++; continue;\n  }\n  seen.add(row.id);\n  if (!row.active) { inactive++; continue; }\n  eligible.push(row);\n}\nconst selected = testMode ? eligible.slice(0, 2) : eligible;\nconst tally = Object.fromEntries(stages.map(stage => [stage, {ok:0,empty:0,error:0,not_supplied:0,disabled:0}]));\nconst sites = [];\nlet batches = 0;\nfor (let i=0;i<selected.length;i+=batchSize) {\n  batches++;\n  for (const site of selected.slice(i,i+batchSize)) {\n    const results = {};\n    for (const stage of stages) {\n      const raw = Object.hasOwn(site.results ?? {},stage) ? site.results[stage] : undefined;\n      const status = disabled.includes(stage) ? \"disabled\" : raw === undefined ? \"not_supplied\" :\n        [\"ok\",\"empty\",\"error\"].includes(raw) ? raw : \"error\";\n      results[stage] = status;\n      tally[stage][status]++;\n    }\n    sites.push({id:site.id,batch:batches,results,hasError:Object.values(results).includes(\"error\")});\n  }\n}\nreturn [{json:{scope:\"synthetic_offline_only\",testMode,inputCount:rows.length,inactive,invalid,eligible:eligible.length,processed:sites.length,deferred:eligible.length-sites.length,batches,sitesWithErrors:sites.filter(s=>s.hasError).length,tally,sites}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Rehearse audit batches",
+      "id": "8382d48b-a04f-4d57-b2ac-4d1b762a0002"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Rehearse audit batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
