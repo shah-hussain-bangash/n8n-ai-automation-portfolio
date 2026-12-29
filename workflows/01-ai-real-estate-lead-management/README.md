@@ -104,3 +104,5 @@ Related visuals:
 ## Supplemental lead qualification and CRM reconciliation reference
 
 [Local reference and test scope](lead-safety-reference/README.md) covers normalized intake, transactional duplicate prevention, explicit revision-bound review, independent simulated CRM and won-state verification, and fixture-only conversion reporting. It does not alter the inactive n8n export or verify live provider operations. Notification and Slack paths remain outside the supplemental audit.
+
+[29/29 verified local and hosted cases](../../docs/evidence/2026-12-29/lead-safety-reference.json) · [Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52520264322). Evidence matches the local implementation hash. The reference holds conflicting identities, prevents a repeated claim, requires a current qualified revision and confirmed matching fictional CRM record for synthetic won counts, and emits no analytics events. Live provider integration remains outside this rehearsal.

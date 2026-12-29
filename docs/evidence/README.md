@@ -289,3 +289,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Drive quota-aware transfer reference — 29 December 2026
 
 [Permanent evidence](2026-12-29/drive-transfer-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52519590879). All 29 local and hosted SQLite cases passed with matching implementation SHA-256 and case results. Covers shared cooldown, bounded rejection budget, duplicate events/source/content, interrupted byte staging, uncertain offset/hash reconciliation, atomic local commit, independent byte readback, corruption and concurrent transactions. The 26-byte payload was fictional. No actual Drive API requests, uploads, deletions, quota or production changes; separate from native n8n cases.
+
+## Lead qualification and CRM reconciliation reference — 29 December 2026
+
+[Permanent evidence](2026-12-29/lead-safety-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52520264322). All 29 local and hosted SQLite fixture cases passed with matching implementation fingerprint and results. Covers normalized identity, replay and ambiguous matches, revision-bound explicit review, one local CRM claim, uncertain write reconciliation, matching CRM identity and unique won references, and fixture-only reporting. No actual Odoo, model, outreach or analytics calls; zero production conversions. Separate from earlier native CRM rehearsals.

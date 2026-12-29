@@ -221,3 +221,8 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## Drive quota-aware transfer reference — 29 December 2026
 
 [29/29 local and hosted synthetic transfer cases](evidence/2026-12-29/drive-transfer-reference.json) supplement Project 42's inactive advisory example without changing it. Local quota backoff, durable byte staging, deduplication and integrity readback are verified in SQLite only. Original source, actual quota usage and connected provider transfer remain unverified. Portfolio count remains 42.
+
+
+## Lead qualification and CRM reconciliation reference — 29 December 2026
+
+[29/29 local and hosted synthetic reference cases](evidence/2026-12-29/lead-safety-reference.json) supplement existing Project 01 without modifying its inactive n8n export, notification or Slack paths. Local identity, qualification, CRM reconciliation and fixture conversion rules are tested; actual external delivery and production metrics are unverified. Portfolio count remains 42.

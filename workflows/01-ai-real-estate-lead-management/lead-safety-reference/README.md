@@ -32,3 +32,7 @@ python3 test_lead_ledger.py
 ```
 
 Standard-library Python; each test runs in a disposable SQLite database. Concurrency, replay, CRM state transitions and aggregate fixture reporting are checked. The original n8n workflow, and in particular all notification/Slack paths, remain unchanged and outside this supplemental rehearsal.
+
+## Verified evidence — 29 December 2026
+
+[Permanent evidence](../../../docs/evidence/2026-12-29/lead-safety-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52520264322). All 29 cases passed locally and on the hosted runner with matching implementation SHA-256 and case results. Concurrent enquiries produced one local lead and concurrent claims one accepted operation. The fixture won counters never contributed to production conversions or analytics transmissions. No real CRM data or Slack operations.

@@ -1,0 +1,140 @@
+{
+  "scope": "Synthetic SQLite lead identity, qualification, CRM reconciliation and conversion measurement",
+  "case_count": 29,
+  "cases": [
+    {
+      "case": "valid_lifecycle",
+      "status": "passed"
+    },
+    {
+      "case": "invalid_email",
+      "status": "passed"
+    },
+    {
+      "case": "no_real_or_unmarked",
+      "status": "passed"
+    },
+    {
+      "case": "strict_permission",
+      "status": "passed"
+    },
+    {
+      "case": "unqualified_without_permission",
+      "status": "passed"
+    },
+    {
+      "case": "missing_intent_area_timeline",
+      "status": "passed"
+    },
+    {
+      "case": "review_required",
+      "status": "passed"
+    },
+    {
+      "case": "exact_event_replay",
+      "status": "passed"
+    },
+    {
+      "case": "conflicting_event",
+      "status": "passed"
+    },
+    {
+      "case": "normalized_identity_same_lead",
+      "status": "passed"
+    },
+    {
+      "case": "email_contact_conflict",
+      "status": "passed"
+    },
+    {
+      "case": "split_identity_conflict",
+      "status": "passed"
+    },
+    {
+      "case": "first_touch_preserved",
+      "status": "passed"
+    },
+    {
+      "case": "changed_revision_revokes_qualification",
+      "status": "passed"
+    },
+    {
+      "case": "uncertain_sync_no_retry",
+      "status": "passed"
+    },
+    {
+      "case": "claim_crash_no_retry",
+      "status": "passed"
+    },
+    {
+      "case": "acknowledgement_not_sync",
+      "status": "passed"
+    },
+    {
+      "case": "wrong_sync_readback",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_crm_id",
+      "status": "passed"
+    },
+    {
+      "case": "crm_update_retains_record",
+      "status": "passed"
+    },
+    {
+      "case": "unqualified_not_won",
+      "status": "passed"
+    },
+    {
+      "case": "unconfirmed_not_won",
+      "status": "passed"
+    },
+    {
+      "case": "false_won_observation",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_won",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_sale_reference",
+      "status": "passed"
+    },
+    {
+      "case": "closed_lead_not_overwritten",
+      "status": "passed"
+    },
+    {
+      "case": "concurrent_intake",
+      "status": "passed"
+    },
+    {
+      "case": "concurrent_claim",
+      "status": "passed"
+    },
+    {
+      "case": "no_production_measurement",
+      "status": "passed"
+    }
+  ],
+  "implementation_sha256": "02cfbc8cc65a8006b2ade9ecdb23f8d89ba46bded9de2d872cde15c1a5a235b5",
+  "external_requests": 0,
+  "production_conversions": 0,
+  "analytics_events_sent": 0,
+  "production_changes": false,
+  "verified_on": "2026-12-29",
+  "local_test_result": "29/29",
+  "github_actions_result": "29/29",
+  "run_id": 52520264322,
+  "job_id": 162487634663,
+  "artifact_id": 18144501222,
+  "commit": "192a692114a92dbc169c8aeb5ab4c80cba8569f5",
+  "run_conclusion": "success",
+  "limitations": [
+    "Synthetic local Python/SQLite reference; not native n8n, AI classification or real Odoo execution.",
+    "Qualification policy illustrative; supplied permission/review/readback not authenticated.",
+    "No actual sales or conversion attribution, CRM writes, outreach or analytics events."
+  ]
+}
