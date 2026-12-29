@@ -1,0 +1,32 @@
+name: Technical SEO crawl reference
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/technical-crawl-reference.yml'
+      - 'examples/technical-seo-fixtures/crawl-reference/technical_audit.py'
+      - 'examples/technical-seo-fixtures/crawl-reference/test_technical_audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-crawl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Test raw sitemap and HTML fixtures
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/technical-crawl-evidence"
+          python3 'examples/technical-seo-fixtures/crawl-reference/test_technical_audit.py' > "$RUNNER_TEMP/technical-crawl-evidence/result.json"
+          cat "$RUNNER_TEMP/technical-crawl-evidence/result.json"
+      - name: Retain synthetic evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: technical-crawl-reference-evidence
+          path: ${{ runner.temp }}/technical-crawl-evidence/
+          if-no-files-found: error
+          retention-days: 7

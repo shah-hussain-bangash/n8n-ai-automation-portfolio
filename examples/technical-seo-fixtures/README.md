@@ -25,3 +25,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ### Native n8n execution evidence
 
 [Successful native rehearsal](../../docs/evidence/2026-12-29/seo-analytics-native-n8n.json) verified the inactive round-trip import and one terminal execution in a temporary seeded copy preserving the exact Code-node parameters: 503 and 404 findings distinguished in three synthetic rows. The source fingerprint was verified against main. This is synthetic, isolated n8n 2.50.6 evidence only, not an original source export or connected production validation.
+
+## Raw sitemap and HTML reference
+
+See the [offline crawl reference](crawl-reference/) for bounded synthetic raw sitemap XML, HTML canonical and indexability checks. This is supplemental sample code, not live indexing evidence or a production workflow change.
