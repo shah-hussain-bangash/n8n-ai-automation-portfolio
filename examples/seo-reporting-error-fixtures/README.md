@@ -21,4 +21,8 @@ Output: report preview, counts, candidates and sanitized error groups, plus draf
 
 Import [workflow.json](workflow.json) into a disposable n8n instance and keep inactive. This is an independently authored example, not either source export; it uses manual and Code nodes only. Inputs must be normalized fixtures; it is not confirmed to consume the other examples directly or implement the full source portfolio report, error trigger, database persistence or delivery retries.
 
-Run `node test-fixtures.mjs` to execute the actual Code-node text with mocked input. [Validation](validation.json) records 15 passing local checks, including alert suppression, test-mode gate, safe error normalization, duplicate replay, score coverage and rejection of invalid fixtures. Native n8n import/runtime, source equivalence, persistent logging and actual delivery remain unverified. No production configuration changed.
+Run `node test-fixtures.mjs` to execute the actual Code-node text with mocked input. [Validation](validation.json) records 15 passing local checks, including alert suppression, test-mode gate, safe error normalization, duplicate replay, score coverage and rejection of invalid fixtures. Source equivalence, persistent logging and actual delivery remain unverified. No production configuration changed.
+
+### Native n8n execution evidence
+
+[Successful native rehearsal](../../docs/evidence/2026-12-29/seo-analytics-native-n8n.json) verified the inactive round-trip import and one terminal execution in a temporary seeded copy preserving the exact Code-node parameters: repeated error deduplicated and test mode suppresses sending. The source fingerprint was verified against main. This is synthetic, isolated n8n 2.50.6 evidence only, not an original source export or connected production validation.

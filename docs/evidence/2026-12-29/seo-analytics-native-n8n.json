@@ -1,0 +1,234 @@
+{
+  "recorded_date": "2026-12-29",
+  "observed_at_utc": "2026-12-29T11:11:38.1548485Z",
+  "observed_at_dubai": "2026-12-29T15:11:38+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52507729572",
+    "job_id": 162445385779,
+    "tested_commit": "b2b2bc6a74a19c0cfc848ed04cf875002d8a082b",
+    "job_conclusion": "success",
+    "artifact_id": 18138978069,
+    "artifact_zip_sha256": "887f57d67d781793924a549ce2e179ff680df358d89e69cd93bdfa42c740e0e9",
+    "method": "Sanitized JSON from successful job log; artifact presence and all ten source workflow fingerprints independently verified"
+  },
+  "scope": "Isolated native n8n SEO/analytics synthetic rehearsal; no connected provider or production validation",
+  "n8n_version": "2.50.6",
+  "cases": [
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/seo-audit-orchestration-rehearsal/workflow.json",
+      "status": "passed",
+      "sha256": "a3193a5fab42f41d07419b769bb581c3666ced999cba3a44726a072fda1eab1b",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/seo-audit-orchestration-rehearsal/workflow.json",
+      "status": "passed",
+      "terminal_node": "Rehearse audit batches",
+      "assertions": {
+        "processed": 320,
+        "batches": 16,
+        "sitesWithErrors": 1,
+        "tally.health.ok": 319
+      }
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/website-health-fixtures/workflow.json",
+      "status": "passed",
+      "sha256": "a4f72b2e8a2524669478bf1b6f5904df6fc395734c4d5bf4cfea165bc82daabe",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/website-health-fixtures/workflow.json",
+      "status": "passed",
+      "terminal_node": "Evaluate synthetic fixtures",
+      "assertions": {
+        "checks.robots": "failed",
+        "checks.sitemap": "not_supplied",
+        "duplicates": 1,
+        "cap": 2,
+        "deferred": 1
+      }
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/technical-seo-fixtures/workflow.json",
+      "status": "passed",
+      "sha256": "4e30c93839804731848b3ec8e5959527e3be0697cb48e35fb2e4681293701e9f",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/technical-seo-fixtures/workflow.json",
+      "status": "passed",
+      "terminal_node": "Evaluate synthetic fixtures",
+      "assertions": {
+        "processed": 3,
+        "counts.high": 2,
+        "results.0.findings.0.code": "server_error",
+        "results.1.findings.0.code": "client_error"
+      }
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/on-page-seo-fixtures/workflow.json",
+      "status": "passed",
+      "sha256": "4f1c6d27db76caf50381c5ac5c3d324c5334b40a14fb4625322277306047261e",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/on-page-seo-fixtures/workflow.json",
+      "status": "passed",
+      "terminal_node": "Evaluate synthetic fixtures",
+      "assertions": {
+        "processed": 2,
+        "pages.0.links.broken": 1,
+        "pages.0.findings": [
+          "title_short_review",
+          "description_missing",
+          "h1_missing",
+          "broken_link_review",
+          "title_duplicate_review"
+        ]
+      }
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/content-keyword-fixtures/workflow.json",
+      "status": "passed",
+      "sha256": "b26cb1069d7275dc2a9822bada5802e811cab4a25be7a3687785cb25c153a72a",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/content-keyword-fixtures/workflow.json",
+      "status": "passed",
+      "terminal_node": "Evaluate synthetic fixtures",
+      "assertions": {
+        "dataState": "supplied",
+        "candidates.0.tags": [
+          "quick_win_review",
+          "high_impression_low_ctr_review",
+          "position_4_10_review",
+          "possible_cannibalization_review"
+        ],
+        "candidates.1.tags": [
+          "high_impression_low_ctr_review",
+          "position_11_20_review",
+          "content_expansion_review",
+          "possible_cannibalization_review"
+        ]
+      }
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/analytics-audit-comparison/workflow.json",
+      "status": "passed",
+      "sha256": "962b702d34fff73d83c97584d64109ef5357503b0d5507d1d3c0715fb90237c3",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/analytics-audit-comparison/workflow.json",
+      "status": "passed",
+      "terminal_node": "Compare synthetic reports",
+      "assertions": {
+        "gsc.comparison.clickDelta": -5,
+        "gsc.comparison.clickPercentChange": -50,
+        "gsc.comparison.matched.0.positionDelta": 2,
+        "ga4.summary.engagementRate": 0.6,
+        "ga4.landingPages.status": "data_unavailable"
+      }
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/seo-scoring-lifecycle/workflow.json",
+      "status": "passed",
+      "sha256": "26ba41899f9864c2b170ff8a24167febe2e3ab72f3e204031c5e659cff8e90b8",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/seo-scoring-lifecycle/workflow.json",
+      "status": "passed",
+      "terminal_node": "Score synthetic audit snapshots",
+      "assertions": {
+        "current.coverageWeight": 0,
+        "previous.coverageWeight": 25,
+        "scoreDelta": null,
+        "change.0.state": "not_rechecked",
+        "anomalies.0.status": "drop_review"
+      }
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/pagespeed-cwv-fixtures/workflow.json",
+      "status": "passed",
+      "sha256": "9d8d2bcfc4f0872d121ae05724d5c6e91aaf64a24a16fea2ff60c6c6d0b330af",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/pagespeed-cwv-fixtures/workflow.json",
+      "status": "passed",
+      "terminal_node": "Evaluate performance fixtures",
+      "assertions": {
+        "expectedRequests": 2,
+        "results.0.field.assessment": "pass",
+        "results.0.field.pageAssessment": "not_comparable",
+        "results.1.status": "not_supplied"
+      }
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/advisory-storage-contract/workflow.json",
+      "status": "passed",
+      "sha256": "7b5ebb483f018ad8445fb0ce25e0dfa45cbc33073274c353e362d532813cf6c9",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/advisory-storage-contract/workflow.json",
+      "status": "passed",
+      "terminal_node": "Validate advisory and storage fixtures",
+      "assertions": {
+        "advisoryStatus": "advisory_review_required",
+        "recommendations.0.reviewRequired": true,
+        "recommendations.0.execute": false,
+        "storageBundle.issues.0.code": "server_error"
+      }
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/seo-reporting-error-fixtures/workflow.json",
+      "status": "passed",
+      "sha256": "7e9954613cb41c1bdbb196157a0042647be4c4227edcdcd5bb386ae1e788f623",
+      "inactive": true
+    },
+    {
+      "case": "seeded_terminal_execution",
+      "path": "examples/seo-reporting-error-fixtures/workflow.json",
+      "status": "passed",
+      "terminal_node": "Prepare safe report fixtures",
+      "assertions": {
+        "report.counts.critical": 1,
+        "report.repeatedEvents": 1,
+        "report.errorGroups.0.occurrences": 1,
+        "delivery.emailDraftEligible": false,
+        "delivery.sendEnabled": false
+      }
+    }
+  ],
+  "assertion_count": 42,
+  "limitations": [
+    "Original exports are independent illustrative examples, not equivalent to private source designs.",
+    "Native import round trips include originals and temporary seeded copies preserving terminal Code-node parameters.",
+    "Disposable n8n 2.50.6 JavaScript runner permits only the standard url built-in for compatibility; cloud runtime not checked.",
+    "No actual websites, GA4, Search Console, PageSpeed, model, database or notification provider calls. 320 rows are synthetic, not live scale validation. No production modifications.",
+    "Functional test only; npm dependency deprecation warnings occurred in earlier native runs."
+  ]
+}

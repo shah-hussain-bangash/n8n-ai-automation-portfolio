@@ -16,8 +16,12 @@ Reject nonfixture/invalid URLs, classify HTTP responses, run content checks only
 
 Import [workflow.json](workflow.json) into disposable n8n; keep it inactive. This is a manually authored illustration, not the source export. It contains manual and Code nodes only, with no HTTP requests, schedules, credentials or live integrations. Use synthetic fixtures only.
 
-Run `node test-fixtures.mjs` to evaluate the actual exported Code-node text with a mocked input helper. [Validation](validation.json): eleven passing local checks of status handling, technical classifications, missing evidence, canonical review and invalid fixtures. Native n8n import/runtime and actual website audits remain unverified.
+Run `node test-fixtures.mjs` to evaluate the actual exported Code-node text with a mocked input helper. [Validation](validation.json): eleven passing local checks of status handling, technical classifications, missing evidence, canonical review and invalid fixtures. Actual website audits remain unverified.
 
 ### Native runner compatibility
 
-The first isolated native rehearsal rejected the default synthetic URL in the website-health example. The corrected Code node uses the Node standard URL parser if the global constructor is unavailable. For this **disposable self-hosted test only**, the JavaScript runner allows the `url` built-in module (`NODE_FUNCTION_ALLOW_BUILTIN=url`); no external modules, insecure mode, production settings or provider access are required. Re-run the local checks with `REHEARSE_URL_FALLBACK=1 node test-fixtures.mjs` to simulate the missing global constructor. Native re-verification is pending; cloud compatibility is not claimed.
+The first isolated native rehearsal rejected the default synthetic URL in the website-health example. The corrected Code node uses the Node standard URL parser if the global constructor is unavailable. For this **disposable self-hosted test only**, the JavaScript runner allows the `url` built-in module (`NODE_FUNCTION_ALLOW_BUILTIN=url`); no external modules, insecure mode, production settings or provider access are required. Re-run the local checks with `REHEARSE_URL_FALLBACK=1 node test-fixtures.mjs` to simulate the missing global constructor. The corrected native re-verification passed; cloud compatibility is not claimed.
+
+### Native n8n execution evidence
+
+[Successful native rehearsal](../../docs/evidence/2026-12-29/seo-analytics-native-n8n.json) verified the inactive round-trip import and one terminal execution in a temporary seeded copy preserving the exact Code-node parameters: 503 and 404 findings distinguished in three synthetic rows. The source fingerprint was verified against main. This is synthetic, isolated n8n 2.50.6 evidence only, not an original source export or connected production validation.

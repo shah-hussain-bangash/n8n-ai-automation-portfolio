@@ -18,8 +18,12 @@ Illustrative thresholds: 250 words for short-content review, at least 100 impres
 
 Import [workflow.json](workflow.json) into a disposable n8n instance and keep it inactive. This is a manually authored illustrative workflow, not a source export. It uses only manual and Code nodes; no credentials, schedule, network, AI or live integrations. Use synthetic input only.
 
-Run `node test-fixtures.mjs` to evaluate the exact Code-node text with a mocked input helper. [Validation](validation.json) records nine passing local checks, including content-only mode, low CTR, position boundaries, zero impressions, duplicate rejection and possible overlap. Native n8n runtime, actual Search Console retrieval and production execution remain unverified.
+Run `node test-fixtures.mjs` to evaluate the exact Code-node text with a mocked input helper. [Validation](validation.json) records nine passing local checks, including content-only mode, low CTR, position boundaries, zero impressions, duplicate rejection and possible overlap. Actual Search Console retrieval and production execution remain unverified.
 
 ### Native runner compatibility
 
-The first isolated native rehearsal rejected the default synthetic URL in the website-health example. The corrected Code node uses the Node standard URL parser if the global constructor is unavailable. For this **disposable self-hosted test only**, the JavaScript runner allows the `url` built-in module (`NODE_FUNCTION_ALLOW_BUILTIN=url`); no external modules, insecure mode, production settings or provider access are required. Re-run the local checks with `REHEARSE_URL_FALLBACK=1 node test-fixtures.mjs` to simulate the missing global constructor. Native re-verification is pending; cloud compatibility is not claimed.
+The first isolated native rehearsal rejected the default synthetic URL in the website-health example. The corrected Code node uses the Node standard URL parser if the global constructor is unavailable. For this **disposable self-hosted test only**, the JavaScript runner allows the `url` built-in module (`NODE_FUNCTION_ALLOW_BUILTIN=url`); no external modules, insecure mode, production settings or provider access are required. Re-run the local checks with `REHEARSE_URL_FALLBACK=1 node test-fixtures.mjs` to simulate the missing global constructor. The corrected native re-verification passed; cloud compatibility is not claimed.
+
+### Native n8n execution evidence
+
+[Successful native rehearsal](../../docs/evidence/2026-12-29/seo-analytics-native-n8n.json) verified the inactive round-trip import and one terminal execution in a temporary seeded copy preserving the exact Code-node parameters: high-impression low CTR and potential keyword overlap. The source fingerprint was verified against main. This is synthetic, isolated n8n 2.50.6 evidence only, not an original source export or connected production validation.

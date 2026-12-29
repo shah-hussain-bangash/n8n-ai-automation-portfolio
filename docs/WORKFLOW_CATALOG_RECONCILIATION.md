@@ -185,4 +185,4 @@ The [successful isolated n8n 2.50.6 run](https://github.com/shah-hussain-bangash
 
 ## SEO native compatibility follow-up — 29 December 2026
 
-[Failure and regression evidence](evidence/2026-12-29/seo-native-compatibility-review.json): the first ten-example native run failed in website-health URL validation. Eight illustrative examples now use a standard URL fallback and pass existing local tests in both normal and simulated missing-global modes. Native retest remains pending; no source exports or production changes. Portfolio count remains 42.
+[Failure and regression evidence](evidence/2026-12-29/seo-native-compatibility-review.json): the first ten-example native run failed in website-health URL validation. Eight illustrative examples now use a standard URL fallback and pass existing local tests in both normal and simulated missing-global modes. The [corrected native retest](evidence/2026-12-29/seo-analytics-native-n8n.json) passed 20/20 import and seeded execution cases, including 42 terminal-output assertions. No source exports or production changes. Portfolio count remains 42.

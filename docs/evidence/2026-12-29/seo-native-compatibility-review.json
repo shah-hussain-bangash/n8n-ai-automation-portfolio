@@ -67,6 +67,12 @@
       }
     ]
   },
-  "native_retest": "pending",
-  "limitations": "No production workflow, schedule, credentials, provider access or site tests. No native pass claimed; failure log excerpt excludes transient tokens."
+  "native_retest": {
+    "status": "passed",
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52507729572",
+    "case_count": 20,
+    "assertion_count": 42,
+    "evidence": "seo-analytics-native-n8n.json"
+  },
+  "limitations": "No production workflow, schedule, credentials, provider access or site tests. The original failure and local regression did not establish a native pass; the later retest is separately linked. Failure log excerpt excludes transient tokens."
 }
