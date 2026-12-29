@@ -41,3 +41,7 @@ The test runner executes the exact Code-node JavaScript from [workflow.json](wor
 - Seek separate approval before applying a production repair. After approval, observe the next scheduled run and verify terminal check records and coverage, independently of overall n8n success status.
 
 No production workflow, schedule, credentials, reports, or live integrations changed. The provenance of the disconnected revision remains unknown.
+
+## Independent watchdog reference
+
+[Reference implementation and tests](watchdog-reference/README.md) model an independent expected-slot check, durable monitoring-gap and site-incident transitions, repeated event suppression and verified recovery. This is a separate synthetic Python/SQLite reference, not a production repair or an actual monitoring integration.

@@ -1,0 +1,35 @@
+name: Independent monitoring watchdog reference
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/monitoring-watchdog-reference.yml'
+      - 'examples/monitoring-completion-gate/watchdog-reference/monitoring_watchdog.py'
+      - 'examples/monitoring-completion-gate/watchdog-reference/test_monitoring_watchdog.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-watchdog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Execute independent watchdog and incident cases
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/watchdog-evidence"
+          python3 'examples/monitoring-completion-gate/watchdog-reference/test_monitoring_watchdog.py' > "$RUNNER_TEMP/watchdog-evidence/result.json"
+          cat "$RUNNER_TEMP/watchdog-evidence/result.json"
+      - name: Retain synthetic evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: monitoring-watchdog-reference-evidence
+          path: ${{ runner.temp }}/watchdog-evidence/
+          if-no-files-found: error
+          retention-days: 7
