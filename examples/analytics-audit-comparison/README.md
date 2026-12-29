@@ -32,3 +32,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ### Native n8n execution evidence
 
 [Successful native rehearsal](../../docs/evidence/2026-12-29/seo-analytics-native-n8n.json) verified the inactive round-trip import and one terminal execution in a temporary seeded copy preserving the exact Code-node parameters: matched synthetic search rows and GA4 summary with unavailable landing-page data. The source fingerprint was verified against main. This is synthetic, isolated n8n 2.50.6 evidence only, not an original source export or connected production validation.
+
+## Supplemental reporting reconciliation reference
+
+[Reference implementation and tests](reconciliation-reference/README.md) validate supplied synthetic date/property/timezone contracts, report coverage and metric definitions, distinguish zero and missing data, identify query-page opportunities and report separately confirmed fictional CRM cohort outcomes. This is a separate local Python prototype and does not change the original inactive workflow or query providers.

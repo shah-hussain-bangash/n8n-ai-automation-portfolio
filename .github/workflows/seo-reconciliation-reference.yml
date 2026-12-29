@@ -1,0 +1,35 @@
+name: SEO analytics reconciliation reference
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/seo-reconciliation-reference.yml'
+      - 'examples/analytics-audit-comparison/reconciliation-reference/seo_reconcile.py'
+      - 'examples/analytics-audit-comparison/reconciliation-reference/test_seo_reconcile.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-reconciliation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify synthetic reporting and opportunity cases
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/seo-reconciliation-evidence"
+          python3 'examples/analytics-audit-comparison/reconciliation-reference/test_seo_reconcile.py' > "$RUNNER_TEMP/seo-reconciliation-evidence/result.json"
+          cat "$RUNNER_TEMP/seo-reconciliation-evidence/result.json"
+      - name: Retain synthetic evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: seo-reconciliation-reference-evidence
+          path: ${{ runner.temp }}/seo-reconciliation-evidence/
+          if-no-files-found: error
+          retention-days: 7
