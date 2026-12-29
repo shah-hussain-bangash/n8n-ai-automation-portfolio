@@ -1,0 +1,40 @@
+{
+  "scope": "Static checks of manually authored example only; no n8n import or provider transmission.",
+  "observed_source": "Published workflow configuration reviewed read-only; direct source JSON not obtained and execution history displayed no executions.",
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive",
+      "status": "passed"
+    },
+    {
+      "name": "no credential references",
+      "status": "passed"
+    },
+    {
+      "name": "no pinned data",
+      "status": "passed"
+    },
+    {
+      "name": "authenticated POST with immediate acknowledgement",
+      "status": "passed"
+    },
+    {
+      "name": "synthetic endpoint path",
+      "status": "passed"
+    },
+    {
+      "name": "binary file upload",
+      "status": "passed"
+    },
+    {
+      "name": "test destination placeholders",
+      "status": "passed"
+    },
+    {
+      "name": "only two connected nodes, no notifications",
+      "status": "passed"
+    }
+  ]
+}

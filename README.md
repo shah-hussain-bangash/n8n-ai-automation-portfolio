@@ -6,7 +6,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 | Documented projects | Core importable exports | Core structural checks and evidence fingerprints | Latest recorded repeatable suite |
 | ---: | ---: | ---: | ---: |
-| 27 | 24 | 24/24 | 23 cases across six workflows |
+| 28 | 24 | 24/24 | 23 cases across six workflows |
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
@@ -282,6 +282,7 @@ The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed 
 | 25 | [DPD Organic Social Traffic & Campaign Measurement](examples/dpd-organic-social/README.md) | Prepare approval-gated social drafts, reconcile real campaign schedules and delivery, and read GA4 attribution. | [Implementation history](examples/dpd-organic-social/README.md) | [Drafts and measurement exports](#project-25--dubai-property-development-organic-social-traffic) |
 | 26 | [Landbot QA Webhook Receipt](examples/landbot-qa-webhook/README.md) | Receive a synthetic POST from Landbot and inspect the captured body in n8n Cloud. | [Captured payload and replay](examples/landbot-qa-webhook/README.md#recorded-qa-evidence) | [JSON](examples/landbot-qa-webhook/workflow.json) |
 | 27 | [AI Editorial Topic Queue](examples/ai-editorial-topic-queue/README.md) | Generate structured, duplicate-checked topic candidates for a separate publishing workflow. | [15 local fixture and structural checks](examples/ai-editorial-topic-queue/validation.json) | [JSON](examples/ai-editorial-topic-queue/workflow.json) |
+| 28 | [CRM Backup File Receiver](examples/crm-backup-file-receiver/README.md) | Receive an authenticated backup-file POST and upload it to a test Google Drive destination. | [Configuration review and eight static checks](examples/crm-backup-file-receiver/README.md#verified-evidence-and-limitations) | [Illustrative JSON](examples/crm-backup-file-receiver/workflow.json) |
 
 The evidence column links to the recorded scenario for each core project. Those reports identify which integrations were simulated. The social campaign and Landbot sections also link to separately observed Cloud executions.
 

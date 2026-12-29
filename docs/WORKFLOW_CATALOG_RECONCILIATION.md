@@ -53,3 +53,6 @@ Both inventory pages were reviewed. The two existing core export names previousl
 
 
 The [AI Editorial Topic Queue](../examples/ai-editorial-topic-queue/README.md) is a distinct upstream queue from Project 10 (the existing post publisher). Its sanitized public example preserves the source topology and was checked with local synthetic fixtures; no deployed workflow was changed.
+
+
+The [CRM Backup File Receiver](../examples/crm-backup-file-receiver/README.md) is a documented illustrative example of a distinct backup-ingestion pattern, not a verified direct source export. The source editor configuration was reviewed, but original JSON and connected backup/restore execution remain unverified. The notification was excluded.

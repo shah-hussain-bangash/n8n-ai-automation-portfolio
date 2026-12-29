@@ -1,0 +1,67 @@
+{
+  "name": "CRM Backup File Receiver",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "example-crm-backup-upload",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f852c42e-0182-4db7-92a8-6e024fb2b001",
+      "name": "Authenticated backup receipt",
+      "webhookId": "f852c42e-0182-4db7-92a8-6e024fb2b002"
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "inputDataFieldName": "file",
+        "name": "={{$binary.file.fileName}}",
+        "driveId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_TEST_DRIVE_ID"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_TEST_FOLDER_ID"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        260,
+        0
+      ],
+      "id": "f852c42e-0182-4db7-92a8-6e024fb2b003",
+      "name": "Upload backup file"
+    }
+  ],
+  "connections": {
+    "Authenticated backup receipt": {
+      "main": [
+        [
+          {
+            "node": "Upload backup file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
