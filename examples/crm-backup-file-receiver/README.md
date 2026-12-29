@@ -24,4 +24,8 @@ n8n Webhook and Google Drive. Intended output is a Drive upload receipt and file
 
 A read-only source-editor review on 29 December 2026 confirmed an authenticated POST, immediate response, a binary-file Google Drive upload and a downstream notification. The notification is excluded from this example. The source execution history displayed no executions; neither backup delivery nor restore was verified. The original JSON was unavailable. The illustrative node versions follow the repository's existing examples rather than a verified source revision.
 
-[Static validation](validation.json) records eight checks of this example's configuration, including inactive state and placeholder destinations. This is not an n8n runtime import or connected upload test. No live test was initiated, and no production configuration was changed.
+[Static validation](validation.json) records eight checks of this example's configuration, including inactive state and placeholder destinations. The original static report was not an n8n runtime import or connected upload test. No live test was initiated, and no production configuration was changed.
+
+### Native inactive import (29 December 2026)
+
+[Successful isolated import evidence](../../docs/evidence/2026-12-29/editorial-backup-native-n8n.json) verified inactive round-trip configuration, connections, credential-free state, authenticated POST settings and the placeholder binary upload target. No webhook listener, authentication request, actual file upload or restore was performed; connected testing remains pending.

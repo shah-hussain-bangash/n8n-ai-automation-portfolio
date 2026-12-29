@@ -192,3 +192,7 @@ The [successful isolated n8n 2.50.6 run](https://github.com/shah-hussain-bangash
 The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed nine isolated import/execution cases, with 46 terminal assertions for Projects 39–41. Representative fictional scenarios identify partial cohort coverage, duplicate and conflicting organizations, opt-out precedence and conflicting reply replay. No original source export or live integration was validated, and no production changes occurred. Portfolio count remains 42.
 
 [Consolidated verification dashboard](AUDIT_STATUS.md) — source classifications, evidence counts and remaining acceptance work.
+
+## Native editorial and backup validation — 29 December 2026
+
+[Six passing native cases](evidence/2026-12-29/editorial-backup-native-n8n.json) verify Projects 27–28 inactive imports and four synthetic Code-node scenarios for Project 27. Project 28 is import-only; connected authentication, upload and restore remain open. No production changes. Portfolio count remains 42.

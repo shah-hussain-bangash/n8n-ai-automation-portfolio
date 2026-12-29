@@ -31,3 +31,7 @@ Derived from an owner-provided workflow export, retaining its six-node topology 
 ### Hosted import round trip (28 December 2026)
 
 [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52275013351) at commit `bef0187177d00b2c8278fde43a8a0746b2941dc4` verified this export alongside four other public examples in a disposable n8n 2.50.6 instance. The import/export checker preserved node configurations and connections, confirmed inactive and credential-free state, and reran all 15 local checks against the archived fingerprint. The import, fixture and evidence-upload steps all succeeded. [Execution artifact](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52275013351/artifacts/18042241587) (GitHub lists expiry on 4 January 2027). The six-node topic workflow itself was not executed against Google Sheets or Gemini; connected execution remains pending.
+
+### Native Code-node execution (29 December 2026)
+
+[Successful isolated rehearsal](../../docs/evidence/2026-12-29/editorial-backup-native-n8n.json) verified this inactive export's exact fingerprint and the original two Code-node parameters in temporary manual copies. Both plain and fenced fictional model responses produced eight unique unused rows; duplicate prior topic and wrong batch size were rejected. No Google Sheets or Gemini calls, schedule, append or publishing took place.

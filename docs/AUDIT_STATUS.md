@@ -36,9 +36,10 @@ The public portfolio currently contains **42 projects**: 24 historic core export
 | SEO / analytics (Projects 29–38) | 10 | 10 | 20/20 | [Run evidence](evidence/2026-12-29/seo-analytics-native-n8n.json) |
 | CRM reviews (Projects 39–41) | 3 | 6 | 9/9 | [Run evidence](evidence/2026-12-29/crm-review-native-n8n.json) |
 | **Subtotal of these three suites** | **15** | **20** | **35/35** | Separate from earlier core suite |
-| Editorial and backup (Projects 27–28) | — | — | Pending | [Native run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52512026803) |
+| Editorial and backup (Projects 27–28) | 2 | 4 | 6/6 | [Run evidence](evidence/2026-12-29/editorial-backup-native-n8n.json) |
+| **Total, four suites** | **17** | **24** | **41/41** | Separate from earlier core suite |
 
-The monitoring completion gate is a supplemental prototype, not a 43rd project. These three successful suites cover 14 numbered projects (29–42) plus that prototype. This counts import and execution **cases**, not live workflows. Project 27 previously passed a separate inactive import with 15 local checks; Project 28 has eight static configuration checks. The new editorial/backup test will execute only synthetic editorial Code-node copies, not a real backup webhook or provider upload.
+The monitoring completion gate is a supplemental prototype, not a 43rd project. These three successful suites cover 14 numbered projects (29–42) plus that prototype. This counts import and execution **cases**, not live workflows. Project 27 previously passed a separate inactive import with 15 local checks; Project 28 has eight static configuration checks. The new editorial/backup test verified two inactive imports and four synthetic editorial Code-node executions; no real backup webhook, authentication request, provider upload or restore was tested.
 
 The 24 core workflows have previously recorded structural/fingerprint verification and their own execution evidence. See the [evidence index](evidence/README.md). Project 25 has read-only/operational campaign observations, and [Project 26](../examples/landbot-qa-webhook/README.md#recorded-qa-evidence) has a captured synthetic Landbot-to-n8n Cloud receipt and an isolated HTTP replay. Neither is a blanket production-delivery claim.
 

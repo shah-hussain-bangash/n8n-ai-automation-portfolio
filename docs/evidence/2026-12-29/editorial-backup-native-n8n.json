@@ -1,0 +1,72 @@
+{
+  "recorded_date": "2026-12-29",
+  "observed_at_utc": "2026-12-29T11:38:27.9714670Z",
+  "observed_at_dubai": "2026-12-29T15:38:27+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52512026803",
+    "job_id": 162459900843,
+    "tested_commit": "128a9771b6ead8c1032bbba940bd9a4e695a9e4b",
+    "job_conclusion": "success",
+    "artifact_id": 18138839890,
+    "artifact_zip_sha256": "a38caafa60b219e56a4eaa239e3e78f7e77df30f660efa0fceaf5abbb27194cd",
+    "method": "Sanitized JSON extracted from success log; artifact presence and both source fingerprints independently verified"
+  },
+  "scope": "Isolated native n8n import and editorial Code-node rehearsal; no live provider calls or webhook executions",
+  "n8n_version": "2.50.6",
+  "cases": [
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/ai-editorial-topic-queue/workflow.json",
+      "status": "passed",
+      "sha256": "b9027cec7eb571fbc23e3eb9eb5af5dccb2075aece6646a90f3e731342e15cf7",
+      "inactive": true,
+      "connected_execution_performed": false
+    },
+    {
+      "case": "inactive_round_trip_import",
+      "path": "examples/crm-backup-file-receiver/workflow.json",
+      "status": "passed",
+      "sha256": "849695e1b4a18e3332954e98d63b68463bb864fdf0b5012dbfdefa1d0ef4e801",
+      "inactive": true,
+      "connected_execution_performed": false
+    },
+    {
+      "case": "valid_eight",
+      "status": "passed",
+      "row_count": 8,
+      "unique_ids": 8,
+      "all_unused": true,
+      "previous_topics_normalized": true,
+      "terminal": "Parse Gemini Output"
+    },
+    {
+      "case": "fenced_eight",
+      "status": "passed",
+      "row_count": 8,
+      "unique_ids": 8,
+      "all_unused": true,
+      "previous_topics_normalized": true,
+      "terminal": "Parse Gemini Output"
+    },
+    {
+      "case": "duplicate_previous",
+      "status": "passed",
+      "expected_rejection": "Duplicate topic",
+      "terminal": "Parse Gemini Output",
+      "previous_topics_normalized": true
+    },
+    {
+      "case": "wrong_batch_size",
+      "status": "passed",
+      "expected_rejection": "Expected eight topic objects",
+      "terminal": "Parse Gemini Output",
+      "previous_topics_normalized": true
+    }
+  ],
+  "backup_runtime_scope": "Inactive original import only; no listener, authentication request, file transfer or restore",
+  "limitations": [
+    "Project 27 is a sanitized source-derived example; the two original Code nodes executed in a manual synthetic copy with provider nodes replaced by fixture inputs.",
+    "Project 28 is an independently authored example; only inactive import and configuration round-trip verified. No webhook request, credential check, upload or restore.",
+    "No production changes, connected Google Sheets, Gemini or Drive calls, schedules or real customer data. Functional test only."
+  ]
+}

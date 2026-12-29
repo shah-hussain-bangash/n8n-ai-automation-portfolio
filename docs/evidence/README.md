@@ -265,3 +265,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Consolidated audit status
 
 [Verification dashboard](../AUDIT_STATUS.md) — inventory classifications, validated suites and unresolved operational/connected-test gaps. Counts are scoped and do not imply production readiness.
+
+## Native editorial and backup example rehearsal — 29 December 2026
+
+[Permanent evidence](2026-12-29/editorial-backup-native-n8n.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52512026803). Six cases passed: two inactive original round-trip imports and four native synthetic editorial Code-node runs. Both valid variants produced eight unused rows; duplicate previous topic and incorrect batch size were rejected. Both source fingerprints match main. Project 28 was import-only: no webhook, authentication, file upload or restore was performed. No Sheets, Gemini, Drive or production changes.
