@@ -173,3 +173,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## SEO scoring and issue lifecycle — 29 December 2026
 
 [Offline example](../../examples/seo-scoring-lifecycle/README.md) · [14 passing checks](../../examples/seo-scoring-lifecycle/validation.json). An unpublished scoring/change design was observed with no saved executions. The illustrative implementation tests weighted coverage and issue lifecycle transitions using synthetic snapshots, including not rechecked rather than resolved when coverage fails. Original export, native n8n/runtime, persistent history and connected execution remain unverified. No production change or live data is included.
+
+## PageSpeed and Core Web Vitals audit — 29 December 2026
+
+[Offline example](../../examples/pagespeed-cwv-fixtures/README.md) · [15 passing local checks](../../examples/pagespeed-cwv-fixtures/validation.json). An unpublished performance-audit design was observed with no saved executions. The illustrative workflow verifies synthetic URL/device matching, sampling caps, field threshold boundaries, missing data and separation of lab from real-user field assessment. Original source JSON, n8n runtime and live provider calls remain unverified. No live performance result or production change is claimed.

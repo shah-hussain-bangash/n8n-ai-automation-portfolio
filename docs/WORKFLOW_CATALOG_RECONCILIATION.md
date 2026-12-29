@@ -71,3 +71,6 @@ Two separate search and analytics audit designs were observed, related to the ex
 
 
 The [offline scoring and issue lifecycle example](../examples/seo-scoring-lifecycle/README.md) illustrates a distinct downstream design for weighting supplied scores and comparing issue states. The original source definition is unavailable and no saved executions were observed; the example demonstrates local fixture behavior only.
+
+
+The [offline performance and Core Web Vitals example](../examples/pagespeed-cwv-fixtures/README.md) complements Project 17's mobile score collector with device-pair and field/lab distinction. The separate observed source design had no saved executions; original JSON was not obtained and the fixture does not prove source behavior.

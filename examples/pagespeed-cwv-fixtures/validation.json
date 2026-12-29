@@ -1,0 +1,68 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; not native n8n or live audit",
+  "workflow_sha256": "055b4574b4b50a1edd6e8421861144b3d0b3aae24bdc4d9bba7cea64e89cc183",
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "run caps and two devices per URL",
+      "status": "passed"
+    },
+    {
+      "name": "configured cap and duplicate fragment removal",
+      "status": "passed"
+    },
+    {
+      "name": "disabled mode creates no requests",
+      "status": "passed"
+    },
+    {
+      "name": "good boundaries exactly pass",
+      "status": "passed"
+    },
+    {
+      "name": "needs improvement at upper boundary",
+      "status": "passed"
+    },
+    {
+      "name": "poor above upper thresholds",
+      "status": "passed"
+    },
+    {
+      "name": "missing field INP not replaced by lab TBT",
+      "status": "passed"
+    },
+    {
+      "name": "origin field cannot establish page pass",
+      "status": "passed"
+    },
+    {
+      "name": "lab only cannot establish field pass",
+      "status": "passed"
+    },
+    {
+      "name": "response matching not dependent on order",
+      "status": "passed"
+    },
+    {
+      "name": "provider errors and missing reports differ",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate expected response fails closed",
+      "status": "passed"
+    },
+    {
+      "name": "reject nonfixture URLs and extraneous responses",
+      "status": "passed"
+    },
+    {
+      "name": "invalid field values are unavailable",
+      "status": "passed"
+    }
+  ]
+}
