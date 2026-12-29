@@ -1,0 +1,441 @@
+[
+  {
+    "path": "examples/crm-activity-reporting/workflow.json",
+    "label": "partial_cohort",
+    "fixture": {
+      "agents": [
+        {
+          "agentId": "fixture-a",
+          "active": true,
+          "metrics": {
+            "calls": {
+              "status": "ok",
+              "total": 10,
+              "completed": 5
+            },
+            "leads": {
+              "status": "ok",
+              "total": 4,
+              "completed": 2
+            }
+          }
+        },
+        {
+          "agentId": "fixture-b",
+          "active": true,
+          "metrics": {
+            "calls": {
+              "status": "error"
+            },
+            "leads": {
+              "status": "ok",
+              "total": 6,
+              "completed": 3
+            }
+          }
+        },
+        {
+          "agentId": "fixture-c",
+          "active": false
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "activeFixtures",
+        2
+      ],
+      [
+        "inactiveFixtures",
+        1
+      ],
+      [
+        "team.calls.status",
+        "partial"
+      ],
+      [
+        "team.calls.completeCohortRate",
+        null
+      ],
+      [
+        "team.leads.completeCohortRate",
+        0.5
+      ],
+      [
+        "writeEnabled",
+        false
+      ],
+      [
+        "reviewRequired",
+        true
+      ]
+    ]
+  },
+  {
+    "path": "examples/crm-activity-reporting/workflow.json",
+    "label": "monthly_empty",
+    "fixture": {
+      "period": {
+        "type": "monthly",
+        "start": "2026-12-01",
+        "end": "2026-12-31"
+      },
+      "agents": [
+        {
+          "agentId": "fixture-a",
+          "active": true,
+          "metrics": {
+            "calls": {
+              "status": "empty"
+            }
+          }
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "period.type",
+        "monthly"
+      ],
+      [
+        "team.calls.status",
+        "complete"
+      ],
+      [
+        "team.calls.reportedTotal",
+        0
+      ],
+      [
+        "team.calls.completeCohortRate",
+        null
+      ],
+      [
+        "team.leads.status",
+        "not_available"
+      ],
+      [
+        "records.0.key",
+        "[\"fixture-a\",\"monthly\",\"2026-12-01\",\"2026-12-31\"]"
+      ],
+      [
+        "writeEnabled",
+        false
+      ]
+    ]
+  },
+  {
+    "path": "examples/organization-criteria-matching/workflow.json",
+    "label": "review_only",
+    "fixture": {
+      "criteria": {
+        "category": "Fixture Services",
+        "region": "Fixture Region",
+        "limit": 1
+      },
+      "organizations": [
+        {
+          "domain": "www.a.invalid",
+          "category": "fixture-services",
+          "region": "fixture-region",
+          "approvedForReview": true,
+          "sourceStatus": "available"
+        },
+        {
+          "domain": "a.invalid",
+          "category": "fixture-services",
+          "region": "fixture-region",
+          "approvedForReview": true,
+          "sourceStatus": "available"
+        },
+        {
+          "domain": "b.invalid",
+          "category": "fixture-services",
+          "region": "fixture-region",
+          "approvedForReview": true,
+          "sourceStatus": "available"
+        },
+        {
+          "domain": "c.invalid",
+          "category": "fixture-services",
+          "region": "fixture-region",
+          "approvedForReview": false,
+          "sourceStatus": "available"
+        },
+        {
+          "domain": "d.invalid",
+          "category": "fixture-services",
+          "region": "fixture-region",
+          "approvedForReview": true,
+          "sourceStatus": "unavailable"
+        },
+        {
+          "domain": "e.invalid",
+          "category": "fixture-services",
+          "region": "fixture-region",
+          "approvedForReview": true,
+          "sourceStatus": "available"
+        }
+      ],
+      "existingDomains": [
+        "e.invalid"
+      ]
+    },
+    "assertions": [
+      [
+        "candidateCount",
+        2
+      ],
+      [
+        "selected.0.domain",
+        "a.invalid"
+      ],
+      [
+        "counts.duplicate",
+        1
+      ],
+      [
+        "counts.existing",
+        1
+      ],
+      [
+        "counts.notApproved",
+        1
+      ],
+      [
+        "counts.unavailable",
+        1
+      ],
+      [
+        "counts.deferred",
+        1
+      ],
+      [
+        "contactExtractionEnabled",
+        false
+      ],
+      [
+        "outreachEnabled",
+        false
+      ],
+      [
+        "writeEnabled",
+        false
+      ]
+    ]
+  },
+  {
+    "path": "examples/organization-criteria-matching/workflow.json",
+    "label": "conflict_exclusion",
+    "fixture": {
+      "organizations": [
+        {
+          "domain": "a.invalid",
+          "category": "fixture-services",
+          "region": "fixture-region",
+          "approvedForReview": true,
+          "sourceStatus": "available"
+        },
+        {
+          "domain": "a.invalid",
+          "category": "fixture-services",
+          "region": "fixture-other",
+          "approvedForReview": true,
+          "sourceStatus": "available"
+        },
+        {
+          "domain": "b.invalid",
+          "category": "fixture-services",
+          "region": "fixture-region",
+          "approvedForReview": true,
+          "sourceStatus": "available"
+        },
+        {
+          "domain": "public.example.com",
+          "category": "fixture-services",
+          "region": "fixture-region",
+          "approvedForReview": true,
+          "sourceStatus": "available"
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "candidateCount",
+        1
+      ],
+      [
+        "counts.conflict",
+        1
+      ],
+      [
+        "counts.invalid",
+        1
+      ],
+      [
+        "selected.0.domain",
+        "b.invalid"
+      ],
+      [
+        "selected.0.reviewRequired",
+        true
+      ],
+      [
+        "selected.0.outreachEnabled",
+        false
+      ]
+    ]
+  },
+  {
+    "path": "examples/reply-pool-review/workflow.json",
+    "label": "opt_out_precedence",
+    "fixture": {
+      "knownLeads": [
+        "fixture-a",
+        "fixture-b",
+        "fixture-c",
+        "fixture-d"
+      ],
+      "suppressedLeads": [
+        "fixture-d"
+      ],
+      "events": [
+        {
+          "eventId": "fixture-e1",
+          "leadId": "fixture-a",
+          "intent": "interested",
+          "channel": "email"
+        },
+        {
+          "eventId": "fixture-e2",
+          "leadId": "fixture-a",
+          "intent": "opt_out",
+          "channel": "whatsapp"
+        },
+        {
+          "eventId": "fixture-e3",
+          "leadId": "fixture-b",
+          "intent": "interested",
+          "channel": "email"
+        },
+        {
+          "eventId": "fixture-e3",
+          "leadId": "fixture-b",
+          "intent": "interested",
+          "channel": "email"
+        },
+        {
+          "eventId": "fixture-e4",
+          "leadId": "fixture-c",
+          "intent": "unknown",
+          "channel": "email"
+        },
+        {
+          "eventId": "fixture-e5",
+          "leadId": "fixture-d",
+          "intent": "interested",
+          "channel": "email"
+        },
+        {
+          "eventId": "fixture-e6",
+          "leadId": "fixture-unmatched",
+          "intent": "interested",
+          "channel": "email"
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "status",
+        "review_only"
+      ],
+      [
+        "decisions.0.reason",
+        "suppressed"
+      ],
+      [
+        "decisions.2.reason",
+        "uncertain"
+      ],
+      [
+        "decisions.3.reason",
+        "suppressed"
+      ],
+      [
+        "candidates",
+        [
+          "fixture-b"
+        ]
+      ],
+      [
+        "duplicates",
+        1
+      ],
+      [
+        "unmatched",
+        1
+      ],
+      [
+        "sendEnabled",
+        false
+      ],
+      [
+        "writeEnabled",
+        false
+      ],
+      [
+        "requiresHumanReview",
+        true
+      ]
+    ]
+  },
+  {
+    "path": "examples/reply-pool-review/workflow.json",
+    "label": "conflicting_replay",
+    "fixture": {
+      "knownLeads": [
+        "fixture-a"
+      ],
+      "suppressedLeads": [],
+      "events": [
+        {
+          "eventId": "fixture-e1",
+          "leadId": "fixture-a",
+          "intent": "interested",
+          "channel": "email"
+        },
+        {
+          "eventId": "fixture-e1",
+          "leadId": "fixture-a",
+          "intent": "opt_out",
+          "channel": "email"
+        }
+      ]
+    },
+    "assertions": [
+      [
+        "status",
+        "rejected"
+      ],
+      [
+        "reason",
+        "conflicting_replay"
+      ],
+      [
+        "candidates",
+        []
+      ],
+      [
+        "sendEnabled",
+        false
+      ],
+      [
+        "writeEnabled",
+        false
+      ],
+      [
+        "requiresHumanReview",
+        true
+      ]
+    ]
+  }
+]
