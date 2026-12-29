@@ -209,3 +209,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## WhatsApp reply qualification catalog review — 29 December 2026
 
 [Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#whatsapp-reply-qualification-design--29-december-2026). Editor review confirmed the inbound trigger, message extraction, sheet lookup, opt-out checks and AI analysis components; history showed no saved executions. Original export, model behavior, connected qualification and delivery remain unverified. Functional overlap with Projects 01, 11 and 41 is documented; no project count increase or execution claim. No production change was made.
+
+## WhatsApp spreadsheet campaign catalog review — 29 December 2026
+
+[Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#whatsapp-spreadsheet-campaign-design--29-december-2026). Manual entry, spreadsheet lookup, normalization, phone/consent validation, deduplication, loop, template send, row update and wait components were observed; no saved executions were found. Project 04 retains its [eight existing isolated scenarios](2026-12-15/whatsapp-template-campaigns.json), not newly executed tests. The separate source export, provider delivery and writeback are unverified; neither sends nor writes were performed. No production changes or new project count.
