@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const bytes=readFileSync(new URL('./workflow.json',import.meta.url)),w=JSON.parse(bytes);
+const e=(id='event-a',file='file-a',folder='folder-a',type='file_created')=>({eventId:'fixture-'+id,fileId:'fixture-'+file,folderId:'fixture-'+folder,type});
+const run=(events=[e()],providerState='available',allowedFolders=['fixture-folder-a'],fixtureOnly=true)=>new Function('$input',w.nodes[1].parameters.jsCode)({first:()=>({json:{fixtureOnly,events,providerState,allowedFolders}})})[0].json;
+const cases=[];function check(name,fn){fn();cases.push({name,status:'passed'});}
+check('inactive manual-only no credentials',()=>{assert.equal(w.active,false);assert.deepEqual(w.nodes.map(n=>n.type),['n8n-nodes-base.manualTrigger','n8n-nodes-base.code']);assert.ok(w.nodes.every(n=>!n.credentials));assert.deepEqual(w.pinData,{});assert.deepEqual(w.connections['Manual Trigger'].main[0].map(n=>n.node),['Review File Metadata Fixtures']);});
+check('available provider still holds for review',()=>assert.equal(run().decisions[0].reason,'held_for_review'));
+check('quota blocks all eligible transfer candidates',()=>{const r=run([e(),e('event-b','file-b')],'quota_exceeded');assert.deepEqual(r.decisions.map(d=>d.reason),['defer_quota','defer_quota']);assert.equal(r.automaticRetries,0);});
+check('permission failure is distinct from quota',()=>assert.equal(run([e()],'forbidden').decisions[0].reason,'hold_permission'));
+check('unknown state held',()=>assert.equal(run([e()],'unknown').decisions[0].reason,'hold_unknown'));
+check('unexpected folder excluded',()=>assert.equal(run([e('event-a','file-a','folder-b')]).decisions[0].reason,'out_of_scope'));
+check('other event type excluded',()=>assert.equal(run([e('event-a','file-a','folder-a','other')]).decisions[0].reason,'out_of_scope'));
+check('exact event replay deduped',()=>{const r=run([e(),e()]);assert.equal(r.duplicates,1);assert.equal(r.decisions.length,1);});
+check('same file duplicate deduped',()=>{const r=run([e(),e('event-b')]);assert.equal(r.duplicates,1);assert.equal(r.decisions.length,1);});
+check('conflicting event replay rejected',()=>assert.equal(run([e(),e('event-a','file-b')]).reason,'conflicting_replay'));
+check('conflicting folder for file rejected',()=>assert.equal(run([e(),e('event-b','file-a','folder-b')],'available',['fixture-folder-a','fixture-folder-b']).reason,'conflicting_file_folder'));
+check('nonfixture identifier rejected',()=>assert.equal(run([{...e(),fileId:'real-id'}]).reason,'invalid_event'));
+check('explicit fixture mode required',()=>assert.equal(run([e()],'available',['fixture-folder-a'],false).reason,'invalid_fixture'));
+check('batch cap enforced',()=>assert.equal(run(Array.from({length:101},(_,i)=>e('event-'+i))).reason,'invalid_fixture'));
+check('raw fields excluded and no transfer/write',()=>{const r=run([{...e(),fileName:'PRIVATE-FIXTURE',data:'BINARY-FIXTURE'}]);assert.ok(!JSON.stringify(r).includes('PRIVATE-FIXTURE'));assert.ok(!JSON.stringify(r).includes('BINARY-FIXTURE'));assert.equal(r.transferEnabled,false);assert.equal(r.writeEnabled,false);assert.equal(r.requiresHumanReview,true);});
+const result={scope:'Local exact Code-node and structural checks; not native n8n or connected Drive execution',verifiedDate:'2026-12-29',workflowSha256:createHash('sha256').update(bytes).digest('hex'),passed:cases.length,total:cases.length,cases};
+writeFileSync(new URL('./validation.json',import.meta.url),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

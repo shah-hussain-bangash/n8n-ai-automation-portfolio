@@ -1,0 +1,69 @@
+{
+  "scope": "Local exact Code-node and structural checks; not native n8n or connected Drive execution",
+  "verifiedDate": "2026-12-29",
+  "workflowSha256": "8225ee6336d7143825415c2ce9e616f7e048ae014d1e31eb80bf5c70b188654b",
+  "passed": 15,
+  "total": 15,
+  "cases": [
+    {
+      "name": "inactive manual-only no credentials",
+      "status": "passed"
+    },
+    {
+      "name": "available provider still holds for review",
+      "status": "passed"
+    },
+    {
+      "name": "quota blocks all eligible transfer candidates",
+      "status": "passed"
+    },
+    {
+      "name": "permission failure is distinct from quota",
+      "status": "passed"
+    },
+    {
+      "name": "unknown state held",
+      "status": "passed"
+    },
+    {
+      "name": "unexpected folder excluded",
+      "status": "passed"
+    },
+    {
+      "name": "other event type excluded",
+      "status": "passed"
+    },
+    {
+      "name": "exact event replay deduped",
+      "status": "passed"
+    },
+    {
+      "name": "same file duplicate deduped",
+      "status": "passed"
+    },
+    {
+      "name": "conflicting event replay rejected",
+      "status": "passed"
+    },
+    {
+      "name": "conflicting folder for file rejected",
+      "status": "passed"
+    },
+    {
+      "name": "nonfixture identifier rejected",
+      "status": "passed"
+    },
+    {
+      "name": "explicit fixture mode required",
+      "status": "passed"
+    },
+    {
+      "name": "batch cap enforced",
+      "status": "passed"
+    },
+    {
+      "name": "raw fields excluded and no transfer/write",
+      "status": "passed"
+    }
+  ]
+}

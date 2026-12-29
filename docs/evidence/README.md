@@ -233,3 +233,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## Manual CRM API integration catalog review — 29 December 2026
 
 [Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#manual-crm-api-integration-design--29-december-2026). A manual lead-read/lead-create design was observed with no saved executions. It overlaps Project 20's existing CRM functionality; transport, source export and connected read/write validation remain outstanding. No CRM calls, records, production changes or new execution claims were made.
+
+## Drive file-routing quota review — 29 December 2026
+
+[Sanitized saved error review](2026-12-29/drive-trigger-quota-review.json) · [Offline example](../../examples/drive-quota-guard/README.md) · [15 passing local checks](../../examples/drive-quota-guard/validation.json). Two inspected saved published executions reported Drive API requests-per-minute quota exhaustion at the file-created trigger; downstream transfer did not execute. A related alternate design had a deactivated trigger and no saved executions. The example validates fictional metadata and quota/permission deferral decisions without accessing Drive. Original source, live repair, native n8n runtime and actual file transfers remain unverified. No production changes.

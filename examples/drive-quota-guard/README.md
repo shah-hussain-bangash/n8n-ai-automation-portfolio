@@ -1,0 +1,35 @@
+# Offline Drive File Routing and Quota Guard (Project 42)
+
+## Purpose
+
+Review fictional file-created metadata from multiple authorized folders and defer all eligible transfer candidates when the supplied provider state reports quota exhaustion. This is distinct from [Project 28](../crm-backup-file-receiver/README.md)'s inbound backup-file receipt and [Project 05](../../workflows/05-ai-video-generation/README.md)'s generated-media delivery.
+
+## Source review and evidence
+
+A published construction-file routing design included eight file-created triggers, spreadsheet lookup, merging and download/upload components. A related alternate design had one deactivated file-created trigger and no saved executions. The two latest inspected saved runs of the published design failed at the file-created trigger with a Drive API requests-per-minute quota error, so no file transfer was demonstrated. See [sanitized execution review](../../docs/evidence/2026-12-29/drive-trigger-quota-review.json). Slack/notification operations were excluded.
+
+## Trigger, inputs and workflow steps
+
+Manual only. Supply a synthetic fixture to the Code node: `fixtureOnly: true`, `allowedFolders` (up to 50 fictional fixture IDs), `events` (up to 100 fictional event/file/folder IDs and event type), and a caller-supplied `providerState` of available, quota_exceeded, forbidden or unknown. The bare trigger is rejected unless fixture inputs are supplied.
+
+1. Validate fixture scope and input bounds.
+2. Deduplicate identical event or file metadata; reject conflicting replays.
+3. Exclude non-file-created or non-allowlisted events.
+4. Classify quota deferral separately from permission or unknown-provider holds.
+5. Return review-only decisions; no automatic retries, transfers or writes.
+
+## Integrations, setup and outputs
+
+This independent illustrative example uses Manual Trigger and Code nodes, not Drive or any real provider. It does not retrieve metadata, persist deduplication between runs, inspect file contents, implement retry timing, or determine current quota. No personal data, folder IDs or credentials are included. Keep [workflow.json](workflow.json) inactive and import only into a disposable instance if desired; native import/runtime remains unverified.
+
+Run the verified local checks:
+
+```sh
+node test-fixtures.mjs
+```
+
+[Validation report](validation.json) records 15 passing exact Code-node and structural checks, including bounded inputs, quota/permission distinction, duplicate conflicts and no transfer or write. Original source JSON was not obtained; this is not a sanitized direct export.
+
+## Production follow-up
+
+Review authorized Google Cloud quota usage and trigger polling configuration, coordinate retry/backoff and avoid duplicate event polling. Verify least-privilege credentials, folder mapping and one isolated synthetic transfer before seeking approval for any production change. Do not treat the alternate deactivated design as a verified repair. No live calls, transfers, quotas or schedules were changed.

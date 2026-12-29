@@ -6,7 +6,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 | Documented projects | Core importable exports | Core structural checks and evidence fingerprints | Latest recorded repeatable suite |
 | ---: | ---: | ---: | ---: |
-| 41 | 24 | 24/24 | 23 cases across six workflows |
+| 42 | 24 | 24/24 | 23 cases across six workflows |
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
@@ -297,6 +297,7 @@ The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed 
 | 39 | [Offline CRM Activity Reporting](examples/crm-activity-reporting/README.md) | Produce coverage-aware synthetic CRM activity summaries and stable period record keys. | [12 local checks](examples/crm-activity-reporting/validation.json) | [Illustrative JSON](examples/crm-activity-reporting/workflow.json) |
 | 40 | [Offline Organization Criteria Matching](examples/organization-criteria-matching/README.md) | Filter fictional organization rows against normalized criteria and hold results for review. | [12 local checks](examples/organization-criteria-matching/validation.json) | [Illustrative JSON](examples/organization-criteria-matching/workflow.json) |
 | 41 | [Offline Cross-Channel Reply Pool Review](examples/reply-pool-review/README.md) | Hold fictional matched replies for human review, prioritize opt-out and deduplicate replayed events. | [15 local checks](examples/reply-pool-review/validation.json) | [Illustrative JSON](examples/reply-pool-review/workflow.json) |
+| 42 | [Offline Drive File Routing and Quota Guard](examples/drive-quota-guard/README.md) | Review fictional file-created events, deduplicate replay and hold transfers when provider quota is exhausted. | [15 local checks](examples/drive-quota-guard/validation.json) · [Saved error review](docs/evidence/2026-12-29/drive-trigger-quota-review.json) | [Illustrative JSON](examples/drive-quota-guard/workflow.json) |
 
 The evidence column links to the recorded scenario for each core project. Those reports identify which integrations were simulated. The social campaign and Landbot sections also link to separately observed Cloud executions.
 
@@ -332,7 +333,7 @@ The three imports preserve the source Code node logic and use synthetic copy in 
 
 The test listener captured all four synthetic enquiry fields from the unpublished Landbot form, including the leading plus in the phone number. Replay sent the same values. A missing email stopped at the Landbot form. The public export separately passed a [loopback HTTP check](docs/evidence/README.md#landbot-receiver-http-verification) in n8n 2.50.6. Follow the [import and replay guide](examples/landbot-qa-webhook/README.md) to reproduce the controlled handoff.
 
-The portfolio documents **41 projects**, including **24 core exports** with their existing structural and CI evidence, plus additional examples with individually labeled validation scope. See the [evidence index](docs/evidence/README.md) for each example’s source, import and execution status.
+The portfolio documents **42 projects**, including **24 core exports** with their existing structural and CI evidence, plus additional examples with individually labeled validation scope. See the [evidence index](docs/evidence/README.md) for each example’s source, import and execution status.
 
 ## Visual gallery
 

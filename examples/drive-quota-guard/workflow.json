@@ -1,0 +1,47 @@
+{
+  "name": "Offline Drive File Routing and Quota Guard",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "373a9fe7-bd04-4bee-90aa-000000000242",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json;\nconst valid=v=>typeof v==='string'&&/^fixture-[a-z0-9-]{1,40}$/.test(v);\nconst base={fixtureOnly:true,transferEnabled:false,writeEnabled:false,requiresHumanReview:true};\nconst reject=reason=>[{json:{...base,status:'rejected',reason,decisions:[]}}];\nif(x.fixtureOnly!==true||!Array.isArray(x.allowedFolders)||x.allowedFolders.length>50||!x.allowedFolders.every(valid)||!Array.isArray(x.events)||x.events.length>100||!['available','quota_exceeded','forbidden','unknown'].includes(x.providerState))return reject('invalid_fixture');\nconst allowed=new Set(x.allowedFolders),seen=new Map(),files=new Map(),decisions=[];\nlet duplicates=0;\nfor(const e of x.events){\n if(!e||!valid(e.eventId)||!valid(e.fileId)||!valid(e.folderId)||!['file_created','other'].includes(e.type))return reject('invalid_event');\n const sig=JSON.stringify([e.fileId,e.folderId,e.type]);\n if(seen.has(e.eventId)){if(seen.get(e.eventId)!==sig)return reject('conflicting_replay');duplicates++;continue;}\n seen.set(e.eventId,sig);\n if(e.type!=='file_created'||!allowed.has(e.folderId)){decisions.push({eventId:e.eventId,reason:'out_of_scope'});continue;}\n if(files.has(e.fileId)){if(files.get(e.fileId)!==e.folderId)return reject('conflicting_file_folder');duplicates++;continue;}\n files.set(e.fileId,e.folderId);\n const reason=x.providerState==='available'?'held_for_review':x.providerState==='quota_exceeded'?'defer_quota':x.providerState==='forbidden'?'hold_permission':'hold_unknown';\n decisions.push({eventId:e.eventId,fileId:e.fileId,reason});\n}\nreturn [{json:{...base,status:'review_only',providerState:x.providerState,uniqueEvents:seen.size,duplicates,decisions,automaticRetries:0}}];"
+      },
+      "id": "373a9fe7-bd04-4bee-90aa-000000000243",
+      "name": "Review File Metadata Fixtures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Review File Metadata Fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
