@@ -269,3 +269,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native editorial and backup example rehearsal — 29 December 2026
 
 [Permanent evidence](2026-12-29/editorial-backup-native-n8n.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52512026803). Six cases passed: two inactive original round-trip imports and four native synthetic editorial Code-node runs. Both valid variants produced eight unused rows; duplicate previous topic and incorrect batch size were rejected. Both source fingerprints match main. Project 28 was import-only: no webhook, authentication, file upload or restore was performed. No Sheets, Gemini, Drive or production changes.
+
+## Native authenticated CRM backup loopback — 29 December 2026
+
+[Permanent evidence](2026-12-29/crm-backup-loopback-native-n8n.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52513784259). Six cases passed on disposable n8n 2.50.6: missing and invalid headers (403, no execution), wrong method (404, no execution), valid authenticated multipart (200, terminal success, 74 exact bytes and matching SHA-256), local fixture restoration, and missing file (200, terminal failure). The illustrative export remains inactive and unchanged. Drive was replaced by a local verifier; no real files, provider writes or CRM restore. Combined recent native case count: 47/47.

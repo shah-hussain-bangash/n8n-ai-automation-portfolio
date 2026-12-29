@@ -196,3 +196,8 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## Native editorial and backup validation — 29 December 2026
 
 [Six passing native cases](evidence/2026-12-29/editorial-backup-native-n8n.json) verify Projects 27–28 inactive imports and four synthetic Code-node scenarios for Project 27. Project 28 is import-only; connected authentication, upload and restore remain open. No production changes. Portfolio count remains 42.
+
+
+## CRM backup loopback validation — 29 December 2026
+
+[Six passing native cases](evidence/2026-12-29/crm-backup-loopback-native-n8n.json) extend Project 28's inactive-import evidence to actual loopback HTTP authentication, multipart integrity, local synthetic JSON recovery and terminal-error detection. This used a disposable clone of the illustrative webhook, not the original production source; the Drive upload was replaced and real CRM restoration remains unverified. No production changes; portfolio remains 42 projects.

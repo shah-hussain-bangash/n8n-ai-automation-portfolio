@@ -28,4 +28,19 @@ A read-only source-editor review on 29 December 2026 confirmed an authenticated 
 
 ### Native inactive import (29 December 2026)
 
-[Successful isolated import evidence](../../docs/evidence/2026-12-29/editorial-backup-native-n8n.json) verified inactive round-trip configuration, connections, credential-free state, authenticated POST settings and the placeholder binary upload target. No webhook listener, authentication request, actual file upload or restore was performed; connected testing remains pending.
+[Successful isolated import evidence](../../docs/evidence/2026-12-29/editorial-backup-native-n8n.json) verified inactive round-trip configuration, connections, credential-free state, authenticated POST settings and the placeholder binary upload target. No webhook listener, authentication request, actual file upload or restore was performed; provider testing remains pending.
+
+### Native authenticated loopback rehearsal (29 December 2026)
+
+[Six passing cases](../../docs/evidence/2026-12-29/crm-backup-loopback-native-n8n.json) · [GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52513784259). A disposable n8n 2.50.6 clone retained the exact authenticated POST settings and replaced Drive with a local byte verifier. An ephemeral Header Auth credential was generated only in the runner. The public JSON remained inactive and unchanged.
+
+| Scenario | Observed result |
+| --- | --- |
+| Missing authentication | HTTP 403; no execution |
+| Invalid authentication | HTTP 403; no execution |
+| GET | HTTP 404; no execution |
+| Authenticated multipart file | HTTP 200; terminal success; all 74 synthetic bytes and filename matched |
+| Local synthetic JSON recovery | Restored JSON and SHA-256 matched |
+| Authenticated request missing file | HTTP 200; stored execution failed as expected |
+
+**Operational lesson:** an immediate HTTP acknowledgement does not demonstrate successful storage. Monitor the terminal execution and independently verify stored bytes. The local recovery is not a real CRM restore. A dedicated authorized Drive destination, independent download/hash check and real CRM recovery drill remain open.

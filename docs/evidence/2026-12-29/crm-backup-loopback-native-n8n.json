@@ -1,0 +1,64 @@
+{
+  "scope": "Disposable loopback webhook; local synthetic byte verifier and JSON recovery, no Drive or CRM",
+  "n8n_version": "2.50.6",
+  "source_sha256": "849695e1b4a18e3332954e98d63b68463bb864fdf0b5012dbfdefa1d0ef4e801",
+  "source_unchanged": true,
+  "source_inactive": true,
+  "cases": [
+    {
+      "case": "missing_header",
+      "http_status": 403,
+      "status": "passed",
+      "execution_created": false
+    },
+    {
+      "case": "invalid_header",
+      "http_status": 403,
+      "status": "passed",
+      "execution_created": false
+    },
+    {
+      "case": "wrong_method",
+      "http_status": 404,
+      "status": "passed",
+      "execution_created": false
+    },
+    {
+      "case": "authenticated_multipart_integrity",
+      "http_status": 200,
+      "status": "passed",
+      "execution_status": "success",
+      "filename": "synthetic-backup.json",
+      "byte_length": 74,
+      "sha256": "7cab00627f7e053266c56e675f037f37f185f66297dfdacfc2c67459dfcede9d",
+      "exact_bytes_match": true
+    },
+    {
+      "case": "local_fixture_recovery",
+      "status": "passed",
+      "json_matches": true,
+      "sha256_matches": true
+    },
+    {
+      "case": "missing_file_acknowledged_but_failed",
+      "status": "passed",
+      "http_status": 200,
+      "execution_status": "error",
+      "expected_terminal_error": "Fixture file missing"
+    }
+  ],
+  "verified_on": "2026-12-29",
+  "run_id": 52513784259,
+  "job_id": 162465766605,
+  "artifact_id": 18141910928,
+  "commit": "6fed6b7a96a3cb40f4c4ae85f13335827d60be17",
+  "run_conclusion": "success",
+  "case_count": 6,
+  "passed": 6,
+  "node_version": "24.22.3",
+  "limitations": [
+    "Temporary clone retained exact illustrative webhook parameters; Drive node replaced by local byte verifier.",
+    "Synthetic JSON recovery is not a real CRM restore.",
+    "No Google Drive upload, actual backup, cloud/production activation or provider credentials."
+  ]
+}
