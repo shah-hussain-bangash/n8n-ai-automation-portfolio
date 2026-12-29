@@ -74,3 +74,6 @@ The [offline scoring and issue lifecycle example](../examples/seo-scoring-lifecy
 
 
 The [offline performance and Core Web Vitals example](../examples/pagespeed-cwv-fixtures/README.md) complements Project 17's mobile score collector with device-pair and field/lab distinction. The separate observed source design had no saved executions; original JSON was not obtained and the fixture does not prove source behavior.
+
+
+Two separate downstream advisory and storage designs were reviewed. The [shared offline contract example](../examples/advisory-storage-contract/README.md) illustrates evidence-bound recommendations and replay-safe reporting persistence without duplicating adjacent audit projects. Original source definitions are unavailable; local SQLite is a stand-in, not verified PostgreSQL or live AI integration.

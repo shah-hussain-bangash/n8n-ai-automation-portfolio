@@ -1,0 +1,49 @@
+{
+  "name": "Offline SEO Advisory and Storage Contract",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000101"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst runId=input.runId??\"fixture-run-001\",siteId=input.siteId??\"fixture-site-001\";\nconst validId=v=>typeof v===\"string\"&&/^fixture-[A-Za-z0-9_-]{1,48}$/.test(v);\nif(!validId(runId)||!validId(siteId))throw Error(\"Invalid synthetic identity\");\nconst items=input.findings??[];\nif(!Array.isArray(items)||items.length>500)throw Error(\"Invalid fixture findings\");\nconst safeUrl=v=>{try{const u=new URL(v);return u.protocol===\"https:\"&&u.hostname.endsWith(\".invalid\")&&!u.username&&!u.password?u.href:null;}catch{return null;}};\nconst seen=new Set(),findings=[];\nfor(const f of items){const url=safeUrl(f?.url);if(!url||typeof f.code!==\"string\"||!/^[-a-z0-9_]{1,60}$/.test(f.code)||!/^P[0-4]$/.test(f.severity))throw Error(\"Invalid fixture finding\");\n const id=JSON.stringify([siteId,url,f.code]);if(seen.has(id))throw Error(\"Duplicate fixture finding\");seen.add(id);findings.push({id,url,code:f.code,severity:f.severity});}\nconst score=input.score??null;\nif(score!==null&&(!Number.isFinite(score)||score<0||score>100))throw Error(\"Invalid score\");\nconst enabled=input.aiEnabled??true;if(typeof enabled!==\"boolean\")throw Error(\"Invalid AI flag\");\nconst promptFindings=enabled?[...findings].sort((a,b)=>a.severity.localeCompare(b.severity)||a.id.localeCompare(b.id)).slice(0,20):[];\nconst allowed=new Map(promptFindings.map(f=>[f.id,f]));\nlet advisoryStatus=enabled?\"not_supplied\":\"skipped\",recommendations=[];\nconst model=input.model;\nif(enabled&&model!==undefined){\n if(model?.status===\"error\")advisoryStatus=\"ai_unavailable\";\n else if(model?.status!==\"ok\"||!Array.isArray(model.recommendations)||model.recommendations.length>20)advisoryStatus=\"invalid_response\";\n else{const used=new Set();let invalid=false;\n  for(const rec of model.recommendations){const f=allowed.get(rec?.findingId);const suggestion=rec?.suggestion;\n   if(!f||used.has(rec.findingId)||typeof suggestion!==\"string\"||!suggestion.trim()||suggestion.length>500){invalid=true;break;}\n   used.add(rec.findingId);recommendations.push({findingId:f.id,priority:f.severity,suggestion:suggestion.trim(),reviewRequired:true,execute:false});\n  }\n  if(invalid){advisoryStatus=\"invalid_response\";recommendations=[];}else advisoryStatus=\"advisory_review_required\";\n }\n}\nconst bundle={run:{siteId,runId,score,advisoryStatus},issues:findings.map(f=>({siteId,runId,...f})),advice:recommendations.map(r=>({siteId,runId,...r}))};\nreturn [{json:{scope:\"synthetic_offline_only\",promptFixture:{findings:promptFindings,omitted:findings.length-promptFindings.length},advisoryStatus,recommendations,storageBundle:bundle}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Validate advisory and storage fixtures",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000102"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate advisory and storage fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

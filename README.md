@@ -6,7 +6,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 | Documented projects | Core importable exports | Core structural checks and evidence fingerprints | Latest recorded repeatable suite |
 | ---: | ---: | ---: | ---: |
-| 36 | 24 | 24/24 | 23 cases across six workflows |
+| 37 | 24 | 24/24 | 23 cases across six workflows |
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View the visual gallery](docs/GALLERY.md)
 
@@ -291,6 +291,7 @@ The [corrected workflow](workflows/13-zenith-slack-ai-bot/workflow.json) passed 
 | 34 | [Offline Search and Analytics Audit Comparison](examples/analytics-audit-comparison/README.md) | Compare reported synthetic search periods and distinguish analytics summary and landing-page outcomes. | [13 local checks](examples/analytics-audit-comparison/validation.json) | [Illustrative JSON](examples/analytics-audit-comparison/workflow.json) |
 | 35 | [Offline SEO Scoring and Issue Lifecycle](examples/seo-scoring-lifecycle/README.md) | Compare weighted synthetic audit categories and distinguish issue changes from unavailable coverage. | [14 local checks](examples/seo-scoring-lifecycle/validation.json) | [Illustrative JSON](examples/seo-scoring-lifecycle/workflow.json) |
 | 36 | [Offline PageSpeed and Core Web Vitals Audit](examples/pagespeed-cwv-fixtures/README.md) | Rehearse bounded mobile/desktop performance reports and separate field and lab assessments. | [15 local checks](examples/pagespeed-cwv-fixtures/validation.json) | [Illustrative JSON](examples/pagespeed-cwv-fixtures/workflow.json) |
+| 37 | [Offline SEO Advisory and Storage Contract](examples/advisory-storage-contract/README.md) | Validate synthetic model recommendations and rehearse idempotent reporting persistence. | [11 code checks](examples/advisory-storage-contract/validation.json), [5 SQLite checks](examples/advisory-storage-contract/storage-validation.json) | [Illustrative JSON](examples/advisory-storage-contract/workflow.json) |
 
 The evidence column links to the recorded scenario for each core project. Those reports identify which integrations were simulated. The social campaign and Landbot sections also link to separately observed Cloud executions.
 

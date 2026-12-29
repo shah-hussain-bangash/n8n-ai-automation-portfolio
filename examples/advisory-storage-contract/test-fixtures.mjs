@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const raw=readFileSync(new URL('./workflow.json',import.meta.url),'utf8');
+const w=JSON.parse(raw);const code=w.nodes[1].parameters.jsCode;
+const execute=input=>new Function('$input',code)({first:()=>({json:input})})[0].json;
+const results=[];const check=(name,fn)=>{try{fn();results.push({name,status:'passed'});}catch(e){results.push({name,status:'failed',error:e.message});}};
+check('inactive credential-free offline nodes',()=>{assert.equal(w.active,false);assert.deepEqual(w.nodes.map(n=>n.type),['n8n-nodes-base.manualTrigger','n8n-nodes-base.code']);assert.ok(w.nodes.every(n=>!n.credentials));assert.deepEqual(w.pinData,{});});
+const f=(props={})=>({url:'https://demo.invalid/a',code:'title_review',severity:'P2',...props});
+const id=JSON.stringify(['fixture-site-001','https://demo.invalid/a','title_review']);
+check('disabled AI produces no prompt or advice',()=>{const r=execute({aiEnabled:false,findings:[f()]});assert.equal(r.advisoryStatus,'skipped');assert.equal(r.promptFixture.findings.length,0);assert.equal(r.storageBundle.issues.length,1);});
+check('prompt bounded and raw page fields stripped',()=>{const findings=Array.from({length:25},(_,i)=>f({url:'https://demo.invalid/'+i,rawHtml:'sensitive fixture',severity:i===24?'P0':'P2'}));const r=execute({findings});assert.equal(r.promptFixture.findings.length,20);assert.equal(r.promptFixture.omitted,5);assert.equal(r.promptFixture.findings[0].severity,'P0');assert.ok(r.promptFixture.findings.every(x=>!Object.hasOwn(x,'rawHtml')));});
+check('AI failure preserves deterministic audit records',()=>{const r=execute({findings:[f()],model:{status:'error'}});assert.equal(r.advisoryStatus,'ai_unavailable');assert.equal(r.storageBundle.issues.length,1);assert.deepEqual(r.storageBundle.advice,[]);});
+check('recommendation bound to supplied evidence and priority',()=>{const r=execute({findings:[f()],model:{status:'ok',recommendations:[{findingId:id,suggestion:'Review title',priority:'P0',execute:true}]}});assert.equal(r.advisoryStatus,'advisory_review_required');assert.equal(r.recommendations[0].priority,'P2');assert.equal(r.recommendations[0].execute,false);assert.equal(r.recommendations[0].reviewRequired,true);});
+check('unknown finding reference rejects batch',()=>{const r=execute({findings:[f()],model:{status:'ok',recommendations:[{findingId:'fake',suggestion:'Review'}]}});assert.equal(r.advisoryStatus,'invalid_response');assert.deepEqual(r.storageBundle.advice,[]);});
+check('duplicate or oversized model advice rejected',()=>{for(const recommendations of [[{findingId:id,suggestion:'Review'},{findingId:id,suggestion:'Again'}],[{findingId:id,suggestion:'x'.repeat(501)}]])assert.equal(execute({findings:[f()],model:{status:'ok',recommendations}}).advisoryStatus,'invalid_response');});
+check('invalid or duplicate deterministic findings rejected',()=>{assert.throws(()=>execute({findings:[f(),f()]}));assert.throws(()=>execute({findings:[f({url:'https://example.com'})]}));});
+check('invalid identities and scores rejected',()=>{assert.throws(()=>execute({runId:'production'}));assert.throws(()=>execute({score:101}));});
+check('stable storage keys across same audit replay',()=>{const r=execute({findings:[f()],score:80});assert.deepEqual(r.storageBundle,execute({findings:[f()],score:80}).storageBundle);assert.equal(r.storageBundle.issues[0].id,id);});
+check('missing score remains null',()=>assert.equal(execute({}).storageBundle.run.score,null));
+if(process.argv.includes('--bundle')){console.log(JSON.stringify(execute({score:80,findings:[f()],model:{status:'ok',recommendations:[{findingId:id,suggestion:'Review synthetic title'}]}}).storageBundle));}else{const report={scope:'Offline synthetic fixtures of exported Code node; not native n8n or live model or database',workflow_sha256:createHash('sha256').update(raw).digest('hex'),passed:results.filter(r=>r.status==='passed').length,failed:results.filter(r=>r.status==='failed').length,results};console.log(JSON.stringify(report,null,2));if(report.failed)process.exitCode=1;}

@@ -1,0 +1,29 @@
+# Offline SEO Advisory and Storage Contract
+
+A combined example of two distinct downstream concepts: an advisory-only AI analysis boundary and replay-safe reporting persistence. It complements the [scoring lifecycle example](../seo-scoring-lifecycle/README.md).
+
+## Source review
+
+Two unpublished callable designs were observed in the source editor on 29 December 2026. One prepares a bounded audit summary, requests structured AI recommendations and labels AI failure or disabled state; its documentation describes advisory-only output. The other validates a reporting bundle and upserts keyed reporting tables, with separate table outcomes. Both source execution histories displayed no saved executions. Original source JSON and reporting-database access were not obtained. The observed designs are not proof of live model or database behavior.
+
+## Trigger, inputs, steps and outputs
+
+Manual trigger; optional Code-node input: synthetic `siteId` and `runId` (both start with `fixture-`), optional 0–100 score, findings (HTTPS `.invalid` URL, code and P0–P4 severity), boolean `aiEnabled`, and simulated `model` response. The model response can be `error` or `ok` with recommendations referencing a supplied finding ID and bounded suggestion text.
+
+1. Validate deterministic findings and stable keys; reject duplicates and nonfixture inputs.
+2. Whitelist and cap the advisory prompt fixture at 20 prioritized findings; omit raw HTML and other fields.
+3. Validate the simulated response shape and references; use the deterministic severity, mark suggestions for review and prohibit execution. Disabled, unavailable, invalid and not-supplied states remain distinct. This is structural validation only: it does not establish truthfulness or safety of model-authored text.
+4. Produce a synthetic storage bundle with run, issue and advice rows. The workflow itself performs no writes or network calls.
+
+## Disposable storage rehearsal
+
+[rehearse-storage.py](rehearse-storage.py) consumes a synthetic bundle emitted by the actual Code-node fixture runner and performs three-table upserts in an in-memory SQLite database. It verifies initial persistence, idempotent replay, updates of existing keys, a simulated table transaction rollback, dependency blocking and retry, and quoted text via parameter binding. The example uses independent table commits; partial status is not success. It demonstrates no deletion/retention behavior and does not implement the observed production schema or PostgreSQL SQL. A real system must additionally enforce schema constraints, versioning, history semantics and transaction policy.
+
+## Setup and verified evidence
+
+Import [workflow.json](workflow.json) into disposable n8n and keep inactive. The illustrative workflow contains only manual and Code nodes, no credentials, HTTP calls, model nodes, database nodes, schedules or notifications. It is independently authored, not either original source export.
+
+- Run `node test-fixtures.mjs`: [11 passing Code-node fixture/static checks](validation.json).
+- Run `python3 rehearse-storage.py`: [five passing actual local SQLite scenarios](storage-validation.json).
+
+The evidence is synthetic and local; native n8n import/runtime, connected OpenAI execution, PostgreSQL persistence, complete production schema, and source equivalence remain unverified. Nothing sends, publishes or changes audited websites.

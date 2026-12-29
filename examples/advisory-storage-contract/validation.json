@@ -1,0 +1,52 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; not native n8n or live model or database",
+  "workflow_sha256": "dec6130f7e5d42d4901d626c523aa14017584a7568b8e0b770135a75422064f3",
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "disabled AI produces no prompt or advice",
+      "status": "passed"
+    },
+    {
+      "name": "prompt bounded and raw page fields stripped",
+      "status": "passed"
+    },
+    {
+      "name": "AI failure preserves deterministic audit records",
+      "status": "passed"
+    },
+    {
+      "name": "recommendation bound to supplied evidence and priority",
+      "status": "passed"
+    },
+    {
+      "name": "unknown finding reference rejects batch",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate or oversized model advice rejected",
+      "status": "passed"
+    },
+    {
+      "name": "invalid or duplicate deterministic findings rejected",
+      "status": "passed"
+    },
+    {
+      "name": "invalid identities and scores rejected",
+      "status": "passed"
+    },
+    {
+      "name": "stable storage keys across same audit replay",
+      "status": "passed"
+    },
+    {
+      "name": "missing score remains null",
+      "status": "passed"
+    }
+  ]
+}

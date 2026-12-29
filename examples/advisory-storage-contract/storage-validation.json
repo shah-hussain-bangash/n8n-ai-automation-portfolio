@@ -1,0 +1,27 @@
+{
+  "scope": "Disposable in-memory SQLite using synthetic bundle emitted by Code-node fixture; not PostgreSQL or native n8n",
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "name": "initial three-table persistence",
+      "status": "passed"
+    },
+    {
+      "name": "idempotent replay",
+      "status": "passed"
+    },
+    {
+      "name": "existing keys updated",
+      "status": "passed"
+    },
+    {
+      "name": "partial-write rollback and retry",
+      "status": "passed"
+    },
+    {
+      "name": "parameterized quoted text",
+      "status": "passed"
+    }
+  ]
+}
