@@ -35,3 +35,29 @@ Derived from an owner-provided workflow export, retaining its six-node topology 
 ### Native Code-node execution (29 December 2026)
 
 [Successful isolated rehearsal](../../docs/evidence/2026-12-29/editorial-backup-native-n8n.json) verified this inactive export's exact fingerprint and the original two Code-node parameters in temporary manual copies. Both plain and fenced fictional model responses produced eight unique unused rows; duplicate prior topic and wrong batch size were rejected. No Google Sheets or Gemini calls, schedule, append or publishing took place.
+
+### Supplemental editorial safety review
+
+[Inactive advisory workflow](editorial-safety-review.json) · [Native test harness](../../scripts/check_editorial_safety_runtime.py)
+
+This separate manual-trigger prototype reviews synthetic candidate batches, provider errors and proposed publication requests. It preserves the original six-node topic-queue example and does not execute or modify it.
+
+```mermaid
+flowchart LR
+  A["Synthetic input"] --> B["Review decision"]
+  B --> C["Hold / reconcile"]
+  B --> D["Review reservation"]
+  B --> E["Review bounded retry"]
+  B --> F["Review publication"]
+  C --> G["Human review only"]
+  D --> G
+  E --> G
+  F --> G
+```
+
+- Candidate review uses Unicode NFKC, case, punctuation and whitespace normalization, eight valid topics, and a complete supplied ledger snapshot. It checks queued, reserved and published topics. It does not detect all semantic duplicates.
+- Transient model errors (429, 502, 503, 504) can produce a recommendation for a maximum of three attempts and a minimum delay of 30 or 60 seconds, respecting bounded numeric Retry-After. Authentication errors, exhausted budgets or unsupported delays are held.
+- An uncertain append result requires reconciliation; no automatic duplicate append is allowed.
+- Publication review requires a matching reservation and exact supplied approval for ID, pillar, topic and draft content. Any changed draft is held. Approval authenticity and atomic reservation must be independently verified by a future trusted system.
+
+All output paths disable writes, automatic retries and publishing. The prototype trusts synthetic snapshots only; it is not a durable ledger, distributed lock, credentialed integration, real approval service or production-ready publisher. Do not attach its outputs to provider actions without independent atomic reservation, verified approvals and connected tests. No production changes.

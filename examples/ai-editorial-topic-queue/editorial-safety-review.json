@@ -1,0 +1,47 @@
+{
+  "name": "Editorial Queue Safety Review (fixture only)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "85eda858-b24d-42f6-95d4-a5ae98ed4201",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Advisory, fixture-only workflow: never writes, calls providers or publishes.\nconst norm = s => s.normalize('NFKC').toLowerCase().replace(/[\\p{P}\\p{S}\\s]+/gu,' ').trim();\nconst pillars = new Set(['mechanics','design_tips','industry_trend','behind_scenes']);\nconst transient = new Set([429,502,503,504]);\nfunction decide(x) {\n  const base = {fixtureOnly:true,writeEnabled:false,publishEnabled:false,automaticRetry:false,requiresHumanReview:true};\n  const out = (decision, reason, extra={}) => ({...base,decision,reason,...extra});\n  const validTopic = t => typeof t === 'string' && t.length <= 240 && norm(t).length > 0;\n  if (!x || x.fixtureOnly !== true || !['candidate','model_error','append_error','publication_review'].includes(x.phase))\n    return out('hold','invalid_fixture');\n  if (x.phase === 'model_error') {\n    if (!Number.isInteger(x.attempt) || x.attempt < 1 || x.attempt > 3 || !Number.isInteger(x.httpStatus))\n      return out('hold','invalid_retry_context');\n    if (!transient.has(x.httpStatus)) return out('hold','nonretryable_model_error');\n    if (x.attempt >= 3) return out('hold','retry_budget_exhausted');\n    if (x.retryAfterSeconds !== undefined && (!Number.isInteger(x.retryAfterSeconds) || x.retryAfterSeconds < 0 || x.retryAfterSeconds > 900))\n      return out('hold','retry_after_requires_review');\n    return out('review_retry','transient_model_error',{nextAttempt:x.attempt+1,minimumDelaySeconds:Math.max(30*2**(x.attempt-1),x.retryAfterSeconds??0)});\n  }\n  if (x.phase === 'append_error') {\n    // Once an append may have happened, never blindly repeat it.\n    return out('reconcile','append_outcome_uncertain');\n  }\n  if (x.ledgerState !== 'complete' || !Array.isArray(x.ledger) || x.ledger.length > 10000 ||\n      !x.ledger.every(r => r && validTopic(r.topic) && ['queued','reserved','published'].includes(r.state)))\n    return out('hold','ledger_unverified');\n  const ledger = new Set(x.ledger.map(r=>norm(r.topic)));\n  if (x.phase === 'candidate') {\n    if (!Array.isArray(x.candidates) || x.candidates.length !== 8 ||\n        !x.candidates.every(r=>r && validTopic(r.topic) && pillars.has(r.pillar)))\n      return out('hold','invalid_batch');\n    const keys = x.candidates.map(r=>norm(r.topic));\n    if (new Set(keys).size !== keys.length) return out('hold','duplicate_in_batch');\n    if (keys.some(k=>ledger.has(k))) return out('hold','duplicate_in_ledger');\n    return out('review_reservation','candidate_batch_valid',{canonicalKeys:keys,atomicReservationRequired:true});\n  }\n  // Exact approved content binds the approval to the candidate, not merely its ID.\n  if (!x.candidate || !validTopic(x.candidate.topic) || !pillars.has(x.candidate.pillar) ||\n      typeof x.candidate.id !== 'string' || !x.candidate.id ||\n      typeof x.candidate.content !== 'string' || !x.candidate.content.trim() || x.candidate.content.length > 10000)\n    return out('hold','invalid_publication_candidate');\n  const a=x.approval, c=x.candidate;\n  if (!a || a.status !== 'approved' || a.id !== c.id || a.topic !== c.topic || a.pillar !== c.pillar || a.content !== c.content)\n    return out('hold','approval_missing_or_changed');\n  const matching=x.ledger.filter(r=>norm(r.topic)===norm(c.topic));\n  if (matching.some(r=>r.state==='published')) return out('hold','already_published');\n  if (matching.length!==1 || matching[0].state!=='reserved' || matching[0].id!==c.id)\n    return out('hold','reservation_unverified');\n  return out('review_publication','exact_approval_and_reservation',{reservationId:c.id,independentApprovalVerificationRequired:true});\n}\nreturn $input.all().map(item=>({json:decide(item.json)}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "85eda858-b24d-42f6-95d4-a5ae98ed4202",
+      "name": "Review editorial decision"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Review editorial decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
