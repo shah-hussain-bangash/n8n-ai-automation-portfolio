@@ -197,3 +197,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## Cross-channel reply pool review — 29 December 2026
 
 [Offline example](../../examples/reply-pool-review/README.md) · [15 passing local checks](../../examples/reply-pool-review/validation.json). A distinct unpublished cross-channel reply-to-pool design was observed with no saved executions. The example uses only fictional, caller-classified events and tests opt-out precedence, uncertainty, matching, replay and no-send/no-write behavior. Original source JSON, native n8n runtime and connected execution remain unverified. No messages, private data or production changes occurred.
+
+## Weekday email/WhatsApp sender catalog review — 29 December 2026
+
+[Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#weekday-emailwhatsapp-sender--29-december-2026). The unpublished editor design had weekday/manual entry points, batch preparation, per-prospect iteration and a send/result group; no saved executions were observed. Functional overlap with Projects 02 and 04 is documented without asserting source equality. Original export, connected scheduling and actual delivery remain unverified. No new execution evidence or project count is claimed, and no production changes were made.
