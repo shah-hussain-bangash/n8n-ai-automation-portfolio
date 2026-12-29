@@ -247,3 +247,7 @@ Exact source names **Google Drive Construct Update** (published) and **Google Dr
 ## CRM backup configuration follow-up — 29 December 2026
 
 Exact source name **EspoCRM Backup to Google Drive** verified. [Published configuration](evidence/2026-12-29/crm-backup-acknowledgement-review.json) confirms immediate webhook acknowledgement, independent of terminal Drive upload. No visible saved executions with default Save settings. Project 28 remains illustrative; original export and connected restore outstanding. No additional project or production change.
+
+## Real Estate Lead Management source controls — 29 December 2026
+
+[Source control review](evidence/2026-12-29/lead-source-control-review.json) verifies the exact title **Real Estate Lead Management (AI)** and selected non-Slack workflow settings. The source is unpublished with unauthenticated POST intake and immediate acknowledgement. Existing Project 01 remains covered; name equality does not prove the same revision. No new project or production change.

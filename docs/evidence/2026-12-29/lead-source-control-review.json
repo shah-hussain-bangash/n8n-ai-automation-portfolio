@@ -1,0 +1,44 @@
+{
+  "reviewDate": "2026-12-29",
+  "workflowName": "Real Estate Lead Management (AI)",
+  "scope": "Read-only n8n editor and execution-history inspection; Slack and notification approvals excluded",
+  "publication": "Unpublished; no publication or edit initiated",
+  "history": {
+    "visibleSavedExecutions": 0,
+    "visibleActiveExecutions": 0
+  },
+  "intake": {
+    "method": "POST",
+    "authentication": "None",
+    "respond": "Immediately"
+  },
+  "crmLookup": {
+    "resource": "Opportunity",
+    "operation": "Get Many",
+    "visibleFilterCount": 1,
+    "filterOperator": "Equal",
+    "fieldOptionsUnavailable": "Set up credential to see options",
+    "duplicateDecision": "is not empty",
+    "duplicateFieldMappingVerified": false
+  },
+  "conversion": {
+    "decision": "is true",
+    "markWonResource": "Opportunity",
+    "markWonOperation": "Update",
+    "independentCrmReadbackVerified": false
+  },
+  "finding": "The unpublished intake has no webhook authentication configured. Immediate receipt does not prove completed CRM storage. A visible lookup and branch do not establish identity, dedupe or provider results. A boolean conversion decision and opportunity update do not independently establish a won sale.",
+  "acceptanceGates": [
+    "Keep inactive; obtain authorized source definition and verify exact revision; authenticate trusted intake independently of payload data",
+    "Use fictional lead identities and dedicated test CRM only; validate canonical email/phone mapping, ambiguous matches, repeated requests, both existing/new branches and no duplicate writes",
+    "Require trusted reviewer and consent before any separately authorized outreach; no Slack work in this audit",
+    "Verify matching CRM record and authorized conversion transition with independent readback; distinguish acknowledgement, accepted lead, qualification and actual won result",
+    "Exclude synthetic records and traffic from business conversion reporting; preserve audit log and rollback"
+  ],
+  "limitations": [
+    "No valid provider credential or filter field was established by the UI; field-option placeholder is not proof that credentials are invalid",
+    "No actual lead, CRM data, outreach, analytics or production changes",
+    "No source JSON or source-equivalence proof for the historical public export",
+    "No real conversions or production readiness claimed"
+  ]
+}

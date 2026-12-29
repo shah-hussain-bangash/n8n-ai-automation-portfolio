@@ -313,3 +313,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## CRM backup acknowledgement configuration review — 29 December 2026
 
 [Read-only configuration evidence](2026-12-29/crm-backup-acknowledgement-review.json). Published **EspoCRM Backup to Google Drive** uses POST, Header Auth and Immediately response mode, with a Drive file upload operation. The history displayed no saved executions; successful and failed production executions show default Save. Immediate acknowledgement cannot prove successful storage or restoration. Historical retention, sender, terminal upload, independent readback and real restore remain unverified. No provider call, real file, webhook request or production change was initiated.
+
+## Real Estate Lead Management source control review — 29 December 2026
+
+[Read-only evidence](2026-12-29/lead-source-control-review.json): the exact unpublished **Real Estate Lead Management (AI)** editor shows POST, no webhook authentication, immediate acknowledgement, Odoo Opportunity Get Many with one equality filter and a not-empty duplicate branch. The conversion condition is true and its won action updates an opportunity. The lookup field options were unavailable; independent identity and provider receipt, actual conversion and source equivalence remain unverified. No saved executions were visible, and no customer record, external call, notification, Slack or production change was initiated.
