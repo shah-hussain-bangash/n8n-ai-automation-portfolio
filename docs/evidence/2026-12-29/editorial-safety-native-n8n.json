@@ -1,0 +1,158 @@
+{
+  "scope": "Native n8n inactive round-trip and synthetic advisory decisions; no model, spreadsheet, reservation, retry or publishing calls",
+  "n8n_version": "2.50.6",
+  "gate_sha256": "d9069f36b1575609325d3b9e1f14c7a38ece339a3a71f60ae49b7a1fb4fc1db0",
+  "original_example_sha256": "b9027cec7eb571fbc23e3eb9eb5af5dccb2075aece6646a90f3e731342e15cf7",
+  "original_example_unchanged": true,
+  "inactive_round_trip": true,
+  "native_executions": 2,
+  "decision_case_count": 21,
+  "all_writes_retries_and_publication_disabled": true,
+  "cases": [
+    {
+      "case": "bare_manual_trigger",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "invalid_fixture"
+    },
+    {
+      "case": "valid_batch",
+      "status": "passed",
+      "decision": "review_reservation",
+      "reason": "candidate_batch_valid",
+      "atomicReservationRequired": true
+    },
+    {
+      "case": "duplicate_prior_unicode",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "duplicate_in_ledger"
+    },
+    {
+      "case": "duplicate_reserved",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "duplicate_in_ledger"
+    },
+    {
+      "case": "duplicate_batch",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "duplicate_in_batch"
+    },
+    {
+      "case": "incomplete_ledger",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "ledger_unverified"
+    },
+    {
+      "case": "invalid_pillar",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "invalid_batch"
+    },
+    {
+      "case": "wrong_batch_size",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "invalid_batch"
+    },
+    {
+      "case": "not_fixture",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "invalid_fixture"
+    },
+    {
+      "case": "model_429",
+      "status": "passed",
+      "decision": "review_retry",
+      "reason": "transient_model_error",
+      "nextAttempt": 2,
+      "minimumDelaySeconds": 30
+    },
+    {
+      "case": "model_503_retry_after",
+      "status": "passed",
+      "decision": "review_retry",
+      "reason": "transient_model_error",
+      "nextAttempt": 3,
+      "minimumDelaySeconds": 120
+    },
+    {
+      "case": "model_401",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "nonretryable_model_error"
+    },
+    {
+      "case": "retry_exhausted",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "retry_budget_exhausted"
+    },
+    {
+      "case": "retry_after_excess",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "retry_after_requires_review"
+    },
+    {
+      "case": "append_uncertain",
+      "status": "passed",
+      "decision": "reconcile",
+      "reason": "append_outcome_uncertain"
+    },
+    {
+      "case": "approval_matches",
+      "status": "passed",
+      "decision": "review_publication",
+      "reason": "exact_approval_and_reservation",
+      "independentApprovalVerificationRequired": true
+    },
+    {
+      "case": "approval_missing",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "approval_missing_or_changed"
+    },
+    {
+      "case": "draft_changed",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "approval_missing_or_changed"
+    },
+    {
+      "case": "already_published",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "already_published"
+    },
+    {
+      "case": "reservation_missing",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "reservation_unverified"
+    },
+    {
+      "case": "other_reservation",
+      "status": "passed",
+      "decision": "hold",
+      "reason": "reservation_unverified"
+    }
+  ],
+  "verified_on": "2026-12-29",
+  "run_id": 52515428720,
+  "job_id": 162471322304,
+  "artifact_id": 18142725687,
+  "commit": "7542056ff10937e980e268bea9185d87b745c526",
+  "run_conclusion": "success",
+  "decision_cases_passed": 21,
+  "node_version": "24.22.3",
+  "limitations": [
+    "One inactive public gate round-trip and two native manual executions, not 21 workflow runs.",
+    "Supplied ledger and approval are synthetic; no atomic lock, durable reservation, real approval, provider calls or automatic retry.",
+    "Original source-derived queue and production workflow unchanged."
+  ]
+}

@@ -273,3 +273,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native authenticated CRM backup loopback — 29 December 2026
 
 [Permanent evidence](2026-12-29/crm-backup-loopback-native-n8n.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52513784259). Six cases passed on disposable n8n 2.50.6: missing and invalid headers (403, no execution), wrong method (404, no execution), valid authenticated multipart (200, terminal success, 74 exact bytes and matching SHA-256), local fixture restoration, and missing file (200, terminal failure). The illustrative export remains inactive and unchanged. Drive was replaced by a local verifier; no real files, provider writes or CRM restore. Combined recent native case count: 47/47.
+
+## Native editorial safety review — 29 December 2026
+
+[Permanent evidence](2026-12-29/editorial-safety-native-n8n.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52515428720). One inactive public round-trip and 21/21 synthetic decision cases across two native manual executions passed. Normalized duplicate and incomplete-ledger rejection, bounded model retry recommendations, uncertain append reconciliation and exact draft approval/reservation checks were verified. All writes, automatic retries and publication remained disabled. This is a separate advisory prototype; no real provider calls, durable reservation or approval service. Original example fingerprint unchanged.

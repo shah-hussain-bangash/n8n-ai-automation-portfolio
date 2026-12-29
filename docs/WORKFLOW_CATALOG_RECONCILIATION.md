@@ -201,3 +201,8 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## CRM backup loopback validation — 29 December 2026
 
 [Six passing native cases](evidence/2026-12-29/crm-backup-loopback-native-n8n.json) extend Project 28's inactive-import evidence to actual loopback HTTP authentication, multipart integrity, local synthetic JSON recovery and terminal-error detection. This used a disposable clone of the illustrative webhook, not the original production source; the Drive upload was replaced and real CRM restoration remains unverified. No production changes; portfolio remains 42 projects.
+
+
+## Editorial safety review validation — 29 December 2026
+
+[21 passing advisory decisions](evidence/2026-12-29/editorial-safety-native-n8n.json) in two native executions and an inactive import round-trip extend Project 27 without altering its original source-derived example. The supplemental fixture-only gate covers duplicates, retry recommendations, uncertain append reconciliation and draft-specific approval. No actual reservation, provider calls or publishing were performed; portfolio remains 42 projects.
