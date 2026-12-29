@@ -123,3 +123,14 @@ flowchart LR
 #### Isolated repair rehearsal
 
 The [offline completion-gate prototype](../examples/monitoring-completion-gate/README.md) verifies the expected serial graph and requires explicit, complete result coverage, including distinction between up and down observations. All 18 local structural and Code-node checks passed; the disconnected trigger regression is rejected by preflight. This prototype is not a source export or production repair. Independent terminal-node verification remains essential because a disconnected gate cannot execute. No native n8n run, external requests or production changes occurred.
+
+#### Published vs. draft version history — 29 December 2026
+
+The version history and publication timeline were inspected read-only. The published revision is marked active from 8 October; the current changes entry is dated 26 December. A 1-day history limit was displayed, but both entries were visible. Counts below are rendered version-history canvas elements, not raw JSON counts; Slack was excluded from functional examination.
+
+| Version | Rendered nodes | Rendered edges | Schedule triggers | Connected schedule triggers |
+| --- | ---: | ---: | ---: | ---: |
+| Published | 24 | 19 | 1 | 0 |
+| Current draft | 42 | 34 | 2 | 1 |
+
+The draft's connected schedule leads to a deactivated spreadsheet website-list retrieval node. Active-site filtering, monitoring log append and website row-update components are also marked deactivated. Do not publish the draft blindly. The published revision exposes a Download menu, but raw JSON was not obtained. Full parameter-level diff and native isolated validation still require both owner-provided exports. No production edit, restore, publication, unpublication or schedule change was performed.

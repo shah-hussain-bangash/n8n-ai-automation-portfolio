@@ -221,3 +221,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## Website monitoring completion-gate rehearsal — 29 December 2026
 
 [Inactive prototype](../../examples/monitoring-completion-gate/README.md) · [18 passing local checks](../../examples/monitoring-completion-gate/validation.json). The exact Code-node JS and structural preflight were exercised locally. The test rejects disconnected and disabled paths, missing/duplicate/unexpected records, transport errors and malformed results; the complete fixture contains one up and one down observation. No native n8n execution, provider calls or production repair occurred. This supplements the saved trigger-only audit and does not increase the portfolio project count.
+
+## Published versus draft monitoring topology — 29 December 2026
+
+[Version-history findings](2026-12-29/website-monitoring-trigger-review.json) · [Reconciliation and next steps](../WORKFLOW_CATALOG_RECONCILIATION.md#published-vs-draft-version-history--29-december-2026). The actual published version has one disconnected schedule; the draft has two schedules, one connected to a deactivated website-list retrieval component. Three other non-Slack intake/logging/update components are marked deactivated. Rendered topology is verified; downloaded source JSON and parameter-level diff remain unavailable. No production change was made.

@@ -36,7 +36,8 @@
     "Root cause of the observed trigger-only runs is a disconnected trigger in the saved execution graphs; the reason for the disconnect and full draft/published definition diffs remain unverified.",
     "No source export obtained.",
     "No uptime, rankings, traffic increases, or completed site checks inferred.",
-    "Slack excluded; no production runs, edits or schedule changes initiated."
+    "Slack excluded; no production runs, edits or schedule changes initiated.",
+    "Version-history counts are rendered canvas elements, not validated raw JSON. No private version identifiers or owner name included."
   ],
   "recommendedFollowUp": "Obtain owner-authorized published and draft exports; reconcile both schedules, duplicate paths, trigger connections and downstream safeguards in an isolated inactive copy. Exclude Slack. Validate one controlled complete check with synthetic input and no analytics pollution before seeking separate approval to modify production.",
   "followUpTopologyReview": {
@@ -76,5 +77,40 @@
       "firstScheduleConnectedTo": "Ingest group"
     },
     "finding": "The schedule trigger is disconnected in all three saved execution graphs. This explains trigger-only execution in the observed revision. Current editor graph differs; collapsed groups and source definition not inspected in full."
+  },
+  "versionHistoryReview": {
+    "date": "2026-12-29",
+    "method": "Read-only version history and publish timeline; accessible rendered node/edge labels in selected versions, not raw JSON.",
+    "historyNotice": "Version history is limited to 1 day; current and published entries were still visible.",
+    "published": {
+      "publishedDateDisplayed": "8 October 2026",
+      "renderedNodes": 24,
+      "renderedEdges": 19,
+      "renderedScheduleNodes": 1,
+      "scheduleOutgoingEdges": [
+        0
+      ],
+      "nonSlackDisabledNodesObserved": 0,
+      "publicationStatus": "Published; timeline marks active"
+    },
+    "draft": {
+      "lastChangedDateDisplayed": "26 December 2026",
+      "renderedNodes": 42,
+      "renderedEdges": 34,
+      "renderedScheduleNodes": 2,
+      "scheduleOutgoingEdges": [
+        1,
+        0
+      ],
+      "firstScheduleTarget": "Spreadsheet website list retrieval (deactivated)",
+      "nonSlackDisabledComponents": [
+        "Website list retrieval",
+        "Active website filtering",
+        "Monitoring log append",
+        "Website row update"
+      ]
+    },
+    "finding": "The currently published revision is the disconnected schedule graph. The draft is different and the connected path enters a deactivated retrieval node; publishing the draft is not a validated repair.",
+    "exportStatus": "Download offered for published version; raw downloaded JSON was not obtained or inspected."
   }
 }
