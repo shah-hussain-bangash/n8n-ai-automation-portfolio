@@ -44,3 +44,7 @@ Integrations: Google Analytics 4, Google Sheets, Parent n8n workflow.
 ## Source
 
 Prepared from the owner-supplied export `WF-02 GA4 Daily Collector.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+
+## Supplemental analytics reconciliation reference (29 December 2026)
+
+[32/32 verified synthetic Python cases](../../docs/evidence/2026-12-29/seo-reconciliation-reference.json) · [Reference implementation](../../examples/analytics-audit-comparison/reconciliation-reference/README.md). This separate analysis layer checks supplied date/property/timezone and coverage contracts, zero versus missing reports, query-page opportunities and synthetic CRM cohort counts. It does not execute this collector or modify its inactive export, verify live API data, or claim production traffic gains.

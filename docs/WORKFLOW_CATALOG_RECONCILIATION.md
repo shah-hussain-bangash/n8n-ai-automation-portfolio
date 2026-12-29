@@ -226,3 +226,8 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## Lead qualification and CRM reconciliation reference — 29 December 2026
 
 [29/29 local and hosted synthetic reference cases](evidence/2026-12-29/lead-safety-reference.json) supplement existing Project 01 without modifying its inactive n8n export, notification or Slack paths. Local identity, qualification, CRM reconciliation and fixture conversion rules are tested; actual external delivery and production metrics are unverified. Portfolio count remains 42.
+
+
+## SEO analytics reconciliation reference — 29 December 2026
+
+[32/32 local and hosted synthetic analysis cases](evidence/2026-12-29/seo-reconciliation-reference.json) supplement Projects 14, 15, 33 and 34 without modifying their inactive exports. The reference enforces the supplied reporting contract, preserves independent metrics and separates CRM cohort evidence. Actual provider access, source exports and production performance remain outside this rehearsal. Portfolio remains 42 projects.

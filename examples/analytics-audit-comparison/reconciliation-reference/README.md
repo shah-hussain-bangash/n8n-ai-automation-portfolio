@@ -33,3 +33,7 @@ python3 test_seo_reconcile.py
 ```
 
 Standard-library Python only. Tests use fictional property/site/query/page/lead IDs and fixed synthetic date windows, and cover invalid and incomplete input, arithmetic, opportunity thresholds and separate CRM cohort counts.
+
+## Verified evidence — 29 December 2026
+
+[Permanent report](../../../docs/evidence/2026-12-29/seo-reconciliation-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52521322432). All 32 local and hosted cases passed with matching implementation fingerprint and case outcomes. Fictional GA4 and GSC totals remain separate even with differing timezones; missing/invalid rows never become zero totals. CRM cohort reports are synthetic only, with zero production conversions or analytics transmissions.

@@ -293,3 +293,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Lead qualification and CRM reconciliation reference — 29 December 2026
 
 [Permanent evidence](2026-12-29/lead-safety-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52520264322). All 29 local and hosted SQLite fixture cases passed with matching implementation fingerprint and results. Covers normalized identity, replay and ambiguous matches, revision-bound explicit review, one local CRM claim, uncertain write reconciliation, matching CRM identity and unique won references, and fixture-only reporting. No actual Odoo, model, outreach or analytics calls; zero production conversions. Separate from earlier native CRM rehearsals.
+
+## SEO analytics reconciliation reference — 29 December 2026
+
+[Permanent evidence](2026-12-29/seo-reconciliation-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52521322432). All 32 local and hosted Python cases passed with matching implementation SHA-256 and case results. Covers adjacent equal complete-day windows, property/timezone/scope mismatches, coverage and zero versus missing values, separate GA4 organic sessions and GSC clicks, matched query-page review and independently supplied synthetic CRM cohort counts. Zero production conversions or analytics events; no provider access or actual ranking or traffic claim. Separate from the native n8n suite.

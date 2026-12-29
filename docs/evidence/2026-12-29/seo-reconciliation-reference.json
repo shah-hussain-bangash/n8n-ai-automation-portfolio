@@ -1,0 +1,152 @@
+{
+  "scope": "Synthetic analytics window, coverage, keyword and CRM cohort reconciliation",
+  "case_count": 32,
+  "cases": [
+    {
+      "case": "complete_periods",
+      "status": "passed"
+    },
+    {
+      "case": "real_zero",
+      "status": "passed"
+    },
+    {
+      "case": "no_rows_is_unknown",
+      "status": "passed"
+    },
+    {
+      "case": "upstream_error",
+      "status": "passed"
+    },
+    {
+      "case": "not_supplied",
+      "status": "passed"
+    },
+    {
+      "case": "missing_day",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_day",
+      "status": "passed"
+    },
+    {
+      "case": "wrong_window",
+      "status": "passed"
+    },
+    {
+      "case": "incomplete_day",
+      "status": "passed"
+    },
+    {
+      "case": "nonadjacent_windows",
+      "status": "passed"
+    },
+    {
+      "case": "unequal_windows",
+      "status": "passed"
+    },
+    {
+      "case": "unavailable_coverage",
+      "status": "passed"
+    },
+    {
+      "case": "wrong_scope",
+      "status": "passed"
+    },
+    {
+      "case": "wrong_definition",
+      "status": "passed"
+    },
+    {
+      "case": "bad_metrics",
+      "status": "passed"
+    },
+    {
+      "case": "previous_zero_denominator",
+      "status": "passed"
+    },
+    {
+      "case": "changed_timezone",
+      "status": "passed"
+    },
+    {
+      "case": "changed_property",
+      "status": "passed"
+    },
+    {
+      "case": "wrong_site",
+      "status": "passed"
+    },
+    {
+      "case": "keyword_zero_click",
+      "status": "passed"
+    },
+    {
+      "case": "keyword_ctr_and_page_two",
+      "status": "passed"
+    },
+    {
+      "case": "keyword_decline_and_unobserved",
+      "status": "passed"
+    },
+    {
+      "case": "keyword_duplicate",
+      "status": "passed"
+    },
+    {
+      "case": "keyword_prior_property_mismatch",
+      "status": "passed"
+    },
+    {
+      "case": "keyword_partial",
+      "status": "passed"
+    },
+    {
+      "case": "crm_counts_separate",
+      "status": "passed"
+    },
+    {
+      "case": "crm_duplicate",
+      "status": "passed"
+    },
+    {
+      "case": "crm_unverified_won",
+      "status": "passed"
+    },
+    {
+      "case": "crm_duplicate_sale",
+      "status": "passed"
+    },
+    {
+      "case": "crm_incomplete",
+      "status": "passed"
+    },
+    {
+      "case": "crm_nonfixture",
+      "status": "passed"
+    },
+    {
+      "case": "no_production",
+      "status": "passed"
+    }
+  ],
+  "implementation_sha256": "2eac0d49cbe69b7e71b1449301438df99714bcd9a1dc7a0aaeb119787783f5ab",
+  "external_requests": 0,
+  "analytics_events_sent": 0,
+  "production_conversions": 0,
+  "production_changes": false,
+  "verified_on": "2026-12-29",
+  "local_test_result": "32/32",
+  "github_actions_result": "32/32",
+  "run_id": 52521322432,
+  "job_id": 162491204586,
+  "artifact_id": 18144528050,
+  "commit": "ebdac9c8de0a7b253451ebf36504edc4be9446cd",
+  "run_conclusion": "success",
+  "limitations": [
+    "Synthetic local Python analysis only, not native n8n or provider retrieval.",
+    "Supplied property/timezone/window, completeness and CRM flags are not externally authenticated.",
+    "No ranking recovery, real traffic, qualified leads, sales or GA4 attribution verified."
+  ]
+}

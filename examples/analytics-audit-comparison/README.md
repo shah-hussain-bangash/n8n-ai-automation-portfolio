@@ -36,3 +36,5 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ## Supplemental reporting reconciliation reference
 
 [Reference implementation and tests](reconciliation-reference/README.md) validate supplied synthetic date/property/timezone contracts, report coverage and metric definitions, distinguish zero and missing data, identify query-page opportunities and report separately confirmed fictional CRM cohort outcomes. This is a separate local Python prototype and does not change the original inactive workflow or query providers.
+
+[32/32 verified local and hosted cases](../../docs/evidence/2026-12-29/seo-reconciliation-reference.json) · [Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52521322432). The synthetic reference passed supplied window, property, timezone, scope, coverage, zero/missing data, keyword opportunity and separate CRM cohort checks. No live analytics or source revision validation.
