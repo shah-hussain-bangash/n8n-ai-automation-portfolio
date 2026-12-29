@@ -83,3 +83,6 @@ The [offline reporting/error handling example](../examples/seo-reporting-error-f
 
 
 The [offline CRM activity reporting example](../examples/crm-activity-reporting/README.md) documents selected aggregation concepts from a separate periodic reporting design rather than existing lead ingestion and outreach projects. Original source JSON and connected execution remain pending. The example deliberately omits ranking, live data and writes.
+
+
+The [offline organization matching example](../examples/organization-criteria-matching/README.md) illustrates selected criteria-filtering concepts from a separate upstream lead-finder design, not the existing lead ingestion or outreach projects. Original source JSON was not obtained; external discovery, contact extraction, storage, and connected execution remain unverified and are not reproduced.

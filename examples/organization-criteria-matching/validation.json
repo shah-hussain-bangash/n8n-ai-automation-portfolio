@@ -1,0 +1,56 @@
+{
+  "scope": "Offline synthetic fixtures of exported Code node; no native n8n, contact extraction, prospect search or outreach",
+  "workflow_sha256": "759c5c5f623d1f560df055b95e864f65bb209bd2a72822fc911cfc4f863f5424",
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "name": "inactive credential-free offline nodes",
+      "status": "passed"
+    },
+    {
+      "name": "matches fictional category and region",
+      "status": "passed"
+    },
+    {
+      "name": "normalizes form criteria",
+      "status": "passed"
+    },
+    {
+      "name": "known domain and www duplicate suppressed",
+      "status": "passed"
+    },
+    {
+      "name": "conflicting source rows excluded",
+      "status": "passed"
+    },
+    {
+      "name": "approval and unavailable sources excluded separately",
+      "status": "passed"
+    },
+    {
+      "name": "reject real domains and malformed labels",
+      "status": "passed"
+    },
+    {
+      "name": "bounded stable selection order",
+      "status": "passed"
+    },
+    {
+      "name": "private contact fields excluded",
+      "status": "passed"
+    },
+    {
+      "name": "all outputs review-only, no writes or outreach",
+      "status": "passed"
+    },
+    {
+      "name": "invalid criteria and existing list rejected",
+      "status": "passed"
+    },
+    {
+      "name": "empty input produces no fabricated candidates",
+      "status": "passed"
+    }
+  ]
+}

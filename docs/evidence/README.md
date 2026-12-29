@@ -189,3 +189,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## CRM activity reporting — 29 December 2026
 
 [Offline example](../../examples/crm-activity-reporting/README.md) · [12 passing local checks](../../examples/crm-activity-reporting/validation.json). A distinct unpublished periodic CRM reporting design was observed with no saved executions. The illustrative workflow tests synthetic calendar periods, coverage-aware cohort rates and stable replay keys, with no individual ranking or actual records. Original export, native n8n runtime and live EspoCRM execution remain unverified. No production changes or private data are included.
+
+## Organization criteria matching — 29 December 2026
+
+[Offline example](../../examples/organization-criteria-matching/README.md) · [12 passing local checks](../../examples/organization-criteria-matching/validation.json). A separate unpublished upstream candidate-search design was observed with no saved executions. The illustrative implementation reviews only supplied fictional organization rows; tests cover criteria normalization, conflicts, deduplication, bounds and contact-field exclusion. Original export, actual provider search, native n8n runtime and connected execution remain unverified. No contact extraction, outreach, writes or production changes occurred.

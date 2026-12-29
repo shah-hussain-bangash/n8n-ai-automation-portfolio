@@ -1,0 +1,49 @@
+{
+  "name": "Offline Organization Criteria Matching",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000131"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst normalize=v=>typeof v===\"string\"?v.trim().toLowerCase().replace(/\\s+/g,\"-\"):null;\nconst tag=v=>typeof v===\"string\"&&/^[-a-z0-9]{1,40}$/.test(v);\nconst criteria=input.criteria??{category:\"fixture-services\",region:\"fixture-region\",limit:10};\nconst category=normalize(criteria.category),region=normalize(criteria.region),limit=criteria.limit??10;\nif(!tag(category)||!tag(region)||!category.startsWith(\"fixture-\")||!region.startsWith(\"fixture-\")||!Number.isInteger(limit)||limit<1||limit>50)throw Error(\"Invalid synthetic criteria\");\nconst domain=v=>{if(typeof v!==\"string\")return null;const h=v.trim().toLowerCase().replace(/\\.$/,\"\");return /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+invalid$/.test(h)&&h.length<=253?h.replace(/^www\\./,\"\"):null;};\nconst rows=input.organizations??[],existing=input.existingDomains??[];\nif(!Array.isArray(rows)||!Array.isArray(existing)||rows.length>10000||existing.length>10000)throw Error(\"Invalid fixture lists\");\nconst known=new Set();for(const v of existing){const d=domain(v);if(!d)throw Error(\"Invalid existing fixture domain\");known.add(d);}\nconst grouped=new Map(),conflicted=new Set(),counts={invalid:0,duplicate:0,conflict:0,existing:0,unavailable:0,notApproved:0,nonmatching:0,deferred:0};\nfor(const r of rows){\n const d=domain(r?.domain),c=normalize(r?.category),g=normalize(r?.region);\n if(!d||!tag(c)||!tag(g)||!c.startsWith(\"fixture-\")||!g.startsWith(\"fixture-\")||typeof r.approvedForReview!==\"boolean\"||![\"available\",\"unavailable\"].includes(r.sourceStatus)){counts.invalid++;continue;}\n const row={domain:d,category:c,region:g,approvedForReview:r.approvedForReview,sourceStatus:r.sourceStatus};\n if(grouped.has(d)){if(JSON.stringify(grouped.get(d))===JSON.stringify(row))counts.duplicate++;else conflicted.add(d);continue;}\n grouped.set(d,row);\n}\ncounts.conflict=conflicted.size;\nconst eligible=[];\nfor(const [d,r] of grouped){\n if(conflicted.has(d))continue;\n if(known.has(d)){counts.existing++;continue;}\n if(r.sourceStatus!==\"available\"){counts.unavailable++;continue;}\n if(!r.approvedForReview){counts.notApproved++;continue;}\n if(r.category!==category||r.region!==region){counts.nonmatching++;continue;}\n eligible.push({organizationKey:d,domain:d,category:r.category,region:r.region,reviewRequired:true,contactExtractionEnabled:false,outreachEnabled:false,writeEnabled:false});\n}\neligible.sort((a,b)=>a.domain.localeCompare(b.domain));counts.deferred=Math.max(0,eligible.length-limit);\nreturn [{json:{scope:\"synthetic_offline_only\",criteria:{category,region,limit},candidateCount:eligible.length,selected:eligible.slice(0,limit),counts,reviewRequired:true,contactExtractionEnabled:false,outreachEnabled:false,writeEnabled:false}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Match synthetic organization criteria",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000132"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Match synthetic organization criteria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
