@@ -1,0 +1,141 @@
+{
+  "scope": "Local synthetic SQLite byte staging, quota decisions and destination readback",
+  "case_count": 29,
+  "cases": [
+    {
+      "case": "valid_transfer",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_event",
+      "status": "passed"
+    },
+    {
+      "case": "conflicting_event",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_source_version",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_content",
+      "status": "passed"
+    },
+    {
+      "case": "separate_folder",
+      "status": "passed"
+    },
+    {
+      "case": "unauthorized_folder",
+      "status": "passed"
+    },
+    {
+      "case": "real_data_rejected",
+      "status": "passed"
+    },
+    {
+      "case": "invalid_hash",
+      "status": "passed"
+    },
+    {
+      "case": "invalid_size",
+      "status": "passed"
+    },
+    {
+      "case": "quota_shared",
+      "status": "passed"
+    },
+    {
+      "case": "quota_backoff",
+      "status": "passed"
+    },
+    {
+      "case": "invalid_retry_after",
+      "status": "passed"
+    },
+    {
+      "case": "staged_replay",
+      "status": "passed"
+    },
+    {
+      "case": "conflicting_chunk",
+      "status": "passed"
+    },
+    {
+      "case": "missing_chunk",
+      "status": "passed"
+    },
+    {
+      "case": "interrupted_restart",
+      "status": "passed"
+    },
+    {
+      "case": "uncertain_reconcile",
+      "status": "passed"
+    },
+    {
+      "case": "incomplete_commit",
+      "status": "passed"
+    },
+    {
+      "case": "corrupted_commit",
+      "status": "passed"
+    },
+    {
+      "case": "readback_corruption",
+      "status": "passed"
+    },
+    {
+      "case": "verified_then_corrupted",
+      "status": "passed"
+    },
+    {
+      "case": "readback_missing",
+      "status": "passed"
+    },
+    {
+      "case": "uncommitted_not_verified",
+      "status": "passed"
+    },
+    {
+      "case": "final_replay_held",
+      "status": "passed"
+    },
+    {
+      "case": "quota_persists",
+      "status": "passed"
+    },
+    {
+      "case": "changed_mapping",
+      "status": "passed"
+    },
+    {
+      "case": "concurrent_duplicate",
+      "status": "passed"
+    },
+    {
+      "case": "concurrent_chunk",
+      "status": "passed"
+    }
+  ],
+  "implementation_sha256": "d1853de2c72945dc3358b76826399b1053759234dc98a81d751759e727a85cd0",
+  "sample_file_bytes": 26,
+  "sample_file_sha256": "1614018a3833dfc896d37d7aadf73b3c8032f3a7fb9d42c3cfbbc50242b30dc4",
+  "external_requests": 0,
+  "drive_writes": 0,
+  "production_changes": false,
+  "verified_on": "2026-12-29",
+  "local_test_result": "29/29",
+  "github_actions_result": "29/29",
+  "run_id": 52519590879,
+  "job_id": 162485341070,
+  "artifact_id": 18144570478,
+  "commit": "3845267cc918eb17735fc20266f7da2f3d9d6d59",
+  "run_conclusion": "success",
+  "limitations": [
+    "Local Python/SQLite synthetic prototype, not native n8n or Drive API execution.",
+    "Quota rejection and partial offset observations simulated; actual bytes staged and reread locally.",
+    "No production quota change, transfer, deletion, schedule change or actual file verification."
+  ]
+}

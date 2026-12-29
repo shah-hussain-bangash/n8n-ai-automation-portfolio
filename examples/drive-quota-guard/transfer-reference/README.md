@@ -31,3 +31,7 @@ python3 test_transfer_ledger.py
 ```
 
 Standard library only. Each case creates and removes a disposable local SQLite database. The suite uses actual 26-byte synthetic binary data, deliberately corrupted fixtures and concurrent local transactions. No customer files or live provider calls.
+
+## Verified evidence — 29 December 2026
+
+[Permanent evidence](../../../docs/evidence/2026-12-29/drive-transfer-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52519590879). All 29 cases passed locally and in GitHub Actions with matching implementation fingerprints and exact case results. A 26-byte fictional file matched the expected SHA-256 after commit and separate local readback; corruption and missing destination cases failed closed. Zero real Drive writes or external requests.

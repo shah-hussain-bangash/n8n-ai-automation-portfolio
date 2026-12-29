@@ -285,3 +285,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Independent monitoring watchdog reference — 29 December 2026
 
 [Permanent evidence](2026-12-29/monitoring-watchdog-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52519037219). All 27 local and hosted Python/SQLite cases passed with matching results and implementation fingerprint. Covers missing and trigger-only schedules, incomplete and uncertain observations, two consecutive failures/recoveries, monitoring gaps versus site incidents, duplicate-event prevention, conflicting replay, restart and concurrent local transactions. No real probes, alerts or production modifications. Separate from native n8n cases and the earlier production trigger review.
+
+## Drive quota-aware transfer reference — 29 December 2026
+
+[Permanent evidence](2026-12-29/drive-transfer-reference.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52519590879). All 29 local and hosted SQLite cases passed with matching implementation SHA-256 and case results. Covers shared cooldown, bounded rejection budget, duplicate events/source/content, interrupted byte staging, uncertain offset/hash reconciliation, atomic local commit, independent byte readback, corruption and concurrent transactions. The 26-byte payload was fictional. No actual Drive API requests, uploads, deletions, quota or production changes; separate from native n8n cases.

@@ -216,3 +216,8 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## Independent monitoring watchdog reference — 29 December 2026
 
 [27/27 local and hosted synthetic SQLite tests](evidence/2026-12-29/monitoring-watchdog-reference.json) supplement the separate monitoring completion-gate example and related Project 16 documentation without adding a project. The reference demonstrates independent slot checks, durable incident transitions and deduplicated event records. Original source export, actual monitoring coverage, notification delivery and approved production repair remain unverified. Portfolio remains 42 projects.
+
+
+## Drive quota-aware transfer reference — 29 December 2026
+
+[29/29 local and hosted synthetic transfer cases](evidence/2026-12-29/drive-transfer-reference.json) supplement Project 42's inactive advisory example without changing it. Local quota backoff, durable byte staging, deduplication and integrity readback are verified in SQLite only. Original source, actual quota usage and connected provider transfer remain unverified. Portfolio count remains 42.
