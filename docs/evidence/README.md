@@ -317,3 +317,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Real Estate Lead Management source control review — 29 December 2026
 
 [Read-only evidence](2026-12-29/lead-source-control-review.json): the exact unpublished **Real Estate Lead Management (AI)** editor shows POST, no webhook authentication, immediate acknowledgement, Odoo Opportunity Get Many with one equality filter and a not-empty duplicate branch. The conversion condition is true and its won action updates an opportunity. The lookup field options were unavailable; independent identity and provider receipt, actual conversion and source equivalence remain unverified. No saved executions were visible, and no customer record, external call, notification, Slack or production change was initiated.
+
+## Social publisher source control review — 29 December 2026
+
+[Read-only evidence](2026-12-29/publisher-source-control-review.json): exact unpublished **Post Generator & Publisher (Test - LLG)** configures a daily 4 PM schedule inheriting Asia/Dubai, an approval response compared to true, and a post-create node with no outgoing edges. A parallel HTTP branch originates at image download rather than post creation. Attempt-counter nodes are visible but durable atomic deduplication is unverified. No saved executions visible; no actual provider receipt, real publication or production change established.

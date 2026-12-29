@@ -1,0 +1,69 @@
+{
+  "reviewDate": "2026-12-29",
+  "workflowName": "Post Generator & Publisher (Test - LLG)",
+  "scope": "Read-only selected node parameter and rendered graph inspection; no execution or publishing",
+  "publication": {
+    "state": "Unpublished",
+    "unpublishControlDisabled": true
+  },
+  "history": {
+    "visibleSavedExecutions": 0,
+    "visibleActiveExecutions": 0,
+    "successfulProductionSaving": "Default - Save",
+    "failedProductionSaving": "Default - Save"
+  },
+  "schedule": {
+    "interval": "Days",
+    "daysBetween": 1,
+    "hour": "4pm",
+    "minute": 0,
+    "timezone": "Default - Asia/Dubai",
+    "active": false
+  },
+  "approval": {
+    "operation": "Send and Wait for Response",
+    "responseType": "Approval",
+    "conditionField": "data.approved",
+    "comparison": "is equal to",
+    "comparisonDisplayedValue": "true",
+    "reviewerIdentityAndRevisionBindingVerified": false
+  },
+  "renderedGraph": {
+    "approvalToCondition": true,
+    "conditionTargets": [
+      "Download Image",
+      "Get row(s) in sheet"
+    ],
+    "downloadTargets": [
+      "HTTP Request2",
+      "Create a post"
+    ],
+    "postResource": "Post",
+    "postOperation": "Create",
+    "postOutgoingEdges": 0,
+    "request2IsParallelToPost": true,
+    "independentPostReceiptReadbackVerified": false
+  },
+  "attemptControl": {
+    "nodeLabels": [
+      "Reset Attempt Counter",
+      "Check Attempt"
+    ],
+    "checkAttemptNodeLanguage": "JavaScript",
+    "visibleCodeHint": "getWorkflowStaticData",
+    "exactScopeLimitAndAtomicDeduplicationVerified": false
+  },
+  "finding": "Approval is visibly configured, but neither trusted revision-bound approval nor atomic deduplication is established. The post-create node is terminal in the rendered graph; the parallel HTTP request cannot be assumed to depend on its returned receipt. No real publication or delivery evidence is established.",
+  "acceptanceGates": [
+    "Keep source unpublished; obtain exact authorized definition and inspect all branch and retry inputs in isolated copy",
+    "Bind approval to reviewer, content hash, media hash, destination and expiry; hold ambiguous response or outdated revision",
+    "Durably reserve a topic/content/destination identity before provider claim, guard concurrency and repeated schedule",
+    "Capture provider receipt and independently confirm destination, matching content and published state; hold unknown outcomes without blind retry",
+    "Use fictional assets and provider stubs first; any real platform post requires separate explicit authorization"
+  ],
+  "limitations": [
+    "Rendered graph not original export; complete runtime, type coercion and source equivalence not established",
+    "No provider credentials, IDs, URLs, private content or raw execution data published",
+    "No external requests, actual posts, schedules, provider costs or production changes initiated"
+  ]
+}

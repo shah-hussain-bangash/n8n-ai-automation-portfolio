@@ -251,3 +251,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## Real Estate Lead Management source controls — 29 December 2026
 
 [Source control review](evidence/2026-12-29/lead-source-control-review.json) verifies the exact title **Real Estate Lead Management (AI)** and selected non-Slack workflow settings. The source is unpublished with unauthenticated POST intake and immediate acknowledgement. Existing Project 01 remains covered; name equality does not prove the same revision. No new project or production change.
+
+## Social publishing source control follow-up — 29 December 2026
+
+[Exact-name source review](evidence/2026-12-29/publisher-source-control-review.json) of **Post Generator & Publisher (Test - LLG)** records inactive publication, schedule and approval configuration, and terminal post-creation topology. Existing Project 10 covers related functionality; raw source equivalence and independent live receipt remain pending. No new project, external post or production change.
