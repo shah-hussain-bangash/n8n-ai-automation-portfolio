@@ -229,3 +229,7 @@ Two distinct unpublished source designs were reviewed in the editor; their execu
 ## Lead management error logging catalog review — 29 December 2026
 
 [Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#lead-management-error-logging--29-december-2026). An error-trigger and spreadsheet-append design had no saved executions. Notification integration was excluded. Original source JSON, connected error routing and writeback remain unverified, and no production run or change was initiated. No new project count or execution evidence is claimed.
+
+## Manual CRM API integration catalog review — 29 December 2026
+
+[Read-only reconciliation](../WORKFLOW_CATALOG_RECONCILIATION.md#manual-crm-api-integration-design--29-december-2026). A manual lead-read/lead-create design was observed with no saved executions. It overlaps Project 20's existing CRM functionality; transport, source export and connected read/write validation remain outstanding. No CRM calls, records, production changes or new execution claims were made.

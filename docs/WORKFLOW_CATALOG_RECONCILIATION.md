@@ -138,3 +138,7 @@ The draft's connected schedule leads to a deactivated spreadsheet website-list r
 ### Lead management error logging — 29 December 2026
 
 A separate lead-management error-handler design was observed with an error entry point, spreadsheet append for error details and an excluded notification component. No saved executions were found. [Project 02](../workflows/02-lead-management-and-reporting/README.md) already covers lead audit rows, and [Project 38](../examples/seo-reporting-error-fixtures/README.md) illustrates safe error normalization and grouping in another workflow family. Functional overlap is documented without asserting source equivalence. The source JSON, actual error routing and spreadsheet writes remain unverified; no duplicate project was added, no records were read or written, and Slack was excluded.
+
+### Manual CRM API integration design — 29 December 2026
+
+A separate manual integration was observed with a lead-read request and a lead-create request. No saved executions were found. [Project 20](../workflows/20-espocrm-lead-management/README.md) already documents a more complete create/update flow and its simulated serialization regression. This separate minimal design is functional overlap, not a verified equivalent source revision. Original JSON, authenticated read/write behavior and secure transport remain unverified; require HTTPS and a dedicated synthetic test account before connected testing. No endpoint, credential, record or external request is included, and no duplicate project or production change was made.
