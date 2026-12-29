@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const raw=readFileSync(new URL('./workflow.json',import.meta.url));
+const wf=JSON.parse(raw), names=['Manual Fixture Trigger','Seed Synthetic Results','Check Coverage','Require Completion'];
+function checkGraph(w){
+ assert.equal(w.active,false);assert.deepEqual(w.pinData,{});
+ assert.deepEqual(w.nodes.map(n=>n.name),names);
+ assert.deepEqual(w.nodes.map(n=>n.type),['n8n-nodes-base.manualTrigger',...Array(3).fill('n8n-nodes-base.code')]);
+ assert.ok(w.nodes.every(n=>!n.credentials&&!n.disabled&&!n.continueOnFail&&!n.onError));
+ assert.equal(new Set(w.nodes.map(n=>n.id)).size,4);
+ assert.deepEqual(Object.keys(w.connections),names.slice(0,-1));
+ for(let i=0;i<3;i++)assert.deepEqual(w.connections[names[i]],{main:[[{node:names[i+1],type:'main',index:0}]]});
+}
+const runCode=(i,json={})=>new Function('$input',wf.nodes[i].parameters.jsCode)({first:()=>({json})})[0].json;
+const seed=runCode(1);const coverage=x=>runCode(2,x);const gate=x=>runCode(3,x);
+const row=(siteId,status,httpStatus)=>({siteId,status,httpStatus});
+const ok=(...r)=>({...seed,results:r});const a=row('fixture-site-a','up',200),b=row('fixture-site-b','down',503);
+const cases=[];function test(name,fn){fn();cases.push({name,status:'passed'});}
+test('inactive connected manual-only chain',()=>checkGraph(wf));
+test('disconnected trigger is rejected by structural check',()=>{const w=structuredClone(wf);delete w.connections[names[0]];assert.throws(()=>checkGraph(w));});
+test('broken downstream connection rejected',()=>{const w=structuredClone(wf);delete w.connections[names[2]];assert.throws(()=>checkGraph(w));});
+test('disabled gate rejected',()=>{const w=structuredClone(wf);w.nodes[3].disabled=true;assert.throws(()=>checkGraph(w));});
+test('seeded complete run yields one up and one down',()=>{const r=gate(coverage(seed));assert.equal(r.rehearsalStatus,'complete');assert.equal(r.checked,2);assert.equal(r.up,1);assert.equal(r.down,1);assert.equal(r.productionValidated,false);});
+test('zero records cannot pass',()=>assert.throws(()=>gate(coverage(ok())),/MONITORING_COMPLETION_NOT_VERIFIED/));
+test('one missing result cannot pass',()=>{const r=coverage(ok(a));assert.deepEqual(r.missing,['fixture-site-b']);assert.throws(()=>gate(r));});
+test('duplicate site record cannot pass',()=>assert.throws(()=>gate(coverage(ok(a,b,b)))));
+test('unexpected fixture site cannot pass',()=>assert.throws(()=>gate(coverage(ok(a,b,row('fixture-site-c','up',200))))));
+test('transport error not complete',()=>assert.throws(()=>gate(coverage(ok(a,row('fixture-site-b','error',null))))));
+test('inconsistent status and HTTP code rejected',()=>assert.throws(()=>gate(coverage(ok(a,row('fixture-site-b','up',503))))));
+test('duplicate expected site rejected',()=>assert.throws(()=>gate(coverage({...seed,expectedSites:['fixture-site-a','fixture-site-a']}))));
+test('empty expected site set rejected',()=>assert.throws(()=>gate(coverage({...seed,expectedSites:[]}))));
+test('nonfixture ID rejected',()=>assert.throws(()=>gate(coverage({...seed,expectedSites:['unknown-real-site']}))));
+test('missing explicit fixture mode rejected',()=>assert.throws(()=>gate(coverage({...seed,fixtureOnly:false}))));
+test('valid all-down run is complete not healthy',()=>{const r=gate(coverage(ok(row('fixture-site-a','down',404),b)));assert.equal(r.down,2);assert.equal(r.up,0);});
+test('out-of-range batch rejected',()=>assert.throws(()=>gate(coverage({...seed,expectedSites:Array.from({length:101},(_,i)=>'fixture-site-'+i)}))));
+test('trigger-only payload cannot pass gate',()=>assert.throws(()=>gate({timestamp:'2026-12-29T12:00:04+04:00'})));
+const report={scope:'Local exact Code-node JavaScript and structural checks; not native n8n execution or production repair',verifiedDate:'2026-12-29',workflowSha256:createHash('sha256').update(raw).digest('hex'),passed:cases.length,total:cases.length,cases,syntheticCompleteResult:gate(coverage(seed))};
+writeFileSync(new URL('./validation.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify(report));

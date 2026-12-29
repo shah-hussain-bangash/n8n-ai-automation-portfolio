@@ -119,3 +119,7 @@ flowchart LR
   X -.- B[Downstream checks: not executed]
   B -.- C[Reports: not verified]
 ```
+
+#### Isolated repair rehearsal
+
+The [offline completion-gate prototype](../examples/monitoring-completion-gate/README.md) verifies the expected serial graph and requires explicit, complete result coverage, including distinction between up and down observations. All 18 local structural and Code-node checks passed; the disconnected trigger regression is rejected by preflight. This prototype is not a source export or production repair. Independent terminal-node verification remains essential because a disconnected gate cannot execute. No native n8n run, external requests or production changes occurred.

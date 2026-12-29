@@ -1,0 +1,43 @@
+# Offline Monitoring Completion Gate Rehearsal
+
+## Purpose
+
+Follow-up to the [29 December saved execution audit](../../docs/evidence/2026-12-29/website-monitoring-trigger-review.json): three scheduled runs succeeded without downstream monitoring because the saved schedule trigger had no outgoing connection. This independently authored inactive proof of concept demonstrates preflight topology validation and a completion gate. It is not the original source export, a production repair or a new portfolio project.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Manual fixture trigger] --> B[Seed synthetic check results]
+  B --> C[Validate expected site coverage]
+  C --> D{Complete and consistent?}
+  D -->|Yes| E[Complete rehearsal report]
+  D -->|No| F[Fail closed]
+```
+
+The trigger and three Code nodes are connected in one serial path. There is no schedule, HTTP, browser, analytics, ranking, spreadsheet or notification integration. No website visits or provider calls occur. The supplied seed explicitly labels fictional expected site IDs and fictional up/down observations; it is not evidence of website availability.
+
+## Inputs and outputs
+
+The coverage Code node accepts `fixtureOnly: true`, one to 100 unique synthetic expected site IDs, and at most 100 synthetic result records containing site ID, status (up/down/error) and HTTP status. It rejects invalid or unexpected records, missing or duplicated IDs, transport errors and inconsistent status codes. A valid down result counts as an observed check without counting as healthy. The final node throws on incomplete coverage. The seeded successful case contains two fictional observations: one up, one down. It reports zero external requests and no production validation.
+
+## Reproduce
+
+The workflow is inactive and credential-free. For the verified offline checks, run:
+
+```sh
+node test-fixtures.mjs
+```
+
+The test runner executes the exact Code-node JavaScript from [workflow.json](workflow.json) and validates the expected four-node serial topology. It fails if a required connection or the gate is missing or disabled. [Validation JSON](validation.json) includes the 18 passing checks and the workflow SHA-256 fingerprint. Native n8n import/run has not been performed. For optional future isolated n8n execution, import into a disposable instance and execute manually; keep it inactive.
+
+## Production repair acceptance checklist
+
+- Obtain the authorized original published and editor source exports; compare versions and preserve the rollback copy.
+- Resolve both observed schedules and duplicate paths deliberately. Do not simply publish the current draft.
+- Ensure the intended trigger reaches the ingest, monitoring, coverage and terminal reporting paths; exclude Slack from the audit.
+- Run a reviewable graph preflight plus a synthetic isolated run before any production change. A runtime gate cannot fire if its own upstream graph is disconnected; require an independent check of the terminal node's execution and coverage.
+- Use authorized read-only endpoints and explicitly exclude synthetic visits from business analytics if a connected test is approved.
+- Seek separate approval before applying a production repair. After approval, observe the next scheduled run and verify terminal check records and coverage, independently of overall n8n success status.
+
+No production workflow, schedule, credentials, reports, or live integrations changed. The provenance of the disconnected revision remains unknown.

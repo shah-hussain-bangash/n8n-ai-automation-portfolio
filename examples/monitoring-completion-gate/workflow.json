@@ -1,0 +1,95 @@
+{
+  "name": "Offline Monitoring Completion Gate Rehearsal",
+  "nodes": [
+    {
+      "id": "373a9fe7-bd04-4bee-90aa-000000000240",
+      "name": "Manual Fixture Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "373a9fe7-bd04-4bee-90aa-000000000241",
+      "name": "Seed Synthetic Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{fixtureOnly:true,expectedSites:['fixture-site-a','fixture-site-b'],results:[{siteId:'fixture-site-a',status:'up',httpStatus:200},{siteId:'fixture-site-b',status:'down',httpStatus:503}]}}];"
+      }
+    },
+    {
+      "id": "373a9fe7-bd04-4bee-90aa-000000000242",
+      "name": "Check Coverage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const x=$input.first().json;\nconst id=s=>typeof s==='string'&&/^fixture-site-[a-z0-9-]{1,32}$/.test(s);\nconst report={fixtureOnly:true,checked:0,up:0,down:0,missing:[],errors:[],complete:false};\nconst finish=()=>[{json:report}];\nif(x.fixtureOnly!==true||!Array.isArray(x.expectedSites)||x.expectedSites.length<1||x.expectedSites.length>100||!x.expectedSites.every(id)||new Set(x.expectedSites).size!==x.expectedSites.length||!Array.isArray(x.results)||x.results.length>100){report.errors.push('invalid_fixture');return finish();}\nconst expected=new Set(x.expectedSites),seen=new Set(),observed=new Set();\nfor(const row of x.results){\n if(!row||!id(row.siteId)||!expected.has(row.siteId)){report.errors.push('unexpected_result');continue;}\n if(seen.has(row.siteId)){report.errors.push('duplicate_result');continue;}\n seen.add(row.siteId);\n if(row.status==='up'&&Number.isInteger(row.httpStatus)&&row.httpStatus>=200&&row.httpStatus<=399){report.up++;observed.add(row.siteId);}\n else if(row.status==='down'&&Number.isInteger(row.httpStatus)&&row.httpStatus>=400&&row.httpStatus<=599){report.down++;observed.add(row.siteId);}\n else {report.errors.push(row.status==='error'?'transport_error':'invalid_result');}\n}\nreport.checked=observed.size;\nreport.missing=[...expected].filter(s=>!observed.has(s)).sort();\nreport.complete=report.errors.length===0&&report.missing.length===0;\nreturn finish();"
+      }
+    },
+    {
+      "id": "373a9fe7-bd04-4bee-90aa-000000000243",
+      "name": "Require Completion",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const report=$input.first().json;\nif(report.fixtureOnly!==true||report.complete!==true||!Number.isInteger(report.checked)||report.checked<1||report.errors?.length!==0||report.missing?.length!==0||report.up+report.down!==report.checked)throw new Error('MONITORING_COMPLETION_NOT_VERIFIED');\nreturn [{json:{...report,rehearsalStatus:'complete',productionValidated:false,externalRequests:0}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Fixture Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Results": {
+      "main": [
+        [
+          {
+            "node": "Check Coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Coverage": {
+      "main": [
+        [
+          {
+            "node": "Require Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

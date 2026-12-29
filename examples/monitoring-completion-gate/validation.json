@@ -1,0 +1,93 @@
+{
+  "scope": "Local exact Code-node JavaScript and structural checks; not native n8n execution or production repair",
+  "verifiedDate": "2026-12-29",
+  "workflowSha256": "28860f643222b18ac9e886c704d44238b68cccb8946a1dd93abcb6ff2e1a89ce",
+  "passed": 18,
+  "total": 18,
+  "cases": [
+    {
+      "name": "inactive connected manual-only chain",
+      "status": "passed"
+    },
+    {
+      "name": "disconnected trigger is rejected by structural check",
+      "status": "passed"
+    },
+    {
+      "name": "broken downstream connection rejected",
+      "status": "passed"
+    },
+    {
+      "name": "disabled gate rejected",
+      "status": "passed"
+    },
+    {
+      "name": "seeded complete run yields one up and one down",
+      "status": "passed"
+    },
+    {
+      "name": "zero records cannot pass",
+      "status": "passed"
+    },
+    {
+      "name": "one missing result cannot pass",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate site record cannot pass",
+      "status": "passed"
+    },
+    {
+      "name": "unexpected fixture site cannot pass",
+      "status": "passed"
+    },
+    {
+      "name": "transport error not complete",
+      "status": "passed"
+    },
+    {
+      "name": "inconsistent status and HTTP code rejected",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate expected site rejected",
+      "status": "passed"
+    },
+    {
+      "name": "empty expected site set rejected",
+      "status": "passed"
+    },
+    {
+      "name": "nonfixture ID rejected",
+      "status": "passed"
+    },
+    {
+      "name": "missing explicit fixture mode rejected",
+      "status": "passed"
+    },
+    {
+      "name": "valid all-down run is complete not healthy",
+      "status": "passed"
+    },
+    {
+      "name": "out-of-range batch rejected",
+      "status": "passed"
+    },
+    {
+      "name": "trigger-only payload cannot pass gate",
+      "status": "passed"
+    }
+  ],
+  "syntheticCompleteResult": {
+    "fixtureOnly": true,
+    "checked": 2,
+    "up": 1,
+    "down": 1,
+    "missing": [],
+    "errors": [],
+    "complete": true,
+    "rehearsalStatus": "complete",
+    "productionValidated": false,
+    "externalRequests": 0
+  }
+}
