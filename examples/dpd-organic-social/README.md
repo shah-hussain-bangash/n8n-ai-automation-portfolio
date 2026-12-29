@@ -425,3 +425,7 @@ The public export passed 14 fixed-clock date-guard cases and five synthetic GA4 
 ### First scheduled Pinterest GA4 run (28 December 2026)
 
 On 28 December 2026 at 10:00:00 Dubai time, the n8n Cloud schedule triggered and succeeded in 3.896 seconds. The execution log shows the schedule, date guard, read-only GA4 request and reconciliation nodes ran. The reconciliation covered 17–27 December 2026 and returned `no_report_rows`. The result verifies scheduled report delivery for that window. Pinterest publication and subsequent campaign traffic still need independent verification. [Sanitized execution evidence](../../docs/evidence/README.md#first-scheduled-pinterest-ga4-run)
+
+### Second scheduled Pinterest GA4 run (29 December 2026)
+
+The daily schedule triggered at 10:00:00 Asia/Dubai (+04:00) and succeeded in 3.37 seconds. The approved-date guard, launch window, GA4 read and reconciliation were recorded in the execution log. The report covered 17–28 December and returned `no_report_rows`. This verifies report delivery, not Pinterest publication or absence of actual traffic. The publication state remains independently unverified. [Sanitized execution evidence](../../docs/evidence/README.md#second-scheduled-pinterest-ga4-run--29-december-2026). Production was unchanged.

@@ -155,3 +155,9 @@ On 28 December 2026 at 10:00:00 Dubai time, the n8n Cloud schedule triggered and
 ## SEO component audit fixtures — 29 December 2026
 
 Two unpublished source audit designs were reviewed; each execution history displayed no saved executions. The [health and crawl planning example](../../examples/website-health-fixtures/README.md) passed [nine local checks](../../examples/website-health-fixtures/validation.json); the [technical findings example](../../examples/technical-seo-fixtures/README.md) passed [eleven local checks](../../examples/technical-seo-fixtures/validation.json). Both are independently authored inactive examples using pre-normalized synthetic inputs, not direct source exports. No live website requests, XML/HTML parsing, native n8n runtime or production execution is claimed.
+
+## Second scheduled Pinterest GA4 run — 29 December 2026
+
+Read-only n8n Cloud execution history was inspected. The schedule trigger output recorded `2026-12-29T10:00:00.000+04:00` and Asia/Dubai (UTC+04:00). The execution was marked Succeeded in 3.37 seconds. All five scheduled-branch steps appeared in the successful log: daily schedule, approved-date guard, launch window, read-only GA4 report and campaign reconciliation. The reconciliation output recorded the complete-day window **17–28 December 2026**, with status `no_report_rows`.
+
+This verifies successful scheduled GA4 reporting for that window, not proof of absent traffic, unique human visitors or Pinterest publication. The platform publication state was not independently verified. No report payload, raw metrics, private IDs or credentials are included, and no production workflow, schedule or campaign was changed.
