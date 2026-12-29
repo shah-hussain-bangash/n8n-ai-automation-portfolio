@@ -33,10 +33,48 @@
   ],
   "finding": "All three saved execution trees contained only the schedule trigger. Scheduler activity is confirmed; downstream website checking, ranking, logging and reporting were not demonstrated by these runs.",
   "limitations": [
-    "No root cause established; editor design may differ from the executed revision.",
+    "Root cause of the observed trigger-only runs is a disconnected trigger in the saved execution graphs; the reason for the disconnect and full draft/published definition diffs remain unverified.",
     "No source export obtained.",
     "No uptime, rankings, traffic increases, or completed site checks inferred.",
     "Slack excluded; no production runs, edits or schedule changes initiated."
   ],
-  "recommendedFollowUp": "Compare published revision and trigger connections with editor, verify input/configuration and downstream branch gating in an isolated test, and require a complete website-check record before labeling a scheduled run operationally successful."
+  "recommendedFollowUp": "Obtain owner-authorized published and draft exports; reconcile both schedules, duplicate paths, trigger connections and downstream safeguards in an isolated inactive copy. Exclude Slack. Validate one controlled complete check with synthetic input and no analytics pollution before seeking separate approval to modify production.",
+  "followUpTopologyReview": {
+    "date": "2026-12-29",
+    "method": "Read-only rendered canvas review of three saved execution revisions and current editor; counted accessible edge labels associated with schedule nodes.",
+    "savedGraphs": [
+      {
+        "startedAt": "2026-12-29T12:00:04+04:00",
+        "renderedNodes": 15,
+        "renderedEdges": 13,
+        "renderedScheduleNodes": 1,
+        "scheduleOutgoingEdges": 0
+      },
+      {
+        "startedAt": "2026-12-29T06:00:04+04:00",
+        "renderedNodes": 15,
+        "renderedEdges": 13,
+        "renderedScheduleNodes": 1,
+        "scheduleOutgoingEdges": 0
+      },
+      {
+        "startedAt": "2026-12-29T00:00:04+04:00",
+        "renderedNodes": 15,
+        "renderedEdges": 13,
+        "renderedScheduleNodes": 1,
+        "scheduleOutgoingEdges": 0
+      }
+    ],
+    "currentEditor": {
+      "renderedNodes": 25,
+      "renderedEdges": 23,
+      "renderedScheduleNodes": 2,
+      "scheduleOutgoingEdges": [
+        1,
+        0
+      ],
+      "firstScheduleConnectedTo": "Ingest group"
+    },
+    "finding": "The schedule trigger is disconnected in all three saved execution graphs. This explains trigger-only execution in the observed revision. Current editor graph differs; collapsed groups and source definition not inspected in full."
+  }
 }

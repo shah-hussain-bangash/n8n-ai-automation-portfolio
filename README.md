@@ -125,7 +125,7 @@ python3 scripts/rehearse_collectors.py
 - Live credentials and downstream receipts require connected tests in dedicated test accounts. Archived screenshots, reports and CI results cover synthetic inputs in disposable services and simulated providers.
 - The [multi-site traffic export](workflows/24-multi-site-traffic-monitoring/README.md) passed 20 fixture checks, and one transformer matched 320 synthetic rows. Live throughput at that scale remains open.
 - See the [workflow catalog review](docs/WORKFLOW_CATALOG_RECONCILIATION.md) for the checklist and latest name/alias reconciliation used to evaluate additional exports.
-- [Operational monitoring audit — 29 December 2026](docs/evidence/2026-12-29/website-monitoring-trigger-review.json): three saved scheduled runs succeeded at the trigger only. No downstream monitoring results were verified; this remains an operational validation gap, not evidence of traffic growth.
+- [Operational monitoring audit — 29 December 2026](docs/evidence/2026-12-29/website-monitoring-trigger-review.json): three saved scheduled runs succeeded at the trigger only. Follow-up canvas review confirmed zero outgoing trigger connections in each saved revision. The current editor graph differs; repair and connected validation remain pending. This is not evidence of traffic growth.
 
 <details>
 <summary>Archived execution results and screenshots</summary>

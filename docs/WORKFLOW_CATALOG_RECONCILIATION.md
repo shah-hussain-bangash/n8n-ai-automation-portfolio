@@ -107,4 +107,15 @@ A separate manual campaign editor design was observed with spreadsheet contact l
 
 ### Website monitoring execution gap — 29 December 2026
 
-A separate website monitoring design includes scheduled entry points, ingest, browser testing, optional ranking, logging and daily summary groups. Slack is excluded. The three latest saved runs reviewed on 29 December (00:00:04, 06:00:04 and 12:00:04 Asia/Dubai) succeeded but each execution tree contained only its schedule trigger. [Sanitized execution review](evidence/2026-12-29/website-monitoring-trigger-review.json). Existing [Project 16](../workflows/16-uptime-monitor/README.md) and [Project 18](../workflows/18-keyword-ranking/README.md) cover related functionality. They do not establish equivalent source revisions or actual checks by this separate workflow. Root cause, original JSON and downstream execution are pending; no duplicate project was added. No runs or production modifications were initiated during the audit.
+A separate website monitoring design includes scheduled entry points, ingest, browser testing, optional ranking, logging and daily summary groups. Slack is excluded. The three latest saved runs reviewed on 29 December (00:00:04, 06:00:04 and 12:00:04 Asia/Dubai) succeeded but each execution tree contained only its schedule trigger. [Sanitized execution review](evidence/2026-12-29/website-monitoring-trigger-review.json). Existing [Project 16](../workflows/16-uptime-monitor/README.md) and [Project 18](../workflows/18-keyword-ranking/README.md) cover related functionality. They do not establish equivalent source revisions or actual checks by this separate workflow. A follow-up rendered-graph review confirmed that the schedule trigger has zero outgoing connections in all three saved revisions; original JSON and downstream execution remain pending; no duplicate project was added. No runs or production modifications were initiated during the audit.
+
+#### Follow-up: disconnected trigger confirmed
+
+All three saved execution graphs displayed 15 rendered nodes and 13 rendered edges; the only schedule trigger had zero outgoing edges in each graph. In the current editor, two schedule nodes were visible, with one outgoing connection to the ingest group for the first and none rendered for the second; the graph displayed 25 nodes and 23 edges. The editor differs from the saved revision. These counts describe rendered canvas elements (collapsed groups included), not raw workflow JSON. The disconnected saved trigger explains the trigger-only runs; the underlying change history is not established. No production repair was attempted.
+
+```mermaid
+flowchart LR
+  A[Schedule trigger: success] -.- X[Missing connection]
+  X -.- B[Downstream checks: not executed]
+  B -.- C[Reports: not verified]
+```
