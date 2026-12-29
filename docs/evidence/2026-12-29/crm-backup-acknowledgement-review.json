@@ -1,0 +1,42 @@
+{
+  "reviewDate": "2026-12-29",
+  "workflowName": "EspoCRM Backup to Google Drive",
+  "scope": "Read-only browser review of editor node parameters, workflow settings and execution history",
+  "publication": "Published; unchanged after inspection",
+  "webhook": {
+    "method": "POST",
+    "authentication": "Header Auth",
+    "respond": "Immediately"
+  },
+  "upload": {
+    "resource": "File",
+    "operation": "Upload",
+    "binaryInputFieldConfigured": true,
+    "destinationValuesExcluded": true
+  },
+  "executionHistory": {
+    "visibleSavedExecutions": 0,
+    "visibleActiveExecutions": 0,
+    "successSaving": "Default - Save",
+    "failureSaving": "Default - Save",
+    "manualSaving": "Default - Save",
+    "progressSaving": "Default - Do not save",
+    "timezone": "Default - Asia/Dubai",
+    "errorWorkflow": "No Workflow",
+    "timeoutEnabled": false
+  },
+  "finding": "Immediate acknowledgement is not evidence of terminal upload, independent readback, or recoverability. Empty visible history is not proof that no historical backup exists; retention, source sender and storage were not independently verified.",
+  "acceptanceGates": [
+    "Obtain source export and sender contract privately; determine whether sender treats immediate acknowledgement as delivery",
+    "Use a dedicated test-only destination and fictional versioned artifact; record expected digest and size before send",
+    "Independently verify authenticated terminal upload, download and compare size and digest; simulate interrupted or uncertain uploads and deduplicate",
+    "Restore only into disposable isolated target and compare expected fictional records; verify no writes to production",
+    "Require distinct accepted/verified/restore-tested status, bounded timeout, and independent failure detection; do not replace the production webhook response mode without approval"
+  ],
+  "limitations": [
+    "No live webhook request, backup file, Drive read/write or restore initiated",
+    "No raw payloads, credential names, webhook URLs, private IDs or folder details published",
+    "No connected backup or genuine CRM restoration verified",
+    "Settings reflect visible defaults and current editor, not independently verified historical source revisions"
+  ]
+}

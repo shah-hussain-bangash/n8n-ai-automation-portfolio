@@ -309,3 +309,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Drive trigger polling configuration — 29 December 2026
 
 [Read-only evidence](2026-12-29/drive-polling-configuration-review.json): all eight file-created triggers in **Google Drive Construct Update** were individually inspected and show Every Minute with one common displayed credential label. The separate **Google Drive Update** is unpublished with a deactivated every-minute trigger. Nominal eight-rule workload is 11,520 polls/day; a hypothetical five-minute interval is 2,304/day (80% lower), not actual API requests or measured quota savings. No settings or files changed; no test event fetched.
+
+## CRM backup acknowledgement configuration review — 29 December 2026
+
+[Read-only configuration evidence](2026-12-29/crm-backup-acknowledgement-review.json). Published **EspoCRM Backup to Google Drive** uses POST, Header Auth and Immediately response mode, with a Drive file upload operation. The history displayed no saved executions; successful and failed production executions show default Save. Immediate acknowledgement cannot prove successful storage or restoration. Historical retention, sender, terminal upload, independent readback and real restore remain unverified. No provider call, real file, webhook request or production change was initiated.

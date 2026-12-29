@@ -243,3 +243,7 @@ The [native rehearsal](evidence/2026-12-29/crm-review-native-n8n.json) passed ni
 ## Drive trigger polling follow-up — 29 December 2026
 
 Exact source names **Google Drive Construct Update** (published) and **Google Drive Update** (unpublished) verified; [eight every-minute configurations plus disabled alternate](evidence/2026-12-29/drive-polling-configuration-review.json). Both are already represented by Project 42; no additional project or production change. Actual quota and original source definitions remain unverified.
+
+## CRM backup configuration follow-up — 29 December 2026
+
+Exact source name **EspoCRM Backup to Google Drive** verified. [Published configuration](evidence/2026-12-29/crm-backup-acknowledgement-review.json) confirms immediate webhook acknowledgement, independent of terminal Drive upload. No visible saved executions with default Save settings. Project 28 remains illustrative; original export and connected restore outstanding. No additional project or production change.

@@ -44,3 +44,7 @@ A read-only source-editor review on 29 December 2026 confirmed an authenticated 
 | Authenticated request missing file | HTTP 200; stored execution failed as expected |
 
 **Operational lesson:** an immediate HTTP acknowledgement does not demonstrate successful storage. Monitor the terminal execution and independently verify stored bytes. The local recovery is not a real CRM restore. A dedicated authorized Drive destination, independent download/hash check and real CRM recovery drill remain open.
+
+### Published source configuration follow-up
+
+[Read-only source review](../../docs/evidence/2026-12-29/crm-backup-acknowledgement-review.json) confirms that EspoCRM Backup to Google Drive uses an immediate authenticated webhook acknowledgement and file upload, and no saved execution was visible. Acknowledgement cannot prove terminal storage or restoration. The proposed acceptance gate requires a dedicated fictional artifact, terminal upload, independent download/hash comparison, isolated restore, and explicit approval before connected testing or production change. This illustrative workflow was not modified.
