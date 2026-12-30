@@ -27,7 +27,8 @@ jobs:
       - name: Verify positive and negative evidence scenarios
         run: python3 scripts/test_reconcile_exact_image_evidence.py
   hosted-evidence:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository
+    # One-time backfill of the already-completed run; future workflow_run events reconcile their own artifact.
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository) || (github.event_name == 'push' && github.event.head_commit.message == 'Verify retained exact-image artifact')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -37,7 +38,7 @@ jobs:
       - name: Download exact-image evidence read-only
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ID: ${{ github.event.workflow_run.id || '52727601487' }}
         run: |
           mkdir -p "$RUNNER_TEMP/exact-image-evidence"
           gh run download "$RUN_ID" --repo "${{ github.repository }}" --name restricted-n8n-exact-image-evidence --dir "$RUNNER_TEMP/exact-image-evidence"
