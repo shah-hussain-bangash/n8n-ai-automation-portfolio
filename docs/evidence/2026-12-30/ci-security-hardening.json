@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub portfolio CI hardening and isolated dependency screening; no production changes",
+  "upstream": {
+    "release": "v7.2.0",
+    "source": "https://github.com/actions/setup-node/releases/tag/v7.2.0",
+    "commit": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    "action_runtime": "node24"
+  },
+  "migration": {
+    "canary_commit": "674db0a63d9d1f7b1e76de02d392de580c12f58c",
+    "bulk_commit": "874e26a3f8b0f728cb54a3935f9b48e260b47dd5",
+    "previous_floating_workflow_count": 19,
+    "remaining_floating_workflow_count": 0,
+    "updated_existing_workflows": 19,
+    "bulk_files_exact_match": 21,
+    "bulk_files_total": 21,
+    "unchanged_node_version": "24.22.3",
+    "unchanged_n8n_version": "2.50.6"
+  },
+  "hosted_gate": {
+    "run_id": 52722981723,
+    "job_id": 163173150590,
+    "conclusion": "success",
+    "regression_tests": {
+      "passed": 14,
+      "total": 14
+    },
+    "project_count": 42,
+    "ci_workflows": [
+      {
+        "path": ".github/workflows/b2b-qualification-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/crm-backup-loopback.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/crm-cohort-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/crm-review-examples.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/drive-transfer-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/editorial-backup-examples.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/editorial-safety-review.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/lead-safety-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/monitoring-watchdog-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/n8n-rehearsals.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/portfolio-readiness.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/publisher-safety-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/reliability-examples.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/reply-lifecycle-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/runtime-dependency-review.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-analytics-examples.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-atomic-storage-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-coverage-reporting-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-crawl-coverage-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-evidence-lifecycle-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-organic-opportunity-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-raw-performance-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-raw-report-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-reconciliation-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-strict-advisory-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/technical-crawl-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/transfer-planning-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/website-crm.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      }
+    ],
+    "export_count": 63,
+    "issues": []
+  },
+  "canary": {
+    "run_id": 52722837490,
+    "job_id": 163172655830,
+    "conclusion": "success",
+    "local_fixtures": 37,
+    "native_checks": 8,
+    "assertions": 25
+  },
+  "dependency_review": {
+    "run_id": 52722981786,
+    "job_id": 163173150801,
+    "artifact_id": 18229805192,
+    "job_conclusion": "failure",
+    "report_valid": true,
+    "scope": "fresh lockfile resolution of n8n@2.50.6; not production or a historical installed tree",
+    "auditExitCode": 1,
+    "vulnerabilities": {
+      "info": 0,
+      "low": 4,
+      "moderate": 50,
+      "high": 87,
+      "critical": 32,
+      "total": 173
+    },
+    "dependencies": {
+      "prod": 2109,
+      "dev": 0,
+      "optional": 196,
+      "peer": 83,
+      "peerOptional": 0,
+      "total": 2366
+    },
+    "productionAcceptance": false,
+    "interpretation": "npm vulnerability entries are not unique CVEs or proven exploitability; fresh resolver graph, not an installed production tree; no auto-fix performed"
+  },
+  "bulk_run_snapshot": [
+    {
+      "id": 52722981706,
+      "name": "Reliability example rehearsal",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981968,
+      "name": "Isolated cross-channel reply lifecycle candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981716,
+      "name": "Isolated crawl coverage candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722982011,
+      "name": "Editorial safety review rehearsal",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981725,
+      "name": "Isolated quota-aware transfer planning candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981835,
+      "name": "Isolated strict SEO advisory candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981902,
+      "name": "Editorial and backup example rehearsal",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981967,
+      "name": "Isolated SEO atomic storage candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981733,
+      "name": "SEO and analytics example rehearsal",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981863,
+      "name": "Isolated B2B organization qualification candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981989,
+      "name": "Isolated organic opportunity candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981724,
+      "name": "CRM backup loopback rehearsal",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981721,
+      "name": "Isolated raw performance candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981692,
+      "name": "Isolated SEO coverage reporting candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981978,
+      "name": "CRM review example rehearsal",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981761,
+      "name": "Isolated n8n execution",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981731,
+      "name": "Isolated scoring lifecycle candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981765,
+      "name": "Isolated CRM cohort reconciliation candidate",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52722981723,
+      "name": "Portfolio integrity and CI configuration gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52722981786,
+      "name": "Isolated n8n runtime dependency review",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "production_changes": false,
+  "production_security_acceptance": false
+}
