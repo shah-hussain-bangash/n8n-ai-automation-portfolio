@@ -1,17 +1,19 @@
-name: Centralized retry and recovery fixture regression
+name: Centralized retry and recovery native rehearsal
 on:
   workflow_dispatch:
   push:
     paths:
       - 'scripts/test_runtime_retry_recovery.js'
-      - 'examples/runtime-retry-recovery/**'
+      - 'scripts/check_runtime_retry_recovery_native.py'
+      - 'examples/runtime-retry-recovery/workflow.json'
+      - 'examples/runtime-retry-recovery/cases.json'
       - '.github/workflows/runtime-retry-recovery.yml'
 permissions:
   contents: read
 jobs:
   fixture:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -21,6 +23,12 @@ jobs:
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/retry-evidence"
           node scripts/test_runtime_retry_recovery.js | tee "$RUNNER_TEMP/retry-evidence/local.json"
+      - name: Pull pinned official n8n image
+        run: docker pull n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9
+      - name: Execute native n8n retry and recovery suite
+        run: |
+          set -o pipefail
+          python -B scripts/check_runtime_retry_recovery_native.py | tee "$RUNNER_TEMP/retry-evidence/native.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
