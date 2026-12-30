@@ -12,7 +12,7 @@ CREATE TABLE escalation_queue(alert_id text PRIMARY KEY REFERENCES alert_outbox(
 CREATE FUNCTION canonical_event(e jsonb) RETURNS jsonb LANGUAGE sql IMMUTABLE AS $$
  SELECT jsonb_build_object('id',e->>'id','service',e->>'service','signal',e->>'signal','status',e->>'status','at',e->>'at')
 $$;
-CREATE FUNCTION audit_history() RETURNS jsonb LANGUAGE sql VOLATILE AS $
+CREATE FUNCTION audit_history() RETURNS jsonb LANGUAGE sql VOLATILE AS $$
  SELECT COALESCE(jsonb_agg(jsonb_build_object('id',event_id,'service',service,'signal',signal,'status',status,'at',occurred_at) ORDER BY occurred_at,event_id COLLATE "C"),'[]'::jsonb) FROM audit_event
 $$;
 CREATE FUNCTION apply_batch(p_id text,p_version integer,p jsonb) RETURNS text LANGUAGE plpgsql AS $$
