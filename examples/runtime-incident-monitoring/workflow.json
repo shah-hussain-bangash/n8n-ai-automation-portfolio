@@ -1,0 +1,76 @@
+{
+  "name": "Offline enterprise incident monitoring candidate",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "00000000-0000-4000-8000-000000000101"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\"fixtureOnly\":true,\"asOf\":\"2026-12-30T10:20:00.000Z\",\"events\":[{\"id\":\"evt-1\",\"service\":\"n8n\",\"signal\":\"availability\",\"status\":\"fail\",\"at\":\"2026-12-30T10:01:00.000Z\"},{\"id\":\"evt-2\",\"service\":\"n8n\",\"signal\":\"availability\",\"status\":\"fail\",\"at\":\"2026-12-30T10:02:00.000Z\"}]}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Synthetic report batch",
+      "id": "00000000-0000-4000-8000-000000000102"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Bounded synthetic operational audit reducer. No connectors, secrets, or delivery.\nconst input=$input.first().json;\nconst fail=(reason)=>[{json:{status:\"rejected\",reason,auditEvents:[],alerts:[],notificationEnabled:false,productionValidated:false}}];\nconst services=[\"n8n\",\"postgres\",\"edge\"];\nconst policies={\n  \"n8n:availability\": {threshold:2,severity:\"P1\"},\n  \"n8n:execution\": {threshold:3,severity:\"P2\"},\n  \"postgres:availability\": {threshold:2,severity:\"P1\"},\n  \"postgres:backup\": {threshold:1,severity:\"P1\"},\n  \"edge:availability\": {threshold:2,severity:\"P1\"},\n  \"edge:security\": {threshold:3,severity:\"P1\"}\n};\nconst validTime=t=>typeof t===\"string\" && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(t) && Number.isFinite(Date.parse(t)) && new Date(t).toISOString()===t;\nconst validId=i=>typeof i===\"string\" && /^evt-[0-9]{1,8}$/.test(i);\nconst project=e=>{\n  if(!e || typeof e!==\"object\" || Array.isArray(e) || !validId(e.id) ||\n    !services.includes(e.service) || typeof e.signal!==\"string\" || !Object.hasOwn(policies,e.service+\":\"+e.signal) ||\n    ![\"fail\",\"ok\"].includes(e.status) || !validTime(e.at)) return null;\n  return {id:e.id,service:e.service,signal:e.signal,status:e.status,at:e.at};\n};\nif(!input || input.fixtureOnly!==true || !validTime(input.asOf) || !Array.isArray(input.events)) return fail(\"invalid_envelope\");\nif(input.events.length>60) return fail(\"batch_limit\");\nconst old=input.previous===undefined||input.previous===null?{asOf:null,history:[]}:input.previous;\nif(!old || typeof old!==\"object\" || !Array.isArray(old.history) || old.history.length>500 ||\n   (old.asOf===null?old.history.length!==0:!validTime(old.asOf)||old.asOf>input.asOf)) return fail(\"invalid_checkpoint\");\nconst history=[], index=new Map();\nlet previousTime=null,previousId=null;\nfor(const raw of old.history){\n  const e=project(raw);\n  if(!e || e.at>old.asOf || index.has(e.id) || (previousTime!==null && (e.at<previousTime || (e.at===previousTime && e.id.localeCompare(previousId)<0)))) return fail(\"invalid_checkpoint\");\n  history.push(e);index.set(e.id,e);previousTime=e.at;previousId=e.id;\n}\nconst fresh=[],duplicates=[];\nfor(const raw of input.events){\n  const e=project(raw);\n  if(!e) return fail(\"invalid_event\");\n  if(e.at>input.asOf) return fail(\"future_event\");\n  if(index.has(e.id)){\n    if(JSON.stringify(index.get(e.id))!==JSON.stringify(e)) return fail(\"conflicting_replay\");\n    duplicates.push(e.id);continue;\n  }\n  if(old.asOf!==null && e.at<=old.asOf) return fail(\"late_event\");\n  index.set(e.id,e);fresh.push(e);\n}\nif(history.length+fresh.length>500) return fail(\"history_capacity\");\nfresh.sort((a,b)=>a.at.localeCompare(b.at)||a.id.localeCompare(b.id));\nhistory.push(...fresh);\nconst newIds=new Set(fresh.map(e=>e.id)),states={},alerts=[],auditEvents=fresh;\nconst latest={};\nfor(const e of history){\n  const key=e.service+\":\"+e.signal, policy=policies[key];\n  const s=states[key]||{consecutiveFailures:0,incidentId:null,lastEventAt:null};\n  // A gap of over five minutes breaks consecutive evidence for a new incident.\n  if(!s.incidentId && s.lastEventAt && Date.parse(e.at)-Date.parse(s.lastEventAt)>300000) s.consecutiveFailures=0;\n  if(e.status===\"fail\"){\n    s.consecutiveFailures++;\n    if(!s.incidentId && s.consecutiveFailures>=policy.threshold){\n      s.incidentId=\"incident-\"+e.id;\n      if(newIds.has(e.id)) alerts.push({incidentId:s.incidentId,service:e.service,signal:e.signal,severity:policy.severity,transition:\"opened\",at:e.at,delivery:\"suppressed_fixture\"});\n    }\n  }else{\n    if(s.incidentId && newIds.has(e.id)) alerts.push({incidentId:s.incidentId,service:e.service,signal:e.signal,severity:policy.severity,transition:\"resolved\",at:e.at,delivery:\"suppressed_fixture\"});\n    s.incidentId=null;s.consecutiveFailures=0;\n  }\n  s.lastEventAt=e.at;states[key]=s;latest[e.service]=e.at;\n}\nconst incidents=Object.keys(states).sort().filter(k=>states[k].incidentId).map(k=>{\n  const [service,signal]=k.split(\":\");\n  return {incidentId:states[k].incidentId,service,signal,severity:policies[k].severity};\n});\nconst coverage=services.map(service=>{\n  const at=latest[service]||null;\n  return {service,lastEventAt:at,status:at===null?\"unknown\":Date.parse(input.asOf)-Date.parse(at)>600000?\"stale\":\"observed\"};\n});\nreturn [{json:{status:\"fixture_evaluated\",auditEvents,alerts,incidents,coverage,accepted:fresh.length,duplicates:duplicates.length,\n  checkpoint:{asOf:input.asOf,history},notificationEnabled:false,productionValidated:false}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "name": "Reduce sanitized incident evidence",
+      "id": "00000000-0000-4000-8000-000000000103"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic report batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic report batch": {
+      "main": [
+        [
+          {
+            "node": "Reduce sanitized incident evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "id": "MonIncident00001"
+}

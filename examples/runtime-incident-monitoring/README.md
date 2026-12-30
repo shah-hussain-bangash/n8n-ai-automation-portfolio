@@ -1,0 +1,7 @@
+# Enterprise monitoring, audit and incident lifecycle candidate
+
+Inactive manual-trigger n8n workflow with fictional input; no schedules, credentials, connectors, notification sending, or production changes. The Code node emits only an allowlisted audit projection, bounded historical checkpoint, duplicate count, incident transitions and coverage. Severity and thresholds are illustrative: two availability failures, three execution/security failures, one failed backup. Five-minute gap resets unopened consecutive counts; ten-minute freshness flags stale telemetry. Observed means a service emitted evidence, not that it is healthy.
+
+The checkpoint is supplied by the caller, not persisted here: production requires trusted transactional append-only storage and durable outbox/unique keys, authenticated collectors, verified timestamps, retention/rotation, real notification dispatch with receipts and access control. This fixture rejects late unseen events and history overflow rather than silently dropping evidence. Duplicate IDs are accepted only when canonical audit fields match; conflicting replay rejects the entire batch. No sensitive raw fields persisted in the output. This is not a SIEM, real-time availability measurement or security guarantee.
+
+Run `node scripts/test_runtime_incident_monitoring.js` from repository root. Native tests use the exact published workflow and fictional variants.
