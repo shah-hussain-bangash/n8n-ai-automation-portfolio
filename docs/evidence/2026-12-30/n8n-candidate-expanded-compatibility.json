@@ -1,0 +1,3099 @@
+{
+  "date": "2026-12-30",
+  "scope": "candidate runtime compatibility and read-only vulnerability provenance; no production use",
+  "candidate_image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+  "expanded_commit": "87f8246cc78211cc61a3417081133ee1ce03e415",
+  "expanded_run": 52724648924,
+  "triage_job": 163178781893,
+  "provenance_commit": "c19afa4757dacfc76c283a671e37219d7f8da636",
+  "provenance_run": 52724836647,
+  "provenance_job": 163179417554,
+  "triage": {
+    "scope": "existing image scan triage; no rescan or exploitability claim",
+    "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "high_findings": [
+      {
+        "id": "CVE-2026-145164",
+        "package": "domutils",
+        "installed": "2.8.0",
+        "fixed": "4.1.0",
+        "status": "fixed",
+        "target": "Node.js",
+        "class": "lang-pkgs",
+        "type": "node-pkg",
+        "primary_url": "https://avd.aquasec.com/nvd/cve-2026-145164",
+        "title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
+        "severity": "HIGH",
+        "exposure": "not assessed; requires deployment context"
+      },
+      {
+        "id": "CVE-2026-145165",
+        "package": "domutils",
+        "installed": "2.8.0",
+        "fixed": "4.1.0",
+        "status": "fixed",
+        "target": "Node.js",
+        "class": "lang-pkgs",
+        "type": "node-pkg",
+        "primary_url": "https://avd.aquasec.com/nvd/cve-2026-145165",
+        "title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
+        "severity": "HIGH",
+        "exposure": "not assessed; requires deployment context"
+      },
+      {
+        "id": "CVE-2026-145164",
+        "package": "domutils",
+        "installed": "3.2.2",
+        "fixed": "4.1.0",
+        "status": "fixed",
+        "target": "Node.js",
+        "class": "lang-pkgs",
+        "type": "node-pkg",
+        "primary_url": "https://avd.aquasec.com/nvd/cve-2026-145164",
+        "title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
+        "severity": "HIGH",
+        "exposure": "not assessed; requires deployment context"
+      },
+      {
+        "id": "CVE-2026-145165",
+        "package": "domutils",
+        "installed": "3.2.2",
+        "fixed": "4.1.0",
+        "status": "fixed",
+        "target": "Node.js",
+        "class": "lang-pkgs",
+        "type": "node-pkg",
+        "primary_url": "https://avd.aquasec.com/nvd/cve-2026-145165",
+        "title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
+        "severity": "HIGH",
+        "exposure": "not assessed; requires deployment context"
+      },
+      {
+        "id": "CVE-2026-133245",
+        "package": "parse5",
+        "installed": "7.3.0",
+        "fixed": "8.1.1",
+        "status": "fixed",
+        "target": "Node.js",
+        "class": "lang-pkgs",
+        "type": "node-pkg",
+        "primary_url": "https://avd.aquasec.com/nvd/cve-2026-133245",
+        "title": "parse5: parse5: Denial of Service via malformed Unicode surrogate input",
+        "severity": "HIGH",
+        "exposure": "not assessed; requires deployment context"
+      },
+      {
+        "id": "CVE-2026-127109",
+        "package": "promzard",
+        "installed": "3.0.1",
+        "fixed": null,
+        "status": "affected",
+        "target": "Node.js",
+        "class": "lang-pkgs",
+        "type": "node-pkg",
+        "primary_url": "https://avd.aquasec.com/nvd/cve-2026-127109",
+        "title": "promzard context property names allow JavaScript code injection",
+        "severity": "HIGH",
+        "exposure": "not assessed; requires deployment context"
+      }
+    ],
+    "count": 6,
+    "scanner_fixed_version_entries": 5,
+    "production_acceptance": false
+  },
+  "provenance": {
+    "scope": "installed package manifests and resolved immediate declared parents, not runtime reachability",
+    "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "manifest_count": 1739,
+    "findings": [
+      {
+        "package": "domutils",
+        "version": "2.8.0",
+        "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@2.8.0/node_modules/domutils/package.json",
+        "immediate_declared_parents": [
+          {
+            "package": "css-select",
+            "version": "4.3.0",
+            "declared_range": "^2.8.0",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/css-select@4.3.0/node_modules/css-select/package.json"
+          }
+        ]
+      },
+      {
+        "package": "domutils",
+        "version": "3.2.2",
+        "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/package.json",
+        "immediate_declared_parents": [
+          {
+            "package": "cheerio-select",
+            "version": "2.1.0",
+            "declared_range": "^3.0.1",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio-select@2.1.0/node_modules/cheerio-select/package.json"
+          },
+          {
+            "package": "cheerio",
+            "version": "1.1.0",
+            "declared_range": "^3.2.2",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio@1.1.0/node_modules/cheerio/package.json"
+          },
+          {
+            "package": "css-select",
+            "version": "5.1.0",
+            "declared_range": "^3.0.1",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/css-select@5.1.0/node_modules/css-select/package.json"
+          },
+          {
+            "package": "htmlparser2",
+            "version": "10.1.0",
+            "declared_range": "^3.2.2",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/htmlparser2@10.1.0/node_modules/htmlparser2/package.json"
+          },
+          {
+            "package": "htmlparser2",
+            "version": "8.0.2",
+            "declared_range": "^3.0.1",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/htmlparser2@8.0.2/node_modules/htmlparser2/package.json"
+          }
+        ]
+      },
+      {
+        "package": "parse5",
+        "version": "7.3.0",
+        "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/parse5@7.3.0/node_modules/parse5/package.json",
+        "immediate_declared_parents": [
+          {
+            "package": "cheerio",
+            "version": "1.1.0",
+            "declared_range": "^7.3.0",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio@1.1.0/node_modules/cheerio/package.json"
+          },
+          {
+            "package": "jsdom",
+            "version": "23.0.1",
+            "declared_range": "^7.1.2",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/jsdom@23.0.1_bufferutil@4.0.9_supports-color@8.1.1_utf-8-validate@5.0.10/node_modules/jsdom/package.json"
+          },
+          {
+            "package": "parse5-htmlparser2-tree-adapter",
+            "version": "7.1.0",
+            "declared_range": "^7.0.0",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/parse5-htmlparser2-tree-adapter@7.1.0/node_modules/parse5-htmlparser2-tree-adapter/package.json"
+          },
+          {
+            "package": "parse5-parser-stream",
+            "version": "7.1.2",
+            "declared_range": "^7.0.0",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/parse5-parser-stream@7.1.2/node_modules/parse5-parser-stream/package.json"
+          }
+        ]
+      },
+      {
+        "package": "promzard",
+        "version": "3.0.1",
+        "manifest": "/usr/local/lib/node_modules/npm/node_modules/promzard/package.json",
+        "immediate_declared_parents": [
+          {
+            "package": "init-package-json",
+            "version": "8.2.5",
+            "declared_range": "^3.0.1",
+            "manifest": "/usr/local/lib/node_modules/npm/node_modules/init-package-json/package.json"
+          }
+        ]
+      }
+    ],
+    "production_acceptance": false
+  },
+  "advisory_sources": {
+    "CVE-2026-145164": "https://github.com/fb55/domutils/security/advisories/GHSA-67qx-9g9r-35qr",
+    "CVE-2026-145165": "https://github.com/fb55/domutils/security/advisories/GHSA-42h4-gpjh-8xhf",
+    "CVE-2026-133245": "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+    "CVE-2026-127109": "https://github.com/advisories/GHSA-fc4x-77cm-c82f"
+  },
+  "native_results": [
+    {
+      "job": 163178782247,
+      "conclusion": "success",
+      "suite": "b2b_qualification",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "24d608c80df3eb169abfbd7894a226a5919a57e5c1a91eb5115de9c5ca1a382b",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n fictional organization qualification only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "284cfaef9583c3b027626628364cdf1cfd404a5a7c42d1e6e8e2fd167d167af7",
+        "code_sha256": "0715cd5571b7d97fbdc4351887047014481ce89a6e091ff48d3529d1273ca37b",
+        "passes": 15,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "inactive": true,
+            "workflow_sha256": "284cfaef9583c3b027626628364cdf1cfd404a5a7c42d1e6e8e2fd167d167af7"
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.qualified": 1,
+              "counts.selected": 1,
+              "selected.0.organizationKey": "a.invalid",
+              "selected.0.qualificationScore": 100,
+              "selected.0.priority": "high",
+              "selected.0.reviewRequired": true
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "ranking_and_limit",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.qualified": 3,
+              "counts.deferred": 1,
+              "counts.selected": 2,
+              "selected.0.organizationKey": "a.invalid",
+              "selected.1.organizationKey": "z.invalid"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "standard_scores",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.selected": 2,
+              "selected.0.organizationKey": "c.invalid",
+              "selected.0.qualificationScore": 80,
+              "selected.1.qualificationScore": 75,
+              "selected.1.priority": "standard"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "suppression_priority",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.suppressed": 1,
+              "counts.existing": 0,
+              "counts.conflict": 0,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "known_domain",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.existing": 1,
+              "counts.qualified": 0,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "normalized_replay",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.duplicateRows": 1,
+              "counts.uniqueDomains": 1,
+              "counts.qualified": 1,
+              "selected.0.organizationKey": "a.invalid"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "conflict_and_malformed",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.conflict": 2,
+              "counts.malformedRows": 1,
+              "counts.uniqueDomains": 2,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "coverage_holds",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.needsEvidence": 3,
+              "counts.unavailable": 1,
+              "counts.notApproved": 1,
+              "counts.nonmatching": 1,
+              "counts.uniqueDomains": 6,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "low_fit",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.lowFit": 3,
+              "counts.qualified": 0,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "invalid_domain_and_privacy",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.malformedRows": 1,
+              "counts.unidentifiedRows": 1,
+              "counts.uniqueDomains": 1,
+              "selected.0.organizationKey": "b.invalid"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_batch",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.inputRows": 0,
+              "counts.uniqueDomains": 0,
+              "counts.qualified": 0,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "multi_criteria",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.nonmatching": 1,
+              "counts.qualified": 1,
+              "selected.0.category": "fixture-investor",
+              "selected.0.region": "fixture-abudhabi"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_suppression_ledger",
+            "status": "passed",
+            "expected_rejection": "Invalid synthetic batch contract",
+            "assertions": {
+              "error_detected": true,
+              "reason_matched": true
+            }
+          },
+          {
+            "case": "wrong_scope",
+            "status": "passed",
+            "expected_rejection": "Invalid synthetic batch contract",
+            "assertions": {
+              "error_detected": true,
+              "reason_matched": true
+            }
+          }
+        ],
+        "assertion_count": 128,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163178782586,
+      "conclusion": "success",
+      "suite": "reply_lifecycle",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "eb5a419e5aa54dfd53d0773af7f2856237adfdbc591dd2d13d184d09ecd691a0",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n fictional cross-channel reply lifecycle only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "c54d5d8a17663feef7275e913e868d357ee71bef9bc6d1731595028e6de27e44",
+        "code_sha256": "305dd581e4f7353615c1a974a25328734ba0a036a493b72f87fbbbd95b97e668",
+        "passes": 18,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "inactive": true,
+            "workflow_sha256": "c54d5d8a17663feef7275e913e868d357ee71bef9bc6d1731595028e6de27e44"
+          },
+          {
+            "case": "interest",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "status": "review_only",
+              "coverageComplete": true,
+              "counts.selected": 1,
+              "decisions.0.disposition": "reviewCandidate",
+              "candidates.0.reason": "interest_review",
+              "candidates.0.requiresHumanReview": true
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "question_priority",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.uniqueEvents": 2,
+              "counts.reviewedLeads": 1,
+              "counts.selected": 1,
+              "candidates.0.reason": "question_review"
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "cross_channel_opt_out",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.suppressed": 1,
+              "counts.selected": 0,
+              "candidates": [],
+              "suppressionReview.0.reason": "opt_out_observed",
+              "suppressionReview.0.leadId": "fixture-lead-a"
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "existing_suppression",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.suppressed": 1,
+              "candidates": [],
+              "suppressionReview": []
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "partial_coverage",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "coverageComplete": false,
+              "counts.coverageHold": 1,
+              "counts.selected": 0,
+              "candidates": []
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "partial_opt_out",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "coverageComplete": false,
+              "counts.suppressed": 1,
+              "suppressionReview.0.reason": "opt_out_observed"
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "unresolved_opt_out",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.unmatchedOptOut": 1,
+              "counts.unmatchedEvents": 1,
+              "counts.unresolvedOptOutHold": 1,
+              "candidates": [],
+              "suppressionReview": []
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "permission_denied",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.followupNotAllowed": 1,
+              "counts.selected": 0,
+              "candidates": []
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "freshness_boundary",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.stale": 1,
+              "counts.selected": 1,
+              "candidates.0.leadId": "fixture-lead-a",
+              "decisions.1.disposition": "stale"
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "negative_and_automatic",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.negativeOrConflicting": 1,
+              "counts.uncertain": 1,
+              "counts.selected": 0
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "channel_scoped_replay",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.inputEvents": 3,
+              "counts.uniqueEvents": 2,
+              "counts.duplicateEvents": 1,
+              "counts.selected": 1
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "privacy_and_unmatched",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.unmatchedEvents": 1,
+              "counts.matchedEvents": 1,
+              "counts.selected": 1
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_batch",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "counts.inputEvents": 0,
+              "counts.uniqueEvents": 0,
+              "counts.reviewedLeads": 0,
+              "counts.selected": 0
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "conflicting_replay",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "conflicting_replay",
+              "decisions": [],
+              "candidates": [],
+              "suppressionReview": []
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "future_event",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "invalid_event",
+              "decisions": [],
+              "candidates": [],
+              "suppressionReview": []
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_coverage",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "invalid_batch",
+              "decisions": [],
+              "candidates": [],
+              "suppressionReview": []
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "bare_trigger",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-reply-v1",
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "followupSchedulingEnabled": false,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "invalid_batch",
+              "decisions": [],
+              "candidates": [],
+              "suppressionReview": []
+            },
+            "terminal_node": "Review cross-channel reply evidence",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 173,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163178782638,
+      "conclusion": "success",
+      "suite": "transfer_planning",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "7cf6421559727c5a81a3b14bd1afb79a48bef35fd8df63b6ca1cbd20ff438023",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n fictional quota-aware transfer planning only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "02a32fcbd115baeacab031f4e7acdc4a46aad81292ccb240d5f7cb388a8aa285",
+        "code_sha256": "2bab98cae910cd572b09f296efb1416f52f94c1259da48f214e1858c8456d12d",
+        "passes": 22,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "inactive": true,
+            "workflow_sha256": "02a32fcbd115baeacab031f4e7acdc4a46aad81292ccb240d5f7cb388a8aa285"
+          },
+          {
+            "case": "available",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "review_only",
+              "counts.reviewCandidate": 1,
+              "decisions.0.expectedSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "decisions.0.expectedBytes": 100,
+              "quotaPlans.0.plannedRequests": 3,
+              "quotaPlans.0.remainingRequests": 9,
+              "quotaPlans.0.remainingBytes": 900
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "shared_budget",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.reviewCandidate": 1,
+              "counts.budgetDeferred": 1,
+              "decisions.0.fileId": "fixture-file-a",
+              "decisions.1.disposition": "budgetDeferred",
+              "quotaPlans.0.remainingRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "byte_budget",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.budgetDeferred": 1,
+              "quotaPlans.0.plannedRequests": 0,
+              "quotaPlans.0.remainingBytes": 99
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "independent_quotas",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.reviewCandidate": 2,
+              "quotaPlans.0.remainingRequests": 0,
+              "quotaPlans.1.remainingRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "quota_retry_review",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.quotaDeferred": 1,
+              "decisions.0.reviewNotBefore": "2026-12-30T10:01:00.000Z",
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "quota_stale",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.quotaStale": 1,
+              "quotaPlans.0.stale": true,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "quota_fresh_boundary",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.reviewCandidate": 1,
+              "quotaPlans.0.stale": false
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "provider_holds",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.permissionHold": 1,
+              "counts.providerUnknown": 1,
+              "counts.reviewCandidate": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "route_media_size",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.routeMissing": 1,
+              "counts.typeBlocked": 1,
+              "counts.sizeBlocked": 1,
+              "counts.reviewCandidate": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "replay_and_manifest",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.uniqueEvents": 3,
+              "counts.duplicateEvents": 1,
+              "counts.duplicateManifests": 1,
+              "counts.outOfScope": 1,
+              "counts.uniqueManifests": 1,
+              "counts.reviewCandidate": 1
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "conflicting_manifest",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.manifestConflict": 1,
+              "counts.conflictingManifestRows": 1,
+              "counts.reviewCandidate": 0,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "different_version",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.uniqueManifests": 2,
+              "counts.reviewCandidate": 2,
+              "quotaPlans.0.plannedRequests": 6
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "verified_ledger",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.alreadyVerified": 1,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "integrity_mismatch",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.integrityHold": 1,
+              "counts.reviewCandidate": 0,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "pending_uncertain",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.pendingHold": 1,
+              "counts.uncertainHold": 1,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "privacy",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.reviewCandidate": 1,
+              "decisions.0.destinationFolder": "fixture-destination-a"
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_batch",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.uniqueEvents": 0,
+              "counts.uniqueManifests": 0,
+              "decisions": [],
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "conflicting_replay",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "conflicting_replay",
+              "decisions": [],
+              "quotaPlans": []
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "route_chain",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "route_chain_or_loop",
+              "decisions": [],
+              "quotaPlans": []
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_verified_readback",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "invalid_readback",
+              "decisions": [],
+              "quotaPlans": []
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "bare_trigger",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "invalid_batch",
+              "decisions": [],
+              "quotaPlans": []
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 223,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163178782766,
+      "conclusion": "success",
+      "suite": "coverage_reporting",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "9e6864b6f9396b6d13e1225658150bf83183b9efc9ffba79fd8b1da3dd23d455",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic coverage-aware reporting rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "7c8317592b099d3d6b16818dd11f9fc77e5d73e3c79eb31b9f2f58e54d6982bf",
+        "passes": 15,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "7c8317592b099d3d6b16818dd11f9fc77e5d73e3c79eb31b9f2f58e54d6982bf",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "status": "incomplete_coverage",
+              "report.healthStatus": "critical_review",
+              "report.counters": {
+                "complete": 1,
+                "partial": 0,
+                "failed": 1,
+                "unavailable": 0,
+                "missing": 1
+              },
+              "report.portfolioScore": null,
+              "report.reportedScoreMean": 72,
+              "report.scoreCoverage": 1,
+              "report.observedResolvedIssues": 1,
+              "report.errorEventCount": 2,
+              "errors.0.occurrences": 2,
+              "errors.0.firstSeen": "2026-12-30T06:00:00Z",
+              "errors.0.lastSeen": "2026-12-30T06:03:00Z",
+              "errors.0.maxRetryCount": 2,
+              "alerts.0.severity": "P0",
+              "draftStatus": "test_suppressed",
+              "notificationDelivery": "not_attempted",
+              "logPersistence": "not_attempted",
+              "automaticRetries": 0
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "alert_test",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "draftStatus": "test_suppressed",
+              "status": "incomplete_coverage"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "portfolio_test",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "draftStatus": "test_suppressed",
+              "status": "incomplete_coverage"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "review_only",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "draftStatus": "review_required",
+              "notificationDelivery": "not_attempted"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "existing_critical",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "criticalReview.0.findingId": "fixture-issue-a",
+              "report.healthStatus": "critical_review",
+              "alerts.0.severity": "P1"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "resolved_anomaly",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "alerts.0.findingId": "fixture-issue-a",
+              "alerts.1.type": "error"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "identical_replay",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "report.duplicateReplayCount": 1,
+              "report.errorEventCount": 2,
+              "errors.0.occurrences": 2
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "distinct_http_status",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "report.errorGroupCount": 2,
+              "report.errorEventCount": 2,
+              "errors.0.occurrences": 1,
+              "errors.1.occurrences": 1
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "complete_critical",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "status": "complete_coverage",
+              "report.portfolioScore": null,
+              "report.healthStatus": "critical_review"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "complete_zero",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "status": "complete_coverage",
+              "report.portfolioScore": 0,
+              "report.healthStatus": "no_reported_alerts"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "all_failed",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "status": "all_failed",
+              "report.healthStatus": "failure_review",
+              "report.portfolioScore": null
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "conflicting_event",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "status": "invalid_input",
+              "report": null,
+              "alerts": [],
+              "errors": [],
+              "reason": "conflicting event replay"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_site",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "status": "invalid_input",
+              "report": null,
+              "alerts": [],
+              "errors": [],
+              "reason": "site outcome contract"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "malformed_http",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "sendEnabled": false,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-report-v1",
+              "status": "invalid_input",
+              "report": null,
+              "alerts": [],
+              "errors": [],
+              "reason": "error contract"
+            },
+            "terminal_node": "Reconcile reporting and error evidence",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 143,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163178782769,
+      "conclusion": "success",
+      "suite": "organic_opportunity",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "0b2ef3f8ee2ba70b799196bf2ddc36e0ff34a244aad02b92fce0f454228465b4",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic organic opportunity rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "1c673502aad0f2131c9288d384068a9111728b85b76eba68e77a8f1f48af1757",
+        "passes": 13,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "1c673502aad0f2131c9288d384068a9111728b85b76eba68e77a8f1f48af1757",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "status": "fixture_review",
+              "reviewOnly": true,
+              "windows.current.start": "2026-11-30",
+              "windows.previous.end": "2026-11-29",
+              "queueCount": 5,
+              "queue.0.page": "https://keyword-fixture.invalid/a",
+              "queue.0.priority": 1,
+              "queue.0.clicks": 0,
+              "queue.0.impressions": 500,
+              "queue.1.comparison.clickDelta": -7,
+              "queue.1.comparison.positionDelta": 5,
+              "queue.2.ctr": 0.01,
+              "queue.3.comparison.status": "not_observed_previous_sample",
+              "queue.4.query": "عقار تجريبي",
+              "unobservedPrevious.0.status": "not_observed_current_sample",
+              "overlapReview.0.pages": [
+                "https://keyword-fixture.invalid/a",
+                "https://keyword-fixture.invalid/b"
+              ],
+              "content.pages.0.claims.0.verified": false,
+              "content.pages.1.unknown": [
+                "full_content_review"
+              ],
+              "content.pages.2.claims.0.disposition": "human_evidence_review_required"
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "queue_cap",
+            "status": "passed",
+            "assertions": {
+              "queueCount": 5,
+              "deferredCount": 4,
+              "queue.0.priority": 1,
+              "overlapReview.0.pages": [
+                "https://keyword-fixture.invalid/a",
+                "https://keyword-fixture.invalid/b"
+              ]
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "prior_unavailable",
+            "status": "passed",
+            "assertions": {
+              "gsc.previous.status": "unavailable",
+              "queue.0.comparison.status": "baseline_unavailable",
+              "unobservedPrevious": []
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "prior_scope_mismatch",
+            "status": "passed",
+            "assertions": {
+              "gsc.previous.status": "invalid",
+              "queue.0.comparison.status": "baseline_unavailable"
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "current_unavailable",
+            "status": "passed",
+            "assertions": {
+              "gsc.current.status": "unavailable",
+              "queue": [],
+              "content.status": "supplied",
+              "content.pages.0.claims.0.verified": false
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_current",
+            "status": "passed",
+            "assertions": {
+              "gsc.current.status": "no_report_rows",
+              "queue": [],
+              "unobservedPrevious": []
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "invalid_ctr",
+            "status": "passed",
+            "assertions": {
+              "gsc.current.status": "invalid_rows",
+              "queue": [],
+              "content.status": "supplied"
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_row",
+            "status": "passed",
+            "assertions": {
+              "gsc.current.status": "invalid_rows",
+              "queue": []
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "prior_zero",
+            "status": "passed",
+            "assertions": {
+              "queue.0.comparison.relativeClickChange": null,
+              "queue.0.comparison.status": "matched_observed_pair",
+              "queue.0.priority": 1
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_content",
+            "status": "passed",
+            "assertions": {
+              "content.status": "invalid",
+              "content.pages": [],
+              "queueCount": 5,
+              "queue.0.contentEvidence": "not_supplied"
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_word_count",
+            "status": "passed",
+            "assertions": {
+              "content.pages.0.unknown": [
+                "word_count"
+              ],
+              "content.pages.0.tags": [
+                "claim_evidence_review"
+              ],
+              "content.pages.0.claims.0.verified": false
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "invalid_queue_limit",
+            "status": "passed",
+            "assertions": {
+              "status": "invalid_input",
+              "queue": [],
+              "reviewOnly": true
+            },
+            "terminal_node": "Prioritize observed organic opportunities",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 53,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163178782775,
+      "conclusion": "success",
+      "suite": "strict_advisory",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "256ccf77da1fea5da97b25f378ea5b57f229d60a2ffc6553e7097bca275bd4cd",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic strict advisory rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "7ce0ef9a1d7b799469be501ae63f29aee46f00655464a9e33b1347bd43576f26",
+        "passes": 14,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "7ce0ef9a1d7b799469be501ae63f29aee46f00655464a9e33b1347bd43576f26",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "review_ready",
+              "findingCount": 4,
+              "promptFindingCount": 4,
+              "recommendations.0.findingId": "fixture-f2",
+              "recommendations.0.verified": false,
+              "recommendations.0.reviewRequired": true,
+              "recommendations.0.execute": false,
+              "recommendations.0.publish": false,
+              "recommendations.1.priority": "P1",
+              "criticalReview.0.findingId": "fixture-f2",
+              "missingCriticalIds": [],
+              "omittedPromptFindingIds": []
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "disabled",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "disabled",
+              "prompt": null,
+              "recommendations": []
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "no_response",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "response_not_supplied",
+              "criticalReview.0.findingId": "fixture-f2",
+              "recommendations": []
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "unavailable",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "model_unavailable",
+              "recommendations": []
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "omitted_critical",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "valid_partial_review",
+              "missingCriticalIds": [
+                "fixture-f2"
+              ],
+              "criticalReview.0.findingId": "fixture-f2",
+              "recommendations.0.priority": "P1"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_recommendations",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "no_recommendations",
+              "recommendations": [],
+              "missingCriticalIds": [
+                "fixture-f2"
+              ]
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "wrong_evidence",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "evidence or enum validation"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "wrong_action",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "evidence or enum validation"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "wrong_request",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "request correlation"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "free_text",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "recommendation identity or schema"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "malformed",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "malformed JSON"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_identity",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_input",
+              "recommendations": [],
+              "reason": "duplicate finding identity"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "bounded_selection",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "response_not_supplied",
+              "promptFindingCount": 20,
+              "omittedFindingCount": 1,
+              "criticalReview.0.findingId": "fixture-batch-20",
+              "prompt.data.findings.0.severity": "P0"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 102,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163178782785,
+      "conclusion": "success",
+      "suite": "raw_performance",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "2b602ca2b6f662c0c8d1462c8f8f804bcf574df24e6de77813f6c1d5515318df",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic raw performance rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "63bc7d613ae9b0d8e9b5b016bc1c84b33ce50f6b180aa4cf5824b478e13ab5a5",
+        "passes": 13,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "63bc7d613ae9b0d8e9b5b016bc1c84b33ce50f6b180aa4cf5824b478e13ab5a5",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "status": "partial",
+              "reviewOnly": true,
+              "counts.expectedPairs": 4,
+              "counts.duplicateUrls": 1,
+              "counts.labComplete": 3,
+              "counts.pageFieldComplete": 2,
+              "counts.completePairs": 2,
+              "counts.partialPairs": 1,
+              "counts.unavailablePairs": 1,
+              "counts.pagePasses": 1,
+              "results.0.device": "mobile",
+              "results.0.pageAssessment": "poor",
+              "results.0.originField.assessment": "pass",
+              "results.0.lab.metrics.performanceScore": 35,
+              "results.1.device": "desktop",
+              "results.1.pageAssessment": "pass",
+              "results.1.pageField.metrics.inpMs.value": 0,
+              "results.1.pageField.metrics.cls.value": 0.1,
+              "results.2.pageAssessment": "unknown",
+              "results.2.originField.assessment": "pass",
+              "results.3.status": "not_observed"
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "all_http_unavailable",
+            "status": "passed",
+            "assertions": {
+              "status": "unavailable",
+              "counts.completePairs": 0,
+              "counts.unavailablePairs": 4,
+              "results.0.status": "http_unavailable"
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_body",
+            "status": "passed",
+            "assertions": {
+              "results.0.status": "measurements_unavailable",
+              "results.0.pageAssessment": "unknown",
+              "counts.completePairs": 1
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_inp",
+            "status": "passed",
+            "assertions": {
+              "results.0.pageField.status": "partial",
+              "results.0.pageAssessment": "unknown",
+              "results.0.lab.status": "complete",
+              "results.0.pageField.missing": [
+                "inpMs"
+              ]
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "wrong_field_scope",
+            "status": "passed",
+            "assertions": {
+              "results.0.pageField.status": "scope_mismatch",
+              "results.0.pageAssessment": "unknown",
+              "results.0.originField.assessment": "pass"
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "wrong_device",
+            "status": "passed",
+            "assertions": {
+              "results.0.status": "invalid_response_identity",
+              "counts.rejectedResponses": 1,
+              "results.0.pageAssessment": "unknown"
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_response",
+            "status": "passed",
+            "assertions": {
+              "results.0.status": "invalid_response_identity",
+              "counts.rejectedResponses": 1
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "runtime_error",
+            "status": "passed",
+            "assertions": {
+              "results.0.lab.status": "runtime_error",
+              "results.0.pageAssessment": "poor",
+              "results.0.status": "partial"
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "invalid_cls_scale",
+            "status": "passed",
+            "assertions": {
+              "results.0.pageField.status": "invalid_manifest",
+              "results.0.pageAssessment": "unknown"
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "complete_not_all_pass",
+            "status": "passed",
+            "assertions": {
+              "status": "complete_selected_fixture",
+              "counts.completePairs": 2,
+              "counts.pagePasses": 1,
+              "results.0.pageAssessment": "poor"
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "invalid_cap",
+            "status": "passed",
+            "assertions": {
+              "status": "invalid_input",
+              "requests": [],
+              "reviewOnly": true
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "no_targets",
+            "status": "passed",
+            "assertions": {
+              "status": "no_targets",
+              "requests": [],
+              "counts.expectedPairs": 0
+            },
+            "terminal_node": "Reconcile URL-device performance coverage",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 55,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163178782793,
+      "conclusion": "success",
+      "suite": "atomic_storage",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "b6f693bb0c1ee0db6a500a5aae0b8266a4a75da0b9262a57bf9c05396b6c510f",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic atomic storage planning rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "de6f5ac06d377d4bb7453ee6b40744687b6721f3c6975aade9ddb913815c777d",
+        "passes": 14,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "de6f5ac06d377d4bb7453ee6b40744687b6721f3c6975aade9ddb913815c777d",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "persistenceStatus": "not_attempted",
+              "plannedCounts": {
+                "websites": 1,
+                "seo_runs": 1,
+                "seo_issues": 2,
+                "keyword_opportunities": 1,
+                "pagespeed_results": 1,
+                "analytics_snapshots": 1
+              },
+              "bundle.siteId": "fixture-site-a",
+              "bundle.runId": "fixture-run-a",
+              "bundle.analytics.clicks": 0,
+              "bundle.analytics.sessions": null,
+              "bundle.performance.0.score": null,
+              "bundle.keywords.0.query": "fixture query, quoted 'value'",
+              "bundle.issues.0.issueKey": "fixture-issue-a"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "reordered",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "bundle": {
+                "siteId": "fixture-site-a",
+                "runId": "fixture-run-a",
+                "siteUrl": "https://storage-fixture.invalid/",
+                "overallScore": 72,
+                "issues": [
+                  {
+                    "issueKey": "fixture-issue-a",
+                    "url": "https://storage-fixture.invalid/page-a",
+                    "category": "technical",
+                    "severity": "P1"
+                  },
+                  {
+                    "issueKey": "fixture-issue-b",
+                    "url": "https://storage-fixture.invalid/page-b",
+                    "category": "content",
+                    "severity": "P2"
+                  }
+                ],
+                "keywords": [
+                  {
+                    "query": "fixture query, quoted 'value'",
+                    "page": "https://storage-fixture.invalid/page-a",
+                    "clicks": 0,
+                    "impressions": 50
+                  }
+                ],
+                "performance": [
+                  {
+                    "url": "https://storage-fixture.invalid/page-a",
+                    "strategy": "mobile",
+                    "score": null
+                  }
+                ],
+                "analytics": {
+                  "clicks": 0,
+                  "impressions": 50,
+                  "sessions": null
+                }
+              },
+              "persistenceStatus": "not_attempted"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_children",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "plannedCounts.seo_issues": 0,
+              "plannedCounts.keyword_opportunities": 0,
+              "plannedCounts.pagespeed_results": 0,
+              "persistenceStatus": "not_attempted"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "null_score",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "bundle.overallScore": null
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "zero_score",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "bundle.overallScore": 0
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "blank_run",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "identity or run contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "foreign_origin",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "identity or run contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "unknown_field",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "identity or run contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_issue",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "issue identity or contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_keyword",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "keyword identity or contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_performance",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "performance identity or contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "impossible_analytics",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "analytics contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "oversized_batch",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "bounded batch"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 98,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163178782821,
+      "conclusion": "success",
+      "suite": "crm_cohort",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "814facbeec972eba487eb2639a5359759e19862ef4177ea12bf73e37d2554235",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic CRM cohort reconciliation rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "58f23124098f70a9f1b5e482436171c4e43ddd56e19e88fd166d88ed4083b6fc",
+        "passes": 14,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "58f23124098f70a9f1b5e482436171c4e43ddd56e19e88fd166d88ed4083b6fc",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "incomplete_coverage",
+              "report.coverage": {
+                "complete": 9,
+                "partial": 1,
+                "unavailable": 0,
+                "missing": 0,
+                "mismatch": 0
+              },
+              "report.metrics.calls.reportedTotal": 3,
+              "report.metrics.calls.reportedCompleted": 2,
+              "report.metrics.calls.completeCohortRate": null,
+              "report.metrics.leads.reportedTotal": 0,
+              "report.windowStartUtc": "2026-12-20T20:00:00.000Z",
+              "report.windowEndExclusiveUtc": "2026-12-27T20:00:00.000Z",
+              "report.expectedCells": 10,
+              "report.uniqueActivityCount": 3,
+              "report.persistenceStatus": "not_attempted"
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "complete_weighted",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "complete_coverage",
+              "report.metrics.calls.completeCohortRate": 0.6667,
+              "report.coverage.complete": 10
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "count_mismatch",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "incomplete_coverage",
+              "report.coverage.mismatch": 1,
+              "report.metrics.calls.reportedTotal": 1,
+              "report.metrics.calls.completeCohortRate": null
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_metric",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "incomplete_coverage",
+              "report.metrics.leads.reportedTotal": null,
+              "report.metrics.leads.coverage.missing": 2
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_replay",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "report.uniqueActivityCount": 3,
+              "report.duplicateReplayCount": 1,
+              "report.metrics.calls.reportedTotal": 3
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "post_window_completion",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "report.metrics.calls.reportedCompleted": 2
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "roster_order",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "report.reportKey": "[\"weekly\",\"2026-12-21\",\"2026-12-27\",\"Asia/Dubai\",[\"fixture-agent-a\",\"fixture-agent-b\"]]"
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "leap_month",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "complete_coverage",
+              "report.windowEndExclusiveUtc": "2028-02-29T20:00:00.000Z",
+              "report.metrics.calls.reportedTotal": 0,
+              "report.metrics.calls.completeCohortRate": null
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "not_closed",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "invalid_input",
+              "report": null,
+              "reason": "period not closed"
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "boundary_excluded",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "invalid_input",
+              "report": null,
+              "reason": "activity contract"
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_coverage",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "invalid_input",
+              "report": null,
+              "reason": "duplicate coverage"
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "conflicting_ownership",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "invalid_input",
+              "report": null,
+              "reason": "conflicting activity replay"
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "unexpected_field",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "reviewOnly": true,
+              "writeEnabled": false,
+              "sendEnabled": false,
+              "providerRequests": 0,
+              "employmentDecisionEnabled": false,
+              "policy": "fixture-crm-cohort-v1",
+              "status": "invalid_input",
+              "report": null,
+              "reason": "activity contract"
+            },
+            "terminal_node": "Reconcile team activity cohort",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 136,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163178783001,
+      "conclusion": "success",
+      "suite": "crawl_coverage",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "8096bba18496764522fe935addcc49021b9b431ec21f56e4c591d91215e5f102",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic crawl coverage rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "b814ae4b1c3b0dcf0bb686de4ab245af0839e04ba1f1c7ae1596de56b3def62a",
+        "passes": 11,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "b814ae4b1c3b0dcf0bb686de4ab245af0839e04ba1f1c7ae1596de56b3def62a",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "status": "fixture_report",
+              "counts.discovered": 4,
+              "counts.planned": 4,
+              "counts.htmlParsed": 3,
+              "counts.eligibleCandidates": 2,
+              "sitemap.duplicates": 1,
+              "pages.1.indexEligibility": "eligible_candidate_only",
+              "pages.2.indexEligibility": "not_eligible_noindex",
+              "pages.3.crawl": "http_failure",
+              "pages.3.findings": [],
+              "pages.1.incomingSources": [
+                "https://crawl-fixture.invalid/",
+                "https://crawl-fixture.invalid/b"
+              ],
+              "pages.2.incomingEvidence": "unknown_incomplete_scope",
+              "linkReview.1.status": "observed_missing",
+              "linkReview.1.sources": [
+                "https://crawl-fixture.invalid/",
+                "https://crawl-fixture.invalid/b"
+              ],
+              "sourceCoverage": "incomplete"
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "robots_unavailable",
+            "status": "passed",
+            "assertions": {
+              "robots.status": "http_unavailable",
+              "counts.robotsUnknown": 4,
+              "counts.planned": 0,
+              "requests": [],
+              "sourceCoverage": "incomplete"
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "robots_blocked",
+            "status": "passed",
+            "assertions": {
+              "counts.planned": 3,
+              "counts.robotsBlocked": 1,
+              "pages.2.crawl": "not_planned_robots_blocked",
+              "pages.1.incomingSources": [
+                "https://crawl-fixture.invalid/"
+              ]
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "sitemap_failure",
+            "status": "passed",
+            "assertions": {
+              "sitemap.status": "http_unavailable",
+              "counts.discovered": 1,
+              "counts.planned": 1,
+              "sourceCoverage": "incomplete"
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "response_mismatch",
+            "status": "passed",
+            "assertions": {
+              "pages.1.crawl": "invalid_response_identity",
+              "pages.1.indexEligibility": "unknown",
+              "counts.rejectedResponses": 1,
+              "sourceCoverage": "incomplete"
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_response",
+            "status": "passed",
+            "assertions": {
+              "pages.1.crawl": "not_observed",
+              "pages.1.indexEligibility": "unknown",
+              "sourceCoverage": "incomplete"
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "not_modified",
+            "status": "passed",
+            "assertions": {
+              "pages.1.crawl": "not_modified_unverified",
+              "pages.1.indexEligibility": "unknown",
+              "pages.1.findings": []
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "complete_fixture",
+            "status": "passed",
+            "assertions": {
+              "sourceCoverage": "complete_selected_fixture",
+              "counts.htmlParsed": 4,
+              "pages.2.incomingEvidence": "no_incoming_in_complete_fixture"
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "unselected_link_target",
+            "status": "passed",
+            "assertions": {
+              "counts.linkTargetsOutsideSelected": 1,
+              "sourceCoverage": "incomplete",
+              "pages.2.incomingEvidence": "unknown_incomplete_scope"
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "invalid_timeout",
+            "status": "passed",
+            "assertions": {
+              "status": "invalid_input",
+              "requests": []
+            },
+            "terminal_node": "Reconcile crawl and link coverage",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 46,
+        "production_changes": false,
+        "network_requests": 0
+      }
+    },
+    {
+      "job": 163178783096,
+      "conclusion": "success",
+      "suite": "evidence_lifecycle",
+      "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+      "network_disabled": true,
+      "legacy_script_sha256": "d35ac5add4350c2346c8c1e910d9856c721c3a1be992de542b83a8458046e89e",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic scoring lifecycle rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "387358e977139d95ca017f65606ebe49c191eb85da67810d1565600574d1d8ca",
+        "passes": 13,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "387358e977139d95ca017f65606ebe49c191eb85da67810d1565600574d1d8ca",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "status": "fixture_review",
+              "reviewOnly": true,
+              "score.status": "complete_fixture",
+              "score.overall": 93.5,
+              "score.scoreDelta": 0.5,
+              "score.equivalentScope": true,
+              "current.representedWeight": 100,
+              "current.categories.technical.observedPenalty": 20,
+              "severityCounts.P1": 1,
+              "lifecycle.0.state": "worsened",
+              "lifecycle.1.state": "reopened",
+              "lifecycle.1.suppliedHistory.resolvedAt": "2026-12-20",
+              "lifecycle.2.state": "newly_observed",
+              "lifecycle.3.state": "resolved_explicit_recheck",
+              "lifecycle.3.recheckEvidenceId": "fixture-current-1",
+              "metrics.anomalies.0.status": "decline_review",
+              "metrics.anomalies.1.status": "decline_review"
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "sole_category",
+            "status": "passed",
+            "assertions": {
+              "score.status": "incomplete",
+              "score.overall": null,
+              "current.representedWeight": 5,
+              "current.categories.conversion.score": 100
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_recheck",
+            "status": "passed",
+            "assertions": {
+              "score.overall": null,
+              "lifecycle.3.state": "not_rechecked",
+              "current.categories.technical.checked": 1
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "changed_scope",
+            "status": "passed",
+            "assertions": {
+              "score.equivalentScope": false,
+              "score.scoreDelta": null,
+              "lifecycle.3.state": "not_rechecked"
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_result",
+            "status": "passed",
+            "assertions": {
+              "score.overall": null,
+              "current.invalidResponses": 1,
+              "current.categories.technical.observedPenalty": 0
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "critical_current",
+            "status": "passed",
+            "assertions": {
+              "score.status": "critical_review",
+              "score.overall": null,
+              "score.currentP0": 1,
+              "current.representedWeight": 100
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "critical_prior_pending",
+            "status": "passed",
+            "assertions": {
+              "score.status": "critical_review",
+              "score.pendingP0": 1,
+              "score.overall": null,
+              "lifecycle.3.state": "not_rechecked"
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "critical_prior_resolved",
+            "status": "passed",
+            "assertions": {
+              "score.pendingP0": 0,
+              "score.status": "complete_fixture",
+              "score.scoreDelta": null,
+              "lifecycle.3.state": "resolved_explicit_recheck"
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "same_run",
+            "status": "passed",
+            "assertions": {
+              "score.equivalentScope": false,
+              "score.scoreDelta": null,
+              "lifecycle.3.state": "not_rechecked"
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "invalid_history",
+            "status": "passed",
+            "assertions": {
+              "historyStatus": "invalid",
+              "lifecycle.1.state": "newly_observed"
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "zero_baseline",
+            "status": "passed",
+            "assertions": {
+              "metrics.comparison": "comparable",
+              "metrics.anomalies.0.status": "zero_baseline",
+              "metrics.anomalies.0.relativeChange": null,
+              "metrics.anomalies.1.status": "zero_baseline"
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_baseline",
+            "status": "passed",
+            "assertions": {
+              "metrics.previous.status": "not_supplied",
+              "metrics.comparison": "not_comparable",
+              "metrics.anomalies": []
+            },
+            "terminal_node": "Reconcile score and issue lifecycle",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 54,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    }
+  ],
+  "reconciliation": [
+    {
+      "suite": "b2b_qualification",
+      "prior_evidence": "docs/evidence/2026-12-30/b2b-organization-qualification-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "reply_lifecycle",
+      "prior_evidence": "docs/evidence/2026-12-30/cross-channel-reply-lifecycle-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "transfer_planning",
+      "prior_evidence": "docs/evidence/2026-12-30/drive-quota-transfer-planning-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "coverage_reporting",
+      "prior_evidence": "docs/evidence/2026-12-30/seo-coverage-reporting-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "organic_opportunity",
+      "prior_evidence": "docs/evidence/2026-12-30/seo-organic-opportunity-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "strict_advisory",
+      "prior_evidence": "docs/evidence/2026-12-30/seo-strict-advisory-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "raw_performance",
+      "prior_evidence": "docs/evidence/2026-12-30/seo-raw-performance-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "atomic_storage",
+      "prior_evidence": "docs/evidence/2026-12-30/seo-atomic-storage-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "crm_cohort",
+      "prior_evidence": "docs/evidence/2026-12-30/crm-activity-cohort-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "crawl_coverage",
+      "prior_evidence": "docs/evidence/2026-12-30/seo-crawl-coverage-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    },
+    {
+      "suite": "evidence_lifecycle",
+      "prior_evidence": "docs/evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json",
+      "workflow_hash_match": true,
+      "check_count_match": true,
+      "assertion_count_match": true
+    }
+  ],
+  "totals": {
+    "additional_suites": 11,
+    "additional_checks": 162,
+    "additional_assertions": 1211,
+    "previous_candidate_raw_report": {
+      "run": 52723698229,
+      "checks": 8,
+      "assertions": 25
+    },
+    "all_suites": 12,
+    "all_checks": 170,
+    "all_assertions": 1236
+  },
+  "security_gate": "failed; six high-severity rows remain",
+  "production_changes": false,
+  "production_acceptance": false
+}
