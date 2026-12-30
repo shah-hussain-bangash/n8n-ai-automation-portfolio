@@ -2,6 +2,7 @@ const fs=require("node:fs"),assert=require("node:assert/strict"),path=require("n
 const dir=path.join(__dirname,"..","examples/runtime-retry-recovery");
 const workflow=JSON.parse(fs.readFileSync(path.join(dir,"workflow.json"),"utf8")),cases=JSON.parse(fs.readFileSync(path.join(dir,"cases.json"),"utf8"));
 assert.equal(workflow.active,false);assert.deepEqual(workflow.nodes.map(n=>n.type),["n8n-nodes-base.manualTrigger","n8n-nodes-base.code","n8n-nodes-base.code"]);assert(workflow.nodes.every(n=>!n.credentials));
+assert(workflow.nodes.filter(n=>n.type==="n8n-nodes-base.code").every(n=>n.parameters.language==="javaScript"));
 const execute=new Function("$input",workflow.nodes[2].parameters.jsCode);
 const names=[];let assertions=0;
 function eq(a,b,label){assert.deepEqual(a,b,label);assertions++;}
