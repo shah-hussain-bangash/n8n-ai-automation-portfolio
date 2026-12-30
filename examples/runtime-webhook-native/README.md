@@ -1,0 +1,7 @@
+# Native authenticated webhook and durable receipt integration (CI-only)
+
+The published workflow is inactive. A disposable isolated lab imports fictional internal header and PostgreSQL credentials, imports the workflow, publishes only this fixture, starts n8n, tests native webhook requests and unpublishes it. No ports published; the gateway listens only on loopback inside the private test-client container. The prior raw-body HMAC gateway is reused exactly for request validation; an adapter forwards only source, event ID, SHA-256 receipt digest and the fixture marker. SQLite claims before dispatch and records one attempt, acknowledged or review-required state. No automatic retry: an actual downstream success with simulated lost acknowledgement is held for reconciliation, as is a simulated outage. Native header auth and a restricted PostgreSQL function enforce an independent receipt uniqueness boundary. No raw payload is retained or passed downstream, and no real business action occurs.
+
+References: [n8n Server CLI](https://docs.n8n.io/hosting/cli-commands/) and [Webhook node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/).
+
+This lab is not production ingress, TLS, rate limiting, payload recovery, actual provider authentication or deployment authorization. Five historical HIGH findings remain unresolved. A receipt acknowledgement is not proof of business completion.

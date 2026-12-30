@@ -126,7 +126,9 @@ class FixtureHandler(BaseHTTPRequestHandler):
         now=int(self.server.clock())
         if abs(now-int(timestamp))>WINDOW:return self.response(401,"authentication_rejected")
         if not valid_payload(raw,source,event_id):return self.response(422,"invalid_payload")
-        try:outcome=self.server.store.claim(source,event_id,hashlib.sha256(raw).hexdigest(),now)
+        return self.receive(source,event_id,hashlib.sha256(raw).hexdigest(),now)
+    def receive(self,source,event_id,digest,now):
+        try:outcome=self.server.store.claim(source,event_id,digest,now)
         except sqlite3.Error:return self.response(503,"receipt_store_unavailable")
         if outcome in ("duplicate","conflict"):return self.response(409,"event_already_received")
         if outcome=="capacity":return self.response(503,"receipt_store_capacity")

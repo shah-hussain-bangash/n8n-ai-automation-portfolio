@@ -1,0 +1,99 @@
+{
+  "name": "Offline authenticated webhook receipt",
+  "id": "NativeWebhook001",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-native-receipt",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Authenticated internal webhook",
+      "id": "00000000-0000-4000-8000-000000001101",
+      "webhookId": "00000000-0000-4000-8000-000000001102",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeWebhookKey",
+          "name": "Fixture internal header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const x=$input.first().json.body;\nif(!x||typeof x!==\"object\"||Array.isArray(x)||Object.keys(x).sort().join(\"|\")!==\"bodySha256|eventId|fixtureOnly|source\"||x.fixtureOnly!==true||![\"crm\",\"seo\",\"support\"].includes(x.source)||typeof x.eventId!==\"string\"||!/^[a-z][a-z0-9-]{0,63}$/.test(x.eventId)||typeof x.bodySha256!==\"string\"||!/^[0-9a-f]{64}$/.test(x.bodySha256))throw new Error(\"Invalid fixture receipt\");\nreturn [{json:{source:x.source,eventId:x.eventId,bodySha256:x.bodySha256}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Validate projected receipt",
+      "id": "00000000-0000-4000-8000-000000001103"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT webhook_lab.receive($1::text,$2::text,$3::text) AS result",
+        "options": {
+          "queryReplacement": "={{ [$json.source, $json.eventId, $json.bodySha256] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        0
+      ],
+      "name": "Record unique receipt",
+      "id": "00000000-0000-4000-8000-000000001104",
+      "credentials": {
+        "postgres": {
+          "id": "NativeWebhookDB1",
+          "name": "Fixture receipt database"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Authenticated internal webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate projected receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate projected receipt": {
+      "main": [
+        [
+          {
+            "node": "Record unique receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
