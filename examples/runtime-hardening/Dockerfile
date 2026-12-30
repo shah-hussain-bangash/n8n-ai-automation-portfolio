@@ -11,7 +11,8 @@ RUN set -eux; \
     rm -rf /usr/local/lib/node_modules/npm; \
     rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/bin/npm /usr/bin/npx; \
     test ! -e /usr/local/lib/node_modules/npm; \
-    ! command -v npm; ! command -v npx; \
+    if command -v npm >/dev/null 2>&1; then echo 'npm unexpectedly available' >&2; exit 1; fi; \
+    if command -v npx >/dev/null 2>&1; then echo 'npx unexpectedly available' >&2; exit 1; fi; \
     command -v node; command -v n8n
 ENV N8N_COMMUNITY_PACKAGES_ENABLED=false \
     N8N_COMMUNITY_PACKAGES_PREVENT_LOADING=true \

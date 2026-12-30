@@ -6,15 +6,15 @@ docker pull --platform linux/amd64 "$base"
 docker build --network none --pull=false --build-arg SOURCE_DATE_EPOCH=1798588800 -f examples/runtime-hardening/Dockerfile -t "$tag" examples/runtime-hardening
 id=$(docker image inspect --format '{{.Id}}' "$tag")
 [[ "$id" =~ ^sha256:[0-9a-f]{64}$ ]]
-docker run --rm --pull never --network none --cap-drop ALL --security-opt no-new-privileges --read-only --entrypoint sh "$id" -ec '
-  test "$(id -u)" -ne 0
-  test "$N8N_COMMUNITY_PACKAGES_ENABLED" = false
-  test "$N8N_COMMUNITY_PACKAGES_PREVENT_LOADING" = true
-  test "$N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV" = false
-  ! command -v npm
-  ! command -v npx
-  test ! -e /usr/local/lib/node_modules/npm/node_modules/promzard/package.json
-  command -v node
-  command -v n8n
-'
+# Positive control on the built image and negative control on the unchanged base.
+docker run --rm --pull never --network none --cap-drop ALL --security-opt no-new-privileges --read-only --entrypoint sh -i "$id" -s < examples/runtime-hardening/verify-toolchain.sh
+negative_output=$(mktemp)
+trap 'rm -f "$negative_output"' EXIT
+set +e
+docker run --rm --pull never --network none --cap-drop ALL --security-opt no-new-privileges --read-only --entrypoint sh -i "$base" -s < examples/runtime-hardening/verify-toolchain.sh > "$negative_output" 2>&1
+negative_status=$?
+set -e
+test "$negative_status" -eq 1
+grep -Fx "npm unexpectedly available" "$negative_output"
+echo "negative control correctly rejected the official base"
 printf '%s\n' "$id"
