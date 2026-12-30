@@ -43,3 +43,7 @@ Review authorized Google Cloud quota usage and trigger polling configuration, co
 ### Read-only polling configuration follow-up
 
 [Verified review](../../docs/evidence/2026-12-29/drive-polling-configuration-review.json) of the published Google Drive Construct Update and unpublished Google Drive Update: eight individual Every Minute rules in the published workflow use one displayed credential label; the alternate trigger is disabled. A hypothetical five-minute cadence reduces configured poll frequency by 80%, but actual quota requests, provider limits, backlog recovery and transfer integrity must be measured before any approved repair. This inactive example and production remained unchanged.
+
+## Extended quota-aware transfer planning candidate
+
+[Inactive n8n candidate](transfer-planning-candidate/README.md) · [62/62 local fixture checks](../../docs/evidence/2026-12-30/drive-quota-transfer-planning-candidate.json). Explicit per-scope budgets, freshness, deterministic preview, safe route constraints and declared readback/ledger comparison. Complements the separate durable local transfer reference; no actual byte transfer, live Drive or production change. Native candidate rehearsal pending.

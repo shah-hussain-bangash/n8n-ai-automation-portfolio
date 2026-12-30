@@ -1,0 +1,49 @@
+{
+  "scope": "synthetic_offline_only",
+  "batchId": "fixture-batch-a",
+  "asOf": "2026-12-30T10:00:00Z",
+  "routes": [
+    {
+      "sourceFolder": "fixture-source-a",
+      "destinationFolder": "fixture-destination-a",
+      "quotaScope": "fixture-quota-a",
+      "maxBytes": 1000,
+      "allowedMime": [
+        "application/pdf"
+      ]
+    }
+  ],
+  "quotas": [
+    {
+      "quotaScope": "fixture-quota-a",
+      "state": "available",
+      "observedAt": "2026-12-30T09:59:00Z",
+      "availableRequests": 3,
+      "availableBytes": 1000,
+      "retryAfterSeconds": 0
+    }
+  ],
+  "events": [
+    {
+      "eventId": "fixture-event-a",
+      "fileId": "fixture-file-a",
+      "version": "fixture-version-a",
+      "sourceFolder": "fixture-source-a",
+      "type": "file_created",
+      "mime": "application/pdf",
+      "bytes": 100,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "eventId": "fixture-event-b",
+      "fileId": "fixture-file-b",
+      "version": "fixture-version-a",
+      "sourceFolder": "fixture-source-a",
+      "type": "file_created",
+      "mime": "application/pdf",
+      "bytes": 100,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "ledger": []
+}

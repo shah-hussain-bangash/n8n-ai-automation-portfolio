@@ -1,0 +1,49 @@
+{
+  "name": "Offline Quota-aware Transfer Planning Candidate",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000421"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const base={scope:\"synthetic_offline_only\",policy:\"fixture-transfer-plan-v1\",transferEnabled:false,writeEnabled:false,deleteEnabled:false,automaticRetries:0,requiresHumanReview:true};\nconst reject=reason=>[{json:{...base,status:\"rejected\",reason,decisions:[],quotaPlans:[]}}];\nconst items=$input.all();\nif(items.length!==1)return reject(\"batch_cardinality\");\nconst x=items[0].json;\nconst record=v=>v!==null&&typeof v===\"object\"&&!Array.isArray(v);\nconst id=v=>typeof v===\"string\"&&/^fixture-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)&&v.length<=60;\nconst digest=v=>typeof v===\"string\"&&/^[a-f0-9]{64}$/.test(v);\nconst integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst utc=v=>{if(typeof v!==\"string\"||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(v))return null;const ms=Date.parse(v);return Number.isFinite(ms)&&new Date(ms).toISOString()===v.slice(0,-1)+\".000Z\"?ms:null;};\nconst list=(v,n)=>Array.isArray(v)&&v.length<=n;\nconst MIME=[\"application/pdf\",\"image/png\",\"image/jpeg\",\"application/octet-stream\"];\nconst MAX_BYTES=1000000000,MAX_BUDGET=1000000000000;\nif(!record(x)||x.scope!==base.scope||!id(x.batchId)||utc(x.asOf)===null||!list(x.routes,50)||!list(x.quotas,50)||!list(x.events,1000)||!list(x.ledger,1000))return reject(\"invalid_batch\");\nconst asOf=utc(x.asOf),routes=new Map(),quotas=new Map(),ledger=new Map();\nfor(const r of x.routes){\n if(!record(r)||!id(r.sourceFolder)||!id(r.destinationFolder)||r.sourceFolder===r.destinationFolder||!id(r.quotaScope)||!integer(r.maxBytes,1,MAX_BYTES)||!list(r.allowedMime,4)||r.allowedMime.length===0||r.allowedMime.some(m=>!MIME.includes(m))||new Set(r.allowedMime).size!==r.allowedMime.length||routes.has(r.sourceFolder))return reject(\"invalid_route\");\n routes.set(r.sourceFolder,{destinationFolder:r.destinationFolder,quotaScope:r.quotaScope,maxBytes:r.maxBytes,allowedMime:r.allowedMime});\n}\nfor(const r of routes.values())if(routes.has(r.destinationFolder))return reject(\"route_chain_or_loop\");\nfor(const q of x.quotas){\n if(!record(q)||!id(q.quotaScope)||quotas.has(q.quotaScope)||![\"available\",\"quota_exceeded\",\"forbidden\",\"unknown\"].includes(q.state)||utc(q.observedAt)===null||utc(q.observedAt)>asOf||!integer(q.availableRequests,0,1000000)||!integer(q.availableBytes,0,MAX_BUDGET)||!integer(q.retryAfterSeconds,0,3600)||(q.state!==\"quota_exceeded\"&&q.retryAfterSeconds!==0))return reject(\"invalid_quota\");\n quotas.set(q.quotaScope,{state:q.state,stale:asOf-utc(q.observedAt)>300000,observedAt:q.observedAt,remainingRequests:q.availableRequests,remainingBytes:q.availableBytes,retryAfterSeconds:q.retryAfterSeconds,plannedRequests:0,plannedBytes:0});\n}\nconst key=(fileId,version)=>JSON.stringify([fileId,version]);\nfor(const l of x.ledger){\n if(!record(l)||!id(l.fileId)||!id(l.version)||!id(l.destinationFolder)||!integer(l.expectedBytes,0,MAX_BYTES)||!digest(l.expectedSha256)||![\"pending\",\"uncertain\",\"verified\"].includes(l.state)||ledger.has(key(l.fileId,l.version)))return reject(\"invalid_ledger\");\n if(l.state===\"verified\"&&(!integer(l.readbackBytes,0,MAX_BYTES)||!digest(l.readbackSha256)||!id(l.readbackFolder)))return reject(\"invalid_readback\");\n ledger.set(key(l.fileId,l.version),{fileId:l.fileId,version:l.version,destinationFolder:l.destinationFolder,expectedBytes:l.expectedBytes,expectedSha256:l.expectedSha256,state:l.state,readbackBytes:l.readbackBytes,readbackSha256:l.readbackSha256,readbackFolder:l.readbackFolder});\n}\nconst seen=new Map(),files=new Map(),groups=new Map();\nconst counts={inputEvents:x.events.length,uniqueEvents:0,duplicateEvents:0,duplicateManifests:0,conflictingManifestRows:0,uniqueManifests:0,outOfScope:0,routeMissing:0,typeBlocked:0,sizeBlocked:0,manifestConflict:0,alreadyVerified:0,integrityHold:0,pendingHold:0,uncertainHold:0,quotaMissing:0,quotaStale:0,quotaDeferred:0,permissionHold:0,providerUnknown:0,budgetDeferred:0,reviewCandidate:0};\nfor(const e of x.events){\n if(!record(e)||!id(e.eventId)||!id(e.fileId)||!id(e.version)||!id(e.sourceFolder)||![\"file_created\",\"other\"].includes(e.type)||typeof e.mime!==\"string\"||e.mime.length>100||!integer(e.bytes,0,MAX_BYTES)||!digest(e.sha256))return reject(\"invalid_event\");\n const m={fileId:e.fileId,version:e.version,sourceFolder:e.sourceFolder,type:e.type,mime:e.mime,bytes:e.bytes,sha256:e.sha256};\n const sig=JSON.stringify(m);\n if(seen.has(e.eventId)){if(seen.get(e.eventId)!==sig)return reject(\"conflicting_replay\");counts.duplicateEvents++;continue;}\n seen.set(e.eventId,sig);\n if(m.type!==\"file_created\"){counts.outOfScope++;continue;}\n const k=key(m.fileId,m.version);\n if(files.has(k)){if(files.get(k)!==sig){groups.get(k).conflict=true;counts.conflictingManifestRows++;}else counts.duplicateManifests++;continue;}\n files.set(k,sig);groups.set(k,{m,conflict:false});\n}\ncounts.uniqueEvents=seen.size;counts.uniqueManifests=groups.size;\nconst decisions=[];\nfor(const [k,g] of [...groups].sort(([a],[b])=>a<b?-1:a>b?1:0)){\n const m=g.m,r=routes.get(m.sourceFolder),l=ledger.get(k);let disposition,reviewNotBefore=null;\n if(g.conflict)disposition=\"manifestConflict\";\n else if(!r)disposition=\"routeMissing\";\n else if(!r.allowedMime.includes(m.mime))disposition=\"typeBlocked\";\n else if(m.bytes>r.maxBytes)disposition=\"sizeBlocked\";\n else if(l){\n  if(l.destinationFolder!==r.destinationFolder||l.expectedBytes!==m.bytes||l.expectedSha256!==m.sha256)disposition=\"integrityHold\";\n  else if(l.state===\"pending\")disposition=\"pendingHold\";\n  else if(l.state===\"uncertain\")disposition=\"uncertainHold\";\n  else disposition=l.readbackBytes===m.bytes&&l.readbackSha256===m.sha256&&l.readbackFolder===r.destinationFolder?\"alreadyVerified\":\"integrityHold\";\n }else{\n  const q=quotas.get(r.quotaScope);\n  if(!q)disposition=\"quotaMissing\";\n  else if(q.stale)disposition=\"quotaStale\";\n  else if(q.state===\"forbidden\")disposition=\"permissionHold\";\n  else if(q.state===\"unknown\")disposition=\"providerUnknown\";\n  else if(q.state===\"quota_exceeded\"){disposition=\"quotaDeferred\";reviewNotBefore=new Date(Math.max(asOf,utc(q.observedAt)+Math.max(30,q.retryAfterSeconds)*1000)).toISOString();}\n  else if(q.remainingRequests<3||q.remainingBytes<m.bytes)disposition=\"budgetDeferred\";\n  else{disposition=\"reviewCandidate\";q.remainingRequests-=3;q.remainingBytes-=m.bytes;q.plannedRequests+=3;q.plannedBytes+=m.bytes;}\n }\n counts[disposition]++;\n const decision={fileId:m.fileId,version:m.version,disposition,requiresHumanReview:true};\n if(disposition===\"reviewCandidate\")Object.assign(decision,{destinationFolder:r.destinationFolder,quotaScope:r.quotaScope,expectedBytes:m.bytes,expectedSha256:m.sha256});\n if(reviewNotBefore!==null)decision.reviewNotBefore=reviewNotBefore;\n decisions.push(decision);\n}\nconst quotaPlans=[...quotas].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([quotaScope,q])=>({quotaScope,state:q.state,stale:q.stale,plannedRequests:q.plannedRequests,plannedBytes:q.plannedBytes,remainingRequests:q.remainingRequests,remainingBytes:q.remainingBytes}));\nconst partition=[\"routeMissing\",\"typeBlocked\",\"sizeBlocked\",\"manifestConflict\",\"alreadyVerified\",\"integrityHold\",\"pendingHold\",\"uncertainHold\",\"quotaMissing\",\"quotaStale\",\"quotaDeferred\",\"permissionHold\",\"providerUnknown\",\"budgetDeferred\",\"reviewCandidate\"].reduce((a,k)=>a+counts[k],0);\nif(counts.inputEvents!==counts.uniqueEvents+counts.duplicateEvents||counts.uniqueEvents!==counts.outOfScope+counts.uniqueManifests+counts.duplicateManifests+counts.conflictingManifestRows||partition!==counts.uniqueManifests||counts.reviewCandidate*3!==quotaPlans.reduce((a,q)=>a+q.plannedRequests,0))return reject(\"reconciliation_failure\");\nreturn [{json:{...base,status:\"review_only\",batchId:x.batchId,asOf:x.asOf,counts,decisions,quotaPlans}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Plan safe fictional file transfers",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000422"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Plan safe fictional file transfers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

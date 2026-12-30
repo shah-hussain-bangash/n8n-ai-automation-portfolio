@@ -1,0 +1,262 @@
+{
+  "project": 42,
+  "date": "2026-12-30",
+  "scope": "synthetic offline Code-node checks",
+  "runtime": "v24.24.0",
+  "codeSha256": "2bab98cae910cd572b09f296efb1416f52f94c1259da48f214e1858c8456d12d",
+  "passed": 62,
+  "total": 62,
+  "tests": [
+    {
+      "name": "inactive manual Code only",
+      "passed": true
+    },
+    {
+      "name": "available quota allocates review plan",
+      "passed": true
+    },
+    {
+      "name": "quota exhausted defers with supplied retry advice",
+      "passed": true
+    },
+    {
+      "name": "expired retry advice still defers",
+      "passed": true
+    },
+    {
+      "name": "minimum retry delay 30s",
+      "passed": true
+    },
+    {
+      "name": "permission held",
+      "passed": true
+    },
+    {
+      "name": "unknown provider held",
+      "passed": true
+    },
+    {
+      "name": "missing quota held",
+      "passed": true
+    },
+    {
+      "name": "stale quota held",
+      "passed": true
+    },
+    {
+      "name": "five minute freshness boundary",
+      "passed": true
+    },
+    {
+      "name": "request budget shortage",
+      "passed": true
+    },
+    {
+      "name": "byte budget shortage",
+      "passed": true
+    },
+    {
+      "name": "exact budget boundary allowed",
+      "passed": true
+    },
+    {
+      "name": "shared scope budget and deterministic order",
+      "passed": true
+    },
+    {
+      "name": "independent quota scope budgets",
+      "passed": true
+    },
+    {
+      "name": "missing source route held",
+      "passed": true
+    },
+    {
+      "name": "unsupported MIME blocked",
+      "passed": true
+    },
+    {
+      "name": "route size limit blocked",
+      "passed": true
+    },
+    {
+      "name": "zero-byte manifest allowed with digest declaration",
+      "passed": true
+    },
+    {
+      "name": "non-create excluded",
+      "passed": true
+    },
+    {
+      "name": "exact event replay deduped",
+      "passed": true
+    },
+    {
+      "name": "different event same manifest deduped",
+      "passed": true
+    },
+    {
+      "name": "conflicting event ID rejects batch",
+      "passed": true
+    },
+    {
+      "name": "conflicting manifest bytes",
+      "passed": true
+    },
+    {
+      "name": "conflicting manifest sha256",
+      "passed": true
+    },
+    {
+      "name": "conflicting manifest sourceFolder",
+      "passed": true
+    },
+    {
+      "name": "conflicting manifest mime",
+      "passed": true
+    },
+    {
+      "name": "different source version kept separate",
+      "passed": true
+    },
+    {
+      "name": "verified ledger and matching readback blocks duplicate transfer",
+      "passed": true
+    },
+    {
+      "name": "pending ledger held",
+      "passed": true
+    },
+    {
+      "name": "uncertain ledger held",
+      "passed": true
+    },
+    {
+      "name": "integrity mismatch expectedBytes",
+      "passed": true
+    },
+    {
+      "name": "integrity mismatch expectedSha256",
+      "passed": true
+    },
+    {
+      "name": "integrity mismatch destinationFolder",
+      "passed": true
+    },
+    {
+      "name": "integrity mismatch readbackBytes",
+      "passed": true
+    },
+    {
+      "name": "integrity mismatch readbackSha256",
+      "passed": true
+    },
+    {
+      "name": "integrity mismatch readbackFolder",
+      "passed": true
+    },
+    {
+      "name": "verified check wins over quota failure (no allocation)",
+      "passed": true
+    },
+    {
+      "name": "invalid scope rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid cutoff rejected",
+      "passed": true
+    },
+    {
+      "name": "missing ledger rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate route rejected",
+      "passed": true
+    },
+    {
+      "name": "same source destination rejected",
+      "passed": true
+    },
+    {
+      "name": "route chain rejected",
+      "passed": true
+    },
+    {
+      "name": "unsupported route media rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate quota rejected",
+      "passed": true
+    },
+    {
+      "name": "future quota observation rejected",
+      "passed": true
+    },
+    {
+      "name": "negative quota rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid retry delay rejected",
+      "passed": true
+    },
+    {
+      "name": "contradictory retry delay rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate ledger record rejected",
+      "passed": true
+    },
+    {
+      "name": "verified ledger missing readback rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid event eventId",
+      "passed": true
+    },
+    {
+      "name": "invalid event sha256",
+      "passed": true
+    },
+    {
+      "name": "invalid event bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid event bytes",
+      "passed": true
+    },
+    {
+      "name": "invalid event version",
+      "passed": true
+    },
+    {
+      "name": "event cap rejected",
+      "passed": true
+    },
+    {
+      "name": "input cardinality",
+      "passed": true
+    },
+    {
+      "name": "privacy allowlist and no side effects",
+      "passed": true
+    },
+    {
+      "name": "counts reconcile across replay, conflict, unknown and non-create",
+      "passed": true
+    },
+    {
+      "name": "empty batch valid",
+      "passed": true
+    }
+  ],
+  "productionChanged": false,
+  "nativeExecutionVerified": false,
+  "actualTransferVerified": false
+}
