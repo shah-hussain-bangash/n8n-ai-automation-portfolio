@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-30",
+  "run_id": 52754347284,
+  "job_id": 163278969053,
+  "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52754347284",
+  "tested_commit": "3daf6c284848a64c927a54620673c5a3525ccb06",
+  "conclusion": "success",
+  "local_boundary_regression": {
+    "scope": "plain-text parser input boundary fixture regression",
+    "passed": 47,
+    "expected": 47,
+    "assertions": 423,
+    "cases": [
+      "english",
+      "arabic",
+      "chinese",
+      "russian",
+      "multiple_sources",
+      "exact_byte_limit",
+      "utf8_byte_limit",
+      "exact_batch_byte_limit",
+      "max_item_count",
+      "empty_batch",
+      "too_many_items",
+      "missing_item",
+      "binary_attachment",
+      "binary_empty",
+      "nonobject_envelope",
+      "array_envelope",
+      "missing_field",
+      "unknown_field",
+      "fixture_required",
+      "source_unknown",
+      "html_type",
+      "bad_id",
+      "long_id",
+      "duplicate_ids",
+      "empty_text",
+      "wrong_text_type",
+      "byte_limit",
+      "unicode_byte_limit",
+      "batch_size",
+      "html",
+      "xml",
+      "entity",
+      "percent_encoded",
+      "backslash",
+      "markdown_link",
+      "url",
+      "path",
+      "inline_code",
+      "control",
+      "bidi",
+      "zero_width",
+      "leading_space",
+      "trailing_space",
+      "unicode_angle",
+      "emoji",
+      "malformed_surrogate",
+      "atomic_reject"
+    ],
+    "productionChanges": false
+  },
+  "local_inventory_regression": {
+    "scope": "static parser exposure inventory regression",
+    "passed": 20,
+    "expected": 20,
+    "checks": [
+      "manual_trigger_not_ingress",
+      "schedule_not_ingress",
+      "webhook_ingress",
+      "html_parser",
+      "xml_parser",
+      "file_extract",
+      "http_content",
+      "code_opaque",
+      "ai_opaque",
+      "custom_unknown",
+      "parser_reference",
+      "unknown_not_safe",
+      "no_flag_not_proven_safe",
+      "privacy_safe",
+      "counts_distinct",
+      "empty_shape_review",
+      "nonlist_shape_review",
+      "validation_summary_separate",
+      "actual_export_not_validation_summary",
+      "unknown_shape_not_silently_excluded"
+    ]
+  },
+  "native": {
+    "scope": "native isolated plain-text parser boundary fixture rehearsal",
+    "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "version": "3.7.7",
+    "workflow_sha256": "ae59e7d37fd955a9ecfc3d98e0e70a57f69773e63d409173eda06789fd538a5a",
+    "cases_sha256": "6de50454f066ad712b438d940938f9712ff47c3dacf28008914791f89b4624dc",
+    "checks_passed": 30,
+    "checks_expected": 30,
+    "native_executions": 29,
+    "full_output_matches": 29,
+    "terminal_assertions": 290,
+    "accepted_executions": 9,
+    "rejected_executions": 20,
+    "cases": [
+      {
+        "case": "inactive_import_roundtrip",
+        "status": "passed",
+        "workflows": 29
+      },
+      {
+        "case": "english",
+        "status": "passed",
+        "terminal_status": "fixture_accepted",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "arabic",
+        "status": "passed",
+        "terminal_status": "fixture_accepted",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "chinese",
+        "status": "passed",
+        "terminal_status": "fixture_accepted",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "russian",
+        "status": "passed",
+        "terminal_status": "fixture_accepted",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "multiple_sources",
+        "status": "passed",
+        "terminal_status": "fixture_accepted",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "exact_byte_limit",
+        "status": "passed",
+        "terminal_status": "fixture_accepted",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "utf8_byte_limit",
+        "status": "passed",
+        "terminal_status": "fixture_accepted",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "exact_batch_byte_limit",
+        "status": "passed",
+        "terminal_status": "fixture_accepted",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "max_item_count",
+        "status": "passed",
+        "terminal_status": "fixture_accepted",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "too_many_items",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "binary_attachment",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "missing_field",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "unknown_field",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "fixture_required",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "source_unknown",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "html_type",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "bad_id",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "duplicate_ids",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "unicode_byte_limit",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "batch_size",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "html",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "xml",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "entity",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "percent_encoded",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "url",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "path",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "bidi",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "zero_width",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      },
+      {
+        "case": "atomic_reject",
+        "status": "passed",
+        "terminal_status": "rejected",
+        "exact_local_output_match": true,
+        "assertions": 10
+      }
+    ],
+    "unselected_local_cases": [
+      "empty_batch",
+      "missing_item",
+      "binary_empty",
+      "nonobject_envelope",
+      "array_envelope",
+      "long_id",
+      "empty_text",
+      "wrong_text_type",
+      "byte_limit",
+      "backslash",
+      "markdown_link",
+      "inline_code",
+      "control",
+      "leading_space",
+      "trailing_space",
+      "unicode_angle",
+      "emoji",
+      "malformed_surrogate"
+    ],
+    "binary_fixture_note": "Native seed uses transport-valid fictional base64 data and MIME metadata; terminal expected output unchanged.",
+    "production_changes": false,
+    "external_effects": 0,
+    "temporary_state_cleaned": true,
+    "limitations": "Native selected fixtures only; empty batches, invalid item wrappers and remaining local scenarios not all transportable or rerun. No inbound transport, live parser reachability, credentialed integration, upstream fix, exploitability or production security acceptance."
+  },
+  "production_decision": "NO_GO",
+  "production_changes": false
+}
