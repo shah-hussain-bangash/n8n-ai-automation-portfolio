@@ -1,0 +1,174 @@
+{
+  "recorded_date": "2026-12-30",
+  "observed_at_utc": "2026-12-30T06:54:59.5926728Z",
+  "observed_at_dubai": "2026-12-30T10:54:59+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52698135623",
+    "job_id": 163090758662,
+    "tested_commit": "a7813f5490c6788faa61a175edbc60c1f277c31b",
+    "job_conclusion": "success",
+    "artifact_id": 18218684479,
+    "artifact_zip_sha256": "0451c6dd1a3198df3753e5ee403aca1818fd8ad5b9341abd55408163de41402b",
+    "method": "Parsed native JSON from successful hosted job log; artifact metadata and original source fingerprint verified."
+  },
+  "projects": [
+    30,
+    31,
+    32
+  ],
+  "workflow": "examples/technical-seo-fixtures/crawl-coverage-candidate/workflow.json",
+  "scope": "Native isolated n8n synthetic crawl coverage rehearsal only",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "b814ae4b1c3b0dcf0bb686de4ab245af0839e04ba1f1c7ae1596de56b3def62a",
+  "passes": 11,
+  "cases": [
+    {
+      "case": "inactive_original_round_trip",
+      "status": "passed",
+      "workflow_sha256": "b814ae4b1c3b0dcf0bb686de4ab245af0839e04ba1f1c7ae1596de56b3def62a",
+      "inactive": true
+    },
+    {
+      "case": "baseline",
+      "status": "passed",
+      "assertions": {
+        "status": "fixture_report",
+        "counts.discovered": 4,
+        "counts.planned": 4,
+        "counts.htmlParsed": 3,
+        "counts.eligibleCandidates": 2,
+        "sitemap.duplicates": 1,
+        "pages.1.indexEligibility": "eligible_candidate_only",
+        "pages.2.indexEligibility": "not_eligible_noindex",
+        "pages.3.crawl": "http_failure",
+        "pages.3.findings": [],
+        "pages.1.incomingSources": [
+          "https://crawl-fixture.invalid/",
+          "https://crawl-fixture.invalid/b"
+        ],
+        "pages.2.incomingEvidence": "unknown_incomplete_scope",
+        "linkReview.1.status": "observed_missing",
+        "linkReview.1.sources": [
+          "https://crawl-fixture.invalid/",
+          "https://crawl-fixture.invalid/b"
+        ],
+        "sourceCoverage": "incomplete"
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "robots_unavailable",
+      "status": "passed",
+      "assertions": {
+        "robots.status": "http_unavailable",
+        "counts.robotsUnknown": 4,
+        "counts.planned": 0,
+        "requests": [],
+        "sourceCoverage": "incomplete"
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "robots_blocked",
+      "status": "passed",
+      "assertions": {
+        "counts.planned": 3,
+        "counts.robotsBlocked": 1,
+        "pages.2.crawl": "not_planned_robots_blocked",
+        "pages.1.incomingSources": [
+          "https://crawl-fixture.invalid/"
+        ]
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "sitemap_failure",
+      "status": "passed",
+      "assertions": {
+        "sitemap.status": "http_unavailable",
+        "counts.discovered": 1,
+        "counts.planned": 1,
+        "sourceCoverage": "incomplete"
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "response_mismatch",
+      "status": "passed",
+      "assertions": {
+        "pages.1.crawl": "invalid_response_identity",
+        "pages.1.indexEligibility": "unknown",
+        "counts.rejectedResponses": 1,
+        "sourceCoverage": "incomplete"
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "missing_response",
+      "status": "passed",
+      "assertions": {
+        "pages.1.crawl": "not_observed",
+        "pages.1.indexEligibility": "unknown",
+        "sourceCoverage": "incomplete"
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "not_modified",
+      "status": "passed",
+      "assertions": {
+        "pages.1.crawl": "not_modified_unverified",
+        "pages.1.indexEligibility": "unknown",
+        "pages.1.findings": []
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "complete_fixture",
+      "status": "passed",
+      "assertions": {
+        "sourceCoverage": "complete_selected_fixture",
+        "counts.htmlParsed": 4,
+        "pages.2.incomingEvidence": "no_incoming_in_complete_fixture"
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "unselected_link_target",
+      "status": "passed",
+      "assertions": {
+        "counts.linkTargetsOutsideSelected": 1,
+        "sourceCoverage": "incomplete",
+        "pages.2.incomingEvidence": "unknown_incomplete_scope"
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "invalid_timeout",
+      "status": "passed",
+      "assertions": {
+        "status": "invalid_input",
+        "requests": []
+      },
+      "terminal_node": "Reconcile crawl and link coverage",
+      "round_trip_inactive": true
+    }
+  ],
+  "assertion_count": 46,
+  "production_changes": false,
+  "network_requests": 0,
+  "limitations": [
+    "The original workflow and nine temporary variants use supplied normalized synthetic evidence only; the exact terminal Code node is preserved.",
+    "No actual retrieval, XML/robots/HTML parsing, cloud source equivalence, indexing, orphan verification, traffic or ranking outcome.",
+    "Pinned runtime installation emitted dependency warnings; this is functional testing, not a security assessment."
+  ]
+}

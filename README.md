@@ -12,7 +12,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **SEO measurement candidate:** [37/37 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-raw-report-candidate.json) for an [inactive GA4 and Search Console raw-report example](examples/analytics-audit-comparison/raw-report-candidate/README.md). [8/8 isolated native checks](docs/evidence/2026-12-30/seo-raw-report-native-n8n.json) with 25 terminal assertions in n8n 2.50.6. No connected provider or production acceptance.
 
-**Technical SEO candidate:** [44/44 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json) for [inactive crawl coverage and internal-link evidence](examples/technical-seo-fixtures/crawl-coverage-candidate/README.md). No live crawl or connected acceptance.
+**Technical SEO candidate:** [44/44 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json) for [inactive crawl coverage and internal-link evidence](examples/technical-seo-fixtures/crawl-coverage-candidate/README.md). [11/11 isolated native checks](docs/evidence/2026-12-30/seo-crawl-coverage-native-n8n.json) with 46 terminal assertions. No live crawl or connected acceptance.
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 

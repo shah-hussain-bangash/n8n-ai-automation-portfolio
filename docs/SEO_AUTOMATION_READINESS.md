@@ -43,4 +43,8 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 
 ## Crawl coverage candidate — 30 December 2026
 
-[Projects 30–32 shared inactive candidate](../examples/technical-seo-fixtures/crawl-coverage-candidate/README.md) · [44/44 local synthetic cases](evidence/2026-12-30/seo-crawl-coverage-candidate.json). Bounded normalized scope, supplied XML/robots status, planned versus observed/parsed pages, exact response identity, eligibility and multi-source incoming links; no orphan assertion from incomplete scope. Distinct from prior raw XML/HTML Python reference and 165 source-predicate cases. Native and connected acceptance remain pending.
+[Projects 30–32 shared inactive candidate](../examples/technical-seo-fixtures/crawl-coverage-candidate/README.md) · [44/44 local synthetic cases](evidence/2026-12-30/seo-crawl-coverage-candidate.json). Bounded normalized scope, supplied XML/robots status, planned versus observed/parsed pages, exact response identity, eligibility and multi-source incoming links; no orphan assertion from incomplete scope. Distinct from prior raw XML/HTML Python reference and 165 source-predicate cases. Native rehearsal is recorded below; connected acceptance remains pending.
+
+## Native crawl coverage candidate rehearsal
+
+[Verified native evidence](evidence/2026-12-30/seo-crawl-coverage-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52698135623). 11/11 checks (one inactive original import + ten executions), 46 terminal assertions; source fingerprint matches the 44 local checks. No live crawl, actual indexation or production modification. Connected acceptance remains open.

@@ -30,8 +30,14 @@ Import [workflow.json](workflow.json) into disposable n8n and keep inactive. Man
 node test-fixtures.mjs
 ```
 
-The harness executes the exact exported seed and terminal Code-node text with mocked n8n input. [Sanitized evidence](../../../docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json) records 44/44 passing local cases and the workflow fingerprint. Native n8n rehearsal and connected acceptance remain pending.
+The harness executes the exact exported seed and terminal Code-node text with mocked n8n input. [Sanitized evidence](../../../docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json) records 44/44 passing local cases and the workflow fingerprint. Native rehearsal is recorded below; connected acceptance remains pending.
 
 ## Limits
 
 The manifest, robots decisions, parsed sitemap/HTML, header-normalized content type, link list and noindex/canonical flags are supplied, not independently verified. The strict URL subset deliberately excludes query strings, fragments, dot segments and non-simple paths; production URL normalization, redirect resolution, XML/robots parsing (including rule precedence), DNS/redirect allowlists, response collection, retry policy, HTTP headers, rendered content and TLS verification need separate integration work. No actual website crawl, Google indexing, orphan status, traffic improvement or ranking is asserted. The candidate is not an original sanitized cloud export or authorization to run production.
+
+## Native n8n rehearsal — 30 December 2026
+
+[Permanent evidence](../../../docs/evidence/2026-12-30/seo-crawl-coverage-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52698135623). Disposable n8n 2.50.6 passed **11/11 checks**, comprising the inactive original round-trip import and ten terminal executions with 46 assertions. Nine temporary variants change only the supplied synthetic seed, keeping the exact terminal Code node and graph. Fingerprint matches the earlier 44 local tests. No live crawl, production edit or connected acceptance. Dependency warnings were observed; not a security audit.
+
+Reproduce from the repository root with `python3 scripts/check_crawl_coverage_runtime.py` in disposable n8n 2.50.6; `--preflight` prepares fixture variants without native execution.

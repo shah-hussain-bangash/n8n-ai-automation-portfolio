@@ -35,3 +35,5 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 [Sanitized source observations](../../docs/evidence/2026-12-30/seo-website-health-source-controls.json) · [Synthetic regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for sixteen isolated cases. The observed source's homepage-only status, robots global-block regex, sitemap sentinel, negative limits and cross-origin/non-HTTP normalization need connected acceptance. The independent fixture is not equivalent to the source. No actual requests, indexing or production modifications.
 
 [Shared inactive crawl coverage candidate](../technical-seo-fixtures/crawl-coverage-candidate/README.md): [44/44 synthetic checks](../../docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json) cover strict scope and caps, sitemap and robots evidence, no empty sentinel, and separate response coverage. No live crawl.
+
+[Native crawl coverage evidence](../../docs/evidence/2026-12-30/seo-crawl-coverage-native-n8n.json): 11/11 isolated checks, including unavailable/blocked robots, sitemap failure and empty bounded plan; no real website access.

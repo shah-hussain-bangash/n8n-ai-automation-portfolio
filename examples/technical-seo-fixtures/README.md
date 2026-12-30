@@ -36,4 +36,6 @@ See the [offline crawl reference](crawl-reference/) for bounded synthetic raw si
 
 ## Inactive crawl coverage and link evidence candidate — 30 December 2026
 
-[Candidate and setup](crawl-coverage-candidate/README.md) · [44/44 verified local checks](../../docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json). The normalized-evidence adapter validates bounded plans, guards against missing/failed/duplicate responses, separates crawl/eligibility and preserves incoming link sources. No native or connected acceptance yet; the earlier raw parser reference is separate.
+[Candidate and setup](crawl-coverage-candidate/README.md) · [44/44 verified local checks](../../docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json). The normalized-evidence adapter validates bounded plans, guards against missing/failed/duplicate responses, separates crawl/eligibility and preserves incoming link sources. Native rehearsal is recorded below; connected acceptance remains pending. The earlier raw parser reference is separate.
+
+[Native crawl coverage candidate](../../docs/evidence/2026-12-30/seo-crawl-coverage-native-n8n.json): 11/11 isolated checks (one inactive original import + ten native executions), 46 terminal assertions. [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52698135623). No actual web requests or indexing verification.

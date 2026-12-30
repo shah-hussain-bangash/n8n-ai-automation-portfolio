@@ -405,3 +405,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Inactive technical SEO crawl coverage candidate — 30 December 2026
 
 [44/44 local synthetic checks](2026-12-30/seo-crawl-coverage-candidate.json) · [Candidate](../../examples/technical-seo-fixtures/crawl-coverage-candidate/README.md). Projects 30–32 share the independent normalized-evidence adapter; exact Code-node tests cover bounded same-origin plans, supplied sitemap/robots states, response identity, failed content, indexing eligibility and multi-source link evidence. No live crawl, confirmed indexation, native candidate execution or production change.
+
+## Native technical SEO crawl coverage candidate — 30 December 2026
+
+[Sanitized permanent evidence](2026-12-30/seo-crawl-coverage-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52698135623). 11/11 native checks in disposable n8n 2.50.6: one inactive original round trip and ten executions; 46 assertions. Exact terminal adapter, identical source fingerprint to earlier local tests. No actual crawling, connected indexing, real orphan verification or production change. Runtime dependency warnings; no security audit.

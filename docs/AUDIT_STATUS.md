@@ -102,4 +102,6 @@ No production workflows, schedules or provider quotas were changed during the au
 
 [Native raw-report candidate evidence](evidence/2026-12-30/seo-raw-report-native-n8n.json): 8/8 isolated checks (inactive original import + seven executions), 25 verified terminal assertions, no actual provider requests. Separate from earlier fixture and source-control counts.
 
-[Crawl coverage candidate](../examples/technical-seo-fixtures/crawl-coverage-candidate/README.md): [44/44 local checks](evidence/2026-12-30/seo-crawl-coverage-candidate.json) on independent inactive normalized-evidence adapter for Projects 30–32. Native/provider acceptance pending. No real indexing or orphan evidence.
+[Crawl coverage candidate](../examples/technical-seo-fixtures/crawl-coverage-candidate/README.md): [44/44 local checks](evidence/2026-12-30/seo-crawl-coverage-candidate.json) on independent inactive normalized-evidence adapter for Projects 30–32. Native evidence is recorded below; provider acceptance remains pending. No real indexing or orphan evidence.
+
+[Native crawl coverage candidate evidence](evidence/2026-12-30/seo-crawl-coverage-native-n8n.json): 11/11 isolated native checks and 46 terminal assertions, no network requests. Separate from earlier local/source-control counts.
