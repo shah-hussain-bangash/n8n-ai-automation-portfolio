@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - Google Search Console Audit",
+  "project": 34,
+  "method": "Read-only inspection of selected visible date, request and comparison nodes; separate synthetic predicate regression.",
+  "native_execution_history": "No executions found in visible history.",
+  "observations": {
+    "trigger": "When Called For GSC",
+    "gate": "gsc_enabled is true and gsc_property is not empty",
+    "windows": "UTC date arithmetic, three-day anchor, adjacent inclusive 28-day and 7-day pairs and day pair; example end input 2026-12-30 gives 2026-11-30 to 2026-12-27 versus 2026-11-02 to 2026-11-29.",
+    "requests": "Two POST search analytics queries, current and previous 28-day; query and page dimensions, 500 row limit each, final dataState, 30-second timeout, response status included and Never Error.",
+    "analysis": "Current non-2xx unavailable; row sums and weighted CTR, previous sample totals, position buckets, opportunity and movement thresholds, absent previous sample row with >=5 clicks marked lost.",
+    "thresholds": {
+      "low_ctr": "impressions >=100 and CTR <2%",
+      "quick_win": "positions 4–10 and clicks <5% of impressions",
+      "click_drop": "at least 25% decline, prior clicks >=5",
+      "position_drop": "3 or more positions"
+    },
+    "output_caps": "Position groups 50 each; opportunities and movements 100 each; lost rows 50."
+  },
+  "gaps": [
+    "Previous HTTP status not explicitly validated; error with no rows becomes zero previous subtotal and status ok.",
+    "Current 2xx without rows defaults to zero; coverage not established.",
+    "Only two 28-day requests visible; 7-day and daily date pairs not queried.",
+    "Totals only describe returned rows; no visible pagination or separate property-wide totals.",
+    "Absent query-page sample rows may be classified lost without full coverage.",
+    "Composite key joins dimensions by delimiter; ambiguous values can collide.",
+    "UTC date basis, invalid date and upstream period semantics require validation."
+  ],
+  "synthetic_checks": {
+    "passed": 14,
+    "total": 14,
+    "script": "examples/analytics-audit-comparison/gsc-source-predicate-regression.mjs",
+    "meaning": "Selected predicates reproduced using fictional rows; expected gap cases pass as reproductions, not acceptance."
+  },
+  "pending": [
+    "Validate both responses, schema, report coverage and property/timezone scope.",
+    "Label query-page subtotals explicitly and distinguish absence from lost rank.",
+    "Validate seven-day/daily reporting if required, connected acceptance and original sanitized export."
+  ],
+  "limitations": [
+    "No provider requests or actual analytics retrieved; no production changes or schedules modified.",
+    "Existing independent Project 34 updated; no duplicate project."
+  ]
+}

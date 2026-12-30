@@ -82,6 +82,7 @@ The separate [SEO analytics reconciliation reference](evidence/2026-12-29/seo-re
 | Technical SEO raw crawl reference | [35/35 local and hosted Python fixture cases](evidence/2026-12-29/technical-crawl-reference.json) for bounded sitemap XML, HTML and response checks. | Live crawling, full robots.txt processing, actual indexing, ranking and production integration remain unverified. |
 | Technical SEO source controls | [Read-only inspection and fourteen synthetic predicate checks](evidence/2026-12-30/seo-technical-source-controls.json): blank URL placeholder, simple robots prefix matching, failed-page HTML findings and attempted-page counts. | Safe URL scope, true crawl coverage, retries, actual indexing and connected acceptance remain open. |
 | On-page SEO source controls | [Read-only inspection and fourteen synthetic predicate checks](evidence/2026-12-30/seo-on-page-source-controls.json): outgoing-link orphan heuristic, failed-fetch metadata flags, global sampling, fallback request and positional response pairing. | Verified incoming-link coverage, safe link scope, stable correlation and connected acceptance remain open. |
+| GSC audit source controls | [Read-only inspection and fourteen synthetic predicate checks](evidence/2026-12-30/seo-gsc-source-controls.json): previous response failure can become zero, 500-row samples are not property-wide totals, absent rows may be marked lost. | Both-period status, coverage, date scope and connected acceptance remain open. |
 
 ## Readiness and next steps
 

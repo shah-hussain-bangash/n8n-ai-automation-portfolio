@@ -303,3 +303,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## On-page SEO source review — 30 December 2026
 
 **SEO - On-Page SEO Audit** is already covered by [Project 32](../examples/on-page-seo-fixtures/README.md). [New source-control evidence](evidence/2026-12-30/seo-on-page-source-controls.json) and fourteen local synthetic cases document source-specific thresholds, sample scope and attribution gaps. No duplicate project or live audit.
+
+## Search Console audit source review — 30 December 2026
+
+**SEO - Google Search Console Audit** is already represented by [Project 34](../examples/analytics-audit-comparison/README.md). [New source evidence](evidence/2026-12-30/seo-gsc-source-controls.json) and fourteen local synthetic checks document request scope, date windows, sample aggregation and prior response failure handling. The independent comparison example remains distinct. No duplicate project or provider call.

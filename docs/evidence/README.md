@@ -369,3 +369,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## On-page SEO source controls — 30 December 2026
 
 [Sanitized source evidence](2026-12-30/seo-on-page-source-controls.json) · [Fourteen synthetic predicate checks](../../examples/on-page-seo-fixtures/source-predicate-regression.mjs). Selected visible source uses 30–65 title, 70–160 meta and 300-word review thresholds. Outgoing-link orphan heuristic, status-agnostic content checks, global 60/30 link sample and first-source attribution differ from the independent fixture. Empty sample produces fallback request expression; responses paired by position, and no response classified broken. No saved executions visible; no HTTP request, native run or production change.
+
+## Search Console audit source controls — 30 December 2026
+
+[Sanitized source evidence](2026-12-30/seo-gsc-source-controls.json) · [Fourteen synthetic predicate checks](../../examples/analytics-audit-comparison/gsc-source-predicate-regression.mjs). Two query-page requests use a 500-row cap and final data over adjacent 28-day windows. Previous status is not tested; missing rows default to zero, and absent sample rows can be marked lost. Seven-day/day bounds are prepared but corresponding requests were not visible. No saved executions; local tests do not prove provider data, rankings or property totals. No production change.
