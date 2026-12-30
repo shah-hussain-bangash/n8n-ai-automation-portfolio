@@ -1,0 +1,31 @@
+name: Authenticated webhook ingress reference
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/runtime-webhook-ingress/**'
+      - 'scripts/test_runtime_webhook_ingress.py'
+      - '.github/workflows/runtime-webhook-ingress.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Execute real loopback HTTP and durable replay tests
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/webhook-ingress"
+          python3 -B scripts/test_runtime_webhook_ingress.py | tee "$RUNNER_TEMP/webhook-ingress/summary.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: authenticated-webhook-ingress-summary
+          path: ${{ runner.temp }}/webhook-ingress/summary.json
+          if-no-files-found: error
+          retention-days: 7
