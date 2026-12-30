@@ -25,3 +25,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ### Native n8n execution evidence
 
 [Successful native rehearsal](../../docs/evidence/2026-12-29/seo-analytics-native-n8n.json) verified the inactive round-trip import and one terminal execution in a temporary seeded copy preserving the exact Code-node parameters: duplicate titles, empty description, missing H1 and broken link. The source fingerprint was verified against main. This is synthetic, isolated n8n 2.50.6 evidence only, not an original source export or connected production validation.
+
+## Cloud on-page SEO source controls — 30 December 2026
+
+[Sanitized source observations](../../docs/evidence/2026-12-30/seo-on-page-source-controls.json) · [Synthetic predicate regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for fourteen selected cases. The source uses 30–65 title, 70–160 meta and 300-word review thresholds; global link caps 60/30 and exact-text duplicate comparison differ from the illustrative per-page fixture. Failed page metadata, outgoing-link orphan indicator, empty-link fallback, first-source deduplication and positional response pairing are review gates. No native execution or network request; original export and connected acceptance remain pending.

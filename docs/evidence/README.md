@@ -365,3 +365,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Technical SEO source controls — 30 December 2026
 
 [Sanitized source evidence](2026-12-30/seo-technical-source-controls.json) · [Fourteen synthetic predicate checks](../../examples/technical-seo-fixtures/source-predicate-regression.mjs). Selected source configuration shows GET, batches of five, redirects disabled, 15-second default timeout, three tries and Continue on error. The local checks reproduce blank URL placeholder, negative timeout, unvalidated input, HTTP classification, robots precedence gaps, failed-page HTML findings and non-skipped coverage count. No saved executions visible; no HTTP request or live crawl attempted. Existing independent reference remains distinct.
+
+## On-page SEO source controls — 30 December 2026
+
+[Sanitized source evidence](2026-12-30/seo-on-page-source-controls.json) · [Fourteen synthetic predicate checks](../../examples/on-page-seo-fixtures/source-predicate-regression.mjs). Selected visible source uses 30–65 title, 70–160 meta and 300-word review thresholds. Outgoing-link orphan heuristic, status-agnostic content checks, global 60/30 link sample and first-source attribution differ from the independent fixture. Empty sample produces fallback request expression; responses paired by position, and no response classified broken. No saved executions visible; no HTTP request, native run or production change.

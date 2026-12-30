@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - On-Page SEO Audit",
+  "project": 32,
+  "method": "Read-only UI inspection of selected visible code and link HTTP configuration; separate synthetic source predicate regression.",
+  "native_execution_history": "No executions found in visible history.",
+  "observations": {
+    "trigger": "When Called With Crawl URLs",
+    "nodes": 9,
+    "extraction": "Regex-based HTML metadata, headings, body text, image alt and anchor extraction; per-page link arrays truncated at 100 internal and 50 external.",
+    "analysis": "Title length review 30–65; meta 70–160; word count below 300; exact-text duplicate maps; outgoing-link counts; canonical review.",
+    "sampling": "Unique hrefs capped globally at 60 internal and 30 external; first occurrence retained.",
+    "http": {
+      "method": "GET",
+      "authentication": "None",
+      "batch_size": 5,
+      "batch_interval_ms": 1000,
+      "timeout_ms": 10000,
+      "follow_redirects": false,
+      "include_response_headers_and_status": true,
+      "never_error": true,
+      "response_format": "Text",
+      "no_link_fallback": "https://example.com",
+      "retry_indicated": true,
+      "continue_on_failure_indicated": true
+    },
+    "classification": "No response flagged broken P2; HTTP >=400 internal P2/external P3; HTTP 300–399 redirect P3; positional response pairing."
+  },
+  "gaps": [
+    "No status gate before selected metadata analysis; failed fetch may be counted as missing content.",
+    "Case-sensitive duplicate detection; repeated identical H1 within a page counts toward duplicate map.",
+    "Outgoing links are insufficient to prove orphan status.",
+    "Empty alt attribute indistinguishable from absent alt; decorative context not evaluated.",
+    "First-source-only link deduplication loses other affected source pages.",
+    "Empty sentinel still reaches HTTP node via fallback before being ignored by classification.",
+    "304 classified as redirect; external 403 and no response classified broken instead of unknown/review.",
+    "Positional response pairing requires order/cardinality validation.",
+    "Link parsing resolves against origin, not full page URL; relative path handling requires acceptance."
+  ],
+  "synthetic_checks": {
+    "passed": 14,
+    "total": 14,
+    "script": "examples/on-page-seo-fixtures/source-predicate-regression.mjs",
+    "meaning": "Selected predicates reproduced locally, including expected gaps. No native workflow execution."
+  },
+  "pending": [
+    "Validate HTML and link scope, failed-page handling and safe request targets.",
+    "Distinguish heuristics from verified faults, preserve all source pages and pair response identifiers.",
+    "Original sanitized export and connected acceptance."
+  ],
+  "limitations": [
+    "No HTTP calls, site crawling, ranking or delivery verified.",
+    "No production modifications or schedule changes.",
+    "Existing independent Project 32 updated; no duplicate project."
+  ]
+}
