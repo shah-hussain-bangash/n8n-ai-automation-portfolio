@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - Website Health Audit",
+  "project": 30,
+  "method": "Read-only selected source and HTTP configuration review; isolated synthetic predicate regression.",
+  "native_execution_history": "No executions found in visible history.",
+  "observations": {
+    "trigger": "When Called For One Website",
+    "preparation": "Derives homepage and origin; hostname must contain dot; robots and sitemap defaults from origin. Daily 20, weekly/manual 100, monthly 500, strict test mode Math.min(limit,5), default timeout 15000.",
+    "sitemap": "Regex loc extraction; first 15 child references; sentinel on non-index; child fetch fallback homepage; accepts XML-looking child bodies and removes .xml locations.",
+    "http": "Homepage and child requests GET; child batch size 3, interval 1000ms.",
+    "health": "Homepage status 200–399 is up; HTTPS with any positive status ssl_ok; response time null. Robots/sitemap accessible/found based on status 200–399; checks_failed records missing status.",
+    "planning": "Always includes homepage or first redirect destination, strips fragments/tracking, deduplicates exact normalized URL, prioritizes business terms and caps by configured limit."
+  },
+  "gaps": [
+    "Negative timeout/crawl limit values retained; default limits not hard maximum.",
+    "Custom sitemap/robots and normalized crawl URLs lack explicit same-origin and HTTP-only restriction; child links are used without independent scope validation.",
+    "Non-index sentinel still leads to homepage fallback fetch.",
+    "Global robots block regex crosses user-agent group boundaries; no full rules evaluation.",
+    "Robots and sitemap HTTP errors do not change overall status; only missing status recorded in checks_failed.",
+    "SSL field is inference from scheme and response, not independent TLS validation; redirect destination not verified by selected logic.",
+    "200 HTML can count as sitemap found; child body accepted regardless of status; nested sitemap recursion absent.",
+    "URL priority and bounded list are crawl planning, not proof of indexed pages."
+  ],
+  "synthetic_checks": {
+    "passed": 16,
+    "total": 16,
+    "script": "examples/website-health-fixtures/source-predicate-regression.mjs",
+    "meaning": "Selected visible predicates reproduced with fictional responses; includes expected flaw cases; no native or connected execution."
+  },
+  "pending": [
+    "Validate approved origins and schemes, bounded numeric limits and child fetch scope.",
+    "Distinguish failed, unavailable and successful checks; validate XML/robots parsing and redirect/TLS details.",
+    "Original sanitized export and connected acceptance."
+  ],
+  "limitations": [
+    "No actual request, website crawl, TLS or Google indexing verified.",
+    "Production and schedules unchanged; existing independent Project 30 updated."
+  ]
+}

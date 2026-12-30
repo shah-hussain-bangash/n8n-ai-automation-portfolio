@@ -29,3 +29,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ### Supplemental raw crawl reference
 
 [Independent offline Python reference](../technical-seo-fixtures/crawl-reference/README.md) parses supplied sitemap XML and HTML and flags response, canonical and robots issues. [35/35 local and hosted cases](../../docs/evidence/2026-12-29/technical-crawl-reference.json) passed. It does not modify this inactive workflow or establish live crawl or Google indexing evidence.
+
+## Cloud website health source controls — 30 December 2026
+
+[Sanitized source observations](../../docs/evidence/2026-12-30/seo-website-health-source-controls.json) · [Synthetic regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for sixteen isolated cases. The observed source's homepage-only status, robots global-block regex, sitemap sentinel, negative limits and cross-origin/non-HTTP normalization need connected acceptance. The independent fixture is not equivalent to the source. No actual requests, indexing or production modifications.

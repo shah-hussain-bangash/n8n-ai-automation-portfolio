@@ -385,3 +385,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Content and keyword audit source controls — 30 December 2026
 
 [Sanitized source evidence](2026-12-30/seo-content-keyword-source-controls.json) · [Sixteen synthetic predicate checks](../../examples/content-keyword-fixtures/source-predicate-regression.mjs). Selected cloud logic checks word count, limited extracted text and ASCII first-paragraph signatures, then merges GSC position/opportunity samples and ranks up to 100 rows. Disclaimer-token suppression, missing-data and sample-based cannibalization gaps are reproduced locally. No saved executions visible; no actual content, claims, rankings or traffic verified. No production change.
+
+## Website health audit source controls — 30 December 2026
+
+[Sanitized source evidence](2026-12-30/seo-website-health-source-controls.json) · [Sixteen synthetic predicate checks](../../examples/website-health-fixtures/source-predicate-regression.mjs). Selected source has daily/weekly/monthly defaults 20/100/500, strict test cap 5, sitemap child cap 15, and GET requests. Overall status depends on homepage; robots and sitemap status failures can be masked. Scope, sentinel, nested sitemap, TLS inference and XML/body validation gaps remain. No saved executions or actual crawl verified; no production changes.

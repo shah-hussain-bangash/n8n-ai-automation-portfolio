@@ -315,3 +315,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## Content and keyword audit source review — 30 December 2026
 
 **SEO - Content & Keyword Audit** is already represented by [Project 33](../examples/content-keyword-fixtures/README.md). [New source-control evidence](evidence/2026-12-30/seo-content-keyword-source-controls.json) and sixteen local synthetic checks document heuristic scope and opportunity selection. No duplicate project, original export, connected acceptance or production modification.
+
+## Website health audit source review — 30 December 2026
+
+**SEO - Website Health Audit** is already represented by [Project 30](../examples/website-health-fixtures/README.md). [New source-control evidence](evidence/2026-12-30/seo-website-health-source-controls.json) and sixteen synthetic checks document selected health and crawl-planning limitations. Distinct from the scheduled monitoring blocker and independent fixture. No duplicate project or production change.
