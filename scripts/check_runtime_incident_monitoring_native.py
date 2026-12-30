@@ -29,10 +29,13 @@ def cli(folder,*args):
     return result.stdout
 
 def field(obj,path):
-    for k in path.split("."):obj=obj[int(k)] if isinstance(obj,list) else obj[k]
+    for k in path.split("."):
+        obj=(len(obj) if k=="length" else obj[int(k)]) if isinstance(obj,list) else obj[k]
     return obj
 
 def main():
+    assert field({"items":[{"status":"ok"}]},"items.length")==1
+    assert field({"items":[{"status":"ok"}]},"items.0.status")=="ok"
     raw=(DIR/"workflow.json").read_bytes(); source=json.loads(raw)
     fixtures=[x for x in json.loads((DIR/"cases.json").read_text()) if x["native"]]
     assert len(fixtures)==10 and fixtures[0]["name"]=="baseline"
