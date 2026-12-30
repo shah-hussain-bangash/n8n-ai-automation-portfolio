@@ -263,3 +263,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## PageSpeed and Core Web Vitals source review — 29 December 2026
 
 [Exact-name source evidence](evidence/2026-12-29/pagespeed-source-control-review.json) for **WF-07 PageSpeed Monitor** and **SEO - PageSpeed & Core Web Vitals Audit**. Projects 17 and 36 cover the related designs; original source equivalence, field-data extraction and runtime coverage remain unverified. No additional project, execution or production change.
+
+## Keyword ranking source review — 30 December 2026
+
+**WF-08 Keyword Ranking** is already covered by [Project 18](../workflows/18-keyword-ranking/README.md); the [source review and synthetic regression](evidence/2026-12-30/keyword-ranking-source-review.json) document a newly inspected domain-matching risk. No additional project; original revision equivalence and connected acceptance remain open.

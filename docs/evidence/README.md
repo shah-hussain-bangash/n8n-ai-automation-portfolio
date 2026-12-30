@@ -329,3 +329,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## PageSpeed and Core Web Vitals source controls — 29 December 2026
 
 [Read-only evidence](2026-12-29/pagespeed-source-control-review.json). Both **WF-07 PageSpeed Monitor** and **SEO - PageSpeed & Core Web Vitals Audit** are unpublished with no visible saved executions. Basic request uses mobile and null missing score. Detailed design notes specify mobile/desktop and field-data separation; sample caps and one-item batching with 1,500 ms interval were inspected. Parser returns data_unavailable for non-2xx or absent status; aggregate ok is based on the count of non-skipped results, not valid measurement coverage. Static finding only; no provider, performance, field-data or actual SEO claim.
+
+## Keyword ranking source controls — 30 December 2026
+
+[Read-only source review](2026-12-30/keyword-ranking-source-review.json) · [Local regression script](../../workflows/18-keyword-ranking/hostname-match-regression.mjs). **WF-08 Keyword Ranking** is unpublished with no visible saved executions. The Google query requests 100 results; the visible matcher uses substring matching. An isolated Node check found seven mismatches under a strict hostname policy (six unrelated/malformed cases and one policy-dependent subdomain); the proposed candidate passed nine of nine, plus separate subdomain opt-in. No new Google ranking measurement, native execution or production change.

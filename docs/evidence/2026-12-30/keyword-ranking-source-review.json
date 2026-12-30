@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "WF-08 Keyword Ranking",
+  "portfolioProject": 18,
+  "method": "Read-only signed-in n8n editor and execution history; isolated local Node regression",
+  "observations": {
+    "publication": "Unpublished; publish control disabled in observed editor",
+    "savedExecutions": "None visible",
+    "trigger": "When executed by another workflow (callable)",
+    "graph": [
+      "Callable trigger",
+      "Has Keyword?",
+      "SERP Search",
+      "Find Rank",
+      "Upsert Keyword_Rankings",
+      "Status OK"
+    ],
+    "alternateBranch": "Status Skipped",
+    "request": {
+      "method": "GET",
+      "engine": "google",
+      "queryParameter": "q",
+      "requestedDepth": 100,
+      "locationDeviceLanguage": "Not explicit in shown query parameters; provider defaults not verified"
+    },
+    "rankMatcher": {
+      "normalization": "Lowercase, remove leading http(s):// and www.",
+      "organicResults": "Array fallback to empty",
+      "link": "link or displayed_link",
+      "predicate": "target && link.includes(target)",
+      "position": "Numeric position or null",
+      "risk": "Substring matches hostname lookalikes, foreign paths/query strings, malformed URLs and userinfo. Subdomain acceptance is a separate policy decision."
+    },
+    "sheetWrite": {
+      "operation": "Append or Update Row",
+      "visibleMatchLabels": [
+        "date",
+        "keyword",
+        "Website_ID"
+      ],
+      "compositeMatching": "Not verified"
+    },
+    "errorHandling": "No distinct error node in rendered graph; complete error-handling behavior not established"
+  },
+  "localRegression": {
+    "scope": "Local Node synthetic reproduction of visible substring predicate, not execution of complete n8n workflow",
+    "cases": [
+      {
+        "id": "exact",
+        "url": "https://example.invalid/page",
+        "expected": true,
+        "observedSubstring": true,
+        "hostnameCandidate": true,
+        "candidatePassed": true
+      },
+      {
+        "id": "www",
+        "url": "https://www.example.invalid/",
+        "expected": true,
+        "observedSubstring": true,
+        "hostnameCandidate": true,
+        "candidatePassed": true
+      },
+      {
+        "id": "substring_suffix",
+        "url": "https://example.invalid.other.invalid/",
+        "expected": false,
+        "observedSubstring": true,
+        "hostnameCandidate": false,
+        "candidatePassed": true
+      },
+      {
+        "id": "substring_prefix",
+        "url": "https://notexample.invalid/",
+        "expected": false,
+        "observedSubstring": true,
+        "hostnameCandidate": false,
+        "candidatePassed": true
+      },
+      {
+        "id": "foreign_path",
+        "url": "https://other.invalid/example.invalid",
+        "expected": false,
+        "observedSubstring": true,
+        "hostnameCandidate": false,
+        "candidatePassed": true
+      },
+      {
+        "id": "foreign_query",
+        "url": "https://other.invalid/?site=example.invalid",
+        "expected": false,
+        "observedSubstring": true,
+        "hostnameCandidate": false,
+        "candidatePassed": true
+      },
+      {
+        "id": "subdomain_strict",
+        "url": "https://blog.example.invalid/",
+        "expected": false,
+        "observedSubstring": true,
+        "hostnameCandidate": false,
+        "candidatePassed": true
+      },
+      {
+        "id": "malformed",
+        "url": "example.invalid not a url",
+        "expected": false,
+        "observedSubstring": true,
+        "hostnameCandidate": false,
+        "candidatePassed": true
+      },
+      {
+        "id": "userinfo",
+        "url": "https://example.invalid@other.invalid/",
+        "expected": false,
+        "observedSubstring": true,
+        "hostnameCandidate": false,
+        "candidatePassed": true
+      }
+    ],
+    "originalFalsePositives": 7,
+    "candidatePassed": 9,
+    "candidateSubdomainOptIn": true
+  },
+  "interpretation": "Seven mismatches under declared strict-host policy: six unrelated or malformed URL cases plus one policy-dependent subdomain. Explicit subdomain opt-in passed separately. Candidate is an illustrative local test, not a production patch.",
+  "acceptanceNext": [
+    "Confirm target and subdomain policy",
+    "Validate URL parsing in actual n8n runtime",
+    "Distinguish provider failure, empty result and not-ranked state",
+    "Verify locale/device parameters and actual provider coverage",
+    "Verify composite upsert identity and collision behavior",
+    "Obtain matching source revision and connected acceptance with authorized test inputs"
+  ],
+  "limitations": [
+    "No provider calls, actual ranking results or native n8n execution",
+    "No full source export; historical portfolio export not confirmed equivalent",
+    "No production edits, activation or schedules changed",
+    "No credentials, private identifiers or customer data included"
+  ]
+}

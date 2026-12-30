@@ -45,3 +45,15 @@ Integrations: SerpApi, Google Sheets, Parent n8n workflow.
 ## Source
 
 Prepared from the owner-supplied export `WF-08 Keyword Ranking.json`. Existing in-workflow attribution and public reference links are retained where present; no sole-authorship claim is made for third-party templates or nodes. No production performance metrics or screenshots are claimed.
+
+## Source-control review — 30 December 2026
+
+[Sanitized source observations and local results](../../docs/evidence/2026-12-30/keyword-ranking-source-review.json) · [Synthetic regression](hostname-match-regression.mjs).
+
+The unpublished source has no visible saved executions. Its observed substring matcher can mistake unrelated URLs for the target domain. The illustrative strict-hostname candidate passes nine synthetic cases, including separate checks for misleading hostnames and path/query strings; subdomains require an explicit decision. The candidate is not a production patch or a verified native n8n solution. Run the isolated regression with Node.js:
+
+```sh
+node workflows/18-keyword-ranking/hostname-match-regression.mjs
+```
+
+Open acceptance: URL parser compatibility in n8n, subdomain policy, provider errors vs not-ranked, explicit locale/device policy, composite date/keyword/site identity and actual connected source revision. No live SERP results or production modification.
