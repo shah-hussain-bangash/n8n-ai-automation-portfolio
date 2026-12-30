@@ -66,9 +66,9 @@ def main():
         # Compare actual ownership and all ACL entries, not merely expected grants.
         result={}
         for name,sql in {
-         "schemas":"SELECT n.nspname,r.rolname,coalesce(ARRAY(SELECT x::text FROM unnest(n.nspacl) x ORDER BY x::text)::text,'') FROM pg_namespace n JOIN pg_roles r ON r.oid=n.nspowner WHERE n.nspname IN ('retry_lab','audit_lab') ORDER BY 1;",
-         "tables":"SELECT n.nspname,c.relname,r.rolname,coalesce(ARRAY(SELECT x::text FROM unnest(c.relacl) x ORDER BY x::text)::text,'') FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_roles r ON r.oid=c.relowner WHERE n.nspname IN ('retry_lab','audit_lab') AND c.relkind='r' ORDER BY 1,2;",
-         "functions":"SELECT n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),r.rolname,p.prosecdef,coalesce(p.proconfig::text,''),coalesce(ARRAY(SELECT x::text FROM unnest(p.proacl) x ORDER BY x::text)::text,''),pg_get_functiondef(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace JOIN pg_roles r ON r.oid=p.proowner WHERE n.nspname IN ('retry_lab','audit_lab') ORDER BY 1,2,3;"
+         "schemas":"SELECT n.nspname,r.rolname,coalesce(ARRAY(SELECT x::text FROM unnest(coalesce(n.nspacl,acldefault('n',n.nspowner))) x ORDER BY x::text)::text,'') FROM pg_namespace n JOIN pg_roles r ON r.oid=n.nspowner WHERE n.nspname IN ('retry_lab','audit_lab') ORDER BY 1;",
+         "tables":"SELECT n.nspname,c.relname,r.rolname,coalesce(ARRAY(SELECT x::text FROM unnest(coalesce(c.relacl,acldefault('r',c.relowner))) x ORDER BY x::text)::text,'') FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_roles r ON r.oid=c.relowner WHERE n.nspname IN ('retry_lab','audit_lab') AND c.relkind='r' ORDER BY 1,2;",
+         "functions":"SELECT n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),r.rolname,p.prosecdef,coalesce(p.proconfig::text,''),coalesce(ARRAY(SELECT x::text FROM unnest(coalesce(p.proacl,acldefault('f',p.proowner))) x ORDER BY x::text)::text,''),pg_get_functiondef(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace JOIN pg_roles r ON r.oid=p.proowner WHERE n.nspname IN ('retry_lab','audit_lab') ORDER BY 1,2,3;"
         }.items():result[name]=db(server,sql)
         return result
     def invoke(server,fn,*args,role=None):return db(server,call(fn,*args),role=role)
@@ -136,7 +136,9 @@ def main():
         stage="clean target restoration";restore_start=time.monotonic();restore(dst,archive,manifest)
         report["restore_command_seconds"]=round(time.monotonic()-restore_start,3)
         eq("all_nine_table_contents_exact",snapshot(dst),before)
-        eq("all_schema_table_function_acls_owners_and_definitions",acl(dst),before_acl)
+        actual_acl=acl(dst)
+        if actual_acl!=before_acl:report["acl_mismatch_categories"]=[k for k in before_acl if before_acl[k]!=actual_acl[k]]
+        eq("all_schema_table_function_acls_owners_and_definitions",actual_acl,before_acl)
         eq("target_excludes_post_backup_job",db(dst,"SELECT count(*) FROM retry_lab.job WHERE job_id='job-after-backup';"),"0")
         eq("source_retains_post_backup_job",db(src,"SELECT count(*) FROM retry_lab.job WHERE job_id='job-after-backup';"),"1")
         check("restored_worker_denied_raw_queue_tables",lambda:deny(dst,"retryworkera","SELECT * FROM retry_lab.job;"))
