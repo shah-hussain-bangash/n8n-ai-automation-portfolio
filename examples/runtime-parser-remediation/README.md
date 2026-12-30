@@ -1,0 +1,3 @@
+# Parser dependency remediation assessment
+
+Read-only container manifest tracing and live npm registry metadata assessment for the five unresolved HIGH finding tuples in the previous validated scan. The lab evaluates advisory-indicated domutils 4.1.0 and parse5 8.1.1 against all resolved direct parent declarations, then considers stable non-deprecated parent releases whose incoming declared ancestor ranges, Node engine, and registry integrity metadata are compatible. It does not install packages or patch versions, does not infer full transitive compatibility, and never grants release approval based on registry metadata. Missing or unsupported declarations require review. A parent candidate must undergo a reproducible lockfile rebuild, tests and exact-image scan.

@@ -1,0 +1,51 @@
+name: Runtime parser dependency compatibility
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/runtime-parser-remediation/**'
+      - 'scripts/trace_runtime_parser_parents.cjs'
+      - 'scripts/assess_runtime_parser_remediation.cjs'
+      - 'scripts/test_runtime_parser_remediation.cjs'
+      - '.github/workflows/runtime-parser-remediation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Test declared-range decision logic
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SEMVER_MODULE="$(npm root -g)/npm/node_modules/semver"
+          node scripts/test_runtime_parser_remediation.cjs
+      - name: Trace exact official image with network disabled
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/parser-review"
+          image="n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9"
+          docker pull --platform linux/amd64 "$image"
+          docker image inspect --format '{{.Id}}' "$image" > "$RUNNER_TEMP/parser-review/image-id.txt"
+          test "$(cat "$RUNNER_TEMP/parser-review/image-id.txt")" = 'sha256:689f92bd84f052f62afe0f51fb8308135c17fa77ac83831789a62f41ad0c1443'
+          docker run --rm --pull never --network none --cap-drop ALL --security-opt no-new-privileges --read-only --entrypoint node -i "$image" < scripts/trace_runtime_parser_parents.cjs > "$RUNNER_TEMP/parser-review/trace.json"
+      - name: Assess registry fixed versions and compatible parent upgrade paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SEMVER_MODULE="$(npm root -g)/npm/node_modules/semver"
+          node scripts/assess_runtime_parser_remediation.cjs "$RUNNER_TEMP/parser-review/trace.json" "$RUNNER_TEMP/parser-review/summary.json"
+      - name: Retain assessment evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: parser-compatibility-review
+          path: ${{ runner.temp }}/parser-review/
+          if-no-files-found: error
+          retention-days: 7
