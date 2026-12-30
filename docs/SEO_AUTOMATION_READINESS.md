@@ -91,4 +91,8 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 
 ## Coverage-aware reporting and error candidate
 
-[Inactive candidate](../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md) · [52/52 local checks](evidence/2026-12-30/seo-coverage-reporting-candidate.json). Project 38 independent candidate: reconcile expected scope, distinguish health and coverage, suppress test notifications across modes, retain unresolved P0, deduplicate normalized event identities without claiming durable persistence. Native and connected acceptance pending.
+[Inactive candidate](../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md) · [52/52 local checks](evidence/2026-12-30/seo-coverage-reporting-candidate.json). Project 38 independent candidate: reconcile expected scope, distinguish health and coverage, suppress test notifications across modes, retain unresolved P0, deduplicate normalized event identities without claiming durable persistence. Native rehearsal recorded below; connected acceptance pending.
+
+## Native coverage-aware reporting rehearsal
+
+[Verified native evidence](evidence/2026-12-30/seo-coverage-reporting-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52707434983). 15/15 checks (one inactive import and fourteen executions), 143 terminal assertions; 52 local tests repeated in CI. No notification, logging, provider calls or production changes.

@@ -452,4 +452,8 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 
 ## Coverage-aware SEO reporting and error candidate — 30 December 2026
 
-[Permanent evidence](2026-12-30/seo-coverage-reporting-candidate.json) · [Inactive example](../../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md). 52/52 exact Code-node local checks on synthetic data, coverage reconciliation, lifecycle and P0 review, all-mode test suppression, event replay/grouping. No native candidate execution, actual notification, logging or SEO outcome.
+[Permanent evidence](2026-12-30/seo-coverage-reporting-candidate.json) · [Inactive example](../../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md). 52/52 exact Code-node local checks on synthetic data, coverage reconciliation, lifecycle and P0 review, all-mode test suppression, event replay/grouping. No actual notification, logging or SEO outcome; native rehearsal below.
+
+## Native coverage-aware SEO reporting and error rehearsal — 30 December 2026
+
+[Permanent evidence](2026-12-30/seo-coverage-reporting-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52707434983). 15/15 checks, 143 terminal assertions, 52 local tests repeated in CI. No actual logging, notification, provider access or production change; dependency warnings noted.

@@ -37,4 +37,6 @@ Run `node test-fixtures.mjs` to execute the actual Code-node text with mocked in
 
 ## Coverage-aware reporting and error candidate — 30 December 2026
 
-[Inactive candidate](coverage-reporting-candidate/README.md) · [52/52 local checks](../../docs/evidence/2026-12-30/seo-coverage-reporting-candidate.json). Derived scope counts, severity separate from coverage, P0 review, all-mode test suppression, normalized event identity and group metadata. No actual notification, retry, persistence or native candidate execution.
+[Inactive candidate](coverage-reporting-candidate/README.md) · [52/52 local checks](../../docs/evidence/2026-12-30/seo-coverage-reporting-candidate.json). Derived scope counts, severity separate from coverage, P0 review, all-mode test suppression, normalized event identity and group metadata. No actual notification, retry or persistence; native rehearsal recorded below.
+
+[Native coverage reporting rehearsal](../../docs/evidence/2026-12-30/seo-coverage-reporting-native-n8n.json): 15/15 isolated checks, 143 terminal assertions; no connected acceptance.

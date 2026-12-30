@@ -1,0 +1,355 @@
+{
+  "recorded_date": "2026-12-30",
+  "observed_at_utc": "2026-12-30T08:00:47.5133593Z",
+  "observed_at_dubai": "2026-12-30T12:00:47+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52707434983",
+    "job_id": 163121179418,
+    "tested_commit": "8322ac97150b933c21d838c66a028d21525f3460",
+    "run_conclusion": "success",
+    "artifact_id": 18221514266,
+    "artifact_zip_sha256": "f07cc8651406afcac02377abc5ccb1fdabef5e9d4d9ff3495d6816b2157c987e",
+    "method": "Parsed native and local JSON from successful hosted job log; verified source fingerprint and artifact metadata; ZIP contents not independently downloaded."
+  },
+  "project": 38,
+  "workflow": "examples/seo-reporting-error-fixtures/coverage-reporting-candidate/workflow.json",
+  "scope": "Native isolated n8n synthetic coverage-aware reporting rehearsal only",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "7c8317592b099d3d6b16818dd11f9fc77e5d73e3c79eb31b9f2f58e54d6982bf",
+  "passes": 15,
+  "cases": [
+    {
+      "case": "inactive_original_round_trip",
+      "status": "passed",
+      "workflow_sha256": "7c8317592b099d3d6b16818dd11f9fc77e5d73e3c79eb31b9f2f58e54d6982bf",
+      "inactive": true
+    },
+    {
+      "case": "baseline",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "status": "incomplete_coverage",
+        "report.healthStatus": "critical_review",
+        "report.counters": {
+          "complete": 1,
+          "partial": 0,
+          "failed": 1,
+          "unavailable": 0,
+          "missing": 1
+        },
+        "report.portfolioScore": null,
+        "report.reportedScoreMean": 72,
+        "report.scoreCoverage": 1,
+        "report.observedResolvedIssues": 1,
+        "report.errorEventCount": 2,
+        "errors.0.occurrences": 2,
+        "errors.0.firstSeen": "2026-12-30T06:00:00Z",
+        "errors.0.lastSeen": "2026-12-30T06:03:00Z",
+        "errors.0.maxRetryCount": 2,
+        "alerts.0.severity": "P0",
+        "draftStatus": "test_suppressed",
+        "notificationDelivery": "not_attempted",
+        "logPersistence": "not_attempted",
+        "automaticRetries": 0
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "alert_test",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "draftStatus": "test_suppressed",
+        "status": "incomplete_coverage"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "portfolio_test",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "draftStatus": "test_suppressed",
+        "status": "incomplete_coverage"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "review_only",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "draftStatus": "review_required",
+        "notificationDelivery": "not_attempted"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "existing_critical",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "criticalReview.0.findingId": "fixture-issue-a",
+        "report.healthStatus": "critical_review",
+        "alerts.0.severity": "P1"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "resolved_anomaly",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "alerts.0.findingId": "fixture-issue-a",
+        "alerts.1.type": "error"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "identical_replay",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "report.duplicateReplayCount": 1,
+        "report.errorEventCount": 2,
+        "errors.0.occurrences": 2
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "distinct_http_status",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "report.errorGroupCount": 2,
+        "report.errorEventCount": 2,
+        "errors.0.occurrences": 1,
+        "errors.1.occurrences": 1
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "complete_critical",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "status": "complete_coverage",
+        "report.portfolioScore": null,
+        "report.healthStatus": "critical_review"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "complete_zero",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "status": "complete_coverage",
+        "report.portfolioScore": 0,
+        "report.healthStatus": "no_reported_alerts"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "all_failed",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "status": "all_failed",
+        "report.healthStatus": "failure_review",
+        "report.portfolioScore": null
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "conflicting_event",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "status": "invalid_input",
+        "report": null,
+        "alerts": [],
+        "errors": [],
+        "reason": "conflicting event replay"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_site",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "status": "invalid_input",
+        "report": null,
+        "alerts": [],
+        "errors": [],
+        "reason": "site outcome contract"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "malformed_http",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "sendEnabled": false,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-report-v1",
+        "status": "invalid_input",
+        "report": null,
+        "alerts": [],
+        "errors": [],
+        "reason": "error contract"
+      },
+      "terminal_node": "Reconcile reporting and error evidence",
+      "round_trip_inactive": true
+    }
+  ],
+  "assertion_count": 143,
+  "production_changes": false,
+  "provider_requests": 0,
+  "hosted_local": {
+    "passed": 52,
+    "failed": 0,
+    "cases": [
+      "baseline reconciled scope",
+      "test suppresses alert",
+      "test suppresses digest",
+      "test suppresses portfolio",
+      "disabled channel",
+      "review not delivery",
+      "no alert draft",
+      "existing P0 stays review but not new alert",
+      "not rechecked remains unresolved",
+      "resolved P0 no alert",
+      "resolved anomaly no new alert",
+      "unimportant P1 no alert",
+      "reopened P0 alert",
+      "replay dedup ignores raw fields",
+      "distinct URL distinct group",
+      "distinct HTTP status distinct group",
+      "out of order timestamps",
+      "downtime outranks timeout status",
+      "auth outranks rate limit status",
+      "rate limit transient",
+      "partial observation withheld score",
+      "unavailable observation distinct",
+      "complete and zero score",
+      "complete but score unavailable",
+      "complete coverage critical score withheld",
+      "failed status separate from coverage",
+      "missing coverage has warning status",
+      "all failed",
+      "missing all sites is incomplete",
+      "duplicate expected site",
+      "empty scope",
+      "duplicate site observation",
+      "unexpected site",
+      "partial score rejected",
+      "failed findings rejected",
+      "unknown lifecycle",
+      "duplicate issue",
+      "invalid evidence ID",
+      "duplicate anomaly",
+      "conflicting event replay",
+      "wrong run error",
+      "external URL",
+      "HTTP status string",
+      "negative retry",
+      "retry limit",
+      "impossible date",
+      "unsupported stage",
+      "invalid error event id",
+      "error batch limit",
+      "string test mode",
+      "unknown mode",
+      "upstream summary not trusted"
+    ]
+  },
+  "limitations": [
+    "Original inactive workflow plus thirteen temporary seed variants; exact terminal adapter retained. All inputs synthetic.",
+    "No original source equivalence, actual error-trigger wiring, notification, database persistence, upstream evidence validation, durable deduplication, provider acceptance or website changes.",
+    "Pinned runtime emitted dependency warnings; not a security assessment or SEO outcome."
+  ]
+}

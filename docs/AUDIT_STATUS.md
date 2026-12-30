@@ -126,4 +126,6 @@ No production workflows, schedules or provider quotas were changed during the au
 
 [Verified native evidence](evidence/2026-12-30/seo-atomic-storage-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52705988509). 14/14 checks (one inactive import and thirteen executions), 98 terminal assertions, plus independent 27/27 Code-node and 29/29 SQLite checks repeated on the hosted runner. No external database, real writes by n8n or production changes.
 
-[Coverage-aware SEO reporting and error candidate](../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md): [52/52 local checks](evidence/2026-12-30/seo-coverage-reporting-candidate.json). No native candidate execution, notification, logging or production change.
+[Coverage-aware SEO reporting and error candidate](../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md): [52/52 local checks](evidence/2026-12-30/seo-coverage-reporting-candidate.json). Native rehearsal recorded below; no notification, logging or production change.
+
+[Verified native evidence](evidence/2026-12-30/seo-coverage-reporting-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52707434983). 15/15 checks (one inactive import and fourteen executions), 143 terminal assertions; 52 local tests repeated in CI. No notification, logging, provider calls or production changes.

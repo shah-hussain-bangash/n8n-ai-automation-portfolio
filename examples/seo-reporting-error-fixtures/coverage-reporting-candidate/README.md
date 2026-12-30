@@ -20,8 +20,12 @@ Import [workflow.json](workflow.json) into disposable n8n with activation off an
 
 ## Verified evidence
 
-[52/52 local fixture checks](../../../docs/evidence/2026-12-30/seo-coverage-reporting-candidate.json) passed on 30 December 2026 (Dubai). Exact exported Code-node JavaScript executed under mocked input. Scope reconciliation, null/zero distinction, priority/lifecycle, test-mode suppression, event deduplication, distinct groups and normalized error validation are covered. Native candidate execution remains pending.
+[52/52 local fixture checks](../../../docs/evidence/2026-12-30/seo-coverage-reporting-candidate.json) passed on 30 December 2026 (Dubai). Exact exported Code-node JavaScript executed under mocked input. Scope reconciliation, null/zero distinction, priority/lifecycle, test-mode suppression, event deduplication, distinct groups and normalized error validation are covered. Native candidate rehearsal is recorded below.
 
 ## Limitations and remaining acceptance gates
 
 Expected scope and score/evidence/lifecycle declarations are fixture inputs, not verified upstream facts; no previous-period trend calculation. Severity policy is illustrative. Per-batch deduplication does not provide durable cross-run idempotency, persistent event logging, concurrency control or delivery acknowledgement. Raw error fields are excluded from outputs, not a validated ingestion or redaction service; input byte caps and real sensitive payload tests are not established. No actual Error Trigger linkage, SMTP delivery, PostgreSQL persistence, production execution, website or schedule change, or SEO traffic improvement. Verify these separately in authorized isolated environments before connected acceptance.
+
+## Native n8n rehearsal
+
+[Permanent evidence](../../../docs/evidence/2026-12-30/seo-coverage-reporting-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52707434983). 15/15 native checks (inactive import plus fourteen executions), 143 terminal assertions in disposable n8n 2.50.6; 52 local tests repeated in CI. No notifications or persistence. Connected acceptance remains pending; runtime dependency warnings noted.
