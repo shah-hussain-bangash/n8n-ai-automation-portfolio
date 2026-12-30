@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-30",
+  "scope": "single-build restricted candidate verification in progress; no deployment",
+  "implementation": "c168922a458e391c143be8886497246c253f97c4",
+  "run_id": 52727601487,
+  "job_id": 163188710531,
+  "observed_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build the restricted candidate and verify package-install controls",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Verify scanner and acquire one database snapshot",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Scan both images with identical flags and reconcile findings",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Verify all 12 native contracts against the same image ID",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Enforce final vulnerability gate",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Retain all scan and native evidence",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+      "status": "pending",
+      "conclusion": null
+    }
+  ],
+  "integrity_gate": {
+    "run_id": 52727601465,
+    "conclusion": "success"
+  },
+  "files_verified": 7,
+  "production_changes": false,
+  "production_acceptance": false,
+  "final_scan_counts_verified": false,
+  "final_native_totals_verified": false
+}
