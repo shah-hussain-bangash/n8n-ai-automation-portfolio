@@ -353,3 +353,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## SEO database storage source controls — 30 December 2026
 
 [Sanitized source review](2026-12-30/seo-database-storage-source-controls.json) · [Nine synthetic predicate checks](../../examples/advisory-storage-contract/storage-source-predicate-regression.mjs). **SEO - Database Storage** is unpublished with no visible saved executions. The first three inspected SQL nodes use conflict keys and show Connect to Postgres. Rendered graph routes invalid items toward SQL; terminal status checks only preparation validity and lists all six tables without per-table outcomes. Synthetic tests reproduce selected predicates; actual SQL, credentials, schema and connected writes remain unverified. No database connection or production change.
+
+## SEO error handler source controls — 30 December 2026
+
+[Sanitized source evidence](2026-12-30/seo-error-handler-source-controls.json) · [Twelve synthetic predicate checks](../../examples/seo-reporting-error-fixtures/error-source-predicate-regression.mjs). **SEO - Error Handler & Logger** is unpublished with no saved executions visible. Its error key omits URL/status; visible upsert increments occurrences on conflict and replaces latest severity/status without updating run/URL. Timeout suppression may override downtime; typed/redacted input and actual retry execution remain unverified. PostgreSQL node shows Connect to Postgres. Synthetic predicates are not live SQL or native execution. No notification or production change.

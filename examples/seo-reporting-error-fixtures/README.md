@@ -26,3 +26,7 @@ Run `node test-fixtures.mjs` to execute the actual Code-node text with mocked in
 ### Native n8n execution evidence
 
 [Successful native rehearsal](../../docs/evidence/2026-12-29/seo-analytics-native-n8n.json) verified the inactive round-trip import and one terminal execution in a temporary seeded copy preserving the exact Code-node parameters: repeated error deduplicated and test mode suppresses sending. The source fingerprint was verified against main. This is synthetic, isolated n8n 2.50.6 evidence only, not an original source export or connected production validation.
+
+## Cloud error handler source controls — 30 December 2026
+
+[Sanitized source observations](../../docs/evidence/2026-12-30/seo-error-handler-source-controls.json) · [Synthetic predicate regression](error-source-predicate-regression.mjs). The unpublished cloud source shows no saved executions. Its error key groups by site/workflow/node/type, not URL or HTTP status; repeated conflict increments occurrence count and does not update run/URL. Twelve synthetic checks reproduce severity precedence, key collisions, malformed inputs and non-idempotent event replay. The existing independent fixture instead groups normalized errors by stage/kind/status and validates unique event IDs. Run `node error-source-predicate-regression.mjs`. Actual retries, database connection/commit, redaction, full source and connected behavior remain unverified. No database write or notification.

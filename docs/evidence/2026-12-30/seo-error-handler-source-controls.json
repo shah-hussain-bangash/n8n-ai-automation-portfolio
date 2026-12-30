@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - Error Handler & Logger",
+  "portfolioProject": 38,
+  "method": "Read-only signed-in editor, rendered non-notification graph, normalization and SQL panels, execution history; synthetic Node reproduction",
+  "cloud": {
+    "publication": "Unpublished; Publish disabled",
+    "savedExecutions": "No executions found",
+    "graph": [
+      "When Called With Error Payload / On Workflow Error → Normalize Error Record",
+      "Normalize Error Record → Log Error To Database",
+      "Normalize Error Record → Important Failure?"
+    ],
+    "normalization": "Error Trigger payload sets run_id, website_id and URL null, retry_count 0; callable payload accepts numeric retry count without observed range check; raw error_message carried through without visible field redaction or length limit.",
+    "groupKey": "website_id or global + workflow or wf + node or node + error_type or err, joined by |; URL, HTTP status and execution/run identity not included",
+    "classification": "P1 for parsed HTTP >=500, 401/403 and selected reachability, certificate, downtime, noindex, robots or authentication patterns. P3 otherwise. Later rules force P3 for 429/408, or no parsed status plus rate limit/timeout/temporarily text. No P0 classification in observed code.",
+    "logging": {
+      "operation": "Execute Query with positional placeholders and expression-based comma-delimited parameters",
+      "connection": "Connect to Postgres displayed; execution continues on failure notice visible",
+      "conflict": "ON CONFLICT(error_key) increments occurrence_count, updates last_seen, message, status, retry count, severity and importance; does not update run, execution or affected URL in shown conflict clause",
+      "retry": "No retry loop observed in non-notification graph; retry count is metadata, not execution",
+      "outcome": "No connected durable logging or database write acknowledgment established"
+    }
+  },
+  "localRegression": {
+    "script": "examples/seo-reporting-error-fixtures/error-source-predicate-regression.mjs",
+    "passed": 12,
+    "failed": 0,
+    "scope": "Local selected-predicate reproduction; no actual SQL, n8n execution or notification",
+    "checks": [
+      "503 P1",
+      "401 P1",
+      "429 overrides auth type",
+      "no-code website unavailable + timeout becomes P3",
+      "ETIMEDOUT P1 without literal timeout",
+      "503oops parsed as server failure",
+      "non-string message throws",
+      "distinct URLs/statuses share error key",
+      "delimiter collision",
+      "missing site collapses into global key",
+      "negative numeric retry accepted",
+      "repeated conflict increments count rather than deduplicating event"
+    ]
+  },
+  "interpretation": "Grouping may be intentional at incident level, but source does not distinguish event replay from separate occurrences, and later updates can replace severity/status while retaining prior URL/run fields. Class precedence needs explicit policy. Raw errors may contain confidential content; no actual sensitive payload was retrieved or logged.",
+  "comparison": "Existing independent Project 38 uses normalized synthetic event IDs and stage/kind/status grouping with replay rejection; its previous local/native tests do not prove original workflow behavior.",
+  "acceptance": [
+    "Define incident grouping and separate event identity/atomic replay prevention; encode key components safely",
+    "Preserve first/last event metadata accurately and maintain event-level history where required",
+    "Normalize status, error message/type, retry counts and redact sensitive fields before storage",
+    "Confirm severity precedence, timeout versus downtime and strict status validation",
+    "Verify isolated PostgreSQL schema, binding, committed outcome and failure handling",
+    "Verify retry policy and actual parent error-trigger wiring separately",
+    "Obtain exact sanitized source and isolated native acceptance"
+  ],
+  "limitations": [
+    "No actual error payloads, SQL writes, provider calls, notifications, source export or production changes",
+    "Notification integration excluded; no credentials, private IDs or customer data included"
+  ]
+}
