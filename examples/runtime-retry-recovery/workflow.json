@@ -1,0 +1,75 @@
+{
+  "name": "Offline centralized retry and dead-letter rehearsal",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "00000000-0000-4000-8000-000000000701"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "JavaScript",
+        "jsCode": "return [{json:{\"fixtureOnly\":true,\"asOf\":\"2026-12-30T10:16:40.000Z\",\"events\":[{\"eventId\":\"e-1\",\"jobId\":\"job-a\",\"kind\":\"submit\",\"at\":\"2026-12-30T10:00:00.000Z\",\"mode\":\"read_only\"},{\"eventId\":\"e-2\",\"jobId\":\"job-a\",\"kind\":\"claim\",\"at\":\"2026-12-30T10:00:00.000Z\",\"leaseId\":\"lease-a\"},{\"eventId\":\"e-3\",\"jobId\":\"job-a\",\"kind\":\"fail\",\"at\":\"2026-12-30T10:00:01.000Z\",\"leaseId\":\"lease-a\",\"errorClass\":\"timeout\",\"outcome\":\"not_applied\"},{\"eventId\":\"e-4\",\"jobId\":\"job-a\",\"kind\":\"claim\",\"at\":\"2026-12-30T10:01:01.000Z\",\"leaseId\":\"lease-b\"},{\"eventId\":\"e-5\",\"jobId\":\"job-a\",\"kind\":\"fail\",\"at\":\"2026-12-30T10:01:02.000Z\",\"leaseId\":\"lease-b\",\"errorClass\":\"unavailable\",\"outcome\":\"not_applied\"},{\"eventId\":\"e-6\",\"jobId\":\"job-a\",\"kind\":\"claim\",\"at\":\"2026-12-30T10:06:02.000Z\",\"leaseId\":\"lease-c\"},{\"eventId\":\"e-7\",\"jobId\":\"job-a\",\"kind\":\"fail\",\"at\":\"2026-12-30T10:06:03.000Z\",\"leaseId\":\"lease-c\",\"errorClass\":\"timeout\",\"outcome\":\"not_applied\"}]}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Synthetic failure events",
+      "id": "00000000-0000-4000-8000-000000000702"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "JavaScript",
+        "jsCode": "// Fictional event replay only. No external actions, queue writes, or live credentials.\nconst x=$input.first().json;\nconst base={productionValidated:false,dispatchEnabled:false,externalEffects:0};\nconst reject=reason=>[{json:{...base,status:\"rejected\",reason,jobs:[],deadLetters:[],eligible:[]}}];\nconst validId=v=>typeof v===\"string\" && /^[a-z][a-z0-9-]{0,39}$/.test(v);\nconst time=v=>typeof v===\"string\" && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;\nconst iso=v=>new Date(v).toISOString();\nconst maxAttempts=3, maxRecoveries=1, leaseMs=120000, backoff=[60000,300000];\nconst kinds=[\"submit\",\"claim\",\"fail\",\"succeed\",\"expire\",\"recover\"];\nconst modes=[\"read_only\",\"idempotent_write\",\"non_idempotent\"];\nconst errors=[\"timeout\",\"rate_limited\",\"unavailable\",\"permanent\",\"auth\",\"unknown\"];\nconst retryable=new Set([\"timeout\",\"rate_limited\",\"unavailable\"]);\nif(!x||x.fixtureOnly!==true||!time(x.asOf)||!Array.isArray(x.events)||x.events.length>250)return reject(\"invalid_envelope\");\nconst jobs=new Map(),events=new Map(),history=[];\nlet last=0, duplicates=0;\nfunction project(e){\n  if(!e||typeof e!==\"object\"||Array.isArray(e)||!validId(e.eventId)||!validId(e.jobId)||!kinds.includes(e.kind)||!time(e.at))return null;\n  const p={eventId:e.eventId,jobId:e.jobId,kind:e.kind,at:e.at};\n  if(e.kind===\"submit\"){\n    if(!modes.includes(e.mode))return null;\n    p.mode=e.mode;\n  }\n  if([\"claim\",\"fail\",\"succeed\",\"expire\"].includes(e.kind)){\n    if(!validId(e.leaseId))return null;\n    p.leaseId=e.leaseId;\n  }\n  if(e.kind===\"fail\"){\n    if(!errors.includes(e.errorClass)||![\"not_applied\",\"unknown\"].includes(e.outcome))return null;\n    if(e.retryAfterSeconds!==undefined&&(!Number.isInteger(e.retryAfterSeconds)||e.retryAfterSeconds<0||e.retryAfterSeconds>3600||e.errorClass!==\"rate_limited\"))return null;\n    p.errorClass=e.errorClass;p.outcome=e.outcome;p.retryAfterSeconds=e.retryAfterSeconds??0;\n  }\n  if(e.kind===\"recover\"){\n    if(!validId(e.approvalId)||![\"confirmed_not_applied\",\"safe_idempotent\",\"confirmed_applied\"].includes(e.reconciliation))return null;\n    p.approvalId=e.approvalId;p.reconciliation=e.reconciliation;\n  }\n  return p;\n}\nconst usedLeases=new Set(), approvals=new Set();\nfunction terminal(j,state,reason){j.state=state;j.reason=reason;j.nextAt=null;j.leaseId=null;j.leaseUntil=null;}\nfunction failed(j,at,reason,outcome,delay=0){\n  if(j.mode===\"non_idempotent\"&&outcome===\"unknown\"){terminal(j,\"review_required\",\"ambiguous_outcome\");return;}\n  if(!retryable.has(reason)){terminal(j,\"dead_letter\",reason);return;}\n  if(j.attempt>=maxAttempts){terminal(j,\"dead_letter\",\"retry_exhausted\");return;}\n  j.state=\"retry_wait\";j.reason=reason;j.nextAt=iso(at+Math.max(backoff[j.attempt-1],delay*1000));j.leaseId=null;j.leaseUntil=null;\n}\nfor(const raw of x.events){\n  const p=project(raw);if(!p)return reject(\"invalid_event\");\n  const fingerprint=JSON.stringify(p), at=Date.parse(p.at);\n  if(events.has(p.eventId)){if(events.get(p.eventId)!==fingerprint)return reject(\"conflicting_replay\");duplicates++;continue;}\n  if(at<last||at>Date.parse(x.asOf))return reject(\"invalid_event_order\");\n  last=at;events.set(p.eventId,fingerprint);\n  let j=jobs.get(p.jobId);\n  if(p.kind===\"submit\"){\n    if(j||jobs.size>=50)return reject(\"duplicate_job_or_limit\");\n    j={jobId:p.jobId,mode:p.mode,state:\"pending\",attempt:0,generation:0,recoveries:0,nextAt:p.at,leaseId:null,leaseUntil:null,reason:null};\n    jobs.set(p.jobId,j);\n  }else{\n    if(!j)return reject(\"unknown_job\");\n    if(p.kind===\"claim\"){\n      if(![\"pending\",\"retry_wait\"].includes(j.state)||at<Date.parse(j.nextAt)||usedLeases.has(p.leaseId)||j.attempt>=maxAttempts)return reject(\"claim_not_allowed\");\n      usedLeases.add(p.leaseId);j.attempt++;j.state=\"leased\";j.nextAt=null;j.leaseId=p.leaseId;j.leaseUntil=iso(at+leaseMs);j.reason=null;\n    }else if(p.kind===\"recover\"){\n      if(![\"dead_letter\",\"review_required\"].includes(j.state)||approvals.has(p.approvalId)||j.recoveries>=maxRecoveries)return reject(\"recovery_not_allowed\");\n      if(j.mode===\"non_idempotent\"&&p.reconciliation===\"safe_idempotent\")return reject(\"unsafe_recovery\");\n      approvals.add(p.approvalId);\n      if(p.reconciliation===\"confirmed_applied\"){terminal(j,\"succeeded\",\"reconciled_applied\");}\n      else{j.recoveries++;j.generation++;j.attempt=0;j.state=\"pending\";j.nextAt=p.at;j.reason=\"approved_recovery\";}\n    }else{\n      if(j.state!==\"leased\"||p.leaseId!==j.leaseId)return reject(\"stale_lease\");\n      const expiry=Date.parse(j.leaseUntil);\n      if(p.kind===\"expire\"){if(at<expiry)return reject(\"lease_not_expired\");failed(j,at,\"timeout\",\"unknown\");}\n      else{\n        if(at>=expiry)return reject(\"lease_expired\");\n        if(p.kind===\"succeed\")terminal(j,\"succeeded\",null);\n        else failed(j,at,p.errorClass,p.outcome,p.retryAfterSeconds);\n      }\n    }\n  }\n  history.push({eventId:p.eventId,jobId:p.jobId,kind:p.kind,at:p.at,state:j.state,generation:j.generation,attempt:j.attempt});\n}\nconst rows=[...jobs.values()].sort((a,b)=>a.jobId.localeCompare(b.jobId));\nconst asOf=Date.parse(x.asOf);\nconst counts={pending:0,leased:0,retry_wait:0,succeeded:0,dead_letter:0,review_required:0};\nfor(const j of rows)counts[j.state]++;\nreturn [{json:{...base,status:\"fixture_evaluated\",asOf:x.asOf,policy:{maxAttempts,maxRecoveries,leaseSeconds:leaseMs/1000,backoffSeconds:backoff.map(v=>v/1000)},jobs:rows,counts,duplicates,history,deadLetters:rows.filter(j=>j.state===\"dead_letter\"||j.state===\"review_required\").map(j=>({jobId:j.jobId,state:j.state,reason:j.reason,generation:j.generation,attempt:j.attempt})),eligible:rows.filter(j=>[\"pending\",\"retry_wait\"].includes(j.state)&&Date.parse(j.nextAt)<=asOf).map(j=>({jobId:j.jobId,idempotencyKey:j.jobId,generation:j.generation,nextAt:j.nextAt})),expiredLeases:rows.filter(j=>j.state===\"leased\"&&Date.parse(j.leaseUntil)<=asOf).map(j=>({jobId:j.jobId,leaseId:j.leaseId,leaseUntil:j.leaseUntil}))}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "name": "Evaluate recovery policy",
+      "id": "00000000-0000-4000-8000-000000000703"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic failure events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic failure events": {
+      "main": [
+        [
+          {
+            "node": "Evaluate recovery policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

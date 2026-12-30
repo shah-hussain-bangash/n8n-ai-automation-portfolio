@@ -1,0 +1,4167 @@
+[
+  {
+    "name": "empty batch",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": []
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": [],
+      "duplicates": 0
+    }
+  },
+  {
+    "name": "pending is eligible",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "pending",
+      "eligible.0.jobId": "job-a",
+      "jobs.0.attempt": 0
+    }
+  },
+  {
+    "name": "claim lease",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "leased",
+      "jobs.0.leaseUntil": "2026-12-30T10:02:00.000Z",
+      "jobs.0.attempt": 1,
+      "eligible": []
+    }
+  },
+  {
+    "name": "successful first attempt",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "succeed",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "succeeded",
+      "counts.succeeded": 1,
+      "eligible": []
+    }
+  },
+  {
+    "name": "retry not yet due",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:01:00.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait",
+      "jobs.0.nextAt": "2026-12-30T10:01:01.000Z",
+      "eligible": []
+    }
+  },
+  {
+    "name": "retry eligible exactly at deadline",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:01:01.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait",
+      "eligible.0.idempotencyKey": "job-a"
+    }
+  },
+  {
+    "name": "retry claim",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:01:01.000Z",
+          "leaseId": "lease-b"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "leased",
+      "jobs.0.attempt": 2,
+      "jobs.0.leaseId": "lease-b"
+    }
+  },
+  {
+    "name": "second backoff",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:01:01.000Z",
+          "leaseId": "lease-b"
+        },
+        {
+          "eventId": "e-5",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:01:02.000Z",
+          "leaseId": "lease-b",
+          "errorClass": "unavailable",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait",
+      "jobs.0.nextAt": "2026-12-30T10:06:02.000Z"
+    }
+  },
+  {
+    "name": "exhaustion to dead letter",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:01:01.000Z",
+          "leaseId": "lease-b"
+        },
+        {
+          "eventId": "e-5",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:01:02.000Z",
+          "leaseId": "lease-b",
+          "errorClass": "unavailable",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-6",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:06:02.000Z",
+          "leaseId": "lease-c"
+        },
+        {
+          "eventId": "e-7",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:06:03.000Z",
+          "leaseId": "lease-c",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "dead_letter",
+      "deadLetters.0.reason": "retry_exhausted",
+      "jobs.0.attempt": 3,
+      "eligible": []
+    }
+  },
+  {
+    "name": "permanent error",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "permanent",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "dead_letter",
+      "deadLetters.0.reason": "permanent"
+    }
+  },
+  {
+    "name": "auth error no retry",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "auth",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "dead_letter",
+      "deadLetters.0.reason": "auth"
+    }
+  },
+  {
+    "name": "unknown error no retry",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "unknown",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "dead_letter"
+    }
+  },
+  {
+    "name": "rate limit longer than backoff",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "rate_limited",
+          "outcome": "not_applied",
+          "retryAfterSeconds": 300
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait",
+      "jobs.0.nextAt": "2026-12-30T10:05:01.000Z"
+    }
+  },
+  {
+    "name": "rate limit shorter than backoff",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "rate_limited",
+          "outcome": "not_applied",
+          "retryAfterSeconds": 2
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait",
+      "jobs.0.nextAt": "2026-12-30T10:01:01.000Z"
+    }
+  },
+  {
+    "name": "ambiguous non-idempotent review",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "non_idempotent"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "unknown"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "review_required",
+      "deadLetters.0.reason": "ambiguous_outcome",
+      "eligible": []
+    }
+  },
+  {
+    "name": "confirmed not applied retry non-idempotent",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "non_idempotent"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait"
+    }
+  },
+  {
+    "name": "idempotent ambiguous retry",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "idempotent_write"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "unknown"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait",
+      "eligible.0.idempotencyKey": "job-a"
+    }
+  },
+  {
+    "name": "expired lease detected without mutation",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:02:00.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "leased",
+      "expiredLeases.0.leaseId": "lease-a"
+    }
+  },
+  {
+    "name": "explicit expiration retry",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "expire",
+          "at": "2026-12-30T10:02:00.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait",
+      "jobs.0.nextAt": "2026-12-30T10:03:00.000Z"
+    }
+  },
+  {
+    "name": "non-idempotent expired lease review",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "non_idempotent"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "expire",
+          "at": "2026-12-30T10:02:00.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "review_required"
+    }
+  },
+  {
+    "name": "recovery preserves identity",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:01:01.000Z",
+          "leaseId": "lease-b"
+        },
+        {
+          "eventId": "e-5",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:01:02.000Z",
+          "leaseId": "lease-b",
+          "errorClass": "unavailable",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-6",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:06:02.000Z",
+          "leaseId": "lease-c"
+        },
+        {
+          "eventId": "e-7",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:06:03.000Z",
+          "leaseId": "lease-c",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-8",
+          "jobId": "job-a",
+          "kind": "recover",
+          "at": "2026-12-30T10:06:04.000Z",
+          "approvalId": "approval-a",
+          "reconciliation": "confirmed_not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "pending",
+      "jobs.0.generation": 1,
+      "jobs.0.attempt": 0,
+      "jobs.0.recoveries": 1,
+      "eligible.0.idempotencyKey": "job-a"
+    }
+  },
+  {
+    "name": "reconciled applied without resend",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "non_idempotent"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "unknown"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "recover",
+          "at": "2026-12-30T10:00:02.000Z",
+          "approvalId": "approval-a",
+          "reconciliation": "confirmed_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "succeeded",
+      "jobs.0.reason": "reconciled_applied",
+      "eligible": []
+    }
+  },
+  {
+    "name": "approval permits confirmed unapplied",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "non_idempotent"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "unknown"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "recover",
+          "at": "2026-12-30T10:00:02.000Z",
+          "approvalId": "approval-a",
+          "reconciliation": "confirmed_not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "pending",
+      "jobs.0.generation": 1
+    }
+  },
+  {
+    "name": "duplicate event no extra attempt",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait",
+      "duplicates": 1,
+      "jobs.0.attempt": 1
+    }
+  },
+  {
+    "name": "late exact replay no mutation",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait",
+      "duplicates": 1
+    }
+  },
+  {
+    "name": "privacy fields stripped",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only",
+          "password": "CANARY_PRIVATE_STRING"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied",
+          "message": "CANARY_PRIVATE_STRING",
+          "stack": "CANARY_PRIVATE_STRING"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "jobs.0.state": "retry_wait"
+    }
+  },
+  {
+    "name": "multiple jobs reconciled",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-b",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-b",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-b"
+        },
+        {
+          "eventId": "e-5",
+          "jobId": "job-a",
+          "kind": "succeed",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-6",
+          "jobId": "job-b",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-b",
+          "errorClass": "auth",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "fixture_evaluated",
+      "counts.succeeded": 1,
+      "counts.dead_letter": 1,
+      "deadLetters.0.jobId": "job-b"
+    }
+  },
+  {
+    "name": "fixture mode required",
+    "input": {
+      "fixtureOnly": false,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_envelope",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "invalid clock",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "today",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_envelope",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "invalid events type",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": {}
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_envelope",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "event limit",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_envelope",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "future event",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:16:41.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_event_order",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "nonmonotonic new event",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:05.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:04.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_event_order",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "event ID conflict",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "idempotent_write"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "conflicting_replay",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "duplicate submit",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:01.000Z",
+          "mode": "read_only"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "duplicate_job_or_limit",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "unknown job",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "unknown_job",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "invalid mode",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "unverified"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_event",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "invalid failure class",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "private",
+          "outcome": "not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_event",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "invalid retry hint",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "rate_limited",
+          "outcome": "not_applied",
+          "retryAfterSeconds": 3601
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_event",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "retry hint on other error",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied",
+          "retryAfterSeconds": 50
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_event",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "early retry",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:01:00.000Z",
+          "leaseId": "lease-b"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "claim_not_allowed",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "claim while leased",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-b"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "claim_not_allowed",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "reuse lease identifier",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:01:01.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "claim_not_allowed",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "wrong acknowledgement",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "succeed",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-b"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "stale_lease",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "late acknowledgement",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "succeed",
+          "at": "2026-12-30T10:02:00.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "lease_expired",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "early expiry",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "expire",
+          "at": "2026-12-30T10:01:59.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "lease_not_expired",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "late acknowledgement from old lease",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:01:01.000Z",
+          "leaseId": "lease-b"
+        },
+        {
+          "eventId": "e-5",
+          "jobId": "job-a",
+          "kind": "succeed",
+          "at": "2026-12-30T10:01:02.000Z",
+          "leaseId": "lease-a"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "stale_lease",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "claim terminal state",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "permanent",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:02.000Z",
+          "leaseId": "lease-b"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "claim_not_allowed",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "recover active job",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "recover",
+          "at": "2026-12-30T10:00:01.000Z",
+          "approvalId": "approval-a",
+          "reconciliation": "confirmed_not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "recovery_not_allowed",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "ambiguous recovery unsafe",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "non_idempotent"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "unknown"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "recover",
+          "at": "2026-12-30T10:00:02.000Z",
+          "approvalId": "approval-a",
+          "reconciliation": "safe_idempotent"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "unsafe_recovery",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "approval mandatory",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "non_idempotent"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "timeout",
+          "outcome": "unknown"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "recover",
+          "at": "2026-12-30T10:00:02.000Z",
+          "approvalId": "",
+          "reconciliation": "confirmed_not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_event",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "recovery limit",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "lease-a"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:01.000Z",
+          "leaseId": "lease-a",
+          "errorClass": "permanent",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-a",
+          "kind": "recover",
+          "at": "2026-12-30T10:00:02.000Z",
+          "approvalId": "approval-a",
+          "reconciliation": "confirmed_not_applied"
+        },
+        {
+          "eventId": "e-5",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:02.000Z",
+          "leaseId": "lease-b"
+        },
+        {
+          "eventId": "e-6",
+          "jobId": "job-a",
+          "kind": "fail",
+          "at": "2026-12-30T10:00:03.000Z",
+          "leaseId": "lease-b",
+          "errorClass": "auth",
+          "outcome": "not_applied"
+        },
+        {
+          "eventId": "e-7",
+          "jobId": "job-a",
+          "kind": "recover",
+          "at": "2026-12-30T10:00:04.000Z",
+          "approvalId": "approval-b",
+          "reconciliation": "confirmed_not_applied"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "recovery_not_allowed",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "invalid lease ID",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-a",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-a",
+          "kind": "claim",
+          "at": "2026-12-30T10:00:00.000Z",
+          "leaseId": "CANARY_PRIVATE_STRING"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_event",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  },
+  {
+    "name": "job limit",
+    "input": {
+      "fixtureOnly": true,
+      "asOf": "2026-12-30T10:16:40.000Z",
+      "events": [
+        {
+          "eventId": "e-1",
+          "jobId": "job-0",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:00.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-2",
+          "jobId": "job-1",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:01.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-3",
+          "jobId": "job-2",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:02.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-4",
+          "jobId": "job-3",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:03.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-5",
+          "jobId": "job-4",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:04.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-6",
+          "jobId": "job-5",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:05.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-7",
+          "jobId": "job-6",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:06.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-8",
+          "jobId": "job-7",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:07.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-9",
+          "jobId": "job-8",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:08.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-10",
+          "jobId": "job-9",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:09.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-11",
+          "jobId": "job-10",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:10.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-12",
+          "jobId": "job-11",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:11.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-13",
+          "jobId": "job-12",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:12.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-14",
+          "jobId": "job-13",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:13.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-15",
+          "jobId": "job-14",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:14.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-16",
+          "jobId": "job-15",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:15.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-17",
+          "jobId": "job-16",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:16.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-18",
+          "jobId": "job-17",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:17.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-19",
+          "jobId": "job-18",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:18.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-20",
+          "jobId": "job-19",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:19.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-21",
+          "jobId": "job-20",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:20.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-22",
+          "jobId": "job-21",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:21.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-23",
+          "jobId": "job-22",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:22.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-24",
+          "jobId": "job-23",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:23.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-25",
+          "jobId": "job-24",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:24.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-26",
+          "jobId": "job-25",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:25.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-27",
+          "jobId": "job-26",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:26.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-28",
+          "jobId": "job-27",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:27.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-29",
+          "jobId": "job-28",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:28.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-30",
+          "jobId": "job-29",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:29.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-31",
+          "jobId": "job-30",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:30.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-32",
+          "jobId": "job-31",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:31.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-33",
+          "jobId": "job-32",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:32.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-34",
+          "jobId": "job-33",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:33.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-35",
+          "jobId": "job-34",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:34.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-36",
+          "jobId": "job-35",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:35.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-37",
+          "jobId": "job-36",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:36.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-38",
+          "jobId": "job-37",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:37.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-39",
+          "jobId": "job-38",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:38.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-40",
+          "jobId": "job-39",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:39.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-41",
+          "jobId": "job-40",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:40.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-42",
+          "jobId": "job-41",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:41.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-43",
+          "jobId": "job-42",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:42.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-44",
+          "jobId": "job-43",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:43.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-45",
+          "jobId": "job-44",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:44.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-46",
+          "jobId": "job-45",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:45.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-47",
+          "jobId": "job-46",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:46.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-48",
+          "jobId": "job-47",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:47.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-49",
+          "jobId": "job-48",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:48.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-50",
+          "jobId": "job-49",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:49.000Z",
+          "mode": "read_only"
+        },
+        {
+          "eventId": "e-51",
+          "jobId": "job-50",
+          "kind": "submit",
+          "at": "2026-12-30T10:00:50.000Z",
+          "mode": "read_only"
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "reason": "duplicate_job_or_limit",
+      "jobs": [],
+      "deadLetters": [],
+      "eligible": []
+    }
+  }
+]
