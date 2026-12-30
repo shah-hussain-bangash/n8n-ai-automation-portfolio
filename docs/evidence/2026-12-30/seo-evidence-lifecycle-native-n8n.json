@@ -1,0 +1,186 @@
+{
+  "recorded_date": "2026-12-30",
+  "observed_at_utc": "2026-12-30T07:33:31.2837046Z",
+  "observed_at_dubai": "2026-12-30T11:33:31+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52703583392",
+    "job_id": 163108594418,
+    "tested_commit": "fd193db91b90a347ec7581d184508a4944116249",
+    "job_conclusion": "success",
+    "artifact_id": 18220518126,
+    "artifact_zip_sha256": "5c8083fa5f5a6bfb9414fb9fa441f869b3210d37c3b2895a973a1eaeff53eccb",
+    "method": "Parsed native JSON from successful hosted job log; artifact metadata and original source fingerprint verified."
+  },
+  "project": 35,
+  "workflow": "examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/workflow.json",
+  "scope": "Native isolated n8n synthetic scoring lifecycle rehearsal only",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "387358e977139d95ca017f65606ebe49c191eb85da67810d1565600574d1d8ca",
+  "passes": 13,
+  "cases": [
+    {
+      "case": "inactive_original_round_trip",
+      "status": "passed",
+      "workflow_sha256": "387358e977139d95ca017f65606ebe49c191eb85da67810d1565600574d1d8ca",
+      "inactive": true
+    },
+    {
+      "case": "baseline",
+      "status": "passed",
+      "assertions": {
+        "status": "fixture_review",
+        "reviewOnly": true,
+        "score.status": "complete_fixture",
+        "score.overall": 93.5,
+        "score.scoreDelta": 0.5,
+        "score.equivalentScope": true,
+        "current.representedWeight": 100,
+        "current.categories.technical.observedPenalty": 20,
+        "severityCounts.P1": 1,
+        "lifecycle.0.state": "worsened",
+        "lifecycle.1.state": "reopened",
+        "lifecycle.1.suppliedHistory.resolvedAt": "2026-12-20",
+        "lifecycle.2.state": "newly_observed",
+        "lifecycle.3.state": "resolved_explicit_recheck",
+        "lifecycle.3.recheckEvidenceId": "fixture-current-1",
+        "metrics.anomalies.0.status": "decline_review",
+        "metrics.anomalies.1.status": "decline_review"
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "sole_category",
+      "status": "passed",
+      "assertions": {
+        "score.status": "incomplete",
+        "score.overall": null,
+        "current.representedWeight": 5,
+        "current.categories.conversion.score": 100
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "missing_recheck",
+      "status": "passed",
+      "assertions": {
+        "score.overall": null,
+        "lifecycle.3.state": "not_rechecked",
+        "current.categories.technical.checked": 1
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "changed_scope",
+      "status": "passed",
+      "assertions": {
+        "score.equivalentScope": false,
+        "score.scoreDelta": null,
+        "lifecycle.3.state": "not_rechecked"
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_result",
+      "status": "passed",
+      "assertions": {
+        "score.overall": null,
+        "current.invalidResponses": 1,
+        "current.categories.technical.observedPenalty": 0
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "critical_current",
+      "status": "passed",
+      "assertions": {
+        "score.status": "critical_review",
+        "score.overall": null,
+        "score.currentP0": 1,
+        "current.representedWeight": 100
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "critical_prior_pending",
+      "status": "passed",
+      "assertions": {
+        "score.status": "critical_review",
+        "score.pendingP0": 1,
+        "score.overall": null,
+        "lifecycle.3.state": "not_rechecked"
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "critical_prior_resolved",
+      "status": "passed",
+      "assertions": {
+        "score.pendingP0": 0,
+        "score.status": "complete_fixture",
+        "score.scoreDelta": null,
+        "lifecycle.3.state": "resolved_explicit_recheck"
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "same_run",
+      "status": "passed",
+      "assertions": {
+        "score.equivalentScope": false,
+        "score.scoreDelta": null,
+        "lifecycle.3.state": "not_rechecked"
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "invalid_history",
+      "status": "passed",
+      "assertions": {
+        "historyStatus": "invalid",
+        "lifecycle.1.state": "newly_observed"
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "zero_baseline",
+      "status": "passed",
+      "assertions": {
+        "metrics.comparison": "comparable",
+        "metrics.anomalies.0.status": "zero_baseline",
+        "metrics.anomalies.0.relativeChange": null,
+        "metrics.anomalies.1.status": "zero_baseline"
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "missing_baseline",
+      "status": "passed",
+      "assertions": {
+        "metrics.previous.status": "not_supplied",
+        "metrics.comparison": "not_comparable",
+        "metrics.anomalies": []
+      },
+      "terminal_node": "Reconcile score and issue lifecycle",
+      "round_trip_inactive": true
+    }
+  ],
+  "assertion_count": 54,
+  "production_changes": false,
+  "provider_requests": 0,
+  "limitations": [
+    "Original workflow and eleven temporary seeded variants use synthetic check plans, observations, history and metric envelopes; exact terminal Code node preserved.",
+    "Illustrative policy, no actual site score, issue resolution, persisted history, provider data, ranking outcome, source equivalence or production acceptance.",
+    "Pinned runtime installation emitted dependency warnings; functional rehearsal only, not security assessment."
+  ]
+}

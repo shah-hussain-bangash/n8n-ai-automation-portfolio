@@ -39,4 +39,6 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 
 ## Inactive evidence-based scoring and lifecycle candidate — 30 December 2026
 
-[Candidate and setup](evidence-lifecycle-candidate/README.md) · [40/40 verified local checks](../../docs/evidence/2026-12-30/seo-evidence-lifecycle-candidate.json). Explicit check plan, unique evidence observations, fixed penalties, complete coverage gate, critical issue precedence, equivalent-scope explicit recheck, supplied reopened history and matched metric windows. No live site scores or production changes. Native and connected acceptance pending.
+[Candidate and setup](evidence-lifecycle-candidate/README.md) · [40/40 verified local checks](../../docs/evidence/2026-12-30/seo-evidence-lifecycle-candidate.json). Explicit check plan, unique evidence observations, fixed penalties, complete coverage gate, critical issue precedence, equivalent-scope explicit recheck, supplied reopened history and matched metric windows. No live site scores or production changes. Native rehearsal is recorded below; connected acceptance remains pending.
+
+[Native evidence-based scoring candidate](../../docs/evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json): 13/13 isolated native checks (original inactive import plus twelve executions), 54 terminal assertions. [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52703583392). No actual site scores, historical persistence or connected acceptance.

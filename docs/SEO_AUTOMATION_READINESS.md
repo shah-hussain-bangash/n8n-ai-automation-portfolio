@@ -67,4 +67,8 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 
 ## Evidence-based scoring and lifecycle candidate — 30 December 2026
 
-[Project 35 inactive candidate](../examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/README.md) · [40/40 local synthetic cases](evidence/2026-12-30/seo-evidence-lifecycle-candidate.json). Scores withheld on incomplete or critical evidence; exact check identities and comparable passing recheck prevent absence-based resolution, with validated synthetic reopened history and distinct metric baseline status. Weights and penalties are illustrative. No site score, actual issue resolution or production change. Native and connected acceptance pending.
+[Project 35 inactive candidate](../examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/README.md) · [40/40 local synthetic cases](evidence/2026-12-30/seo-evidence-lifecycle-candidate.json). Scores withheld on incomplete or critical evidence; exact check identities and comparable passing recheck prevent absence-based resolution, with validated synthetic reopened history and distinct metric baseline status. Weights and penalties are illustrative. No site score, actual issue resolution or production change. Native rehearsal is recorded below; connected acceptance remains pending.
+
+## Native evidence-based scoring and lifecycle rehearsal
+
+[Verified native evidence](evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52703583392). 13/13 checks (one inactive import plus twelve executions), 54 terminal assertions; source fingerprint matches the 40 local checks. No live scores, actual issue resolution, persisted history or production change. Connected acceptance remains open.

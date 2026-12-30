@@ -114,4 +114,6 @@ No production workflows, schedules or provider quotas were changed during the au
 
 [Native raw performance candidate evidence](evidence/2026-12-30/seo-raw-performance-native-n8n.json): 13/13 isolated native checks and 55 terminal assertions, no provider requests. Separate from earlier local/source-control counts.
 
-[Evidence-based scoring and lifecycle candidate](../examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/README.md): [40/40 local checks](evidence/2026-12-30/seo-evidence-lifecycle-candidate.json) for Project 35. Coverage and critical gates, explicit recheck and synthetic history; native/provider acceptance pending. No live score or resolution.
+[Evidence-based scoring and lifecycle candidate](../examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/README.md): [40/40 local checks](evidence/2026-12-30/seo-evidence-lifecycle-candidate.json) for Project 35. Coverage and critical gates, explicit recheck and synthetic history; native evidence is recorded below; provider acceptance remains pending. No live score or resolution.
+
+[Native evidence-based scoring and lifecycle](evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json): 13/13 isolated native checks and 54 terminal assertions, no provider requests. Separate from earlier local/source-control counts.

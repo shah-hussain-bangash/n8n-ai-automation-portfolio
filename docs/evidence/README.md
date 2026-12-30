@@ -429,3 +429,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Inactive SEO scoring and lifecycle candidate — 30 December 2026
 
 [40/40 local synthetic checks](2026-12-30/seo-evidence-lifecycle-candidate.json) · [Candidate](../../examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/README.md). Exact Code-node tests on fictional plans, observations, history and metric envelopes: coverage gates, P0 precedence, stable identity, recheck lifecycle, and comparable windows. No native candidate execution, actual scores or production change.
+
+## Native SEO evidence-based scoring and lifecycle candidate — 30 December 2026
+
+[Sanitized permanent evidence](2026-12-30/seo-evidence-lifecycle-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52703583392). 13/13 checks in disposable n8n 2.50.6: one original inactive import and twelve executions; 54 terminal assertions. Exact terminal adapter, same source fingerprint as local tests. No actual score, issue resolution, provider calls, traffic outcome or production change. Dependency warnings; not a security audit.

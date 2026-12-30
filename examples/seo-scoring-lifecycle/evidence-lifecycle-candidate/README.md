@@ -35,8 +35,14 @@ Import [workflow.json](workflow.json) into disposable n8n and keep inactive. Man
 node test-fixtures.mjs
 ```
 
-[Recorded verification](../../../docs/evidence/2026-12-30/seo-evidence-lifecycle-candidate.json): 40/40 passing local tests against the exact exported seed and terminal Code-node text using mocked n8n input; workflow SHA-256 retained. Native candidate execution and connected acceptance remain pending.
+[Recorded verification](../../../docs/evidence/2026-12-30/seo-evidence-lifecycle-candidate.json): 40/40 passing local tests against the exact exported seed and terminal Code-node text using mocked n8n input; workflow SHA-256 retained. Native candidate execution is recorded below; connected acceptance remains pending.
 
 ## Limits
 
 All plans, evidence IDs, outcomes, history and provider totals are fictional supplied inputs. Completing the selected fixture does not establish actual website audit coverage, objective SEO score, verified issues, conversion attribution, ranking or traffic uplift. This policy is an illustrative design choice, not an industry benchmark; category weights and penalties require owner acceptance. Real integration needs independent audit-scope validation, source evidence, persisted history/replay and recheck controls, and data provenance. No actual remediation or source change.
+
+## Native n8n rehearsal — 30 December 2026
+
+[Permanent evidence](../../../docs/evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52703583392). Disposable n8n 2.50.6 passed **13/13 checks**: one inactive original round-trip import and twelve terminal executions with 54 assertions. Eleven temporary variants change only the synthetic seed, preserving exact terminal Code node and graph. Source fingerprint matches the 40 local tests. No provider calls or production changes. Dependency warnings observed; not a security audit.
+
+Reproduce from the repository root with `python3 scripts/check_evidence_lifecycle_runtime.py` in disposable n8n 2.50.6; `--preflight` prepares variants without native execution.
