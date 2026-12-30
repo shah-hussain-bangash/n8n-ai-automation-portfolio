@@ -143,7 +143,8 @@ def main():
             check("native_retry_dedup_receipt",admin("SELECT state||','||attempts||','||(SELECT count(*) FROM audit_lab.fixture_receiver) FROM audit_lab.alert_outbox WHERE transition='opened';")=="sent,2,1")
             check("native_resolution_delivery",execute(resolution)["result"]=="sent")
             check("native_final_outbox",admin("SELECT count(*) FROM audit_lab.alert_outbox WHERE state='sent';")=="2" and admin("SELECT count(*) FROM audit_lab.fixture_receiver;")=="2")
-            check("native_final_audit_history",json.loads(admin("SELECT audit_lab.audit_history();"))==baseline["events"]+payload["events"])
+            stage="native_final_audit_history"
+            check("native_final_audit_history",json.loads(admin("SET search_path TO audit_lab,pg_catalog; SELECT audit_lab.audit_history();"))==baseline["events"]+payload["events"])
         report.update(status="passed",passed=len(checks),expected=25,checks=checks)
         assert len(checks)==25
     except Exception as e:
