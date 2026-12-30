@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - GA4 Analytics Audit",
+  "project": 34,
+  "method": "Read-only visible request and selected code review; isolated synthetic predicate checks.",
+  "native_execution_history": "No executions found in visible history.",
+  "observations": {
+    "gate": "ga4_enabled is true and ga4_property_id is not empty",
+    "requests": "Two read-only runReport POSTs, two named relative ranges 28daysAgo–1daysAgo and 56daysAgo–29daysAgo, 30-second timeout.",
+    "summary": {
+      "dimension": "sessionDefaultChannelGroup",
+      "limit": 100,
+      "metrics": [
+        "sessions",
+        "totalUsers",
+        "newUsers",
+        "screenPageViews",
+        "engagedSessions",
+        "engagementRate",
+        "averageSessionDuration",
+        "conversions"
+      ]
+    },
+    "landing": {
+      "dimension": "landingPagePlusQueryString",
+      "limit": 50,
+      "metrics": [
+        "sessions",
+        "conversions"
+      ],
+      "order": "sessions descending"
+    },
+    "analysis": "Checks summary status, then sums each metric across all rows; landing output first 50 page/session rows; downstream comparison note."
+  },
+  "gaps": [
+    "Date range and channel not used in selected aggregation; mixed periods can be reported as current, no organic subtotal.",
+    "Rates and averages summed; low engagement uses unweighted row average.",
+    "User subtotals added across breakdowns without deduplication.",
+    "Landing status not checked; error becomes empty rows; period and conversion metric not retained.",
+    "Missing headers produce null summary values; malformed numeric values become zero; zero rows with headers flag no sessions.",
+    "No explicit scope/coverage validation or proof of actual qualified enquiries."
+  ],
+  "synthetic_checks": {
+    "passed": 14,
+    "total": 14,
+    "script": "examples/analytics-audit-comparison/ga4-source-predicate-regression.mjs",
+    "meaning": "Selected predicates reproduced on fictional rows, including expected gap cases; not native or provider acceptance."
+  },
+  "pending": [
+    "Separate periods and channels using returned dimension headers; validate coverage and metric definitions.",
+    "Use authoritative totals or valid weighted/nonadditive aggregations; preserve missing/failed state and validate landing scope.",
+    "Verify actual connected responses, original safe export and independently confirmed CRM outcomes."
+  ],
+  "limitations": [
+    "No GA4 calls made by this source review.",
+    "No production changes or schedule modifications; independent Project 34 remains distinct."
+  ]
+}

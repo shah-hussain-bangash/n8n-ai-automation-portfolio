@@ -373,3 +373,11 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Search Console audit source controls — 30 December 2026
 
 [Sanitized source evidence](2026-12-30/seo-gsc-source-controls.json) · [Fourteen synthetic predicate checks](../../examples/analytics-audit-comparison/gsc-source-predicate-regression.mjs). Two query-page requests use a 500-row cap and final data over adjacent 28-day windows. Previous status is not tested; missing rows default to zero, and absent sample rows can be marked lost. Seven-day/day bounds are prepared but corresponding requests were not visible. No saved executions; local tests do not prove provider data, rankings or property totals. No production change.
+
+## Third scheduled Pinterest GA4 run — 30 December 2026
+
+[Sanitized new evidence](2026-12-30/pinterest-third-scheduled-run.json). Schedule output confirms 30 December 2026 10:00:00 Asia/Dubai (UTC+04:00); succeeded in 3.159 seconds. The five scheduled branch steps were visible, GA4 report metadata confirmed Asia/Dubai and the reconciliation recorded 17–29 December with `no_report_rows`. Publication remains independently unverified; no inference of absent actual visits or qualified enquiries, no raw metrics, IDs or credentials. No changes to the schedule or campaign.
+
+## GA4 audit source controls — 30 December 2026
+
+[Sanitized source evidence](2026-12-30/seo-ga4-source-controls.json) · [Fourteen synthetic checks](../../examples/analytics-audit-comparison/ga4-source-predicate-regression.mjs). Selected code sums all rows from two periods and all channel groups, including rates and average durations; user counts are added. Landing response errors can appear empty and no organic subtotal is returned. No saved executions visible; no provider calls or production changes for the SEO audit.

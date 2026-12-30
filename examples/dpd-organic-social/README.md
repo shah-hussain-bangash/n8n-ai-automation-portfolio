@@ -429,3 +429,7 @@ On 28 December 2026 at 10:00:00 Dubai time, the n8n Cloud schedule triggered and
 ### Second scheduled Pinterest GA4 run (29 December 2026)
 
 The daily schedule triggered at 10:00:00 Asia/Dubai (+04:00) and succeeded in 3.37 seconds. The approved-date guard, launch window, GA4 read and reconciliation were recorded in the execution log. The report covered 17–28 December and returned `no_report_rows`. This verifies report delivery, not Pinterest publication or absence of actual traffic. The publication state remains independently unverified. [Sanitized execution evidence](../../docs/evidence/README.md#second-scheduled-pinterest-ga4-run--29-december-2026). Production was unchanged.
+
+### Third scheduled Pinterest GA4 run (30 December 2026)
+
+[Sanitized evidence](../../docs/evidence/2026-12-30/pinterest-third-scheduled-run.json). Triggered 10:00 Dubai; succeeded in 3.159 seconds; 17–29 December window; `no_report_rows`. Pinterest publication remains independently unverified. No changes to production or campaign.

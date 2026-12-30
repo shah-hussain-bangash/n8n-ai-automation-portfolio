@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "DPD Organic Social Phase 23 - Pinterest Draft Measurement",
+  "trigger": "Phase 27 daily schedule",
+  "trigger_timestamp": "2026-12-30T10:00:00.000+04:00",
+  "execution_status": "Succeeded",
+  "duration_seconds": 3.159,
+  "scheduled_branch": [
+    "daily schedule",
+    "approved dates only",
+    "build launch window",
+    "read-only GA4 social report",
+    "reconcile scheduled campaign IDs"
+  ],
+  "reporting_window": {
+    "start": "2026-12-17",
+    "end": "2026-12-29",
+    "report_timezone": "Asia/Dubai"
+  },
+  "reconciliation": "no_report_rows",
+  "publication": "schedule confirmed, publication independently unverified",
+  "limitations": "No matching report rows does not establish absent visits, authentic human traffic, publication, or enquiries. No private identifiers, credentials, or raw analytics payload included.",
+  "production_change": "None"
+}

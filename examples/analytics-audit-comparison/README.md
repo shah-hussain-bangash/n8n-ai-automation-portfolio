@@ -42,3 +42,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ## Cloud GSC audit source controls — 30 December 2026
 
 [Sanitized source observations](../../docs/evidence/2026-12-30/seo-gsc-source-controls.json) · [Synthetic predicate regression](gsc-source-predicate-regression.mjs). Run `node gsc-source-predicate-regression.mjs` for fourteen isolated cases. The source requests two 500-row query-page samples for adjacent 28-day periods; it checks current but not prior HTTP status. Prior errors can become zero subtotals, and absent sampled rows can be labeled lost. Seven-day and daily dates are prepared but no separate request was visible. Actual property scope, coverage, provider responses and source export remain unverified. No production modification.
+
+## Cloud GA4 audit source controls — 30 December 2026
+
+[Sanitized source observations](../../docs/evidence/2026-12-30/seo-ga4-source-controls.json) · [Synthetic regression](ga4-source-predicate-regression.mjs). Run `node ga4-source-predicate-regression.mjs` for fourteen isolated cases. Selected source sums two reporting periods across channel groups, sums rates and averages, does not return a separate organic subtotal and may mask landing failures. No native execution, actual analytics or production change; original export and connected acceptance remain open.
