@@ -1,0 +1,62 @@
+{
+  "scope": "production controls not verified",
+  "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+  "controls": {
+    "production_inventory": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "credential_restore": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "postgresql_restore": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "connected_workflow_acceptance": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "network_egress": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "tls_and_access_control": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "least_privilege": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "monitoring_and_alerting": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "incident_response": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "approved_rto_rpo": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    },
+    "independent_release_approval": {
+      "status": "unverified",
+      "evidence": null,
+      "reviewer": null
+    }
+  },
+  "deployment_authorized": false
+}

@@ -1,0 +1,46 @@
+name: Runtime release readiness and rollback
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/check_runtime_release_readiness.py'
+      - 'scripts/check_runtime_rollback.py'
+      - 'examples/runtime-release-readiness/**'
+      - '.github/workflows/runtime-release-readiness.yml'
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Verify fail-closed release assessment
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/release-policy"
+          python -B scripts/check_runtime_release_readiness.py | tee "$RUNNER_TEMP/release-policy/assessment.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: release-policy-assessment
+          path: ${{ runner.temp }}/release-policy/assessment.json
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Pull pinned official images
+        run: |
+          docker pull n8nio/n8n@sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df
+          docker pull n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9
+      - name: Test offline native forward and restore
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/rollback-evidence"
+          python -B scripts/check_runtime_rollback.py | tee "$RUNNER_TEMP/rollback-evidence/summary.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: native-rollback-summary
+          path: ${{ runner.temp }}/rollback-evidence/summary.json

@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-30",
+  "n8n_latest": "3.7.7",
+  "review": [
+    {
+      "repo": "cheeriojs/cheerio",
+      "tag": "v1.2.0",
+      "release": "https://github.com/cheeriojs/cheerio/releases/tag/v1.2.0",
+      "published": "2026-01-23T16:32:09Z",
+      "version": "1.2.0",
+      "dependencies": {
+        "cheerio-select": "^2.1.0",
+        "domutils": "^3.2.2",
+        "htmlparser2": "^10.1.0",
+        "parse5": "^7.3.0",
+        "parse5-htmlparser2-tree-adapter": "^7.1.0",
+        "parse5-parser-stream": "^7.1.2"
+      }
+    },
+    {
+      "repo": "fb55/css-select",
+      "tag": "v7.0.0",
+      "release": "https://github.com/fb55/css-select/releases/tag/v7.0.0",
+      "published": "2026-03-22T22:44:15Z",
+      "version": "7.0.0",
+      "dependencies": {
+        "domutils": "^4.0.2"
+      }
+    },
+    {
+      "repo": "fb55/htmlparser2",
+      "tag": "v12.0.0",
+      "release": "https://github.com/fb55/htmlparser2/releases/tag/v12.0.0",
+      "published": "2026-03-20T23:11:56Z",
+      "version": "12.0.0",
+      "dependencies": {
+        "domutils": "^4.0.2"
+      }
+    },
+    {
+      "repo": "jsdom/jsdom",
+      "tag": "v31.3.0",
+      "release": "https://github.com/jsdom/jsdom/releases/tag/v31.3.0",
+      "published": "2026-12-13T09:29:02Z",
+      "version": "31.3.0",
+      "dependencies": {
+        "parse5": "^8.1.1",
+        "parse5-parser-stream": "^8.1.1"
+      }
+    }
+  ],
+  "decision": "No verified compatible complete remediation; do not force major dependency overrides.",
+  "limitations": "Manifest ranges are not installed versions or compatibility evidence."
+}
