@@ -1,0 +1,47 @@
+name: Isolated B2B organization qualification candidate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/b2b-qualification-native.yml'
+      - 'scripts/check_b2b_qualification_runtime.py'
+      - 'scripts/check_reliability_runtime.py'
+      - 'examples/organization-criteria-matching/qualification-candidate/workflow.json'
+      - 'examples/organization-criteria-matching/qualification-candidate/test-fixtures.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  b2b-qualification-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Verify exported Code-node fixture tests
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b2b-qualification-evidence"
+          node examples/organization-criteria-matching/qualification-candidate/test-fixtures.mjs | tee "$RUNNER_TEMP/b2b-qualification-evidence/local.json"
+      - name: Install tested n8n version
+        run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
+      - name: Rehearse original and fourteen seeded B2B qualification copies
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          python3 scripts/check_b2b_qualification_runtime.py | tee "$RUNNER_TEMP/b2b-qualification-evidence/native.json"
+      - name: Retain evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: b2b-qualification-native-evidence
+          path: ${{ runner.temp }}/b2b-qualification-evidence/
+          if-no-files-found: error
+          retention-days: 7
