@@ -1,0 +1,1133 @@
+{
+  "date": "2026-12-30",
+  "run_id": 52717756787,
+  "job_id": 163155564844,
+  "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52717756787",
+  "tested_commit": "f087c2a67d33502f8ddcbcaafe7977b6af2a00a4",
+  "conclusion": "success",
+  "checker_regression_tests": {
+    "passed": 14,
+    "total": 14
+  },
+  "hosted_report": {
+    "scope": "offline portfolio integrity and narrow CI configuration review; no live provider or production acceptance",
+    "status": "passed",
+    "issues": [],
+    "project_count": 42,
+    "catalog_link_occurrences": 180,
+    "unique_catalog_paths": 158,
+    "missing_catalog_paths": [],
+    "catalog_export_count": 51,
+    "additional_candidate_export_count": 12,
+    "exports": [
+      {
+        "path": "examples/advisory-storage-contract/atomic-storage-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/advisory-storage-contract/strict-advisory-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/advisory-storage-contract/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/ai-editorial-topic-queue/editorial-safety-review.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/ai-editorial-topic-queue/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/analytics-audit-comparison/raw-report-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/analytics-audit-comparison/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/content-keyword-fixtures/organic-opportunity-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/content-keyword-fixtures/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/crm-activity-reporting/cohort-reconciliation-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/crm-activity-reporting/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/crm-backup-file-receiver/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/dpd-organic-social/ga4-launch-reconciliation.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/dpd-organic-social/ga4-monitoring.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/dpd-organic-social/ga4-pinterest-draft-measurement.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/dpd-organic-social/ga4-two-week-reconciliation.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/dpd-organic-social/ga4-weekly-report.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/dpd-organic-social/linkedin-organic-draft-queue.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/dpd-organic-social/pinterest-instagram-draft-review.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/dpd-organic-social/week-two-draft-review.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/dpd-organic-social/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/drive-quota-guard/transfer-planning-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/drive-quota-guard/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/landbot-qa-webhook/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/on-page-seo-fixtures/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/organization-criteria-matching/qualification-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/organization-criteria-matching/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/pagespeed-cwv-fixtures/raw-performance-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/pagespeed-cwv-fixtures/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/reply-pool-review/lifecycle-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/reply-pool-review/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/seo-audit-orchestration-rehearsal/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/seo-reporting-error-fixtures/coverage-reporting-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/seo-reporting-error-fixtures/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/seo-scoring-lifecycle/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/technical-seo-fixtures/crawl-coverage-candidate/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true,
+          "candidate_manual_code_only": true
+        }
+      },
+      {
+        "path": "examples/technical-seo-fixtures/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "examples/website-health-fixtures/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/01-ai-real-estate-lead-management/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/02-lead-management-and-reporting/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/03-email-reply-management/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/04-whatsapp-template-campaigns/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/05-ai-video-generation/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/06-google-sheets-lead-crm/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/07-real-estate-lead-agent/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/08-wordpress-elementor-subworkflow/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/09-elementor-chat-agent/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/10-ai-post-generator-publisher/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/11-whatsapp-customer-service-agent/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/12-facebook-leads-to-odoo/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/13-zenith-slack-ai-bot/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/14-ga4-daily-collector/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/15-gsc-daily-collector/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/16-uptime-monitor/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/17-pagespeed-monitor/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/18-keyword-ranking/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/19-master-traffic-orchestrator/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/20-espocrm-lead-management/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/21-espocrm-email-reply-management/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/22-social-media-post-automation/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/23-ai-outbound-call-agent/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      },
+      {
+        "path": "workflows/24-multi-site-traffic-monitoring/workflow.json",
+        "checks": {
+          "nonempty_nodes": true,
+          "inactive": true,
+          "no_pinned_data": true,
+          "no_attached_node_credentials": true
+        }
+      }
+    ],
+    "suites": [
+      {
+        "evidence": "docs/evidence/2026-12-30/b2b-organization-qualification-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/b2b-organization-qualification-candidate.json",
+        "projects": [
+          40
+        ],
+        "workflow": "examples/organization-criteria-matching/qualification-candidate/workflow.json",
+        "counts": {
+          "local_code": 50,
+          "sqlite": 0,
+          "native": 15,
+          "assertions": 128
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/crm-activity-cohort-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/crm-activity-cohort-candidate.json",
+        "projects": [
+          39
+        ],
+        "workflow": "examples/crm-activity-reporting/cohort-reconciliation-candidate/workflow.json",
+        "counts": {
+          "local_code": 42,
+          "sqlite": 0,
+          "native": 14,
+          "assertions": 136
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/cross-channel-reply-lifecycle-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/cross-channel-reply-lifecycle-candidate.json",
+        "projects": [
+          41
+        ],
+        "workflow": "examples/reply-pool-review/lifecycle-candidate/workflow.json",
+        "counts": {
+          "local_code": 54,
+          "sqlite": 0,
+          "native": 18,
+          "assertions": 173
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/drive-quota-transfer-planning-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/drive-quota-transfer-planning-candidate.json",
+        "projects": [
+          42
+        ],
+        "workflow": "examples/drive-quota-guard/transfer-planning-candidate/workflow.json",
+        "counts": {
+          "local_code": 62,
+          "sqlite": 0,
+          "native": 22,
+          "assertions": 223
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/seo-atomic-storage-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/seo-atomic-storage-candidate.json",
+        "projects": [
+          37
+        ],
+        "workflow": "examples/advisory-storage-contract/atomic-storage-candidate/workflow.json",
+        "counts": {
+          "local_code": 27,
+          "sqlite": 29,
+          "native": 14,
+          "assertions": 98
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/seo-coverage-reporting-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/seo-coverage-reporting-candidate.json",
+        "projects": [
+          38
+        ],
+        "workflow": "examples/seo-reporting-error-fixtures/coverage-reporting-candidate/workflow.json",
+        "counts": {
+          "local_code": 52,
+          "sqlite": 0,
+          "native": 15,
+          "assertions": 143
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/seo-crawl-coverage-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json",
+        "projects": [
+          30,
+          31,
+          32
+        ],
+        "workflow": "examples/technical-seo-fixtures/crawl-coverage-candidate/workflow.json",
+        "counts": {
+          "local_code": 44,
+          "sqlite": 0,
+          "native": 11,
+          "assertions": 46
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/seo-evidence-lifecycle-candidate.json",
+        "projects": [
+          35
+        ],
+        "workflow": "examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/workflow.json",
+        "counts": {
+          "local_code": 40,
+          "sqlite": 0,
+          "native": 13,
+          "assertions": 54
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/seo-organic-opportunity-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/seo-organic-opportunity-candidate.json",
+        "projects": [
+          33
+        ],
+        "workflow": "examples/content-keyword-fixtures/organic-opportunity-candidate/workflow.json",
+        "counts": {
+          "local_code": 39,
+          "sqlite": 0,
+          "native": 13,
+          "assertions": 53
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/seo-raw-performance-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/seo-raw-performance-candidate.json",
+        "projects": [
+          36
+        ],
+        "workflow": "examples/pagespeed-cwv-fixtures/raw-performance-candidate/workflow.json",
+        "counts": {
+          "local_code": 41,
+          "sqlite": 0,
+          "native": 13,
+          "assertions": 55
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/seo-raw-report-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/seo-raw-report-candidate.json",
+        "projects": [
+          34
+        ],
+        "workflow": "examples/analytics-audit-comparison/raw-report-candidate/workflow.json",
+        "counts": {
+          "local_code": 37,
+          "sqlite": 0,
+          "native": 8,
+          "assertions": 25
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      },
+      {
+        "evidence": "docs/evidence/2026-12-30/seo-strict-advisory-native-n8n.json",
+        "local_evidence": "docs/evidence/2026-12-30/seo-strict-advisory-candidate.json",
+        "projects": [
+          37
+        ],
+        "workflow": "examples/advisory-storage-contract/strict-advisory-candidate/workflow.json",
+        "counts": {
+          "local_code": 48,
+          "sqlite": 0,
+          "native": 14,
+          "assertions": 102
+        },
+        "checks": {
+          "workflow_sha256_matches": true,
+          "local_fingerprint_matches": true,
+          "native_case_counts_match": true,
+          "native_assertion_count_matches": true,
+          "local_case_counts_match": true,
+          "isolated_scope_declared": true,
+          "archived_success": true,
+          "inactive_import_recorded": true
+        }
+      }
+    ],
+    "suite_totals": {
+      "local_code": 536,
+      "sqlite": 29,
+      "native": 170,
+      "assertions": 1236
+    },
+    "ci_workflows": [
+      {
+        "path": ".github/workflows/b2b-qualification-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/crm-backup-loopback.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/crm-cohort-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/crm-review-examples.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/drive-transfer-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/editorial-backup-examples.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/editorial-safety-review.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/lead-safety-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/monitoring-watchdog-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/n8n-rehearsals.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/portfolio-readiness.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/publisher-safety-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/reliability-examples.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/reply-lifecycle-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-analytics-examples.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-atomic-storage-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-coverage-reporting-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-crawl-coverage-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-evidence-lifecycle-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-organic-opportunity-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-raw-performance-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-raw-report-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-reconciliation-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/seo-strict-advisory-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/technical-crawl-reference.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/transfer-planning-native.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [
+          "actions/setup-node@v4"
+        ],
+        "unapproved_floating_references": []
+      },
+      {
+        "path": ".github/workflows/website-crm.yml",
+        "explicit_contents_read": true,
+        "checkout_credentials_not_persisted": true,
+        "floating_action_references": [],
+        "unapproved_floating_references": []
+      }
+    ],
+    "floating_action_workflow_count": 19,
+    "production_acceptance_verified": false
+  }
+}

@@ -113,3 +113,7 @@ python3 scripts/check_portfolio_readiness.py
 ```
 
 [Machine-readable audit snapshot](../docs/evidence/2026-12-30/portfolio-integrity-audit.json) records the audited revision and the observed hosted-run verification. This snapshot predates the new gate and therefore counts 26 existing CI workflows. No private workflow, real customer data, provider configuration or production schedule changed in this audit.
+
+## Hosted integrity-gate acceptance
+
+[Successful Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52717756787) · [Permanent hosted result](evidence/2026-12-30/portfolio-integrity-gate-hosted.json). The full checkout passed 14/14 checker tests, matched 42 projects, 180 catalog links, 63 scoped exports and all 12 candidate suites. The new gate itself brings the CI count to 27, with 19 known floating-reference files unchanged and no additional unapproved floating references. This is not connected production or runtime vulnerability acceptance.
