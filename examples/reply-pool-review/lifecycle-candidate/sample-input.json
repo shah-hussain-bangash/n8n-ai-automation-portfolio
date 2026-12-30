@@ -1,0 +1,16 @@
+{
+  "scope": "synthetic_offline_only",
+  "batchId": "fixture-batch-a",
+  "asOf": "2026-12-30T10:00:00Z",
+  "knownLeads": [
+    {"leadId":"fixture-lead-a","followupReviewAllowed":true},
+    {"leadId":"fixture-lead-b","followupReviewAllowed":true}
+  ],
+  "suppressedLeads": [],
+  "coverage":{"email":"complete","whatsapp":"complete"},
+  "events": [
+    {"eventId":"fixture-event-a","leadId":"fixture-lead-a","channel":"email","intent":"interested","evidenceId":"fixture-evidence-a","occurredAt":"2026-12-29T10:00:00Z"},
+    {"eventId":"fixture-event-b","leadId":"fixture-lead-a","channel":"whatsapp","intent":"opt_out","evidenceId":"fixture-evidence-b","occurredAt":"2026-12-29T11:00:00Z"},
+    {"eventId":"fixture-event-c","leadId":"fixture-lead-b","channel":"email","intent":"question","evidenceId":"fixture-evidence-c","occurredAt":"2026-12-29T12:00:00Z"}
+  ]
+}

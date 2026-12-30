@@ -33,3 +33,7 @@ A separate unpublished source design was observed in a read-only editor review; 
 ### Native n8n execution evidence
 
 [Successful native rehearsal](../../docs/evidence/2026-12-29/crm-review-native-n8n.json) verified the inactive round-trip import and two terminal executions in temporary seeded copies preserving the original Code-node parameters: opt-out and suppression precedence, uncertainty, replay handling, conflict rejection and no-send/no-write. The source fingerprint was verified against main. Synthetic evidence only; no production or connected provider validation.
+
+## Extended reply lifecycle candidate
+
+[Inactive lifecycle candidate](lifecycle-candidate/README.md) · [54/54 local fixture checks](../../docs/evidence/2026-12-30/cross-channel-reply-lifecycle-candidate.json). Adds conservative coverage and unresolved opt-out holds, explicit review permission, freshness and identity-scoped replay. Native execution pending; no connected providers or production changes.

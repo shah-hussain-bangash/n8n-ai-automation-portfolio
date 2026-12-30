@@ -1,0 +1,49 @@
+{
+  "name": "Offline Cross-Channel Reply Lifecycle Candidate",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000411"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const base={scope:\"synthetic_offline_only\",policy:\"fixture-reply-v1\",sendEnabled:false,writeEnabled:false,followupSchedulingEnabled:false,requiresHumanReview:true};\nconst reject=reason=>[{json:{...base,status:\"rejected\",reason,decisions:[],candidates:[],suppressionReview:[]}}];\nconst items=$input.all();\nif(items.length!==1)return reject(\"batch_cardinality\");\nconst x=items[0].json;\nconst record=v=>v!==null&&typeof v===\"object\"&&!Array.isArray(v);\nconst id=v=>typeof v===\"string\"&&/^fixture-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)&&v.length<=60;\nconst utc=v=>{if(typeof v!==\"string\"||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(v))return null;const ms=Date.parse(v);return Number.isFinite(ms)&&new Date(ms).toISOString()===v.slice(0,-1)+\".000Z\"?ms:null;};\nconst channels=[\"email\",\"whatsapp\"],intents=[\"interested\",\"question\",\"not_interested\",\"opt_out\",\"unknown\",\"automatic_reply\"];\nconst allowed=(v,list)=>list.includes(v);\nconst validList=(v,cap)=>Array.isArray(v)&&v.length<=cap;\nif(!record(x)||x.scope!==base.scope||!id(x.batchId)||utc(x.asOf)===null||\n !validList(x.knownLeads,1000)||!validList(x.suppressedLeads,1000)||!validList(x.events,5000)||\n !record(x.coverage)||Object.keys(x.coverage).length!==2||\n !channels.every(c=>allowed(x.coverage[c],[\"complete\",\"partial\",\"unavailable\"])))return reject(\"invalid_batch\");\nconst asOf=utc(x.asOf), known=new Map(), suppressed=new Set();\nfor(const r of x.knownLeads){if(!record(r)||!id(r.leadId)||typeof r.followupReviewAllowed!==\"boolean\"||known.has(r.leadId))return reject(\"invalid_known_leads\");known.set(r.leadId,r.followupReviewAllowed);}\nfor(const k of x.suppressedLeads){if(!id(k)||suppressed.has(k))return reject(\"invalid_suppression_ledger\");suppressed.add(k);}\nconst seen=new Map(),groups=new Map();\nconst counts={inputEvents:x.events.length,uniqueEvents:0,duplicateEvents:0,matchedEvents:0,unmatchedEvents:0,unmatchedOptOut:0,knownLeadCount:known.size,reviewedLeads:0,suppressed:0,negativeOrConflicting:0,uncertain:0,stale:0,followupNotAllowed:0,coverageHold:0,unresolvedOptOutHold:0,reviewCandidate:0,selected:0};\nfor(const e of x.events){\n if(!record(e)||!id(e.eventId)||!id(e.leadId)||!allowed(e.channel,channels)||!allowed(e.intent,intents)||\n  !id(e.evidenceId)||utc(e.occurredAt)===null||utc(e.occurredAt)>asOf)return reject(\"invalid_event\");\n const key=e.channel+\":\"+e.eventId;\n const event={leadId:e.leadId,channel:e.channel,intent:e.intent,evidenceId:e.evidenceId,occurredAt:e.occurredAt};\n const fingerprint=JSON.stringify(event);\n if(seen.has(key)){if(seen.get(key)!==fingerprint)return reject(\"conflicting_replay\");counts.duplicateEvents++;continue;}\n seen.set(key,fingerprint);\n if(!known.has(e.leadId)){counts.unmatchedEvents++;if(e.intent===\"opt_out\")counts.unmatchedOptOut++;continue;}\n counts.matchedEvents++;\n if(!groups.has(e.leadId))groups.set(e.leadId,[]);\n groups.get(e.leadId).push(event);\n}\ncounts.uniqueEvents=seen.size;\nconst complete=channels.every(c=>x.coverage[c]===\"complete\");\nconst decisions=[],candidates=[],suppressionReview=[];\nfor(const [leadId,events] of [...groups].sort(([a],[b])=>a<b?-1:a>b?1:0)){\n const flags=new Set(events.map(e=>e.intent)), newest=Math.max(...events.map(e=>utc(e.occurredAt)));\n let disposition;\n if(suppressed.has(leadId)||flags.has(\"opt_out\")){\n  disposition=\"suppressed\";\n  if(flags.has(\"opt_out\")&&!suppressed.has(leadId))suppressionReview.push({leadId,reason:\"opt_out_observed\",requiresHumanReview:true});\n }else if(flags.has(\"not_interested\"))disposition=\"negativeOrConflicting\";\n else if(flags.has(\"unknown\")||flags.has(\"automatic_reply\")||(!flags.has(\"interested\")&&!flags.has(\"question\")))disposition=\"uncertain\";\n else if(asOf-newest>30*86400000)disposition=\"stale\";\n else if(!known.get(leadId))disposition=\"followupNotAllowed\";\n else if(!complete)disposition=\"coverageHold\";\n else if(counts.unmatchedOptOut>0)disposition=\"unresolvedOptOutHold\";\n else disposition=\"reviewCandidate\";\n counts[disposition]++;\n decisions.push({leadId,disposition,requiresHumanReview:true});\n if(disposition===\"reviewCandidate\")candidates.push({leadId,reason:flags.has(\"question\")?\"question_review\":\"interest_review\",requiresHumanReview:true});\n}\ncounts.reviewedLeads=decisions.length;counts.selected=candidates.length;\nconst partition=[\"suppressed\",\"negativeOrConflicting\",\"uncertain\",\"stale\",\"followupNotAllowed\",\"coverageHold\",\"unresolvedOptOutHold\",\"reviewCandidate\"].reduce((a,k)=>a+counts[k],0);\nif(counts.inputEvents!==counts.uniqueEvents+counts.duplicateEvents||counts.uniqueEvents!==counts.matchedEvents+counts.unmatchedEvents||\n partition!==counts.reviewedLeads||counts.reviewCandidate!==counts.selected)return reject(\"reconciliation_failure\");\nreturn [{json:{...base,status:\"review_only\",batchId:x.batchId,asOf:x.asOf,coverage:{email:x.coverage.email,whatsapp:x.coverage.whatsapp},coverageComplete:complete,counts,decisions,candidates,suppressionReview}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Review cross-channel reply evidence",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000412"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Review cross-channel reply evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

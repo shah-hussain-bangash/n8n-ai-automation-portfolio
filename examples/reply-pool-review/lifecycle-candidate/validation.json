@@ -1,0 +1,230 @@
+{
+  "project": 41,
+  "scope": "synthetic offline Code-node checks",
+  "date": "2026-12-30",
+  "runtime": "v24.24.0",
+  "codeSha256": "305dd581e4f7353615c1a974a25328734ba0a036a493b72f87fbbbd95b97e668",
+  "passed": 54,
+  "total": 54,
+  "tests": [
+    {
+      "name": "inactive and no integrations",
+      "passed": true
+    },
+    {
+      "name": "interest goes to review only",
+      "passed": true
+    },
+    {
+      "name": "question goes to review only",
+      "passed": true
+    },
+    {
+      "name": "question takes precedence over interest",
+      "passed": true
+    },
+    {
+      "name": "cross-channel opt-out overrides interest",
+      "passed": true
+    },
+    {
+      "name": "old opt-out still overrides fresh interest",
+      "passed": true
+    },
+    {
+      "name": "existing suppression outranks every intent",
+      "passed": true
+    },
+    {
+      "name": "already suppressed opt-out not re-proposed",
+      "passed": true
+    },
+    {
+      "name": "opt-out with partial coverage preserved",
+      "passed": true
+    },
+    {
+      "name": "negative reply holds interest",
+      "passed": true
+    },
+    {
+      "name": "unknown reply holds interest",
+      "passed": true
+    },
+    {
+      "name": "automatic reply cannot qualify",
+      "passed": true
+    },
+    {
+      "name": "automatic reply cannot refresh interest",
+      "passed": true
+    },
+    {
+      "name": "stale reply held",
+      "passed": true
+    },
+    {
+      "name": "30-day boundary included",
+      "passed": true
+    },
+    {
+      "name": "latest interest permits review",
+      "passed": true
+    },
+    {
+      "name": "follow-up review permission required",
+      "passed": true
+    },
+    {
+      "name": "coverage partial holds candidate",
+      "passed": true
+    },
+    {
+      "name": "coverage unavailable holds candidate",
+      "passed": true
+    },
+    {
+      "name": "unmatched interest excluded",
+      "passed": true
+    },
+    {
+      "name": "unmatched opt-out conservatively holds matched candidates",
+      "passed": true
+    },
+    {
+      "name": "unmatched opt-out never becomes a candidate or suppression write",
+      "passed": true
+    },
+    {
+      "name": "same-channel exact replay deduped",
+      "passed": true
+    },
+    {
+      "name": "event IDs scoped by channel",
+      "passed": true
+    },
+    {
+      "name": "conflicting replay intent",
+      "passed": true
+    },
+    {
+      "name": "conflicting replay leadId",
+      "passed": true
+    },
+    {
+      "name": "conflicting replay evidenceId",
+      "passed": true
+    },
+    {
+      "name": "conflicting replay occurredAt",
+      "passed": true
+    },
+    {
+      "name": "deterministic lead ordering",
+      "passed": true
+    },
+    {
+      "name": "no raw body or extra contact fields propagated",
+      "passed": true
+    },
+    {
+      "name": "no side effects and review flags",
+      "passed": true
+    },
+    {
+      "name": "empty events valid zero counts",
+      "passed": true
+    },
+    {
+      "name": "scope fails closed",
+      "passed": true
+    },
+    {
+      "name": "invalid batch ID",
+      "passed": true
+    },
+    {
+      "name": "invalid timestamp",
+      "passed": true
+    },
+    {
+      "name": "missing coverage",
+      "passed": true
+    },
+    {
+      "name": "unsupported coverage",
+      "passed": true
+    },
+    {
+      "name": "unexpected coverage key",
+      "passed": true
+    },
+    {
+      "name": "duplicate known identity",
+      "passed": true
+    },
+    {
+      "name": "invalid permission",
+      "passed": true
+    },
+    {
+      "name": "duplicate suppression identity",
+      "passed": true
+    },
+    {
+      "name": "missing suppression ledger",
+      "passed": true
+    },
+    {
+      "name": "suppression ledger may cover not-yet-mapped fixture IDs",
+      "passed": true
+    },
+    {
+      "name": "reject invalid event {\"eventId\":\"real-id\"}",
+      "passed": true
+    },
+    {
+      "name": "reject invalid event {\"leadId\":\"real-id\"}",
+      "passed": true
+    },
+    {
+      "name": "reject invalid event {\"channel\":\"sms\"}",
+      "passed": true
+    },
+    {
+      "name": "reject invalid event {\"intent\":\"guess\"}",
+      "passed": true
+    },
+    {
+      "name": "reject invalid event {\"evidenceId\":\"none\"}",
+      "passed": true
+    },
+    {
+      "name": "reject invalid event {\"occurredAt\":\"2026-12-31T00:00:00Z\"}",
+      "passed": true
+    },
+    {
+      "name": "reject invalid event {\"occurredAt\":\"2026-12-29T10:00:00+04:00\"}",
+      "passed": true
+    },
+    {
+      "name": "event input cap",
+      "passed": true
+    },
+    {
+      "name": "known lead input cap",
+      "passed": true
+    },
+    {
+      "name": "zero or multiple items rejected",
+      "passed": true
+    },
+    {
+      "name": "aggregate counts reconcile",
+      "passed": true
+    }
+  ],
+  "productionChanged": false,
+  "nativeExecutionVerified": false,
+  "connectedProvidersVerified": false
+}

@@ -473,3 +473,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native B2B organization qualification — 30 December 2026
 
 [Permanent evidence](2026-12-30/b2b-organization-qualification-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52710705926). 15/15 native checks (one inactive import and fourteen seeded executions, including two expected rejections), 128 recorded assertions, and 50/50 local tests repeated in CI. Disposable n8n 2.50.6; no real organization or individual information, provider calls, outreach, writes or production acceptance. Dependency and action deprecation warnings require separate review.
+
+## Cross-channel reply lifecycle candidate — 30 December 2026
+
+[Permanent evidence](2026-12-30/cross-channel-reply-lifecycle-candidate.json) · [Inactive example](../../examples/reply-pool-review/lifecycle-candidate/README.md). 54/54 exact Code-node local fixture checks; declared coverage, opt-out precedence, cross-channel replay handling, permission, freshness and privacy. No actual classification model, provider access, message delivery or production change; native candidate rehearsal pending.
