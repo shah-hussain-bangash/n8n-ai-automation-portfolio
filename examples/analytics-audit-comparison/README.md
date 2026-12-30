@@ -49,4 +49,6 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 
 ## Inactive raw-report measurement candidate — 30 December 2026
 
-[Candidate and setup](raw-report-candidate/README.md) · [37/37 local Code-node checks](../../docs/evidence/2026-12-30/seo-raw-report-candidate.json). Separate period envelopes, property and Organic Search GA4 aggregates, separate GSC property totals and query/page samples; HTTP failures, missing rows, invalid scope and incomplete coverage do not silently become zero. Native candidate execution and connected acceptance remain pending. This does not change the source workflows.
+[Candidate and setup](raw-report-candidate/README.md) · [37/37 local Code-node checks](../../docs/evidence/2026-12-30/seo-raw-report-candidate.json). Separate period envelopes, property and Organic Search GA4 aggregates, separate GSC property totals and query/page samples; HTTP failures, missing rows, invalid scope and incomplete coverage do not silently become zero. Native candidate execution is now documented below; connected acceptance remains pending. This does not change the source workflows.
+
+[Raw-report candidate native rehearsal](../../docs/evidence/2026-12-30/seo-raw-report-native-n8n.json): **8/8 checks, 25 terminal assertions** in disposable n8n 2.50.6, separate from the 37 local checks and prior normalized fixture rehearsal. [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52697059959). No cloud provider or production acceptance.

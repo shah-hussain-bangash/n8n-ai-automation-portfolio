@@ -397,3 +397,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Inactive GA4 and GSC measurement candidate — 30 December 2026
 
 [37/37 local synthetic checks](2026-12-30/seo-raw-report-candidate.json) · [Candidate](../../examples/analytics-audit-comparison/raw-report-candidate/README.md). Verified exact exported Code-node text on synthetic envelopes, including separate scope/periods, authoritative aggregate rows, samples, explicit failures and zero, and unobserved sample pairs. No native candidate run, actual provider request, source modification or traffic uplift evidence.
+
+## Native GA4 and GSC raw-report candidate — 30 December 2026
+
+[Permanent sanitized evidence](2026-12-30/seo-raw-report-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52697059959). 8/8 checks in disposable n8n 2.50.6: original inactive round trip, original baseline execution and six synthetic failure/zero variants; 25 terminal assertions. Source fingerprint matches previous local evidence. No provider calls, source equivalence or production modification. Dependency warnings were observed; not a security audit.

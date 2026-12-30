@@ -35,4 +35,8 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 
 ## Measurement integrity candidate — 30 December 2026
 
-[Project 34 inactive raw-report candidate](../examples/analytics-audit-comparison/raw-report-candidate/README.md) passed [37/37 local synthetic Code-node cases](evidence/2026-12-30/seo-raw-report-candidate.json). The candidate separates two explicit 28-day periods and five reporting scopes; it does not sum rates/users across breakdowns or infer lost rank from absent sample pairs. This is separate from the 165 source-predicate cases. Native execution of this candidate, connected provider contracts and original source changes remain pending. No new portfolio project or production change.
+[Project 34 inactive raw-report candidate](../examples/analytics-audit-comparison/raw-report-candidate/README.md) passed [37/37 local synthetic Code-node cases](evidence/2026-12-30/seo-raw-report-candidate.json). The candidate separates two explicit 28-day periods and five reporting scopes; it does not sum rates/users across breakdowns or infer lost rank from absent sample pairs. This is separate from the 165 source-predicate cases. Native execution of this candidate is documented below; connected provider contracts and original source changes remain pending. No new portfolio project or production change.
+
+## Native raw-report candidate rehearsal
+
+[Verified native evidence](evidence/2026-12-30/seo-raw-report-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52697059959). 8/8 checks (original inactive import plus seven synthetic native executions), 25 terminal assertions; source fingerprint matches the 37 local checks. Connected acceptance remains open; no production change, traffic or ranking improvement claim.

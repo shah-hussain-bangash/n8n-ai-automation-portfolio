@@ -1,0 +1,117 @@
+{
+  "recorded_date": "2026-12-30",
+  "observed_at_utc": "2026-12-30T06:46:59Z",
+  "observed_at_dubai": "2026-12-30T10:46:59+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52697059959",
+    "job_id": 163087287207,
+    "tested_commit": "6771f2e1102833d0a4459d8f65d7a2b19f0e11ff",
+    "job_conclusion": "success",
+    "artifact_id": 18218742309,
+    "artifact_zip_sha256": "24b50a0c05ba3b8c48a06861a17680525446a9735de1e5d2b6154a07a51cd3f4",
+    "method": "Parsed sanitized native JSON from successful hosted job log; artifact metadata and source fingerprint verified."
+  },
+  "project": 34,
+  "workflow": "examples/analytics-audit-comparison/raw-report-candidate/workflow.json",
+  "scope": "Native isolated n8n synthetic raw-report rehearsal only",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "ba8bde842bba2647a40c570b270996fa1a5f1172afab4d26eac72f7bb095453a",
+  "passes": 8,
+  "cases": [
+    {
+      "case": "inactive_original_round_trip",
+      "status": "passed",
+      "workflow_sha256": "ba8bde842bba2647a40c570b270996fa1a5f1172afab4d26eac72f7bb095453a",
+      "inactive": true
+    },
+    {
+      "case": "baseline",
+      "status": "passed",
+      "assertions": {
+        "status": "fixture_report",
+        "windows.current.start": "2026-11-30",
+        "windows.previous.end": "2026-11-29",
+        "results.ga4Property.current.totals.sessions": 100,
+        "results.ga4Property.previous.totals.totalUsers": 70,
+        "results.ga4Property.current.totals.engagementRate": 0.6,
+        "results.ga4Organic.current.totals.sessions": 40,
+        "results.ga4Landing.current.truncated": true,
+        "results.gscProperty.current.totals.clicks": 70,
+        "results.gscQueryPage.comparison.status": "observed_pairs_only",
+        "results.gscQueryPage.comparison.matched.0.positionDelta": -3,
+        "results.gscQueryPage.comparison.unobservedCurrent.0.0": "old sample"
+      },
+      "terminal_node": "Validate and compare reported scopes",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "previous_http_failure",
+      "status": "passed",
+      "assertions": {
+        "results.gscProperty.previous.status": "unavailable",
+        "results.gscProperty.comparison.status": "not_comparable"
+      },
+      "terminal_node": "Validate and compare reported scopes",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "landing_http_failure",
+      "status": "passed",
+      "assertions": {
+        "results.ga4Landing.current.status": "unavailable",
+        "results.ga4Property.current.totals.sessions": 100
+      },
+      "terminal_node": "Validate and compare reported scopes",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "zero_baseline",
+      "status": "passed",
+      "assertions": {
+        "results.ga4Property.previous.status": "ok",
+        "results.ga4Property.previous.totals.sessions": 0,
+        "results.ga4Property.comparison.metrics.sessions.relativeChange": null
+      },
+      "terminal_node": "Validate and compare reported scopes",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "thresholded",
+      "status": "passed",
+      "assertions": {
+        "results.ga4Property.current.status": "incomplete",
+        "results.ga4Property.comparison.status": "not_comparable"
+      },
+      "terminal_node": "Validate and compare reported scopes",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "period_mismatch",
+      "status": "passed",
+      "assertions": {
+        "results.ga4Organic.current.status": "invalid",
+        "results.ga4Organic.comparison.status": "not_comparable"
+      },
+      "terminal_node": "Validate and compare reported scopes",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "empty_report",
+      "status": "passed",
+      "assertions": {
+        "results.gscProperty.current.status": "no_report_rows",
+        "results.gscProperty.comparison.status": "not_comparable"
+      },
+      "terminal_node": "Validate and compare reported scopes",
+      "round_trip_inactive": true
+    }
+  ],
+  "assertion_count": 25,
+  "production_changes": false,
+  "provider_requests": 0,
+  "limitations": [
+    "Native original and six temporary synthetic seed variants; exact terminal Code node retained; no cloud or provider execution.",
+    "All manifests and results are synthetic. No actual traffic, attribution, lead or ranking uplift; no source equivalence or production changes.",
+    "Pinned npm runtime installation emitted dependency and deprecation/security warnings; this is functional rehearsal, not security assessment."
+  ]
+}

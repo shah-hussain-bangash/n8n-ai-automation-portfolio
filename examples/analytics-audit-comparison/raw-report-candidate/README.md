@@ -24,8 +24,14 @@ Import [workflow.json](workflow.json) in a disposable n8n environment and keep i
 node test-fixtures.mjs
 ```
 
-The test harness uses mocked n8n input and checks the seeded synthetic envelopes plus altered cases. [Recorded evidence](../../../docs/evidence/2026-12-30/seo-raw-report-candidate.json) documents 37/37 local checks and the workflow SHA-256. Native candidate import/execution, actual API response compatibility and connected read-only acceptance are not established.
+The test harness uses mocked n8n input and checks the seeded synthetic envelopes plus altered cases. [Recorded evidence](../../../docs/evidence/2026-12-30/seo-raw-report-candidate.json) documents 37/37 local checks and the workflow SHA-256. Native import/execution is documented below; actual API response compatibility and connected read-only acceptance are not established.
 
 ## Boundaries
 
 The manifest is a supplied fixture contract, not authenticated metadata or proof of actual response dates, property, timezone, query filters, finality or completeness. JSON bodies resemble selected provider report shapes, not a full provider schema. Strict synthetic labels, simple fixture URLs/paths, fixed dimensions and ordered headers deliberately restrict the candidate. GSC pagination and coverage are not implemented; GA4 landing pagination is not implemented; partial sample rows remain samples. GSC position deltas compare observed sample pairs, not actual rank movements. No conversion/key event metrics, CRM outcomes, seven-day/day comparison, provider requests, website modifications or SEO uplift are claimed. Before any real integration, independently verify exact requests, authorized property mappings, timezones, data availability, metric semantics, privacy/quotas and pagination against current provider documentation and returned data. Keep production unchanged until separate acceptance and authorization.
+
+## Native n8n rehearsal — 30 December 2026
+
+[Verified evidence](../../../docs/evidence/2026-12-30/seo-raw-report-native-n8n.json) · [Successful GitHub Actions run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52697059959). Disposable n8n 2.50.6 passed **8/8 checks** (one inactive original round-trip import and seven native executions), with 25 terminal assertions. Six temporary variants change the synthetic seed only; the exact terminal Code node and graph remain intact. The source SHA-256 matches the 37 local checks. No provider calls or production changes. Connected acceptance is still pending; package installation emitted dependency warnings and this is not a security audit.
+
+Reproduce with `python3 scripts/check_raw_report_runtime.py` from repository root with n8n 2.50.6 available (disposable environment), or run the isolated GitHub workflow. `--preflight` only prepares variants; it does not execute n8n.
