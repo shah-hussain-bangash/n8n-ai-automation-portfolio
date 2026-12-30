@@ -1,0 +1,46 @@
+name: Isolated scoring lifecycle candidate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/seo-evidence-lifecycle-native.yml'
+      - 'scripts/check_evidence_lifecycle_runtime.py'
+      - 'scripts/check_reliability_runtime.py'
+      - 'examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/workflow.json'
+      - 'examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/test-fixtures.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-lifecycle-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Verify exported Code-node fixture tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence-lifecycle-evidence"
+          node examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/test-fixtures.mjs | tee "$RUNNER_TEMP/evidence-lifecycle-evidence/local.json"
+      - name: Install tested n8n version
+        run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
+      - name: Rehearse original and eleven seeded lifecycle-state copies
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          python3 scripts/check_evidence_lifecycle_runtime.py | tee "$RUNNER_TEMP/evidence-lifecycle-evidence/native.json"
+      - name: Retain evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: evidence-lifecycle-native-evidence
+          path: ${{ runner.temp }}/evidence-lifecycle-evidence/
+          if-no-files-found: error
+          retention-days: 7
