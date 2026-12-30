@@ -1,5 +1,7 @@
 # n8n AI Automation Portfolio
 
+**PostgreSQL recovery rehearsal:** [14/14 isolated native checks and 36/36 output assertions](docs/N8N_POSTGRESQL_RECOVERY_2026-12-30.md) — PostgreSQL 16.16, clean database restore, original-key credential recovery, wrong-key rejection, and official n8n 2.50.6 → 3.7.7 copy-forward. Synthetic only; no production acceptance. [Machine-readable evidence](docs/evidence/2026-12-30/n8n-postgresql-recovery.json).
+
 I build and test n8n workflows for real estate operations, including lead qualification, CRM updates, approval-based outreach, publishing, and website monitoring.
 
 [![Isolated n8n execution](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml/badge.svg?branch=main)](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/workflows/n8n-rehearsals.yml)
