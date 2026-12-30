@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-30",
+  "run_id": 52744021068,
+  "job_id": 163244101516,
+  "commit": "790c0106e9e5c81ac20fa696c44e92851bcaf1ea",
+  "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52744021068",
+  "local_regression": {
+    "passed": 54,
+    "expected": 54,
+    "assertions": 742
+  },
+  "attempts": [
+    {
+      "run_id": 52743490845,
+      "conclusion": "failure",
+      "stage": "native execute",
+      "detail": "CLI exit 1"
+    },
+    {
+      "run_id": 52743763148,
+      "conclusion": "failure",
+      "stage": "first native scenario",
+      "detail": "Unsupported language: JavaScript"
+    },
+    {
+      "run_id": 52744021068,
+      "conclusion": "success",
+      "change": "Both Code-node language parameters corrected to javaScript; regression static metadata guard added. No retry logic or fixture data changed."
+    }
+  ],
+  "scope": "native isolated centralized retry recovery fixture only",
+  "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+  "version": "3.7.7",
+  "workflow_sha256": "20954887d850a611e77371c4af0d7cdbe2f7519656f0063cffeeaf612bf36a83",
+  "cases_sha256": "48d8752b131b7ce81e48a5187fb8a48aa3899e86d610fe7f4b4c42a31c8e6bd3",
+  "checks_passed": 20,
+  "checks_expected": 20,
+  "native_executions": 19,
+  "full_output_matches": 19,
+  "terminal_assertions": 171,
+  "cases": [
+    {
+      "case": "inactive_import_roundtrip",
+      "status": "passed",
+      "workflows": 19
+    },
+    {
+      "case": "exhaustion to dead letter",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 10
+    },
+    {
+      "case": "successful first attempt",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 9
+    },
+    {
+      "case": "retry not yet due",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 9
+    },
+    {
+      "case": "retry eligible exactly at deadline",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 8
+    },
+    {
+      "case": "rate limit longer than backoff",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 8
+    },
+    {
+      "case": "ambiguous non-idempotent review",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 9
+    },
+    {
+      "case": "idempotent ambiguous retry",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 8
+    },
+    {
+      "case": "explicit expiration retry",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 8
+    },
+    {
+      "case": "non-idempotent expired lease review",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 7
+    },
+    {
+      "case": "recovery preserves identity",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 11
+    },
+    {
+      "case": "reconciled applied without resend",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 9
+    },
+    {
+      "case": "duplicate event no extra attempt",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 9
+    },
+    {
+      "case": "privacy fields stripped",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 7
+    },
+    {
+      "case": "multiple jobs reconciled",
+      "status": "passed",
+      "terminal_status": "fixture_evaluated",
+      "exact_local_output_match": true,
+      "assertions": 9
+    },
+    {
+      "case": "event ID conflict",
+      "status": "passed",
+      "terminal_status": "rejected",
+      "exact_local_output_match": true,
+      "assertions": 10
+    },
+    {
+      "case": "early retry",
+      "status": "passed",
+      "terminal_status": "rejected",
+      "exact_local_output_match": true,
+      "assertions": 10
+    },
+    {
+      "case": "late acknowledgement from old lease",
+      "status": "passed",
+      "terminal_status": "rejected",
+      "exact_local_output_match": true,
+      "assertions": 10
+    },
+    {
+      "case": "ambiguous recovery unsafe",
+      "status": "passed",
+      "terminal_status": "rejected",
+      "exact_local_output_match": true,
+      "assertions": 10
+    },
+    {
+      "case": "recovery limit",
+      "status": "passed",
+      "terminal_status": "rejected",
+      "exact_local_output_match": true,
+      "assertions": 10
+    }
+  ],
+  "production_changes": false,
+  "external_effects": 0,
+  "temporary_state_cleaned": true,
+  "limitations": "No real Error Trigger, queue persistence, concurrent claims, provider actions, authenticated approvals or production acceptance."
+}
