@@ -1,0 +1,63 @@
+name: Fresh runtime dependency scan and release gate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/runtime-fresh-release-gate/**'
+      - 'scripts/check_fresh_runtime_release_gate.py'
+      - 'scripts/test_fresh_runtime_release_gate.py'
+      - '.github/workflows/runtime-fresh-release-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Positive and negative release gate regression
+        run: python3 -B scripts/test_fresh_runtime_release_gate.py
+      - name: Build restricted lab and resolve upstream candidate once
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fresh-scan"
+          bash examples/runtime-hardening/build.sh
+          docker pull --platform linux/amd64 n8nio/n8n:latest
+          docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' n8nio/n8n:latest | grep -E '^(docker.io/)?n8nio/n8n@sha256:[a-f0-9]{64}$' | head -1 > "$RUNNER_TEMP/fresh-scan/upstream-digest.txt"
+          test -s "$RUNNER_TEMP/fresh-scan/upstream-digest.txt"
+          docker image inspect --format '{{.Id}}' portfolio/n8n-minimal:3.7.7-ci > "$RUNNER_TEMP/fresh-scan/restricted-id.txt"
+          docker image inspect --format '{{.Id}}' "$(cat "$RUNNER_TEMP/fresh-scan/upstream-digest.txt")" > "$RUNNER_TEMP/fresh-scan/upstream-id.txt"
+      - name: Verify scanner and download a common fresh advisory database
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/trivy-bin"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/trivy.tgz" https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $RUNNER_TEMP/trivy.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/trivy.tgz" -C "$RUNNER_TEMP/trivy-bin" trivy
+          "$RUNNER_TEMP/trivy-bin/trivy" --version > "$RUNNER_TEMP/fresh-scan/scanner-version.txt"
+          "$RUNNER_TEMP/trivy-bin/trivy" image --download-db-only --cache-dir "$RUNNER_TEMP/trivy-cache"
+          cp "$RUNNER_TEMP/trivy-cache/db/metadata.json" "$RUNNER_TEMP/fresh-scan/db-metadata.json"
+      - name: Scan both digest-bound image targets with no exclusions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in restricted upstream; do
+            if [ "$name" = restricted ]; then image="portfolio/n8n-minimal:3.7.7-ci"; else image="$(cat "$RUNNER_TEMP/fresh-scan/upstream-digest.txt")"; fi
+            "$RUNNER_TEMP/trivy-bin/trivy" image --cache-dir "$RUNNER_TEMP/trivy-cache" --skip-db-update --offline-scan --image-src docker --scanners vuln --format json --output "$RUNNER_TEMP/fresh-scan/$name.json" --exit-code 0 --timeout 7m "$image"
+          done
+          python3 -B scripts/check_fresh_runtime_release_gate.py "$RUNNER_TEMP/fresh-scan"
+      - name: Retain scan evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: fresh-runtime-dependency-evidence
+          path: ${{ runner.temp }}/fresh-scan/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Enforce release scan gate
+        run: python3 -c 'import json,os,pathlib,sys; r=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"fresh-scan/summary.json").read_text()); sys.exit(0 if r["restricted"]["decision"]=="SCAN_ELIGIBLE_ONLY" else 1)'
