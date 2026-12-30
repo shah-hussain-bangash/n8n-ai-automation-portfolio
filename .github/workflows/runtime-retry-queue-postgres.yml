@@ -1,0 +1,32 @@
+name: Durable PostgreSQL retry queue rehearsal
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/check_runtime_retry_queue_postgres.py'
+      - 'examples/runtime-retry-queue-postgres/schema.sql'
+      - '.github/workflows/runtime-retry-queue-postgres.yml'
+permissions:
+  contents: read
+jobs:
+  postgres-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify previous reducer regression
+        run: node scripts/test_runtime_retry_recovery.js
+      - name: Pull pinned PostgreSQL image
+        run: docker pull postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+      - name: Execute isolated durable queue rehearsal
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/retry-queue"
+          python -B scripts/check_runtime_retry_queue_postgres.py | tee "$RUNNER_TEMP/retry-queue/summary.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: retry-queue-postgres-evidence
+          path: ${{ runner.temp }}/retry-queue/summary.json
