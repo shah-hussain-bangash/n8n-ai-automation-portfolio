@@ -1,0 +1,58 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path');
+const {seal,open}=require('./backup_envelope'),{rotateEnvelope,assess,signedBytes,CONTROLS}=require('./release_evidence_guard');
+const tests=[];function test(n,f){f();tests.push(n);}
+function fails(n,f,re){test(n,()=>assert.throws(f,re));}
+const k1=crypto.randomBytes(32),k2=crypto.randomBytes(32),m1={backupId:'fixture-backup',kind:'base',createdAt:'2026-12-30T00:00:00.000Z',keyId:'key-old'},m2={...m1,keyId:'key-new'};
+const data=Buffer.from('FICTIONAL_ROTATION_CANARY'),old=seal(data,m1,k1),rotated=rotateEnvelope(old,m1,m2,k1,k2);
+test('rewrap_exact_plaintext',()=>assert.deepEqual(open(rotated,m2,k2),data));
+test('old_backup_still_recoverable_with_retained_key',()=>assert.deepEqual(open(old,m1,k1),data));
+test('new_nonce',()=>assert.notEqual(rotated.nonce,old.nonce));
+test('new_ciphertext',()=>assert.notEqual(rotated.ciphertext,old.ciphertext));
+fails('old_key_cannot_open_rewrapped',()=>open(rotated,m2,k1),/authentication_failed/);
+fails('new_key_cannot_open_old',()=>open(old,m1,k2),/authentication_failed/);
+fails('wrong_old_key_rewrap_rejected',()=>rotateEnvelope(old,m1,m2,k2,k1),/authentication_failed/);
+fails('same_key_id_rejected',()=>rotateEnvelope(old,m1,m1,k1,k2),/rotation_scope_mismatch/);
+fails('same_key_material_rejected',()=>rotateEnvelope(old,m1,m2,k1,k1),/rotation_key_not_changed/);
+fails('cross_backup_rewrap_rejected',()=>rotateEnvelope(old,m1,{...m2,backupId:'other-backup'},k1,k2),/rotation_scope_mismatch/);
+const corrupt={...old,tag:Buffer.alloc(16,0).toString('base64')};
+fails('tampered_backup_rewrap_rejected',()=>rotateEnvelope(corrupt,m1,m2,k1,k2),/authentication_failed/);
+const sec=crypto.generateKeyPairSync('ed25519'),ops=crypto.generateKeyPairSync('ed25519'),other=crypto.generateKeyPairSync('ed25519');
+const trust={security:sec.publicKey,operations:ops.publicKey};
+const hash='sha256:'+'a'.repeat(64),day='2026-12-30';
+const positive={scope:'fixture_only',image:hash,scan:{image:hash,date:day,complete:true,classes:['lang-pkgs','os-pkgs'],counts:{UNKNOWN:0,LOW:0,MEDIUM:0,HIGH:0,CRITICAL:0},findings:[],total:0},native:{image:hash,complete:true,checks:1,passed:1},controls:Object.fromEntries(CONTROLS.map(c=>[c,{verified:true,evidenceDigest:hash}]))};
+const sign=(p,key=sec.privateKey,role='security')=>({role,signature:crypto.sign(null,signedBytes(p),key).toString('base64')});
+const signatures=p=>[sign(p),sign(p,ops.privateKey,'operations')];
+const evaluate=(p,a=signatures(p),t=trust,d=day)=>assess(p,a,t,d);
+test('independent_signed_fixture_eligible',()=>assert.equal(evaluate(positive).decision,'FIXTURE_ELIGIBLE_FOR_MANUAL_REVIEW'));
+test('no_actual_release_authorization',()=>{const r=evaluate(positive);assert.equal(r.deploymentAuthorized,false);assert.equal(r.productionValidated,false);});
+function altered(name,change,reason){
+ test(name,()=>{const p=structuredClone(positive);change(p);const r=evaluate(p);assert.equal(r.decision,'NO_GO');assert(r.blockers.includes(reason),JSON.stringify(r));});
+}
+altered('mismatched_image',p=>p.scan.image='sha256:'+'b'.repeat(64),'IMAGE_IDENTITY');
+altered('native_image_mismatch',p=>p.native.image='sha256:'+'b'.repeat(64),'NATIVE_ACCEPTANCE');
+altered('incomplete_native',p=>p.native.passed=0,'NATIVE_ACCEPTANCE');
+altered('incomplete_scan',p=>p.scan.complete=false,'SCAN_COVERAGE');
+altered('missing_scan_class',p=>p.scan.classes=['lang-pkgs'],'SCAN_COVERAGE');
+altered('scan_count_mismatch',p=>p.scan.counts.HIGH=1,'SCAN_RECONCILIATION');
+altered('high_finding_blocks_even_signed',p=>{p.scan.findings=[{id:'fixture-1',package:'fixture',installed:'1',severity:'HIGH'}];p.scan.counts.HIGH=1;p.scan.total=1;},'UNRESOLVED_SECURITY_FINDINGS');
+altered('critical_finding_blocks',p=>{p.scan.findings=[{id:'fixture-1',package:'fixture',installed:'1',severity:'CRITICAL'}];p.scan.counts.CRITICAL=1;p.scan.total=1;},'UNRESOLVED_SECURITY_FINDINGS');
+altered('unknown_finding_blocks',p=>{p.scan.findings=[{id:'fixture-1',package:'fixture',installed:'1',severity:'UNKNOWN'}];p.scan.counts.UNKNOWN=1;p.scan.total=1;},'UNRESOLVED_SECURITY_FINDINGS');
+altered('duplicate_finding_blocks',p=>{p.scan.findings=Array(2).fill({id:'fixture-1',package:'fixture',installed:'1',severity:'LOW'});p.scan.counts.LOW=2;p.scan.total=2;},'DUPLICATE_FINDING');
+altered('missing_control',p=>delete p.controls.tls,'CONTROL_SET');
+altered('unverified_control',p=>p.controls.tls.verified=false,'CONTROL:tls');
+altered('invalid_control_digest',p=>p.controls.tls.evidenceDigest='none','CONTROL:tls');
+altered('live_scope_rejected',p=>p.scope='production','FIXTURE_SCOPE');
+altered('invalid_scan_date',p=>p.scan.date='2026-02-31','SCAN_DATE');
+test('stale_scan',()=>assert(evaluate(positive,signatures(positive),trust,'2027-01-02').blockers.includes('SCAN_FRESHNESS')));
+test('future_scan',()=>assert(evaluate(positive,signatures(positive),trust,'2026-12-29').blockers.includes('SCAN_FRESHNESS')));
+test('one_signature_not_enough',()=>assert(evaluate(positive,[sign(positive)]).blockers.includes('ATTESTATION_COUNT')));
+test('untrusted_signature',()=>assert(evaluate(positive,[sign(positive,other.privateKey),sign(positive,ops.privateKey,'operations')]).blockers.includes('SIGNATURE:security')));
+test('same_key_not_independent',()=>assert(evaluate(positive,[sign(positive),sign(positive,sec.privateKey,'operations')],{security:sec.publicKey,operations:sec.publicKey}).blockers.includes('INDEPENDENT_KEYS')));
+test('modified_evidence_invalidates_signatures',()=>{const a=signatures(positive),p=structuredClone(positive);p.controls.tls.evidenceDigest='sha256:'+'c'.repeat(64);assert(evaluate(p,a).blockers.includes('SIGNATURE:security'));assert(evaluate(p,a).blockers.includes('SIGNATURE:operations'));});
+test('malformed_input_fail_closed',()=>assert.equal(assess(null,[],trust,day).decision,'NO_GO'));
+const e=JSON.parse(fs.readFileSync(path.join(__dirname,'..','docs/evidence/2026-12-30/n8n-exact-image-validation-final.json'),'utf8'));
+const s=e.scan.restricted;const historical={scope:'fixture_only',image:e.native.image,scan:{image:s.image_id,date:e.date,complete:true,classes:s.classes,counts:s.counts,findings:s.findings,total:s.total},native:{image:e.native.image,complete:e.native.suites_passed===e.native.suites_expected,checks:e.native.checks,passed:e.native.checks},controls:Object.fromEntries(CONTROLS.map(c=>[c,{verified:false,evidenceDigest:null}]))};
+const result=assess(historical,[],trust,day);
+test('historical_exact_image_keeps_no_go',()=>{assert.equal(result.decision,'NO_GO');assert(result.blockers.includes('UNRESOLVED_SECURITY_FINDINGS'));assert.equal(s.counts.HIGH,5);});
+console.log(JSON.stringify({scope:'synthetic key rotation and signed release evidence regression',passed:tests.length,expected:tests.length,cases:tests,historical_assessment:result,historical_image:e.native.image,historical_counts:s.counts,production_changes:false},null,2));
