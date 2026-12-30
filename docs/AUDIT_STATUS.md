@@ -110,4 +110,6 @@ No production workflows, schedules or provider quotas were changed during the au
 
 [Native organic opportunity candidate evidence](evidence/2026-12-30/seo-organic-opportunity-native-n8n.json): 13/13 isolated native checks and 53 terminal assertions, no provider requests. Separate from earlier local/source-control counts.
 
-[Raw performance candidate](../examples/pagespeed-cwv-fixtures/raw-performance-candidate/README.md): [41/41 local checks](evidence/2026-12-30/seo-raw-performance-candidate.json) for Project 36. URL/device coverage, separate field/lab evidence; native and connected acceptance pending. No actual CWV or traffic outcome.
+[Raw performance candidate](../examples/pagespeed-cwv-fixtures/raw-performance-candidate/README.md): [41/41 local checks](evidence/2026-12-30/seo-raw-performance-candidate.json) for Project 36. URL/device coverage, separate field/lab evidence; native evidence is recorded below; connected acceptance pending. No actual CWV or traffic outcome.
+
+[Native raw performance candidate evidence](evidence/2026-12-30/seo-raw-performance-native-n8n.json): 13/13 isolated native checks and 55 terminal assertions, no provider requests. Separate from earlier local/source-control counts.

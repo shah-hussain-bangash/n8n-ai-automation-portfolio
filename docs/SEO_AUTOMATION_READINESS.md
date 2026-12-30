@@ -59,4 +59,8 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 
 ## Raw performance candidate — 30 December 2026
 
-[Project 36 inactive candidate](../examples/pagespeed-cwv-fixtures/raw-performance-candidate/README.md) · [41/41 local synthetic cases](evidence/2026-12-30/seo-raw-performance-candidate.json). Exact URL/device response correlation, bounded plans, explicit coverage and separated Lighthouse lab/URL/origin field evidence. Zero metrics retained, no origin or lab substitution for URL CWV pass. Native and connected acceptance remain pending; no actual performance or site change.
+[Project 36 inactive candidate](../examples/pagespeed-cwv-fixtures/raw-performance-candidate/README.md) · [41/41 local synthetic cases](evidence/2026-12-30/seo-raw-performance-candidate.json). Exact URL/device response correlation, bounded plans, explicit coverage and separated Lighthouse lab/URL/origin field evidence. Zero metrics retained, no origin or lab substitution for URL CWV pass. Native rehearsal is recorded below; connected acceptance remains pending, with no actual performance or site change.
+
+## Native raw performance candidate rehearsal
+
+[Verified native evidence](evidence/2026-12-30/seo-raw-performance-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52702025461). 13/13 checks (inactive original import plus twelve executions), 55 terminal assertions; source fingerprint matches the 41 local checks. No live provider access, website speed, CWV or SEO improvement claim. Connected acceptance remains open.

@@ -1,0 +1,189 @@
+{
+  "recorded_date": "2026-12-30",
+  "observed_at_utc": "2026-12-30T07:23:36.0244330Z",
+  "observed_at_dubai": "2026-12-30T11:23:36+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52702025461",
+    "job_id": 163103495261,
+    "tested_commit": "ce684e4170a976831a0ec56cd7889ccc34b40b91",
+    "job_conclusion": "success",
+    "artifact_id": 18220433670,
+    "artifact_zip_sha256": "9ed01aaec2dcccc321791d1e1b07e429740b7244be83530eddefdafa28d10779",
+    "method": "Parsed native JSON from successful hosted job log; artifact metadata and original source fingerprint verified."
+  },
+  "project": 36,
+  "workflow": "examples/pagespeed-cwv-fixtures/raw-performance-candidate/workflow.json",
+  "scope": "Native isolated n8n synthetic raw performance rehearsal only",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "63bc7d613ae9b0d8e9b5b016bc1c84b33ce50f6b180aa4cf5824b478e13ab5a5",
+  "passes": 13,
+  "cases": [
+    {
+      "case": "inactive_original_round_trip",
+      "status": "passed",
+      "workflow_sha256": "63bc7d613ae9b0d8e9b5b016bc1c84b33ce50f6b180aa4cf5824b478e13ab5a5",
+      "inactive": true
+    },
+    {
+      "case": "baseline",
+      "status": "passed",
+      "assertions": {
+        "status": "partial",
+        "reviewOnly": true,
+        "counts.expectedPairs": 4,
+        "counts.duplicateUrls": 1,
+        "counts.labComplete": 3,
+        "counts.pageFieldComplete": 2,
+        "counts.completePairs": 2,
+        "counts.partialPairs": 1,
+        "counts.unavailablePairs": 1,
+        "counts.pagePasses": 1,
+        "results.0.device": "mobile",
+        "results.0.pageAssessment": "poor",
+        "results.0.originField.assessment": "pass",
+        "results.0.lab.metrics.performanceScore": 35,
+        "results.1.device": "desktop",
+        "results.1.pageAssessment": "pass",
+        "results.1.pageField.metrics.inpMs.value": 0,
+        "results.1.pageField.metrics.cls.value": 0.1,
+        "results.2.pageAssessment": "unknown",
+        "results.2.originField.assessment": "pass",
+        "results.3.status": "not_observed"
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "all_http_unavailable",
+      "status": "passed",
+      "assertions": {
+        "status": "unavailable",
+        "counts.completePairs": 0,
+        "counts.unavailablePairs": 4,
+        "results.0.status": "http_unavailable"
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "empty_body",
+      "status": "passed",
+      "assertions": {
+        "results.0.status": "measurements_unavailable",
+        "results.0.pageAssessment": "unknown",
+        "counts.completePairs": 1
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "missing_inp",
+      "status": "passed",
+      "assertions": {
+        "results.0.pageField.status": "partial",
+        "results.0.pageAssessment": "unknown",
+        "results.0.lab.status": "complete",
+        "results.0.pageField.missing": [
+          "inpMs"
+        ]
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "wrong_field_scope",
+      "status": "passed",
+      "assertions": {
+        "results.0.pageField.status": "scope_mismatch",
+        "results.0.pageAssessment": "unknown",
+        "results.0.originField.assessment": "pass"
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "wrong_device",
+      "status": "passed",
+      "assertions": {
+        "results.0.status": "invalid_response_identity",
+        "counts.rejectedResponses": 1,
+        "results.0.pageAssessment": "unknown"
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_response",
+      "status": "passed",
+      "assertions": {
+        "results.0.status": "invalid_response_identity",
+        "counts.rejectedResponses": 1
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "runtime_error",
+      "status": "passed",
+      "assertions": {
+        "results.0.lab.status": "runtime_error",
+        "results.0.pageAssessment": "poor",
+        "results.0.status": "partial"
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "invalid_cls_scale",
+      "status": "passed",
+      "assertions": {
+        "results.0.pageField.status": "invalid_manifest",
+        "results.0.pageAssessment": "unknown"
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "complete_not_all_pass",
+      "status": "passed",
+      "assertions": {
+        "status": "complete_selected_fixture",
+        "counts.completePairs": 2,
+        "counts.pagePasses": 1,
+        "results.0.pageAssessment": "poor"
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "invalid_cap",
+      "status": "passed",
+      "assertions": {
+        "status": "invalid_input",
+        "requests": [],
+        "reviewOnly": true
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "no_targets",
+      "status": "passed",
+      "assertions": {
+        "status": "no_targets",
+        "requests": [],
+        "counts.expectedPairs": 0
+      },
+      "terminal_node": "Reconcile URL-device performance coverage",
+      "round_trip_inactive": true
+    }
+  ],
+  "assertion_count": 55,
+  "production_changes": false,
+  "provider_requests": 0,
+  "limitations": [
+    "Original workflow and eleven temporary seeded variants use synthetic response envelopes; exact terminal Code node preserved.",
+    "No actual provider request, CrUX provenance, website speed, CWV pass, ranking outcome, source equivalence or production acceptance.",
+    "Pinned npm runtime emitted dependency warnings; functional rehearsal only, not security assessment."
+  ]
+}

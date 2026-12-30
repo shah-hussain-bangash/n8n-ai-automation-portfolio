@@ -38,4 +38,6 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 
 ## Inactive raw performance candidate — 30 December 2026
 
-[Candidate and setup](raw-performance-candidate/README.md) · [41/41 verified local checks](../../docs/evidence/2026-12-30/seo-raw-performance-candidate.json). Restricted PageSpeed-shaped adapter, exact URL/device identity, bounded plan, complete/partial/unavailable coverage, independent URL/origin field and lab diagnostics; zero metrics preserved. Native and connected acceptance pending. No live performance or production changes.
+[Candidate and setup](raw-performance-candidate/README.md) · [41/41 verified local checks](../../docs/evidence/2026-12-30/seo-raw-performance-candidate.json). Restricted PageSpeed-shaped adapter, exact URL/device identity, bounded plan, complete/partial/unavailable coverage, independent URL/origin field and lab diagnostics; zero metrics preserved. Native rehearsal is recorded below; connected acceptance remains pending. No live performance or production changes.
+
+[Native raw performance candidate](../../docs/evidence/2026-12-30/seo-raw-performance-native-n8n.json): 13/13 isolated native checks (inactive original import plus twelve executions), 55 terminal assertions. [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52702025461). No actual performance or CWV provider acceptance.

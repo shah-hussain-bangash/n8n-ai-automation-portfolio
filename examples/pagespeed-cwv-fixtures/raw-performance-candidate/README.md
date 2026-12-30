@@ -25,8 +25,14 @@ Import [workflow.json](workflow.json) into disposable n8n and keep inactive. Man
 node test-fixtures.mjs
 ```
 
-The harness executes the exact exported seed and terminal Code-node text using mocked n8n input. [Sanitized report](../../../docs/evidence/2026-12-30/seo-raw-performance-candidate.json) records 41/41 passing local tests and the workflow fingerprint. Native candidate execution and connected acceptance remain pending.
+The harness executes the exact exported seed and terminal Code-node text using mocked n8n input. [Sanitized report](../../../docs/evidence/2026-12-30/seo-raw-performance-candidate.json) records 41/41 passing local tests and the workflow fingerprint. Native candidate execution is recorded below; connected acceptance remains pending.
 
 ## Limits
 
 The request plan is offline; the field metadata (including period, device, percentile and unit scaling) is supplied rather than independently verified. Strict simple-path fixture scope excludes many real URLs. Actual response schema, redirects, collection windows/availability, URL vs origin fallback, provider quotas, retry policy, version drift, diagnosis and real mobile performance require separate acceptance. Lab review tags are illustrative; no automatic optimization, actual CWV pass, ranking or traffic uplift is asserted.
+
+## Native n8n rehearsal — 30 December 2026
+
+[Permanent evidence](../../../docs/evidence/2026-12-30/seo-raw-performance-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52702025461). Disposable n8n 2.50.6 passed **13/13 checks**: one inactive original round-trip import and twelve terminal executions with 55 assertions. Eleven temporary variants change only the synthetic seed, preserving the exact terminal Code node and graph. The source fingerprint matches the 41 local tests. No provider calls or production changes. Runtime dependency warnings observed; not a security audit.
+
+Reproduce from repository root with `python3 scripts/check_raw_performance_runtime.py` in disposable n8n 2.50.6; `--preflight` only prepares variants without native execution.

@@ -421,3 +421,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Inactive PageSpeed raw performance candidate — 30 December 2026
 
 [41/41 local synthetic checks](2026-12-30/seo-raw-performance-candidate.json) · [Candidate](../../examples/pagespeed-cwv-fixtures/raw-performance-candidate/README.md). Exact Code-node tests on fictional PageSpeed-shaped responses: URL/device scope, caps, empty/failed reports, unit and field/lab separation, zero and coverage. No native candidate execution, provider calls, actual performance, optimization or SEO uplift.
+
+## Native PageSpeed raw performance candidate — 30 December 2026
+
+[Sanitized permanent evidence](2026-12-30/seo-raw-performance-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52702025461). 13/13 checks in disposable n8n 2.50.6: one original inactive import and twelve executions; 55 terminal assertions. Exact terminal adapter, same source fingerprint as local tests. No actual provider calls, speed/CWV/ranking outcomes or production change. Dependency warnings; not a security audit.

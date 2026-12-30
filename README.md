@@ -16,7 +16,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **Organic opportunity candidate:** [39/39 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-organic-opportunity-candidate.json) for [inactive keyword and content review prioritization](examples/content-keyword-fixtures/organic-opportunity-candidate/README.md). [13/13 isolated native checks](docs/evidence/2026-12-30/seo-organic-opportunity-native-n8n.json) with 53 terminal assertions. No traffic forecast or connected acceptance.
 
-**PageSpeed candidate:** [41/41 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-raw-performance-candidate.json) for [inactive URL-device performance evidence](examples/pagespeed-cwv-fixtures/raw-performance-candidate/README.md). No live performance or connected acceptance.
+**PageSpeed candidate:** [41/41 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-raw-performance-candidate.json) for [inactive URL-device performance evidence](examples/pagespeed-cwv-fixtures/raw-performance-candidate/README.md). [13/13 isolated native checks](docs/evidence/2026-12-30/seo-raw-performance-native-n8n.json) with 55 terminal assertions. No live performance or connected acceptance.
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
