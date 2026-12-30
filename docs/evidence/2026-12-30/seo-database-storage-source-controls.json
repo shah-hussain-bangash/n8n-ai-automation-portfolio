@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - Database Storage",
+  "portfolioProject": 37,
+  "method": "Read-only signed-in editor, graph, preparation and terminal code, three SQL node panels and execution history; isolated synthetic predicates",
+  "cloud": {
+    "publication": "Unpublished; Publish disabled",
+    "savedExecutions": "No executions found",
+    "graph": [
+      "When Called With Audit Bundle",
+      "Validate & Prepare Rows",
+      "Upsert Website",
+      "Upsert Run Scores",
+      "Upsert SEO Issues",
+      "Upsert Keyword Opportunities",
+      "Upsert PageSpeed Results",
+      "Upsert GSC + GA4 Snapshot",
+      "Storage Result"
+    ],
+    "routing": "All eight edges sequential; no explicit invalid-input branch between preparation and first write.",
+    "documentedSchema": {
+      "websites": "website_id",
+      "seo_runs": "run_id + website_id",
+      "seo_issues": "issue_key",
+      "keyword_opportunities": "website_id + run_id + query + page",
+      "pagespeed_results": "website_id + run_id + url + strategy",
+      "analytics_snapshots": "website_id + run_id",
+      "additionalDocumentedTables": "seo_recommendations, alerts, workflow_errors; no corresponding write node in this rendered graph. Actual database schema not connected or verified."
+    },
+    "preparation": "Truthy website and run ID guard returns an invalid item, not empty output; duplicate issue keys retain first item via plain object lookup; unavailable category scores preserved as null; serializes recommendations but no dedicated recommendation write node in visible graph.",
+    "sqlInspection": [
+      {
+        "node": "Upsert Website",
+        "conflictKey": "website_id"
+      },
+      {
+        "node": "Upsert Run Scores",
+        "conflictKey": "run_id, website_id"
+      },
+      {
+        "node": "Upsert SEO Issues",
+        "conflictKey": "issue_key",
+        "note": "JSON recordset; visible conflict update begins with run_id, url, category and evidence; full conflict clause not inspected."
+      }
+    ],
+    "sqlParameterHandling": "Positional placeholders and comma-delimited expression-based query parameters observed in three nodes. Actual binding behavior for JSON, commas, nulls and quoted strings not established.",
+    "connection": "All three inspected PostgreSQL nodes display Connect to Postgres and execution-continues-on-failure notice; remaining three write node parameters not inspected.",
+    "terminal": "Reads preparation node first item only. Invalid returns skipped; otherwise returns ok plus all six table names. No check of per-table write results in observed code."
+  },
+  "localRegression": {
+    "script": "examples/advisory-storage-contract/storage-source-predicate-regression.mjs",
+    "passed": 9,
+    "failed": 0,
+    "scope": "Offline synthetic reproduction of selected preparation and terminal predicates; no SQL or n8n execution",
+    "checks": [
+      "missing ID returns invalid item",
+      "whitespace identity accepted",
+      "first duplicate retained",
+      "prototype-named issue key skipped",
+      "unavailable category remains null",
+      "zero overall preserved",
+      "simulated partial failure not reflected in terminal status",
+      "no outcome still lists six tables",
+      "invalid terminal skipped"
+    ]
+  },
+  "interpretation": "The terminal success label is not evidence of actual persistence, and invalid input is not gated before writes. If the terminal node is reached after a failed write, the source predicate can falsely report success. Actual continuation/item-linking, connection status outside inspected nodes, schema and SQL behavior require isolated native acceptance.",
+  "comparison": "Project 37 independent fixture and local SQLite rehearsal demonstrate replay-safe keyed writes, partial failure and explicit outcomes; not original cloud/PostgreSQL execution.",
+  "acceptance": [
+    "Add fail-closed invalid identity gate and typed normalized IDs before writes",
+    "Use explicit duplicate conflict policy and safe key collection",
+    "Verify all six write nodes, query parameter binding including JSON and nulls, schema constraints, record ownership and conflict targets",
+    "Enforce transaction/dependency and retry policy; report verified per-table counts, partial/failed/unknown state; do not infer writes from invocation",
+    "Define recommendation storage, historical issue semantics and linked run identity",
+    "Obtain exact sanitized cloud export and separately authorized isolated PostgreSQL acceptance"
+  ],
+  "limitations": [
+    "No database connection, SQL execution, provider call, production changes or source export",
+    "Only three SQL panels inspected; DDL note not proof of live schema",
+    "Slack excluded; no credentials, private resource IDs or customer data"
+  ]
+}

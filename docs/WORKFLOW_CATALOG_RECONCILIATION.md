@@ -283,3 +283,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## SEO AI analysis source review — 30 December 2026
 
 **SEO - AI Analysis** is represented by the shared [Project 37](../examples/advisory-storage-contract/README.md). [New source-control evidence](evidence/2026-12-30/seo-ai-analysis-source-controls.json) checks the actual prompt-preparation and output-wrapper logic, with eleven isolated synthetic cases. Exact original AI and database exports remain unavailable; no duplicate project, provider call or production change.
+
+## SEO database storage source review — 30 December 2026
+
+**SEO - Database Storage** is represented by the shared [Project 37](../examples/advisory-storage-contract/README.md). [New source-control evidence](evidence/2026-12-30/seo-database-storage-source-controls.json) verifies preparation, rendered write routing and terminal reporting, with nine isolated predicate checks. No original export, PostgreSQL write, duplicate project or production change.

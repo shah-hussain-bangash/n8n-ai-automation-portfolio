@@ -349,3 +349,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## SEO AI analysis source controls — 30 December 2026
 
 [Sanitized source review](2026-12-30/seo-ai-analysis-source-controls.json) · [Eleven synthetic predicate checks](../../examples/advisory-storage-contract/ai-source-predicate-regression.mjs). **SEO - AI Analysis** is unpublished with no visible saved executions. GPT-4o, JSON Object, 3,000 output tokens and temperature 0.2 were observed. Prompt requires advisory evidence-based output, but the wrapper tests only parsed truthiness; count caps do not whitelist included objects or bound field length. Synthetic tests reproduce acceptance of malformed schemas, failure-envelope retention and alternate response rejection. Model output and actual recommendations not verified; no production change.
+
+## SEO database storage source controls — 30 December 2026
+
+[Sanitized source review](2026-12-30/seo-database-storage-source-controls.json) · [Nine synthetic predicate checks](../../examples/advisory-storage-contract/storage-source-predicate-regression.mjs). **SEO - Database Storage** is unpublished with no visible saved executions. The first three inspected SQL nodes use conflict keys and show Connect to Postgres. Rendered graph routes invalid items toward SQL; terminal status checks only preparation validity and lists all six tables without per-table outcomes. Synthetic tests reproduce selected predicates; actual SQL, credentials, schema and connected writes remain unverified. No database connection or production change.
