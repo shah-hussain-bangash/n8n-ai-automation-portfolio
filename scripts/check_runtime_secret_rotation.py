@@ -50,6 +50,11 @@ def main():
         else:raise RuntimeError("database readiness timeout")
         report["postgres_version"]=db("SHOW server_version;")
         check("private_no_network_or_published_port",lambda:json.loads(docker("inspect",name).stdout)[0]["HostConfig"]["NetworkMode"]=="none" and not json.loads(docker("inspect",name).stdout)[0]["HostConfig"]["PortBindings"])
+        stage="enforce TCP password authentication"
+        docker("exec","-u","postgres",name,"sh","-c",'printf "host all all 127.0.0.1/32 scram-sha-256\n" > "$PGDATA/pg_hba.fixture"; cat "$PGDATA/pg_hba.conf" >> "$PGDATA/pg_hba.fixture"; mv "$PGDATA/pg_hba.fixture" "$PGDATA/pg_hba.conf"')
+        db("SELECT pg_reload_conf();")
+        time.sleep(1)
+        check("explicit_tcp_scram_rule",lambda:db("SELECT auth_method FROM pg_hba_file_rules WHERE type='host' AND address='127.0.0.1' ORDER BY line_number LIMIT 1;")=="scram-sha-256")
         stage="create restricted fixture identities"
         db("SET password_encryption='scram-sha-256'; CREATE ROLE fixture_rotate LOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB NOINHERIT PASSWORD '"+old+"'; CREATE ROLE fixture_other LOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB NOINHERIT PASSWORD '"+other+"'; CREATE TABLE fixture_rotation(value text NOT NULL); INSERT INTO fixture_rotation VALUES('fictional-record'); REVOKE ALL ON fixture_rotation FROM PUBLIC; GRANT SELECT ON fixture_rotation TO fixture_rotate,fixture_other;")
         check("scram_password_storage",lambda:db("SELECT count(*) FROM pg_authid WHERE rolname IN ('fixture_rotate','fixture_other') AND rolpassword LIKE 'SCRAM-SHA-256$%';")=="2")
@@ -76,9 +81,9 @@ def main():
         check("current_password_remains_valid",lambda:login("fixture_rotate",new)=="fixture_rotate")
         check("original_password_stays_revoked",lambda:rejected("fixture_rotate",old))
         check("data_integrity_preserved",lambda:db("SELECT count(*)||','||min(value) FROM fixture_rotation;")=="1,fictional-record")
-        assert len(checks)==21
-        report.update(status="passed",passed=len(checks),expected=21,checks=checks)
-    except Exception as e:report.update(status="failed",failed_stage=stage,failure_type=type(e).__name__,passed=len(checks),expected=21,checks=checks)
+        assert len(checks)==22
+        report.update(status="passed",passed=len(checks),expected=22,checks=checks)
+    except Exception as e:report.update(status="failed",failed_stage=stage,failure_type=type(e).__name__,passed=len(checks),expected=22,checks=checks)
     finally:
         report["cleanup_success"]=docker("rm","-f","-v",name,ok=False).returncode==0
         for p in held:

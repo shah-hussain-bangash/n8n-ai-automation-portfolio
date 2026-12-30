@@ -6,9 +6,9 @@ This fixture-only enhancement extends the earlier release gate. It does not repl
 
 - Rewrap the previously authenticated AES-256-GCM backup envelope under a fresh key and key ID, with exact backup identity/kind/time preserved. The old envelope is still recoverable with the retained old key. Tampering, wrong key, unchanged key, and cross-backup relabel rejected. No automatic deletion or revocation of recovery keys.
 - Verify two distinct Ed25519 public keys corresponding to synthetic security and operations signers over a deterministic serialized evidence payload. Reject scope/image drift, stale or incomplete scans, duplicate/inconsistent findings, HIGH/CRITICAL/UNKNOWN, incomplete native execution, missing controls, mismatched signatures and shared signing keys. Public keys are provided independently by the caller; synthetic generated identities are not real reviewers. Evidence digests are structurally checked, not verified against external artifacts.
-- PostgreSQL 16.16 disposable password rotation exercises actual TCP authentication, existing session behavior, scoped session termination, unrelated roles, least privilege and transactional rollback. Old key and password material never persisted or uploaded.
+- PostgreSQL 16.16 disposable password rotation exercises explicit SCRAM TCP authentication, existing session behavior, scoped session termination, unrelated roles, least privilege and transactional rollback. Old key and password material never persisted or uploaded.
 
-Run `node scripts/test_release_evidence_guard.js` (36 fixture checks) and `python -B scripts/check_runtime_secret_rotation.py` (21 planned PostgreSQL checks) with the pinned image on a disposable Docker host.
+Run `node scripts/test_release_evidence_guard.js` (36 fixture checks) and `python -B scripts/check_runtime_secret_rotation.py` (22 planned PostgreSQL checks) with the pinned image on a disposable Docker host.
 
 ## Vulnerability remediation status
 
