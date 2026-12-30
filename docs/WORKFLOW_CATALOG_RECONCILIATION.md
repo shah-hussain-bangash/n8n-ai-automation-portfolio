@@ -279,3 +279,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## SEO scoring and change detection — 30 December 2026
 
 **SEO - Scoring & Severity + Change Detection** is represented by [Project 35](../examples/seo-scoring-lifecycle/README.md). [New source inspection and nine local predicate checks](evidence/2026-12-30/seo-scoring-source-controls.json) expose coverage and lifecycle differences from the independent example. No original export, connected acceptance, duplicate project or production modification.
+
+## SEO AI analysis source review — 30 December 2026
+
+**SEO - AI Analysis** is represented by the shared [Project 37](../examples/advisory-storage-contract/README.md). [New source-control evidence](evidence/2026-12-30/seo-ai-analysis-source-controls.json) checks the actual prompt-preparation and output-wrapper logic, with eleven isolated synthetic cases. Exact original AI and database exports remain unavailable; no duplicate project, provider call or production change.

@@ -345,3 +345,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## SEO scoring source controls — 30 December 2026
 
 [Sanitized source review](2026-12-30/seo-scoring-source-controls.json) · [Nine synthetic predicate checks](../../examples/seo-scoring-lifecycle/source-predicate-regression.mjs). **SEO - Scoring & Severity + Change Detection** is unpublished with no visible saved executions. Selected code shows available-weight renormalization, GSC/GA4 defaults on missing comparison/totals, absence-based resolution, severity penalties and post-score P0 escalation. The synthetic checks reproduce these behaviors; they do not prove site scores or actual cloud runtime. The existing independent fixture requires coverage and retains issues as not rechecked when unavailable. No production change.
+
+## SEO AI analysis source controls — 30 December 2026
+
+[Sanitized source review](2026-12-30/seo-ai-analysis-source-controls.json) · [Eleven synthetic predicate checks](../../examples/advisory-storage-contract/ai-source-predicate-regression.mjs). **SEO - AI Analysis** is unpublished with no visible saved executions. GPT-4o, JSON Object, 3,000 output tokens and temperature 0.2 were observed. Prompt requires advisory evidence-based output, but the wrapper tests only parsed truthiness; count caps do not whitelist included objects or bound field length. Synthetic tests reproduce acceptance of malformed schemas, failure-envelope retention and alternate response rejection. Model output and actual recommendations not verified; no production change.

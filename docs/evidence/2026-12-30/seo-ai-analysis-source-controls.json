@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - AI Analysis",
+  "portfolioProject": 37,
+  "method": "Read-only signed-in editor; inspect configuration, prompt preparation, wrapper, enable condition and saved history; synthetic Node predicate regression",
+  "cloud": {
+    "publication": "Unpublished; Publish button visible",
+    "savedExecutions": "No executions found",
+    "graph": [
+      "When Called With Audit Summary",
+      "OpenAI Enabled?",
+      "Prepare Aggregated Prompt",
+      "OpenAI SEO Analysis",
+      "Wrap AI Result"
+    ],
+    "alternateBranch": "AI Skipped; node implementation not inspected",
+    "gate": "openai_enabled is true; type conversion toggle off",
+    "model": {
+      "name": "gpt-4o",
+      "operation": "Message a Model",
+      "responseFormat": "JSON Object",
+      "simplifyOutput": true,
+      "maxOutputTokens": 3000,
+      "temperature": 0.2,
+      "verbosity": "Medium",
+      "retryAndContinueOnFailure": "UI indicates retries and continuation; exact retry settings unverified"
+    },
+    "prompt": {
+      "instruction": "Advisory only; evidence-based; missing data acknowledged; no auto changes, AI-content accusations, legal claims or guaranteed ROI",
+      "schema": "summary string, eleven arrays with prescribed priority, impact, effort, confidence, URL and evidence fields",
+      "payloadCaps": {
+        "technical": 25,
+        "onpage": 25,
+        "content": 20,
+        "keyword": 20,
+        "pagespeed": 15,
+        "anomalies": 15
+      },
+      "uncappedFields": "Scores, severity counts, GSC and GA4 summary copied as supplied; included array objects not field-whitelisted or length-limited in shown cap helper; cap preserves input order."
+    },
+    "wrapper": "Reads resp.output[0].content[0].text, accepts object or parses string; truthiness alone decides status ok; unavailable returns raw output when present. No explicit schema, evidence-reference, URL, confidence or priority validation in inspected wrapper."
+  },
+  "localRegression": {
+    "script": "examples/advisory-storage-contract/ai-source-predicate-regression.mjs",
+    "passed": 11,
+    "failed": 0,
+    "scope": "Synthetic reproduction of selected visible predicates only; no model call or complete cloud execution",
+    "checks": [
+      "expected envelope object",
+      "expected envelope JSON text",
+      "empty object accepted",
+      "array accepted",
+      "truthy JSON string scalar accepted",
+      "invalid priority and confidence and unreferenced URL accepted",
+      "invalid JSON returns unavailable and raw output",
+      "alternate response shape unavailable",
+      "array count cap",
+      "no item length/field bound",
+      "input order preserved rather than severity sorting"
+    ]
+  },
+  "interpretation": "Instructions and JSON object mode are useful but not a substitute for deterministic output validation. Synthetic malformed-envelope acceptance tests do not establish that the configured model will emit these exact shapes. Count caps do not establish token, privacy or raw HTML constraints. Simplified output compatibility and error payload retention need runtime acceptance.",
+  "comparison": "Project 37 independent inactive example validates synthetic evidence references and advisory structure; native fixture is not cloud model behavior. Structural checks alone do not establish recommendation truthfulness.",
+  "acceptance": [
+    "Validate actual simplified response envelope and retry/error semantics without production calls",
+    "Require strict schema with field types, ranges, enum, evidence references and URL scope",
+    "Whitelist and bound input fields and overall serialized payload; redact raw and private data",
+    "Treat audit data as untrusted and delimit it; verify prompt-injection resistance with synthetic fixtures",
+    "Sort priority explicitly if source order not guaranteed",
+    "Keep model recommendations review-only; distinguish invalid, unavailable and disabled; avoid raw unvalidated failure output in reporting",
+    "Obtain exact sanitized workflow export and separately authorized connected acceptance"
+  ],
+  "limitations": [
+    "No source export, model invocation, provider bill, actual recommendations, cloud execution or production change",
+    "Private IDs, credentials and customer data omitted; Slack excluded"
+  ]
+}
