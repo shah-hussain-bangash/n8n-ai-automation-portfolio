@@ -1,0 +1,55 @@
+name: Exact-image evidence reconciliation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/runtime-exact-image-reconciliation.yml'
+      - 'scripts/reconcile_exact_image_evidence.py'
+      - 'scripts/test_reconcile_exact_image_evidence.py'
+  workflow_run:
+    workflows: ["Exact-image restricted n8n security and compatibility"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify positive and negative evidence scenarios
+        run: python3 scripts/test_reconcile_exact_image_evidence.py
+  hosted-evidence:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Download exact-image evidence read-only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/exact-image-evidence"
+          gh run download "$RUN_ID" --repo "${{ github.repository }}" --name restricted-n8n-exact-image-evidence --dir "$RUNNER_TEMP/exact-image-evidence"
+      - name: Independently reconcile original scanner and native artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/reconcile_exact_image_evidence.py "$RUNNER_TEMP/exact-image-evidence" | tee "$RUNNER_TEMP/reconciled.json"
+      - name: Retain reconciliation report
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: exact-image-evidence-reconciled
+          path: ${{ runner.temp }}/reconciled.json
+          if-no-files-found: error
+          retention-days: 7
