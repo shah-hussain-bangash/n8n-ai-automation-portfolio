@@ -35,3 +35,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ## Cloud content and keyword source controls — 30 December 2026
 
 [Sanitized source observations](../../docs/evidence/2026-12-30/seo-content-keyword-source-controls.json) · [Synthetic predicate regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for sixteen isolated cases. Selected source uses 300/600 word thresholds, ASCII intro signatures and limited extracted text. Disclaimer wording alone can suppress a claim indicator; sampled cannibalization is not confirmed negative competition and can disappear at the top-100 cap. No native execution, provider access, actual investment-claim validation or production change.
+
+## Inactive organic opportunity review candidate — 30 December 2026
+
+[Candidate and setup](organic-opportunity-candidate/README.md) · [39/39 verified local checks](../../docs/evidence/2026-12-30/seo-organic-opportunity-candidate.json). Explicit comparable-period reported samples, high-impression/low-CTR and observed decline priorities, exact Unicode pair identity, separate page queue and uncapped-within-input overlap findings, plus independent extraction/claim review. Thresholds are illustrative, no forecasts, provider calls or production changes. Native and connected acceptance pending.

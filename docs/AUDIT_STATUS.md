@@ -105,3 +105,5 @@ No production workflows, schedules or provider quotas were changed during the au
 [Crawl coverage candidate](../examples/technical-seo-fixtures/crawl-coverage-candidate/README.md): [44/44 local checks](evidence/2026-12-30/seo-crawl-coverage-candidate.json) on independent inactive normalized-evidence adapter for Projects 30–32. Native evidence is recorded below; provider acceptance remains pending. No real indexing or orphan evidence.
 
 [Native crawl coverage candidate evidence](evidence/2026-12-30/seo-crawl-coverage-native-n8n.json): 11/11 isolated native checks and 46 terminal assertions, no network requests. Separate from earlier local/source-control counts.
+
+[Organic opportunity review candidate](../examples/content-keyword-fixtures/organic-opportunity-candidate/README.md): [39/39 local checks](evidence/2026-12-30/seo-organic-opportunity-candidate.json) for Project 33. Review-only keyword priorities and claim evidence; native/provider acceptance pending. No traffic forecast or production change.

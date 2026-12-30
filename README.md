@@ -14,6 +14,8 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **Technical SEO candidate:** [44/44 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json) for [inactive crawl coverage and internal-link evidence](examples/technical-seo-fixtures/crawl-coverage-candidate/README.md). [11/11 isolated native checks](docs/evidence/2026-12-30/seo-crawl-coverage-native-n8n.json) with 46 terminal assertions. No live crawl or connected acceptance.
 
+**Organic opportunity candidate:** [39/39 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-organic-opportunity-candidate.json) for [inactive keyword and content review prioritization](examples/content-keyword-fixtures/organic-opportunity-candidate/README.md). No traffic forecast or connected acceptance.
+
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Portfolio video

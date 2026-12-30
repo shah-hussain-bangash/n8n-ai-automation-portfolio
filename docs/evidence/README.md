@@ -409,3 +409,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native technical SEO crawl coverage candidate — 30 December 2026
 
 [Sanitized permanent evidence](2026-12-30/seo-crawl-coverage-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52698135623). 11/11 native checks in disposable n8n 2.50.6: one inactive original round trip and ten executions; 46 assertions. Exact terminal adapter, identical source fingerprint to earlier local tests. No actual crawling, connected indexing, real orphan verification or production change. Runtime dependency warnings; no security audit.
+
+## Inactive organic opportunity review candidate — 30 December 2026
+
+[39/39 local synthetic checks](2026-12-30/seo-organic-opportunity-candidate.json) · [Candidate](../../examples/content-keyword-fixtures/organic-opportunity-candidate/README.md). Exact exported Code-node tests on fictional query-page evidence and normalized content observations; review priorities, comparable periods, missing/invalid states, sample overlap and claim evidence. No actual provider requests, content changes, native candidate execution or SEO uplift.

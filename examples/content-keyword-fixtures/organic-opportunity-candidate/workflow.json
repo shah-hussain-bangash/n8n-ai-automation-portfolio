@@ -1,0 +1,75 @@
+{
+  "name": "Offline SEO organic opportunity review candidate",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "00000000-0000-4000-8000-000000000301"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic content and query-page evidence only.\nreturn [{json:{\"asOf\":\"2026-12-30\",\"endDate\":\"2026-12-27\",\"queueLimit\":100,\"gsc\":{\"current\":{\"status\":\"reported_sample\",\"property\":\"fixture-gsc\",\"timezone\":\"America/Los_Angeles\",\"searchType\":\"web\",\"country\":\"all\",\"device\":\"all\",\"period\":\"current\",\"start\":\"2026-11-30\",\"end\":\"2026-12-27\",\"final\":true,\"rowLimit\":500,\"rows\":[{\"keys\":[\"fixture investment\",\"https://keyword-fixture.invalid/a\"],\"clicks\":0,\"impressions\":500,\"ctr\":0,\"position\":7},{\"keys\":[\"fixture investment\",\"https://keyword-fixture.invalid/b\"],\"clicks\":3,\"impressions\":300,\"ctr\":0.01,\"position\":9},{\"keys\":[\"عقار تجريبي\",\"https://keyword-fixture.invalid/c\"],\"clicks\":4,\"impressions\":200,\"ctr\":0.02,\"position\":12},{\"keys\":[\"fixture decline\",\"https://keyword-fixture.invalid/d\"],\"clicks\":5,\"impressions\":160,\"ctr\":0.03125,\"position\":12},{\"keys\":[\"fixture zero impressions\",\"https://keyword-fixture.invalid/e\"],\"clicks\":0,\"impressions\":0,\"ctr\":0,\"position\":0},{\"keys\":[\"fixture deep result\",\"https://keyword-fixture.invalid/f\"],\"clicks\":0,\"impressions\":900,\"ctr\":0,\"position\":28}]},\"previous\":{\"status\":\"reported_sample\",\"property\":\"fixture-gsc\",\"timezone\":\"America/Los_Angeles\",\"searchType\":\"web\",\"country\":\"all\",\"device\":\"all\",\"period\":\"previous\",\"start\":\"2026-11-02\",\"end\":\"2026-11-29\",\"final\":true,\"rowLimit\":500,\"rows\":[{\"keys\":[\"fixture investment\",\"https://keyword-fixture.invalid/a\"],\"clicks\":10,\"impressions\":400,\"ctr\":0.025,\"position\":5},{\"keys\":[\"fixture investment\",\"https://keyword-fixture.invalid/b\"],\"clicks\":4,\"impressions\":250,\"ctr\":0.016,\"position\":9},{\"keys\":[\"عقار تجريبي\",\"https://keyword-fixture.invalid/c\"],\"clicks\":4,\"impressions\":200,\"ctr\":0.02,\"position\":12},{\"keys\":[\"fixture decline\",\"https://keyword-fixture.invalid/d\"],\"clicks\":12,\"impressions\":160,\"ctr\":0.075,\"position\":7},{\"keys\":[\"previous sample only\",\"https://keyword-fixture.invalid/g\"],\"clicks\":20,\"impressions\":300,\"ctr\":0.06666666666666667,\"position\":5}]}},\"pages\":[{\"page\":\"https://keyword-fixture.invalid/a\",\"extraction\":\"full\",\"language\":\"en\",\"wordCount\":120,\"titleState\":\"present\",\"ctaState\":\"observed\",\"claims\":[{\"id\":\"fixture-claim-return\",\"kind\":\"investment_return\",\"evidenceState\":\"unverified\"}],\"disclaimerPresent\":true},{\"page\":\"https://keyword-fixture.invalid/b\",\"extraction\":\"partial\",\"language\":\"en\",\"wordCount\":0,\"claims\":[]},{\"page\":\"https://keyword-fixture.invalid/c\",\"extraction\":\"full\",\"language\":\"ar\",\"wordCount\":450,\"titleState\":\"present\",\"ctaState\":\"observed\",\"claims\":[{\"id\":\"fixture-claim-market\",\"kind\":\"forecast\",\"evidenceState\":\"supplied_reference\"}]},{\"page\":\"https://keyword-fixture.invalid/d\",\"extraction\":\"unavailable\"}]}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Synthetic opportunity evidence",
+      "id": "00000000-0000-4000-8000-000000000302"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst origin='https://keyword-fixture.invalid';\nconst validPage=v=>typeof v==='string'&&v.length<=512&&v.startsWith(origin+'/')&&/^\\/(?:[a-zA-Z0-9_-]+\\/)*[a-zA-Z0-9_-]*$/.test(v.slice(origin.length));\nconst count=v=>Number.isSafeInteger(v)&&v>=0;\nconst validNumber=v=>typeof v==='number'&&Number.isFinite(v);\nconst limit=input.queueLimit;\nif(!Number.isInteger(limit)||limit<1||limit>100)return [{json:{status:'invalid_input',reason:'queue limit',reviewOnly:true,queue:[]}}];\nconst day=86400000;\nfunction date(v){if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return NaN;const d=new Date(v+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===v?+d:NaN;}\nconst end=date(input.endDate),asOf=date(input.asOf);\nif(!Number.isFinite(end)||!Number.isFinite(asOf)||end>=asOf)return [{json:{status:'invalid_input',reason:'completed-day date',reviewOnly:true,queue:[]}}];\nconst iso=n=>new Date(n).toISOString().slice(0,10);\nconst windows={current:{start:iso(end-27*day),end:iso(end)},previous:{start:iso(end-55*day),end:iso(end-28*day)}};\nfunction read(period){\n const r=input.gsc?.[period],w=windows[period];\n if(r===undefined)return {status:'not_supplied'};\n if(!r||typeof r!=='object')return {status:'invalid'};\n if(r.status==='unavailable')return {status:'unavailable'};\n if(r.status!=='reported_sample'||r.property!=='fixture-gsc'||r.timezone!=='America/Los_Angeles'||r.searchType!=='web'||\n r.country!=='all'||r.device!=='all'||r.period!==period||r.start!==w.start||r.end!==w.end||r.final!==true||\n !Array.isArray(r.rows)||r.rows.length>2000||!Number.isInteger(r.rowLimit)||r.rowLimit<1||r.rowLimit>2000||r.rows.length>r.rowLimit)return {status:'invalid'};\n if(!r.rows.length)return {status:'no_report_rows'};\n const rows=[],keys=new Set();\n for(const row of r.rows){\n  if(!row||!Array.isArray(row.keys)||row.keys.length!==2||\n   typeof row.keys[0]!=='string'||!row.keys[0].trim()||row.keys[0].length>200||!validPage(row.keys[1])||\n   !count(row.clicks)||!count(row.impressions)||row.clicks>row.impressions||\n   !validNumber(row.ctr)||row.ctr<0||row.ctr>1||!validNumber(row.position)||\n   (row.impressions===0?(row.ctr!==0||row.position!==0):(row.position<1||Math.abs(row.ctr-row.clicks/row.impressions)>0.00001)))return {status:'invalid_rows'};\n  const key=JSON.stringify(row.keys);if(keys.has(key))return {status:'invalid_rows'};\n  keys.add(key);rows.push({key,query:row.keys[0],page:row.keys[1],clicks:row.clicks,impressions:row.impressions,ctr:row.impressions?row.clicks/row.impressions:null,position:row.impressions?row.position:null});\n }\n return {status:'reported_sample',rows,returnedRows:rows.length,atRequestedLimit:rows.length===r.rowLimit};\n}\nconst current=read('current'),previous=read('previous');\nconst summary=r=>({status:r.status,...(r.rows?{returnedRows:r.returnedRows,atRequestedLimit:r.atRequestedLimit}:{} )});\nconst content=new Map();let contentState='not_supplied';\nif(input.pages!==undefined){\n if(!Array.isArray(input.pages)||input.pages.length>1000)contentState='invalid';\n else{\n  contentState='supplied';\n  for(const p of input.pages){\n   if(!p||!validPage(p.page)||content.has(p.page)||!['full','partial','unavailable'].includes(p.extraction)){contentState='invalid';break;}\n   const tags=[],unknown=[],claims=[];\n   if(p.extraction!=='full'){unknown.push('full_content_review');}\n   else {\n    if(!count(p.wordCount))unknown.push('word_count');\n    else if(p.wordCount<300)tags.push('short_content_review');\n    if(p.language===undefined||typeof p.language!=='string'||!/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(p.language))unknown.push('language');\n    if(p.titleState==='missing')tags.push('title_review');\n    else if(p.titleState!=='present')unknown.push('title');\n    if(p.ctaState==='missing')tags.push('cta_review');\n    else if(p.ctaState!=='observed')unknown.push('cta');\n   }\n   if(p.claims===undefined)unknown.push('claim_inventory');\n   else if(!Array.isArray(p.claims)||p.claims.length>50){contentState='invalid';break;}\n   else{\n    const ids=new Set();let bad=false;\n    for(const c of p.claims){\n     if(!c||typeof c.id!=='string'||!/^fixture-claim-[a-z0-9-]{1,48}$/.test(c.id)||ids.has(c.id)||\n       !['investment_return','forecast','regulatory_assurance','other'].includes(c.kind)||\n       !['not_supplied','unverified','supplied_reference'].includes(c.evidenceState)){bad=true;break;}\n     ids.add(c.id);\n     claims.push({id:c.id,kind:c.kind,evidenceState:c.evidenceState,disposition:'human_evidence_review_required',verified:false});\n    }\n    if(bad){contentState='invalid';break;}\n   }\n   if(claims.length)tags.push('claim_evidence_review');\n   content.set(p.page,{page:p.page,extraction:p.extraction,tags,unknown,claims,reviewOnly:true});\n  }\n  if(contentState==='invalid')content.clear();\n }\n}\nconst old=new Map((previous.rows??[]).map(r=>[r.key,r]));\nconst now=new Set((current.rows??[]).map(r=>r.key));\nconst overlap=new Map(),candidates=[];\nfor(const r of current.rows??[]){\n if(r.impressions>0){if(!overlap.has(r.query))overlap.set(r.query,new Set());overlap.get(r.query).add(r.page);}\n const p=old.get(r.key),tags=[];\n const comparison=p?{status:'matched_observed_pair',clickDelta:r.clicks-p.clicks,impressionDelta:r.impressions-p.impressions,ctrDelta:r.ctr===null||p.ctr===null?null:r.ctr-p.ctr,positionDelta:r.position===null||p.position===null?null:r.position-p.position,relativeClickChange:p.clicks===0?null:(r.clicks-p.clicks)/p.clicks}:{status:previous.status==='reported_sample'?'not_observed_previous_sample':'baseline_unavailable'};\n if(r.impressions>=100&&r.clicks===0)tags.push('high_impression_zero_click_review');\n if(r.impressions>=100&&r.ctr!==null&&r.ctr<0.02)tags.push('low_ctr_review');\n if(r.impressions>=100&&r.position!==null&&r.position>=4&&r.position<=10)tags.push('position_4_10_review');\n if(r.impressions>=100&&r.position!==null&&r.position>10&&r.position<=20)tags.push('position_11_20_review');\n if(p&&p.clicks>=5&&comparison.relativeClickChange<=-0.25)tags.push('observed_click_decline_review');\n if(p&&comparison.positionDelta!==null&&comparison.positionDelta>=3)tags.push('observed_position_decline_review');\n if(!tags.length)continue;\n const priority=tags.includes('high_impression_zero_click_review')&&r.position!==null&&r.position<=20?1:tags.includes('observed_click_decline_review')?2:tags.includes('low_ctr_review')&&r.position!==null&&r.position<=20?3:tags.includes('position_4_10_review')?4:5;\n const actions=[];\n if(tags.some(t=>t.includes('ctr')||t.includes('zero_click')))actions.push('review_search_intent_title_and_snippet');\n if(tags.some(t=>t.includes('position')||t.includes('decline')))actions.push('review_relevance_discovery_and_content');\n candidates.push({...r,tags,comparison,priority,actions:[...new Set(actions)],contentEvidence:content.get(r.page)?.extraction??'not_supplied',reviewOnly:true});\n}\nconst sorted=candidates.sort((a,b)=>a.priority-b.priority||b.impressions-a.impressions||a.key.localeCompare(b.key));\nconst overlapReview=[...overlap.entries()].filter(([,pages])=>pages.size>1).map(([query,pages])=>({query,pages:[...pages].sort(),status:'possible_overlap_in_sample',action:'review_intent_and_page_roles',reviewOnly:true})).sort((a,b)=>a.query.localeCompare(b.query));\nconst pageMap=new Map();\nfor(const r of sorted){\n if(!pageMap.has(r.page))pageMap.set(r.page,{page:r.page,highestPriority:r.priority,topPair:r.query,topPairImpressions:r.impressions,observedOpportunityPairs:0,reviewOnly:true});\n pageMap.get(r.page).observedOpportunityPairs++;\n}\nconst pages=[...pageMap.values()];\nconst unobservedPrevious=current.status==='reported_sample'&&previous.status==='reported_sample'?previous.rows.filter(r=>!now.has(r.key)).map(r=>({query:r.query,page:r.page,status:'not_observed_current_sample'})):[];\nreturn [{json:{status:'fixture_review',reviewOnly:true,windows,gsc:{current:summary(current),previous:summary(previous)},content:{status:contentState,pages:[...content.values()]},queue:sorted.slice(0,limit),queueCount:sorted.length,deferredCount:Math.max(0,sorted.length-limit),pageQueue:pages.slice(0,limit),pageQueueCount:pages.length,overlapReview,unobservedPrevious,limits:['Thresholds and priority tiers are illustrative review rules, not universal CTR benchmarks or click forecasts.','All rows are synthetic reported query-page samples, not property totals; absence is not ranking loss.','Claim references and supplied extraction do not verify actual claims; no publish or website edits.']}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "name": "Prioritize observed organic opportunities",
+      "id": "00000000-0000-4000-8000-000000000303"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic opportunity evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic opportunity evidence": {
+      "main": [
+        [
+          {
+            "node": "Prioritize observed organic opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

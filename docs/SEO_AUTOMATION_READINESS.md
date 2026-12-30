@@ -48,3 +48,7 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 ## Native crawl coverage candidate rehearsal
 
 [Verified native evidence](evidence/2026-12-30/seo-crawl-coverage-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52698135623). 11/11 checks (one inactive original import + ten executions), 46 terminal assertions; source fingerprint matches the 44 local checks. No live crawl, actual indexation or production modification. Connected acceptance remains open.
+
+## Organic opportunity review candidate — 30 December 2026
+
+[Project 33 inactive candidate](../examples/content-keyword-fixtures/organic-opportunity-candidate/README.md) · [39/39 local synthetic cases](evidence/2026-12-30/seo-organic-opportunity-candidate.json). Prioritizes explicitly observed zero-click/low-CTR pairs, matched click/position declines and multilingual query overlap; independent extraction and claim review retains unknowns and requires human evidence. No property-total inference, traffic forecast, actual claim verification or publication. Native and connected acceptance remain pending.
