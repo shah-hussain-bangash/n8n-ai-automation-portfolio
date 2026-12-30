@@ -1,0 +1,59 @@
+name: Isolated n8n runtime dependency review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/runtime-dependency-review.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-resolved-dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Resolve pinned n8n version without executing lifecycle scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/n8n-dependency-review"
+          cd "$RUNNER_TEMP/n8n-dependency-review"
+          npm init -y >/dev/null
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-exact n8n@2.50.6
+      - name: Query npm advisory database and validate report
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/n8n-dependency-review"
+          status=0
+          npm audit --json --ignore-scripts > audit.json || status=$?
+          AUDIT_EXIT="$status" node <<'JS'
+          const fs = require('node:fs');
+          const a = JSON.parse(fs.readFileSync('audit.json','utf8'));
+          if (a.error || !a.metadata?.vulnerabilities || !a.vulnerabilities) throw Error('No valid audit report');
+          const counts = a.metadata.vulnerabilities;
+          const keys = ['info','low','moderate','high','critical'];
+          if (!keys.every(k => Number.isInteger(counts[k]) && counts[k] >= 0) || counts.total !== keys.reduce((n,k)=>n+counts[k],0)) throw Error('Inconsistent advisory counts');
+          const result = {scope:'fresh lockfile resolution of n8n@2.50.6; not production or a historical installed tree', auditExitCode:Number(process.env.AUDIT_EXIT), vulnerabilities:counts, dependencies:a.metadata.dependencies, productionAcceptance:false};
+          fs.writeFileSync('summary.json', JSON.stringify(result,null,2)+'\n');
+          console.log(JSON.stringify(result,null,2));
+          if (result.auditExitCode !== 0 || counts.total > 0) process.exitCode = 1;
+          JS
+      - name: Retain dependency review evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: n8n-runtime-dependency-review
+          path: |
+            ${{ runner.temp }}/n8n-dependency-review/package-lock.json
+            ${{ runner.temp }}/n8n-dependency-review/audit.json
+            ${{ runner.temp }}/n8n-dependency-review/summary.json
+          if-no-files-found: error
+          retention-days: 7

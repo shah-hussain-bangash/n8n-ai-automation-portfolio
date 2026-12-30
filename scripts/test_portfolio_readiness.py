@@ -32,9 +32,9 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(a["floating_action_references"],[])
     def test_new_floating_ref(self):
         self.assertEqual(unapproved_floating_references("new.yml",["actions/setup-node@v4"]),["actions/setup-node@v4"])
-    def test_existing_debt_allowed_once(self):
-        self.assertEqual(unapproved_floating_references("b2b-qualification-native.yml",["actions/setup-node@v4"]),[])
-        self.assertEqual(unapproved_floating_references("b2b-qualification-native.yml",["actions/setup-node@v4"]*2),["actions/setup-node@v4"])
+    def test_previously_grandfathered_ref_now_rejected(self):
+        self.assertEqual(unapproved_floating_references("b2b-qualification-native.yml",["actions/setup-node@v4"]),["actions/setup-node@v4"])
+        self.assertEqual(unapproved_floating_references("b2b-qualification-native.yml",["actions/setup-node@v4"]*2),["actions/setup-node@v4"]*2)
     def test_correct_evidence(self):
         self.assertTrue(all(evidence_checks(self.native,self.local,self.raw)[0].values()))
     def test_hash_drift(self):

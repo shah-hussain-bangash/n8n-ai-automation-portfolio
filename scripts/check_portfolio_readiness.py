@@ -9,8 +9,6 @@ import sys
 DATE = "2026-12-30"
 EXPECTED_IDS = list(range(1, 43))
 PORTFOLIO = Path(__file__).resolve().parents[1]
-# Recorded remediation debt; allow only the single existing floating reference on these files.
-LEGACY_SETUP_NODE_WORKFLOWS = frozenset(["b2b-qualification-native.yml","crm-backup-loopback.yml","crm-cohort-native.yml","crm-review-examples.yml","editorial-backup-examples.yml","editorial-safety-review.yml","n8n-rehearsals.yml","reliability-examples.yml","reply-lifecycle-native.yml","seo-analytics-examples.yml","seo-atomic-storage-native.yml","seo-coverage-reporting-native.yml","seo-crawl-coverage-native.yml","seo-evidence-lifecycle-native.yml","seo-organic-opportunity-native.yml","seo-raw-performance-native.yml","seo-raw-report-native.yml","seo-strict-advisory-native.yml","transfer-planning-native.yml"])
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -43,15 +41,8 @@ def action_checks(raw):
             "floating_action_references": floating}
 
 def unapproved_floating_references(filename, refs):
-    allowed = ["actions/setup-node@v4"] if filename in LEGACY_SETUP_NODE_WORKFLOWS else []
-    pending = list(allowed)
-    unapproved = []
-    for ref in refs:
-        if ref in pending:
-            pending.remove(ref)
-        else:
-            unapproved.append(ref)
-    return unapproved
+    # No grandfathered exceptions: every literal external action must be pinned.
+    return list(refs)
 
 def local_counts(doc):
     obj = doc.get("localCodeNode", doc)
@@ -136,7 +127,7 @@ def audit(root, tree_index=None):
             issues.append("CI read/checkout control missing: " + p.name)
         new_refs = unapproved_floating_references(p.name, checks["floating_action_references"])
         if new_refs:
-            issues.append("new unpinned CI action reference: " + p.name)
+            issues.append("unpinned CI action reference: " + p.name)
         actions.append({"path": str(p.relative_to(root)), **checks, "unapproved_floating_references": new_refs})
     if not actions:
         issues.append("no CI workflows reviewed")
