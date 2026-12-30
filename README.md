@@ -1,5 +1,7 @@
 # n8n AI Automation Portfolio
 
+**Enterprise incident monitoring:** [40/40 local fixture tests, 11/11 native checks and 72/72 output assertions](docs/N8N_INCIDENT_MONITORING_2026-12-30.md). Sanitized audit events, incident transitions, duplicate alerts and stale coverage. No live dispatch or production acceptance. [Evidence](docs/evidence/2026-12-30/n8n-incident-monitoring-native.json).
+
 **Network security and TLS:** [22/22 isolated native checks passed](docs/N8N_NETWORK_SECURITY_FINAL_2026-12-30.md), covering private networks, file-mounted key loading, TLS certificate/protocol checks, native owner session and anonymous denial. Production acceptance remains blocked. [Evidence](docs/evidence/2026-12-30/n8n-network-security-final.json).
 
 **PostgreSQL recovery rehearsal:** [14/14 isolated native checks and 36/36 output assertions](docs/N8N_POSTGRESQL_RECOVERY_2026-12-30.md) — PostgreSQL 16.16, clean database restore, original-key credential recovery, wrong-key rejection, and official n8n 2.50.6 → 3.7.7 copy-forward. Synthetic only; no production acceptance. [Machine-readable evidence](docs/evidence/2026-12-30/n8n-postgresql-recovery.json).

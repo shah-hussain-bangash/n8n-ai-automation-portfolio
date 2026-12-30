@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-30",
+  "implementation_commit": "55fa764b96de39efcfae69299e45be32e598d9ae",
+  "test_harness_fix_commit": "8f3d3cd27313d240a3140bbed0b31e1922ba4344",
+  "run_id": 52736249656,
+  "job_id": 163217991900,
+  "run_conclusion": "success",
+  "previous_run": {
+    "id": 52735989520,
+    "conclusion": "failure",
+    "reason": "Python assertion helper did not support JS array length field; workflow unchanged"
+  },
+  "integrity_run_id": 52735989436,
+  "integrity_conclusion": "success",
+  "local": {
+    "passed": 40,
+    "expected": 40,
+    "cases": [
+      "baseline",
+      "single_failure",
+      "repeat_failure",
+      "recovery",
+      "reopens_new_incident",
+      "ok_without_open",
+      "same_batch_duplicate",
+      "cross_batch_duplicate",
+      "cross_batch_resolution",
+      "replay_then_new",
+      "sort_unsorted_batch",
+      "separate_service",
+      "execution_threshold",
+      "execution_below_threshold",
+      "backup_single_failure",
+      "security_threshold",
+      "gap_resets",
+      "five_minute_boundary",
+      "coverage_missing",
+      "coverage_observed",
+      "coverage_boundary",
+      "coverage_stale",
+      "redaction",
+      "missing_fixture_flag",
+      "bad_asof",
+      "invalid_event_id",
+      "invalid_service",
+      "invalid_signal",
+      "invalid_status",
+      "invalid_date",
+      "future_event",
+      "conflicting_replay",
+      "historical_conflict",
+      "late_event",
+      "checkpoint_duplicate",
+      "checkpoint_out_of_order",
+      "checkpoint_future",
+      "batch_limit",
+      "invalid_checkpoint_null_history",
+      "history_limit"
+    ],
+    "hosted_repeated": true
+  },
+  "native": {
+    "scope": "native isolated incident-monitoring fixture only",
+    "image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "version": "3.7.7",
+    "workflow_sha256": "3a0e54708c37fe66f7dc07cdb48cc1733b73fc402a8ce48d1ef286fc1c83fc79",
+    "checks_passed": 11,
+    "checks_expected": 11,
+    "terminal_assertions": 72,
+    "cases": [
+      {
+        "case": "inactive_import_roundtrip",
+        "status": "passed"
+      },
+      {
+        "case": "baseline",
+        "status": "passed",
+        "assertions": 12
+      },
+      {
+        "case": "repeat_failure",
+        "status": "passed",
+        "assertions": 6
+      },
+      {
+        "case": "recovery",
+        "status": "passed",
+        "assertions": 7
+      },
+      {
+        "case": "same_batch_duplicate",
+        "status": "passed",
+        "assertions": 7
+      },
+      {
+        "case": "cross_batch_duplicate",
+        "status": "passed",
+        "assertions": 7
+      },
+      {
+        "case": "cross_batch_resolution",
+        "status": "passed",
+        "assertions": 7
+      },
+      {
+        "case": "backup_single_failure",
+        "status": "passed",
+        "assertions": 6
+      },
+      {
+        "case": "coverage_missing",
+        "status": "passed",
+        "assertions": 7
+      },
+      {
+        "case": "redaction",
+        "status": "passed",
+        "assertions": 6
+      },
+      {
+        "case": "conflicting_replay",
+        "status": "passed",
+        "assertions": 7
+      }
+    ],
+    "production_changes": false,
+    "notifications_sent": 0
+  },
+  "production_changes": false,
+  "production_acceptance": false
+}
