@@ -1,0 +1,46 @@
+name: Isolated strict SEO advisory candidate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/seo-strict-advisory-native.yml'
+      - 'scripts/check_strict_advisory_runtime.py'
+      - 'scripts/check_reliability_runtime.py'
+      - 'examples/advisory-storage-contract/strict-advisory-candidate/workflow.json'
+      - 'examples/advisory-storage-contract/strict-advisory-candidate/test-fixtures.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  strict-advisory-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Verify exported Code-node fixture tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/strict-advisory-evidence"
+          node examples/advisory-storage-contract/strict-advisory-candidate/test-fixtures.mjs | tee "$RUNNER_TEMP/strict-advisory-evidence/local.json"
+      - name: Install tested n8n version
+        run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
+      - name: Rehearse original and twelve seeded advisory-state copies
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          python3 scripts/check_strict_advisory_runtime.py | tee "$RUNNER_TEMP/strict-advisory-evidence/native.json"
+      - name: Retain evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: strict-advisory-native-evidence
+          path: ${{ runner.temp }}/strict-advisory-evidence/
+          if-no-files-found: error
+          retention-days: 7
