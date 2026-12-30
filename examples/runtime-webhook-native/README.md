@@ -5,3 +5,5 @@ The published workflow is inactive. A disposable isolated lab imports fictional 
 References: [n8n Server CLI](https://docs.n8n.io/hosting/cli-commands/) and [Webhook node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/).
 
 This lab is not production ingress, TLS, rate limiting, payload recovery, actual provider authentication or deployment authorization. Five historical HIGH findings remain unresolved. A receipt acknowledgement is not proof of business completion.
+
+**Verified:** 33/33 native integration checks plus 59/59 HTTP regression checks; four exact downstream receipt rows, five gateway attempts, three acknowledged, two held for review. [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52756620628) · [Permanent evidence](../../docs/evidence/2026-12-30/n8n-authenticated-webhook-native.json). No production deployment.
