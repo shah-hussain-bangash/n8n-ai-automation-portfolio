@@ -1,0 +1,57 @@
+{
+  "name": "Offline unrelated credential read",
+  "id": "NativeOther00001",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "00000000-0000-4000-8000-000000000901"
+    },
+    {
+      "name": "Read fictional record",
+      "id": "00000000-0000-4000-8000-000000000902",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT session_user::text AS identity, value FROM fixture_rotation WHERE value = 'fictional-record'",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "OtherCred0000001",
+          "name": "Fixture unrelated"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Read fictional record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
