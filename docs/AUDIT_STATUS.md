@@ -130,4 +130,6 @@ No production workflows, schedules or provider quotas were changed during the au
 
 [Verified native evidence](evidence/2026-12-30/seo-coverage-reporting-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52707434983). 15/15 checks (one inactive import and fourteen executions), 143 terminal assertions; 52 local tests repeated in CI. No notification, logging, provider calls or production changes.
 
-[CRM activity cohort reconciliation candidate](../examples/crm-activity-reporting/cohort-reconciliation-candidate/README.md): [42/42 local tests](evidence/2026-12-30/crm-activity-cohort-candidate.json). Independent Project 39 reference. No native candidate, connected CRM or production acceptance; no personnel rankings.
+[CRM activity cohort reconciliation candidate](../examples/crm-activity-reporting/cohort-reconciliation-candidate/README.md): [42/42 local tests](evidence/2026-12-30/crm-activity-cohort-candidate.json). Independent Project 39 reference. Native rehearsal recorded below; no connected CRM or production acceptance; no personnel rankings.
+
+[Verified native CRM activity cohort evidence](evidence/2026-12-30/crm-activity-cohort-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52708895131). 14/14 checks (one inactive import and thirteen executions), 136 terminal assertions; 42 local tests repeated in CI. No CRM calls, rankings, production changes or connected acceptance.

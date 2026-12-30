@@ -26,4 +26,6 @@ Import [workflow.json](workflow.json) into disposable n8n and keep inactive. The
 
 ## CRM cohort reconciliation candidate — 30 December 2026
 
-[Inactive candidate](cohort-reconciliation-candidate/README.md) · [42/42 local checks](../../docs/evidence/2026-12-30/crm-activity-cohort-candidate.json). Closed Dubai period, per-cell coverage reconciliation and synthetic event deduplication; partial and mismatched counts cannot produce complete-cohort rates. Team-level only, no ranking, writes or native candidate execution.
+[Inactive candidate](cohort-reconciliation-candidate/README.md) · [42/42 local checks](../../docs/evidence/2026-12-30/crm-activity-cohort-candidate.json). Closed Dubai period, per-cell coverage reconciliation and synthetic event deduplication; partial and mismatched counts cannot produce complete-cohort rates. Team-level only, no ranking or writes; native rehearsal recorded below.
+
+[Native CRM cohort rehearsal](../../docs/evidence/2026-12-30/crm-activity-cohort-native-n8n.json): 14/14 isolated checks, 136 terminal assertions; no connected acceptance.

@@ -20,8 +20,12 @@ Import [workflow.json](workflow.json) into disposable n8n and keep inactive. Man
 
 ## Verified evidence
 
-[42/42 local fixture checks](../../../docs/evidence/2026-12-30/crm-activity-cohort-candidate.json) passed on 30 December 2026 (Dubai). Includes half-open timezone windows, leap-year month, incomplete cells, count mismatches, weighted rate, identity conflicts, replay and unknown field rejection. Native execution remains pending.
+[42/42 local fixture checks](../../../docs/evidence/2026-12-30/crm-activity-cohort-candidate.json) passed on 30 December 2026 (Dubai). Includes half-open timezone windows, leap-year month, incomplete cells, count mismatches, weighted rate, identity conflicts, replay and unknown field rejection. Native candidate rehearsal is recorded below.
 
 ## Limitations
 
 The fixed offset, weekly boundary and activity-completion definition are independent fixture policy choices. Source coverage/evidence IDs and roster are supplied declarations, not verified CRM results; no paging, as-of source snapshot, historical membership, integration or cross-period comparison. The synthetic report key contains the fictional roster to preserve scope identity, not an actual personnel identifier or a durable idempotency store. No real data, employment decisions, CRM writes, notifications, production changes or actual business outcomes. Connected acceptance requires authorized privacy-safe aggregate reporting, source contract, independent paging reconciliation and approved isolated testing.
+
+## Native n8n rehearsal
+
+[Permanent evidence](../../../docs/evidence/2026-12-30/crm-activity-cohort-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52708895131). 14/14 native checks (inactive import plus thirteen executions), 136 terminal assertions in disposable n8n 2.50.6; 42 local tests repeated in CI. No CRM access, individual rankings or writes. Connected acceptance remains pending; runtime dependency warnings noted.

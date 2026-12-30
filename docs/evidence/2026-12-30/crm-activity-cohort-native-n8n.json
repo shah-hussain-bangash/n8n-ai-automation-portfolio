@@ -1,0 +1,330 @@
+{
+  "recorded_date": "2026-12-30",
+  "observed_at_utc": "2026-12-30T08:11:39.2976346Z",
+  "observed_at_dubai": "2026-12-30T12:11:39+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52708895131",
+    "job_id": 163125960877,
+    "tested_commit": "6626df81c771bc08265dc851ce971a6d8bc7614c",
+    "run_conclusion": "success",
+    "artifact_id": 18222034980,
+    "artifact_zip_sha256": "a5270f18569eba12382934715d6be9b7b4591842247b858e233f8d7df4287777",
+    "method": "Parsed native and local JSON from successful hosted job log; verified source fingerprint and artifact metadata; ZIP contents not independently downloaded."
+  },
+  "project": 39,
+  "workflow": "examples/crm-activity-reporting/cohort-reconciliation-candidate/workflow.json",
+  "scope": "Native isolated n8n synthetic CRM cohort reconciliation rehearsal only",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "58f23124098f70a9f1b5e482436171c4e43ddd56e19e88fd166d88ed4083b6fc",
+  "passes": 14,
+  "cases": [
+    {
+      "case": "inactive_original_round_trip",
+      "status": "passed",
+      "workflow_sha256": "58f23124098f70a9f1b5e482436171c4e43ddd56e19e88fd166d88ed4083b6fc",
+      "inactive": true
+    },
+    {
+      "case": "baseline",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "incomplete_coverage",
+        "report.coverage": {
+          "complete": 9,
+          "partial": 1,
+          "unavailable": 0,
+          "missing": 0,
+          "mismatch": 0
+        },
+        "report.metrics.calls.reportedTotal": 3,
+        "report.metrics.calls.reportedCompleted": 2,
+        "report.metrics.calls.completeCohortRate": null,
+        "report.metrics.leads.reportedTotal": 0,
+        "report.windowStartUtc": "2026-12-20T20:00:00.000Z",
+        "report.windowEndExclusiveUtc": "2026-12-27T20:00:00.000Z",
+        "report.expectedCells": 10,
+        "report.uniqueActivityCount": 3,
+        "report.persistenceStatus": "not_attempted"
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "complete_weighted",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "complete_coverage",
+        "report.metrics.calls.completeCohortRate": 0.6667,
+        "report.coverage.complete": 10
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "count_mismatch",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "incomplete_coverage",
+        "report.coverage.mismatch": 1,
+        "report.metrics.calls.reportedTotal": 1,
+        "report.metrics.calls.completeCohortRate": null
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "missing_metric",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "incomplete_coverage",
+        "report.metrics.leads.reportedTotal": null,
+        "report.metrics.leads.coverage.missing": 2
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_replay",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "report.uniqueActivityCount": 3,
+        "report.duplicateReplayCount": 1,
+        "report.metrics.calls.reportedTotal": 3
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "post_window_completion",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "report.metrics.calls.reportedCompleted": 2
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "roster_order",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "report.reportKey": "[\"weekly\",\"2026-12-21\",\"2026-12-27\",\"Asia/Dubai\",[\"fixture-agent-a\",\"fixture-agent-b\"]]"
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "leap_month",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "complete_coverage",
+        "report.windowEndExclusiveUtc": "2028-02-29T20:00:00.000Z",
+        "report.metrics.calls.reportedTotal": 0,
+        "report.metrics.calls.completeCohortRate": null
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "not_closed",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "invalid_input",
+        "report": null,
+        "reason": "period not closed"
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "boundary_excluded",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "invalid_input",
+        "report": null,
+        "reason": "activity contract"
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_coverage",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "invalid_input",
+        "report": null,
+        "reason": "duplicate coverage"
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "conflicting_ownership",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "invalid_input",
+        "report": null,
+        "reason": "conflicting activity replay"
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "unexpected_field",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "reviewOnly": true,
+        "writeEnabled": false,
+        "sendEnabled": false,
+        "providerRequests": 0,
+        "employmentDecisionEnabled": false,
+        "policy": "fixture-crm-cohort-v1",
+        "status": "invalid_input",
+        "report": null,
+        "reason": "activity contract"
+      },
+      "terminal_node": "Reconcile team activity cohort",
+      "round_trip_inactive": true
+    }
+  ],
+  "assertion_count": 136,
+  "production_changes": false,
+  "provider_requests": 0,
+  "hosted_local": {
+    "passed": 42,
+    "failed": 0,
+    "cases": [
+      "baseline partial cohort",
+      "complete weighted same-cohort rate",
+      "matching partial count remains partial",
+      "declared count mismatch excluded",
+      "partial exceeds declared count excluded",
+      "partial unknown expected count",
+      "missing cell unknown",
+      "unavailable cell unknown",
+      "all missing metric not zero",
+      "identical duplicate deduplicated",
+      "post-window completion excluded",
+      "roster order stable period key",
+      "activity order invariant",
+      "complete empty monthly February",
+      "nonfixture report ID",
+      "week not Monday",
+      "wrong week length",
+      "partial month",
+      "invalid day",
+      "wrong timezone",
+      "not closed",
+      "empty roster",
+      "duplicate roster",
+      "duplicate coverage cell",
+      "unexpected coverage agent",
+      "complete unknown count",
+      "negative count",
+      "unavailable count not null",
+      "invalid evidence ID",
+      "missing coverage with activities",
+      "unavailable with activities",
+      "event before start",
+      "event at exclusive end",
+      "completion before occurrence",
+      "completion after asOf",
+      "conflicting replay",
+      "conflicting ownership",
+      "invalid activity date",
+      "unrecognized metric",
+      "raw PII field rejected",
+      "upstream rank rejected",
+      "batch cap"
+    ]
+  },
+  "limitations": [
+    "Original inactive workflow plus twelve temporary seed variants; exact terminal adapter preserved. UTC+04:00 and Monday–Sunday fixture policy, synthetic source declarations.",
+    "No real CRM access or data, individual ranking, employment decisions, authenticated source evidence, persistent replay or production acceptance.",
+    "Pinned runtime emitted dependency warnings; functional rehearsal only, not security assessment or business outcome."
+  ]
+}

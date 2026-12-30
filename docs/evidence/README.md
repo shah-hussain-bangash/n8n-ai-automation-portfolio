@@ -460,4 +460,8 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 
 ## CRM activity cohort reconciliation candidate — 30 December 2026
 
-[Permanent evidence](2026-12-30/crm-activity-cohort-candidate.json) · [Inactive example](../../examples/crm-activity-reporting/cohort-reconciliation-candidate/README.md). 42/42 exact Code-node local checks; closed Dubai windows, deduplication, coverage, weighted team-only rate. No actual CRM calls, rankings, native execution or production change.
+[Permanent evidence](2026-12-30/crm-activity-cohort-candidate.json) · [Inactive example](../../examples/crm-activity-reporting/cohort-reconciliation-candidate/README.md). 42/42 exact Code-node local checks; closed Dubai windows, deduplication, coverage, weighted team-only rate. No actual CRM calls, rankings or production change; native evidence below.
+
+## Native CRM activity cohort reconciliation — 30 December 2026
+
+[Permanent evidence](2026-12-30/crm-activity-cohort-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52708895131). 14/14 checks, 136 terminal assertions, 42 local tests repeated in CI. No real CRM, individual ranking, production change or provider acceptance; dependency warnings noted.
