@@ -5,6 +5,8 @@ import json
 import os
 import subprocess
 import tempfile
+import re
+import sys
 from pathlib import Path
 from check_reliability_runtime import assert_safe, read_result, round_trip_config
 
@@ -25,7 +27,23 @@ def cli(folder,*args):
                            "--user",f"{os.getuid()}:{os.getgid()}",
                            "--mount",f"type=bind,source={folder},target=/data",*ea,IMAGE,*args],
                            capture_output=True,text=True,timeout=180)
-    if result.returncode:raise RuntimeError("native CLI failed: "+args[0])
+    if result.returncode:
+        # Fixture-only diagnostics: report only error text, never full CLI output or state.
+        def scrub(value):
+            value=str(value).replace("CANARY_PRIVATE_STRING","[redacted]")
+            if re.search(r"password|credential|secret|encryption|token|private.key",value,re.I):return "[sensitive diagnostic omitted]"
+            return re.sub(r"[a-f0-9]{24,}","[redacted]",value)[:350]
+        print("Native CLI exit:",result.returncode,args[0],file=sys.stderr)
+        try:
+            data=read_result(result.stdout)
+            if data and data.get("error"):
+                err=data["error"]
+                print("Native execution error:",scrub(err.get("message","")),file=sys.stderr)
+        except (ValueError,KeyError,TypeError,AttributeError):pass
+        for line in (result.stderr+"\n"+result.stdout).splitlines():
+            if len(line)<500 and re.search(r"error|failed|exception|timeout|denied",line,re.I):
+                print("Native diagnostic:",scrub(line),file=sys.stderr)
+        raise RuntimeError("native CLI failed: "+args[0])
     return result.stdout
 
 def field(obj,path):
@@ -82,6 +100,7 @@ def main():
             assert round_trip_config(actual)==round_trip_config(w) and actual["connections"]==w["connections"]
         rows.append({"case":"inactive_import_roundtrip","status":"passed","workflows":len(exported)})
         for name,(case,w) in prepared.items():
+            print("Running fixture:",case["name"],file=sys.stderr,flush=True)
             result=read_result(cli(folder,"execute","--id="+exported[name]["id"],"--rawOutput"))
             assert result and not result.get("error") and result["lastNodeExecuted"]==TERMINAL
             assert set(result["runData"])=={n["name"] for n in w["nodes"]}
