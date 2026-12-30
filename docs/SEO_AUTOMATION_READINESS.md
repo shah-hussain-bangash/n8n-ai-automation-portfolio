@@ -32,3 +32,7 @@ All **13/13 named components** in the SEO audit suite have selected source-contr
 ## Operations and evidence boundaries
 
 The existing portfolio remains 42 projects, and the inventory snapshot classified 65 non-Slack workflows plus two exclusions. The separate Pinterest schedule delivered its [third report](evidence/2026-12-30/pinterest-third-scheduled-run.json) on 30 December at 10:00 Dubai, showing no report rows; it is not evidence of publication, traffic increase or absent visitors. The scheduled monitoring and Drive blockers remain tracked in [production readiness](PRODUCTION_READINESS.md). No SEO traffic or ranking improvement percentage can be calculated from these tests.
+
+## Measurement integrity candidate — 30 December 2026
+
+[Project 34 inactive raw-report candidate](../examples/analytics-audit-comparison/raw-report-candidate/README.md) passed [37/37 local synthetic Code-node cases](evidence/2026-12-30/seo-raw-report-candidate.json). The candidate separates two explicit 28-day periods and five reporting scopes; it does not sum rates/users across breakdowns or infer lost rank from absent sample pairs. This is separate from the 165 source-predicate cases. Native execution of this candidate, connected provider contracts and original source changes remain pending. No new portfolio project or production change.

@@ -97,3 +97,5 @@ The [consolidated close-out and readiness plan](PRODUCTION_READINESS.md) priorit
 No production workflows, schedules or provider quotas were changed during the audit. Public evidence excludes credentials, production webhook endpoints, private source identifiers, customer data and raw analytics. Connected testing and any repair require independently approved scope; the portfolio is not a claim of actual traffic, lead growth or live delivery.
 
 [Consolidated SEO automation readiness](SEO_AUTOMATION_READINESS.md): 13/13 component source reviews, 165 recorded passing synthetic predicate cases (including expected gaps), no native connected acceptance.
+
+[Raw-report measurement candidate](../examples/analytics-audit-comparison/raw-report-candidate/README.md): [37/37 local checks](evidence/2026-12-30/seo-raw-report-candidate.json) on a credential-free inactive example. Separate from source-predicate counts and previous native fixture evidence; candidate native/provider acceptance pending.

@@ -393,3 +393,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## PageSpeed detailed source controls — 30 December 2026
 
 [Sanitized source evidence](2026-12-30/seo-pagespeed-source-controls.json) · [Fifteen synthetic predicate checks](../../examples/pagespeed-cwv-fixtures/source-predicate-regression.mjs). The builder creates two device requests per sampled URL; negative cap can exceed cadence and duplicates retained. Empty successful payload returns ok, zero INP falls through, and all unavailable aggregate reports ok. Field data remains distinct from lab findings. No saved executions or live provider requests. [Consolidated SEO readiness](../SEO_AUTOMATION_READINESS.md).
+
+## Inactive GA4 and GSC measurement candidate — 30 December 2026
+
+[37/37 local synthetic checks](2026-12-30/seo-raw-report-candidate.json) · [Candidate](../../examples/analytics-audit-comparison/raw-report-candidate/README.md). Verified exact exported Code-node text on synthetic envelopes, including separate scope/periods, authoritative aggregate rows, samples, explicit failures and zero, and unobserved sample pairs. No native candidate run, actual provider request, source modification or traffic uplift evidence.

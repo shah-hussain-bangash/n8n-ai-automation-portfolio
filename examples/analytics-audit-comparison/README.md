@@ -46,3 +46,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ## Cloud GA4 audit source controls — 30 December 2026
 
 [Sanitized source observations](../../docs/evidence/2026-12-30/seo-ga4-source-controls.json) · [Synthetic regression](ga4-source-predicate-regression.mjs). Run `node ga4-source-predicate-regression.mjs` for fourteen isolated cases. Selected source sums two reporting periods across channel groups, sums rates and averages, does not return a separate organic subtotal and may mask landing failures. No native execution, actual analytics or production change; original export and connected acceptance remain open.
+
+## Inactive raw-report measurement candidate — 30 December 2026
+
+[Candidate and setup](raw-report-candidate/README.md) · [37/37 local Code-node checks](../../docs/evidence/2026-12-30/seo-raw-report-candidate.json). Separate period envelopes, property and Organic Search GA4 aggregates, separate GSC property totals and query/page samples; HTTP failures, missing rows, invalid scope and incomplete coverage do not silently become zero. Native candidate execution and connected acceptance remain pending. This does not change the source workflows.

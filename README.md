@@ -10,6 +10,8 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **Latest isolated follow-up evidence:** 47/47 native cases across reliability, SEO/analytics, CRM review, editorial/backup and authenticated backup loopback suites, plus 21/21 editorial safety decision cases and one inactive import check. Separate local and hosted SQLite reference suites passed 21/21 publisher, 27/27 monitoring watchdog, 29/29 Drive transfer and 29/29 lead reconciliation reference cases, plus 32/32 SEO analytics reconciliation and 35/35 raw sitemap and technical crawl reference cases (Python). See the [verification dashboard](docs/AUDIT_STATUS.md) for scope, pending tests and source-vs-production distinctions. [Production-readiness and audit close-out](docs/PRODUCTION_READINESS.md) lists project gates, operational blockers and the time-bound Pinterest shutdown.
 
+**SEO measurement candidate:** [37/37 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-raw-report-candidate.json) for an [inactive GA4 and Search Console raw-report example](examples/analytics-audit-comparison/raw-report-candidate/README.md). No connected provider or production acceptance.
+
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Portfolio video
