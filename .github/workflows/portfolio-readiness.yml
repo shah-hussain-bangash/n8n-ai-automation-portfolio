@@ -1,0 +1,41 @@
+name: Portfolio integrity and CI configuration gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - '.github/workflows/**'
+      - 'scripts/check_portfolio_readiness.py'
+      - 'scripts/test_portfolio_readiness.py'
+      - 'workflows/**'
+      - 'examples/**'
+      - 'docs/evidence/2026-12-30/*-candidate.json'
+      - 'docs/evidence/2026-12-30/*-native-n8n.json'
+  pull_request:
+    paths:
+      - 'README.md'
+      - '.github/workflows/**'
+      - 'scripts/check_portfolio_readiness.py'
+      - 'scripts/test_portfolio_readiness.py'
+      - 'workflows/**'
+      - 'examples/**'
+      - 'docs/evidence/2026-12-30/*-candidate.json'
+      - 'docs/evidence/2026-12-30/*-native-n8n.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portfolio-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Integrity checker regression tests
+        run: python3 scripts/test_portfolio_readiness.py
+      - name: Reconcile portfolio catalog, evidence and CI controls
+        run: python3 scripts/check_portfolio_readiness.py

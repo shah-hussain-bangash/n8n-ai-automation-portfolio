@@ -133,3 +133,7 @@ No production workflows, schedules or provider quotas were changed during the au
 [CRM activity cohort reconciliation candidate](../examples/crm-activity-reporting/cohort-reconciliation-candidate/README.md): [42/42 local tests](evidence/2026-12-30/crm-activity-cohort-candidate.json). Independent Project 39 reference. Native rehearsal recorded below; no connected CRM or production acceptance; no personnel rankings.
 
 [Verified native CRM activity cohort evidence](evidence/2026-12-30/crm-activity-cohort-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52708895131). 14/14 checks (one inactive import and thirteen executions), 136 terminal assertions; 42 local tests repeated in CI. No CRM calls, rankings, production changes or connected acceptance.
+
+## Consolidated integrity snapshot — 30 December 2026
+
+[New 42-project audit](PORTFOLIO_READINESS_2026-12-30.md) · [Machine-readable evidence](evidence/2026-12-30/portfolio-integrity-audit.json). 180 catalog file links, 63 scoped exports, 12 candidate fingerprints and successful hosted runs reconciled. The newer suites record 536 local Code-node, 29 SQLite, 170 native checks and 1,236 terminal assertions; counts remain separate from older suites. 19 existing floating CI action references require remediation; a read-only integrity gate was added. Production remains unverified.

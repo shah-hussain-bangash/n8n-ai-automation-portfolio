@@ -489,3 +489,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native quota-aware transfer planning — 30 December 2026
 
 [Permanent evidence](2026-12-30/drive-quota-transfer-planning-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52714566794). 22/22 native checks (one inactive import and twenty-one executions, including four rejected inputs), 223 recorded terminal assertions and 62/62 local tests repeated in CI. Disposable n8n 2.50.6; no actual bytes, Drive API calls, quota reservation, transfers, writes or deletion. Runtime dependency and action deprecation warnings require separate review.
+
+## Portfolio integrity and readiness audit — 30 December 2026
+
+[Machine-readable snapshot](2026-12-30/portfolio-integrity-audit.json) · [Readiness matrix and security register](../PORTFOLIO_READINESS_2026-12-30.md). 42/42 projects, 180/180 file-link occurrences, 63/63 scoped inactive exports, 12/12 fingerprints and recorded hosted runs confirmed. 536 local Code-node checks, 29 SQLite, 170 native checks and 1,236 archived assertions are separately reconciled, not newly rerun. Fourteen new integrity-checker regression tests passed. No private source mapping, production deployment or actual provider acceptance.

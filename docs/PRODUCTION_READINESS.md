@@ -108,3 +108,7 @@ Titles are public portfolio labels, not asserted exact source titles. Source nam
 ## SEO suite consolidation — 30 December 2026
 
 [Thirteen-component readiness review](SEO_AUTOMATION_READINESS.md) summarizes 165 recorded synthetic predicate checks and proposes an acceptance sequence. All selected source-control reviews completed; connected production acceptance remains open. No production repair is authorized or implemented.
+
+## Updated consolidated integrity review — 30 December 2026
+
+[42-project readiness and security action register](PORTFOLIO_READINESS_2026-12-30.md) adds current public artifact, source fingerprint and archived execution reconciliation. All project-specific connected gates remain open where previously documented; no production acceptance is implied. The new integrity gate blocks evidence drift and additional floating action references; 19 existing floating references and dependency warnings remain remediation items.
