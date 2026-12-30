@@ -1,5 +1,6 @@
 import json
-from inventory_runtime_parser_exposure import classify,summarize
+from inventory_runtime_parser_exposure import classify,summarize,validation_summary
+from pathlib import Path
 checks=[]
 def check(name,condition):
     assert condition,name
@@ -23,5 +24,8 @@ check("privacy_safe", "CANARY_PRIVATE_STRING" not in json.dumps(summarize({"node
 check("counts_distinct",summarize({"nodes":[node("n8n-nodes-base.html"),node("n8n-nodes-base.html")]},"a.json")["review_flags"]["explicit_parser_node"]==2)
 check("empty_shape_review",summarize({"nodes":[]},"empty.json")["review_flags"]=={"uninspectable_workflow_shape":1})
 check("nonlist_shape_review",summarize({"nodes":{}},"invalid.json")["conclusion"]=="manual_review_required")
-print(json.dumps({"scope":"static parser exposure inventory regression","passed":len(checks),"expected":17,"checks":checks},indent=2))
-assert len(checks)==17
+check("validation_summary_separate",validation_summary({"workflow":"fixture","nodes":2,"connections":1},Path("validation.json")))
+check("actual_export_not_validation_summary",not validation_summary({"nodes":[],"connections":{}},Path("validation.json")))
+check("unknown_shape_not_silently_excluded",not validation_summary({"workflow":"fixture","nodes":2,"connections":1},Path("unknown.json")))
+print(json.dumps({"scope":"static parser exposure inventory regression","passed":len(checks),"expected":20,"checks":checks},indent=2))
+assert len(checks)==20
