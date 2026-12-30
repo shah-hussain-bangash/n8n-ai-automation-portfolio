@@ -1,0 +1,75 @@
+{
+  "name": "Offline SEO PageSpeed raw evidence candidate",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "00000000-0000-4000-8000-000000000401"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic PageSpeed-shaped evidence only.\nreturn [{json:{\"config\":{\"origin\":\"https://performance-fixture.invalid\",\"enabled\":true,\"cadence\":\"daily\",\"limit\":4},\"urls\":[\"https://performance-fixture.invalid/a\",\"https://performance-fixture.invalid/b\",\"https://performance-fixture.invalid/a\"],\"responses\":[{\"requestId\":\"[\\\"https://performance-fixture.invalid/a\\\",\\\"mobile\\\"]\",\"url\":\"https://performance-fixture.invalid/a\",\"device\":\"mobile\",\"httpStatus\":200,\"manifest\":{\"fieldPercentile\":75,\"fieldClsScale\":100,\"fieldDevice\":\"mobile\",\"fieldWindow\":\"fixture-28-day\"},\"body\":{\"lighthouseResult\":{\"requestedUrl\":\"https://performance-fixture.invalid/a\",\"finalUrl\":\"https://performance-fixture.invalid/a\",\"configSettings\":{\"formFactor\":\"mobile\"},\"categories\":{\"performance\":{\"score\":0.35}},\"audits\":{\"largest-contentful-paint\":{\"numericValue\":4500,\"numericUnit\":\"millisecond\"},\"cumulative-layout-shift\":{\"numericValue\":0.3,\"numericUnit\":\"unitless\"},\"total-blocking-time\":{\"numericValue\":550,\"numericUnit\":\"millisecond\"},\"first-contentful-paint\":{\"numericValue\":1700,\"numericUnit\":\"millisecond\"},\"speed-index\":{\"numericValue\":2900,\"numericUnit\":\"millisecond\"}}},\"loadingExperience\":{\"id\":\"https://performance-fixture.invalid/a\",\"metrics\":{\"LARGEST_CONTENTFUL_PAINT_MS\":{\"percentile\":4200},\"INTERACTION_TO_NEXT_PAINT\":{\"percentile\":550},\"CUMULATIVE_LAYOUT_SHIFT_SCORE\":{\"percentile\":30}}},\"originLoadingExperience\":{\"id\":\"https://performance-fixture.invalid\",\"metrics\":{\"LARGEST_CONTENTFUL_PAINT_MS\":{\"percentile\":2100},\"INTERACTION_TO_NEXT_PAINT\":{\"percentile\":180},\"CUMULATIVE_LAYOUT_SHIFT_SCORE\":{\"percentile\":8}}}}},{\"requestId\":\"[\\\"https://performance-fixture.invalid/a\\\",\\\"desktop\\\"]\",\"url\":\"https://performance-fixture.invalid/a\",\"device\":\"desktop\",\"httpStatus\":200,\"manifest\":{\"fieldPercentile\":75,\"fieldClsScale\":100,\"fieldDevice\":\"desktop\",\"fieldWindow\":\"fixture-28-day\"},\"body\":{\"lighthouseResult\":{\"requestedUrl\":\"https://performance-fixture.invalid/a\",\"finalUrl\":\"https://performance-fixture.invalid/a\",\"configSettings\":{\"formFactor\":\"desktop\"},\"categories\":{\"performance\":{\"score\":0.95}},\"audits\":{\"largest-contentful-paint\":{\"numericValue\":1800,\"numericUnit\":\"millisecond\"},\"cumulative-layout-shift\":{\"numericValue\":0.05,\"numericUnit\":\"unitless\"},\"total-blocking-time\":{\"numericValue\":100,\"numericUnit\":\"millisecond\"},\"first-contentful-paint\":{\"numericValue\":1700,\"numericUnit\":\"millisecond\"},\"speed-index\":{\"numericValue\":2900,\"numericUnit\":\"millisecond\"}}},\"loadingExperience\":{\"id\":\"https://performance-fixture.invalid/a\",\"metrics\":{\"LARGEST_CONTENTFUL_PAINT_MS\":{\"percentile\":2500},\"INTERACTION_TO_NEXT_PAINT\":{\"percentile\":0},\"CUMULATIVE_LAYOUT_SHIFT_SCORE\":{\"percentile\":10}}}}},{\"requestId\":\"[\\\"https://performance-fixture.invalid/b\\\",\\\"mobile\\\"]\",\"url\":\"https://performance-fixture.invalid/b\",\"device\":\"mobile\",\"httpStatus\":200,\"manifest\":{\"fieldPercentile\":75,\"fieldClsScale\":100,\"fieldDevice\":\"mobile\",\"fieldWindow\":\"fixture-28-day\"},\"body\":{\"lighthouseResult\":{\"requestedUrl\":\"https://performance-fixture.invalid/b\",\"finalUrl\":\"https://performance-fixture.invalid/b\",\"configSettings\":{\"formFactor\":\"mobile\"},\"categories\":{\"performance\":{\"score\":0.5}},\"audits\":{\"largest-contentful-paint\":{\"numericValue\":2800,\"numericUnit\":\"millisecond\"},\"cumulative-layout-shift\":{\"numericValue\":0.2,\"numericUnit\":\"unitless\"},\"total-blocking-time\":{\"numericValue\":250,\"numericUnit\":\"millisecond\"},\"first-contentful-paint\":{\"numericValue\":1700,\"numericUnit\":\"millisecond\"},\"speed-index\":{\"numericValue\":2900,\"numericUnit\":\"millisecond\"}}},\"originLoadingExperience\":{\"id\":\"https://performance-fixture.invalid\",\"metrics\":{\"LARGEST_CONTENTFUL_PAINT_MS\":{\"percentile\":2000},\"INTERACTION_TO_NEXT_PAINT\":{\"percentile\":100},\"CUMULATIVE_LAYOUT_SHIFT_SCORE\":{\"percentile\":0}}}}}]}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Synthetic performance evidence",
+      "id": "00000000-0000-4000-8000-000000000402"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst origin='https://performance-fixture.invalid',devices=['mobile','desktop'],caps={daily:4,weekly:10,monthly:25};\nconst validUrl=v=>typeof v==='string'&&v.length<=512&&v.startsWith(origin+'/')&&/^\\/(?:[a-zA-Z0-9_-]+\\/)*[a-zA-Z0-9_-]*$/.test(v.slice(origin.length));\nconst num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;\nconst int=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;\nconst invalid=reason=>[{json:{status:'invalid_input',reason,requests:[],reviewOnly:true}}];\nconst cfg=input.config;\nif(!cfg||cfg.origin!==origin||typeof cfg.enabled!=='boolean'||!Object.hasOwn(caps,cfg.cadence)||!int(cfg.limit,1,caps[cfg.cadence]))return invalid('scope, enabled flag, cadence or cap');\nif(!cfg.enabled)return [{json:{status:'disabled',requests:[],reviewOnly:true}}];\nif(!Array.isArray(input.urls)||input.urls.length>1000)return invalid('URL input');\nconst unique=new Set();let rejected=0,duplicates=0;\nfor(const u of input.urls){if(!validUrl(u)){rejected++;continue;}if(unique.has(u)){duplicates++;continue;}unique.add(u);}\nconst ordered=[...unique].sort(),selected=ordered.slice(0,cfg.limit),deferred=ordered.slice(cfg.limit);\nconst plan=selected.flatMap(url=>devices.map(device=>({requestId:JSON.stringify([url,device]),url,device})));\nif(input.responses!==undefined&&(!Array.isArray(input.responses)||input.responses.length>2000))return invalid('response batch');\nconst expected=new Map(plan.map(p=>[p.requestId,p])),seen=new Map(),conflicts=new Set();\nlet unexpected=0,rejectedResponses=0;\nfor(const r of input.responses??[]){\n if(!r||typeof r.requestId!=='string'||!expected.has(r.requestId)){unexpected++;continue;}\n const p=expected.get(r.requestId);\n if(r.url!==p.url||r.device!==p.device||seen.has(r.requestId)){conflicts.add(r.requestId);rejectedResponses++;continue;}\n seen.set(r.requestId,r);\n}\nconst threshold=(v,good,poor)=>v<=good?'good':v>poor?'poor':'needs_improvement';\nconst fieldDef={lcpMs:['LARGEST_CONTENTFUL_PAINT_MS',2500,4000,1],inpMs:['INTERACTION_TO_NEXT_PAINT',200,500,1],cls:['CUMULATIVE_LAYOUT_SHIFT_SCORE',0.1,0.25,100]};\nfunction field(raw,scope,p,manifest){\n if(raw===undefined)return {status:'not_supplied',assessment:'unknown'};\n if(!raw||typeof raw!=='object'||Array.isArray(raw))return {status:'invalid',assessment:'unknown'};\n const target=scope==='url'?p.url:origin;\n if(raw.id===undefined&&(!raw.metrics||Object.keys(raw.metrics).length===0))return {status:'no_field_data',assessment:'unknown'};\n if(raw.id!==target)return {status:'scope_mismatch',assessment:'unknown'};\n if(!manifest||manifest.fieldPercentile!==75||manifest.fieldClsScale!==100||manifest.fieldDevice!==p.device||\n manifest.fieldWindow!=='fixture-28-day')return {status:'invalid_manifest',assessment:'unknown'};\n if(raw.metrics===undefined)return {status:'no_field_data',assessment:'unknown'};\n if(!raw.metrics||typeof raw.metrics!=='object'||Array.isArray(raw.metrics))return {status:'invalid',assessment:'unknown'};\n const metrics={},missing=[],invalidMetrics=[];\n for(const [name,[key,good,poor,scale]] of Object.entries(fieldDef)){\n  const m=raw.metrics[key];\n  if(m===undefined){missing.push(name);continue;}\n  if(!m||!num(m.percentile)||!Number.isSafeInteger(m.percentile)){invalidMetrics.push(name);continue;}\n  const value=m.percentile/scale;\n  metrics[name]={value,rating:threshold(value,good,poor)};\n }\n const status=invalidMetrics.length?'invalid_metrics':missing.length===3?'no_field_data':missing.length?'partial':'complete';\n const ratings=Object.values(metrics).map(m=>m.rating);\n const assessment=status!=='complete'?'unknown':ratings.includes('poor')?'poor':ratings.includes('needs_improvement')?'needs_improvement':'pass';\n return {scope,status,assessment,metrics,missing,invalidMetrics,percentile:75};\n}\nconst labDef={lcpMs:['largest-contentful-paint','millisecond'],cls:['cumulative-layout-shift','unitless'],tbtMs:['total-blocking-time','millisecond'],fcpMs:['first-contentful-paint','millisecond'],speedIndexMs:['speed-index','millisecond']};\nfunction lab(raw,p){\n if(raw===undefined)return {status:'not_supplied'};\n if(!raw||typeof raw!=='object'||Array.isArray(raw))return {status:'invalid'};\n if(raw.runtimeError)return {status:'runtime_error'};\n if(raw.requestedUrl!==p.url||raw.finalUrl!==p.url||raw.configSettings?.formFactor!==p.device)return {status:'scope_mismatch'};\n const metrics={},missing=[],invalidMetrics=[];\n const score=raw.categories?.performance?.score;\n if(score===undefined||score===null)missing.push('performanceScore');\n else if(!num(score)||score>1)invalidMetrics.push('performanceScore');\n else metrics.performanceScore=score*100;\n for(const [name,[key,unit]] of Object.entries(labDef)){\n  const a=raw.audits?.[key];\n  if(a===undefined||a?.numericValue===undefined){missing.push(name);continue;}\n  if(!a||!num(a.numericValue)||a.numericUnit!==unit){invalidMetrics.push(name);continue;}\n  metrics[name]=a.numericValue;\n }\n const status=invalidMetrics.length?'invalid_metrics':missing.length===6?'no_lab_data':missing.length?'partial':'complete';\n const review=[];\n if(metrics.performanceScore!==undefined&&metrics.performanceScore<50)review.push('lab_performance_score_review');\n if(metrics.lcpMs!==undefined&&metrics.lcpMs>2500)review.push('lab_lcp_resource_and_render_review');\n if(metrics.cls!==undefined&&metrics.cls>0.1)review.push('lab_layout_stability_review');\n if(metrics.tbtMs!==undefined&&metrics.tbtMs>200)review.push('lab_main_thread_review');\n return {status,metrics,missing,invalidMetrics,review,kind:'lighthouse_lab_diagnostic'};\n}\nconst results=plan.map(p=>{\n const base={...p,lab:{status:'not_observed'},pageField:{status:'not_observed',assessment:'unknown'},originField:{status:'not_observed',assessment:'unknown'},pageAssessment:'unknown',reviewOnly:true};\n if(conflicts.has(p.requestId))return {...base,status:'invalid_response_identity'};\n const r=seen.get(p.requestId);\n if(!r)return {...base,status:'not_observed'};\n if(!int(r.httpStatus,100,599)||r.httpStatus<200||r.httpStatus>=300)return {...base,status:'http_unavailable'};\n if(!r.body||typeof r.body!=='object'||Array.isArray(r.body))return {...base,status:'invalid_body'};\n if(r.body.error)return {...base,status:'provider_error'};\n const b=r.body;\n const l=lab(b.lighthouseResult,p),pf=field(b.loadingExperience,'url',p,r.manifest),of=field(b.originLoadingExperience,'origin',p,r.manifest);\n const complete=l.status==='complete'&&pf.status==='complete';\n const any=Object.keys(l.metrics??{}).length>0||Object.keys(pf.metrics??{}).length>0||Object.keys(of.metrics??{}).length>0;\n return {...base,lab:l,pageField:pf,originField:of,pageAssessment:pf.assessment,status:complete?'complete':any?'partial':'measurements_unavailable'};\n});\nconst counts={inputUrls:input.urls.length,uniqueUrls:unique.size,rejectedUrls:rejected,duplicateUrls:duplicates,selectedUrls:selected.length,deferredUrls:deferred.length,expectedPairs:plan.length,observedIdentities:seen.size,unexpectedResponses:unexpected,rejectedResponses,labComplete:results.filter(r=>r.lab.status==='complete').length,pageFieldComplete:results.filter(r=>r.pageField.status==='complete').length,originFieldComplete:results.filter(r=>r.originField.status==='complete').length,completePairs:results.filter(r=>r.status==='complete').length,partialPairs:results.filter(r=>r.status==='partial').length,unavailablePairs:results.filter(r=>!['complete','partial'].includes(r.status)).length,pagePasses:results.filter(r=>r.pageAssessment==='pass').length};\nconst batchStatus=plan.length===0?'no_targets':counts.completePairs===plan.length&&!unexpected&&!rejectedResponses&&!rejected&&!deferred.length?'complete_selected_fixture':counts.completePairs||counts.partialPairs?'partial':'unavailable';\nreturn [{json:{status:batchStatus,reviewOnly:true,counts,requests:plan,deferred,results,limitations:['No actual API calls or website optimization. Supplied field manifest is a fixture contract, not independent CrUX provenance.','Page field, origin field and lab remain separate; no lab TBT substitution for INP. Coverage/completeness is not a pass or ranking claim.']}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "name": "Reconcile URL-device performance coverage",
+      "id": "00000000-0000-4000-8000-000000000403"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic performance evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic performance evidence": {
+      "main": [
+        [
+          {
+            "node": "Reconcile URL-device performance coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

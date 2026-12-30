@@ -56,3 +56,7 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 ## Native organic opportunity candidate rehearsal
 
 [Verified native evidence](evidence/2026-12-30/seo-organic-opportunity-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52699751213). 13/13 checks (one inactive import plus twelve executions), 53 terminal assertions; source fingerprint matches the 39 local checks. No live provider access, claim verification, website change or traffic forecast. Connected acceptance remains open.
+
+## Raw performance candidate — 30 December 2026
+
+[Project 36 inactive candidate](../examples/pagespeed-cwv-fixtures/raw-performance-candidate/README.md) · [41/41 local synthetic cases](evidence/2026-12-30/seo-raw-performance-candidate.json). Exact URL/device response correlation, bounded plans, explicit coverage and separated Lighthouse lab/URL/origin field evidence. Zero metrics retained, no origin or lab substitution for URL CWV pass. Native and connected acceptance remain pending; no actual performance or site change.

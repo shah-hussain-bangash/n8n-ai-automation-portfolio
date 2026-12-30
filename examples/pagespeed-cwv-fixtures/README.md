@@ -35,3 +35,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ## Detailed cloud source controls — 30 December 2026
 
 [Sanitized source evidence](../../docs/evidence/2026-12-30/seo-pagespeed-source-controls.json) · [Synthetic regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for fifteen synthetic cases, including negative cap, missing INP, empty success and all-unavailable aggregate status. Source distinguishes field and lab values, but connected URL/device coverage and actual CWV outcomes remain unverified. No provider or production change.
+
+## Inactive raw performance candidate — 30 December 2026
+
+[Candidate and setup](raw-performance-candidate/README.md) · [41/41 verified local checks](../../docs/evidence/2026-12-30/seo-raw-performance-candidate.json). Restricted PageSpeed-shaped adapter, exact URL/device identity, bounded plan, complete/partial/unavailable coverage, independent URL/origin field and lab diagnostics; zero metrics preserved. Native and connected acceptance pending. No live performance or production changes.
