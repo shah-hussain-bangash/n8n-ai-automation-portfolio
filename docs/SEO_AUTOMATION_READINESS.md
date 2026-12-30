@@ -64,3 +64,7 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 ## Native raw performance candidate rehearsal
 
 [Verified native evidence](evidence/2026-12-30/seo-raw-performance-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52702025461). 13/13 checks (inactive original import plus twelve executions), 55 terminal assertions; source fingerprint matches the 41 local checks. No live provider access, website speed, CWV or SEO improvement claim. Connected acceptance remains open.
+
+## Evidence-based scoring and lifecycle candidate — 30 December 2026
+
+[Project 35 inactive candidate](../examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/README.md) · [40/40 local synthetic cases](evidence/2026-12-30/seo-evidence-lifecycle-candidate.json). Scores withheld on incomplete or critical evidence; exact check identities and comparable passing recheck prevent absence-based resolution, with validated synthetic reopened history and distinct metric baseline status. Weights and penalties are illustrative. No site score, actual issue resolution or production change. Native and connected acceptance pending.

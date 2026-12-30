@@ -113,3 +113,5 @@ No production workflows, schedules or provider quotas were changed during the au
 [Raw performance candidate](../examples/pagespeed-cwv-fixtures/raw-performance-candidate/README.md): [41/41 local checks](evidence/2026-12-30/seo-raw-performance-candidate.json) for Project 36. URL/device coverage, separate field/lab evidence; native evidence is recorded below; connected acceptance pending. No actual CWV or traffic outcome.
 
 [Native raw performance candidate evidence](evidence/2026-12-30/seo-raw-performance-native-n8n.json): 13/13 isolated native checks and 55 terminal assertions, no provider requests. Separate from earlier local/source-control counts.
+
+[Evidence-based scoring and lifecycle candidate](../examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/README.md): [40/40 local checks](evidence/2026-12-30/seo-evidence-lifecycle-candidate.json) for Project 35. Coverage and critical gates, explicit recheck and synthetic history; native/provider acceptance pending. No live score or resolution.
