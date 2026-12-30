@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-30",
+  "implementation_commit": "b30a73df846931727d76765801bd5d8d38c5608c",
+  "ci_checkout_fix_commit": "6a15180cf349cf0a2f2c012218a173ed7d551622",
+  "verified_run_id": 52729991991,
+  "run_conclusion": "success",
+  "policy_job_id": 163196802319,
+  "rollback_job_id": 163196802175,
+  "policy": {
+    "regressions_passed": 17,
+    "cases": [
+      "historical_no_go",
+      "synthetic_eligible_only",
+      "image_mismatch",
+      "missing_suite",
+      "duplicate_suite",
+      "changed_assertions",
+      "missing_reconciliation",
+      "scan_count_mismatch",
+      "high_finding",
+      "critical_finding",
+      "missing_control",
+      "missing_review",
+      "unverified_restore",
+      "fake_approval_type",
+      "malformed_input",
+      "stale_date",
+      "future_date"
+    ],
+    "assessment": {
+      "decision": "NO_GO",
+      "blockers": [
+        "SECURITY_GATE",
+        "CONTROL:production_inventory",
+        "CONTROL:credential_restore",
+        "CONTROL:postgresql_restore",
+        "CONTROL:connected_workflow_acceptance",
+        "CONTROL:network_egress",
+        "CONTROL:tls_and_access_control",
+        "CONTROL:least_privilege",
+        "CONTROL:monitoring_and_alerting",
+        "CONTROL:incident_response",
+        "CONTROL:approved_rto_rpo",
+        "CONTROL:independent_release_approval",
+        "NO_RELEASE_AUTHORIZATION"
+      ],
+      "deployment_performed": false,
+      "production_acceptance": false
+    },
+    "limitations": "Evidence references and reviewer labels are structural only; manual independent verification required."
+  },
+  "rollback": {
+    "scope": "isolated official image SQLite fixture rollback; not restricted image",
+    "baseline": "n8nio/n8n@sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df",
+    "candidate": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "workflow_sha256": "ba8bde842bba2647a40c570b270996fa1a5f1172afab4d26eac72f7bb095453a",
+    "checks": [
+      "baseline_inactive_execution_and_integrity",
+      "offline_full_state_snapshot",
+      "forward_copy_byte_equivalence",
+      "candidate_forward_execution_and_integrity",
+      "snapshot_and_original_unchanged",
+      "clean_restore_byte_equivalence",
+      "restored_baseline_execution_and_integrity"
+    ],
+    "passed": 7,
+    "expected": 7,
+    "forward_failure_type": null,
+    "terminal_assertions_per_successful_execution": 12,
+    "terminal_assertions_total": 36,
+    "production_changes": false,
+    "production_acceptance": false,
+    "limitations": "No real credentials, PostgreSQL, production recovery time or live integrations tested."
+  },
+  "portfolio_integrity": {
+    "original_run_id": 52729992082,
+    "original_conclusion": "failure",
+    "reason": "checkout credential persistence not explicitly disabled",
+    "correction_run_id": 52730204268,
+    "correction_conclusion": "success"
+  },
+  "corrected_workflow_rehearsal_run_id": 52730204400,
+  "corrected_workflow_rehearsal_status": "not yet independently verified",
+  "production_changes": false,
+  "production_acceptance": false
+}
