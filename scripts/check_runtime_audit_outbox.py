@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -43,8 +44,13 @@ def main():
     name="audit-outbox-"+secrets.token_hex(6); checks=[]; stage="postgres startup"; started=time.monotonic()
     report={"scope":"isolated PostgreSQL reference with exact local incident reducer and simulated receipt sink","postgres_image":PG,"production_changes":False,"notifications_sent":0}
     def db(sql,ok=True):
-        p=run(["docker","exec","-i",name,"psql","-X","-qAt","-v","ON_ERROR_STOP=1","-U","postgres","-d","postgres"],sql.encode(),ok=False)
-        if ok and p.returncode:raise RuntimeError("database statement failed at "+stage)
+        p=run(["docker","exec","-i",name,"psql","-X","-qAt","-v","ON_ERROR_STOP=1","-v","VERBOSITY=verbose","-U","postgres","-d","postgres"],sql.encode(),ok=False)
+        if ok and p.returncode:
+            err=p.stderr.decode(errors="replace")
+            match=re.search(r"ERROR:\s+([0-9A-Z]{5}):",err)
+            if match:report["sqlstate"]=match.group(1)
+            if stage=="schema install":report["schema_error"]=err.splitlines()[0][:240] if err else "no error text"
+            raise RuntimeError("database statement failed at "+stage)
         return p.stdout.decode().strip() if ok else p
     def good(label,actual,expected):
         nonlocal stage

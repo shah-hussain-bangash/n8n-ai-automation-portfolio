@@ -59,7 +59,7 @@ BEGIN
  END LOOP;
  UPDATE audit_checkpoint SET version=c.version+1,as_of=ts WHERE singleton;
  RETURN 'committed';
-END $$;
+END; $;
 CREATE FUNCTION claim_alert(p_worker text,p_now timestamptz) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE rec alert_outbox%ROWTYPE;
 BEGIN
@@ -73,7 +73,7 @@ BEGIN
  IF NOT FOUND THEN RETURN NULL; END IF;
  UPDATE alert_outbox SET state='leased',attempts=rec.attempts+1,lease_owner=p_worker,lease_until=p_now+interval '60 seconds' WHERE alert_id=rec.alert_id RETURNING * INTO rec;
  RETURN jsonb_build_object('alertId',rec.alert_id,'attempt',rec.attempts,'worker',p_worker,'severity',rec.severity);
-END $$;
+END; $;
 CREATE FUNCTION fixture_send(p_id text,p_worker text,p_attempt integer,p_now timestamptz) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE a alert_outbox%ROWTYPE; r text;
 BEGIN
@@ -81,7 +81,7 @@ BEGIN
  IF NOT FOUND OR a.state<>'leased' OR a.lease_owner IS DISTINCT FROM p_worker OR a.attempts IS DISTINCT FROM p_attempt OR p_now IS NULL OR a.lease_until<=p_now THEN RAISE EXCEPTION 'invalid_or_expired_lease'; END IF;
  INSERT INTO fixture_receiver VALUES(p_id,'fixture-receipt-'||p_id) ON CONFLICT(alert_id) DO NOTHING;
  SELECT receipt INTO r FROM fixture_receiver WHERE alert_id=p_id;RETURN r;
-END $$;
+END; $;
 CREATE FUNCTION complete_alert(p_id text,p_worker text,p_attempt integer,p_now timestamptz,p_outcome text,p_receipt text DEFAULT NULL) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE a alert_outbox%ROWTYPE;
 BEGIN
@@ -101,5 +101,5 @@ BEGIN
     RETURN 'retry_scheduled';
  END IF;
  RAISE EXCEPTION 'invalid_outcome';
-END $$;
+END; $;
 COMMIT;
