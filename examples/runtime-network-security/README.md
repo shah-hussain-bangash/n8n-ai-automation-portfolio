@@ -7,3 +7,7 @@ An ephemeral owner is initialized only on the backend of the empty lab. Native a
 Production prerequisites: reviewed identity provider and MFA, instance/workflow RBAC, least privilege, workload egress allowlists, certificate lifecycle and trust, isolated secret storage, rotation, audit logging, incident response and independent exact-artifact security acceptance. The prior five HIGH findings continue to block production.
 
 References: [n8n reverse proxy](https://docs.n8n.io/hosting/configuration/configuration-examples/webhook-url/) and [security environment variables](https://docs.n8n.io/hosting/configuration/environment-variables/security/).
+
+## Verified result
+
+22/22 checks passed in [native run 52733852500](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52733852500). REST JSON readiness and explicit native login are required, and transport checks run independently of identity readiness. [Final report](../../docs/N8N_NETWORK_SECURITY_FINAL_2026-12-30.md). Earlier failures remain recorded; no production acceptance.

@@ -1,5 +1,7 @@
 # n8n AI Automation Portfolio
 
+**Network security and TLS:** [22/22 isolated native checks passed](docs/N8N_NETWORK_SECURITY_FINAL_2026-12-30.md), covering private networks, file-mounted key loading, TLS certificate/protocol checks, native owner session and anonymous denial. Production acceptance remains blocked. [Evidence](docs/evidence/2026-12-30/n8n-network-security-final.json).
+
 **PostgreSQL recovery rehearsal:** [14/14 isolated native checks and 36/36 output assertions](docs/N8N_POSTGRESQL_RECOVERY_2026-12-30.md) — PostgreSQL 16.16, clean database restore, original-key credential recovery, wrong-key rejection, and official n8n 2.50.6 → 3.7.7 copy-forward. Synthetic only; no production acceptance. [Machine-readable evidence](docs/evidence/2026-12-30/n8n-postgresql-recovery.json).
 
 I build and test n8n workflows for real estate operations, including lead qualification, CRM updates, approval-based outreach, publishing, and website monitoring.

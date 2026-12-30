@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-30",
+  "implementation_commit": "08fd9d5167e82e96eaf49c196a5a36bd6adfb09e",
+  "run_id": 52733852500,
+  "job_id": 163209855354,
+  "run_conclusion": "success",
+  "portfolio_integrity_run_id": 52733852403,
+  "portfolio_integrity_conclusion": "success",
+  "earlier_failed_runs": [
+    52732314385,
+    52732651083,
+    52732976155
+  ],
+  "previous_evidence": "docs/evidence/2026-12-30/n8n-network-security-rehearsal.json",
+  "result": {
+    "scope": "isolated synthetic TLS edge, n8n API access and network control lab",
+    "n8n_image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "production_changes": false,
+    "production_acceptance": false,
+    "nginx_image": "nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8",
+    "client_image": "python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc",
+    "transport_suite": {
+      "status": "passed",
+      "checks": [
+        "trusted_tls_authenticated_native_health",
+        "missing_edge_credentials_denied",
+        "invalid_edge_credentials_denied",
+        "public_api_not_routed",
+        "unlisted_route_denied",
+        "non_read_method_denied",
+        "untrusted_certificate_denied",
+        "hostname_mismatch_denied",
+        "tls_1_2_and_1_3_supported",
+        "tls_1_1_rejected"
+      ]
+    },
+    "owner_suite": {
+      "status": "passed",
+      "checks": [
+        "native_rest_ready_json",
+        "fictional_native_owner_initialized",
+        "native_session_cookie_secure_httponly",
+        "native_session_allows_workflows_anonymous_denied"
+      ],
+      "diagnostics": {
+        "settings": {
+          "status": 200,
+          "body_kind": "json",
+          "json_content_type": true,
+          "json_object": true,
+          "data_envelope": true,
+          "set_cookie_count": 0
+        },
+        "setup": {
+          "status": 200,
+          "body_kind": "json",
+          "json_content_type": true,
+          "json_object": true,
+          "data_envelope": true,
+          "set_cookie_count": 1,
+          "expected_owner_identity": true
+        },
+        "login": {
+          "status": 200,
+          "body_kind": "json",
+          "json_content_type": true,
+          "json_object": true,
+          "data_envelope": true,
+          "set_cookie_count": 1,
+          "expected_owner_identity": true,
+          "secure_httponly_auth_cookie_present": true
+        },
+        "authenticated_workflows": {
+          "status": 200,
+          "body_kind": "json",
+          "json_content_type": true,
+          "json_object": true,
+          "data_envelope": true,
+          "set_cookie_count": 0,
+          "workflow_list_shape": true
+        },
+        "anonymous_workflows": {
+          "status": 401,
+          "body_kind": "json",
+          "json_content_type": true,
+          "json_object": true,
+          "data_envelope": false,
+          "set_cookie_count": 0
+        }
+      }
+    },
+    "native_edge_suite": {
+      "status": "passed",
+      "checks": [
+        "edge_credentials_do_not_grant_native_workflow_access"
+      ]
+    },
+    "status": "passed",
+    "checks": [
+      "both_networks_internal",
+      "upstream_has_no_published_ports",
+      "upstream_nonroot_capabilities_dropped",
+      "encryption_key_readonly_file_not_environment_value",
+      "native_health_on_backend",
+      "native_key_file_loaded",
+      "front_cannot_connect_directly_to_upstream",
+      "trusted_tls_authenticated_native_health",
+      "missing_edge_credentials_denied",
+      "invalid_edge_credentials_denied",
+      "public_api_not_routed",
+      "unlisted_route_denied",
+      "non_read_method_denied",
+      "untrusted_certificate_denied",
+      "hostname_mismatch_denied",
+      "tls_1_2_and_1_3_supported",
+      "tls_1_1_rejected",
+      "native_rest_ready_json",
+      "fictional_native_owner_initialized",
+      "native_session_cookie_secure_httponly",
+      "native_session_allows_workflows_anonymous_denied",
+      "edge_credentials_do_not_grant_native_workflow_access"
+    ],
+    "passed": 22,
+    "expected": 22,
+    "cleanup_success": true,
+    "elapsed_seconds": 28.6,
+    "limitations": "Synthetic read-only TLS lab; not production proxy, IAM/RBAC, full web editor, key vault, egress allowlist, external certificates, or remediated artifact acceptance."
+  }
+}
