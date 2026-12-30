@@ -1,0 +1,49 @@
+{
+  "name": "Offline B2B Organization Qualification Candidate",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000401"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items=$input.all();\nif(items.length!==1) throw Error(\"Expected exactly one synthetic batch\");\nconst x=items[0].json;\nconst record=v=>v!==null&&typeof v===\"object\"&&!Array.isArray(v);\nconst tag=v=>typeof v===\"string\"&&/^fixture-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)&&v.length<=60;\nconst norm=v=>typeof v===\"string\"?v.trim().toLowerCase().replace(/\\s+/g,\"-\"):null;\nconst domain=v=>{\n if(typeof v!==\"string\")return null;\n const d=v.trim().toLowerCase().replace(/\\.$/,\"\").replace(/^www\\./,\"\");\n return d.length<=253&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+invalid$/.test(d)?d:null;\n};\nconst uniqueTags=v=>Array.isArray(v)&&v.length>=1&&v.length<=20&&v.every(t=>tag(norm(t)))&&new Set(v.map(norm)).size===v.length;\nconst allowed=(v,values)=>values.includes(v);\nconst fail=()=>{throw Error(\"Invalid synthetic batch contract\");};\nif(!record(x)||x.scope!==\"synthetic_offline_only\"||!tag(x.batchId)||!record(x.criteria)||\n !uniqueTags(x.criteria.categories)||!uniqueTags(x.criteria.regions)||\n !Number.isInteger(x.criteria.limit)||x.criteria.limit<1||x.criteria.limit>50||\n !Array.isArray(x.organizations)||x.organizations.length>10000||\n !Array.isArray(x.existingDomains)||x.existingDomains.length>10000||\n !Array.isArray(x.suppressedDomains)||x.suppressedDomains.length>10000)fail();\nconst known=new Set(),suppressed=new Set();\nfor(const [list,set] of [[x.existingDomains,known],[x.suppressedDomains,suppressed]])for(const v of list){const d=domain(v);if(!d)fail();set.add(d);}\nconst criteria={categories:x.criteria.categories.map(norm).sort(),regions:x.criteria.regions.map(norm).sort(),limit:x.criteria.limit};\nconst groups=new Map();\nconst counts={inputRows:x.organizations.length,malformedRows:0,unidentifiedRows:0,duplicateRows:0,uniqueDomains:0,conflict:0,suppressed:0,existing:0,unavailable:0,notApproved:0,nonmatching:0,needsEvidence:0,lowFit:0,qualified:0,deferred:0,selected:0};\nfor(const r of x.organizations){\n const d=domain(r?.domain);\n if(!d){counts.malformedRows++;counts.unidentifiedRows++;continue;}\n if(!groups.has(d))groups.set(d,{row:null,bad:false,conflict:false});\n const g=groups.get(d),c=norm(r.category),region=norm(r.region);\n if(!record(r)||!tag(c)||!tag(region)||typeof r.approvedForReview!==\"boolean\"||\n !allowed(r.sourceStatus,[\"available\",\"unavailable\"])||\n !allowed(r.need,[\"confirmed\",\"possible\",\"none\",\"unknown\"])||\n !allowed(r.timing,[\"near_term\",\"later\",\"unknown\"])||\n !allowed(r.budget,[\"aligned\",\"not_aligned\",\"unknown\"])||\n !tag(r.evidenceId)){\n  counts.malformedRows++;g.bad=true;continue;\n }\n const row={domain:d,category:c,region,approvedForReview:r.approvedForReview,sourceStatus:r.sourceStatus,need:r.need,timing:r.timing,budget:r.budget,evidenceId:r.evidenceId};\n if(g.row){if(JSON.stringify(g.row)===JSON.stringify(row))counts.duplicateRows++;else g.conflict=true;}else g.row=row;\n}\ncounts.uniqueDomains=groups.size;\nconst qualified=[];\nfor(const [d,g] of groups){\n // Suppression takes precedence across all identifiable rows.\n if(suppressed.has(d)){counts.suppressed++;continue;}\n if(g.bad||g.conflict||!g.row){counts.conflict++;continue;}\n const r=g.row;\n if(known.has(d)){counts.existing++;continue;}\n if(r.sourceStatus!==\"available\"){counts.unavailable++;continue;}\n if(!r.approvedForReview){counts.notApproved++;continue;}\n if(!criteria.categories.includes(r.category)||!criteria.regions.includes(r.region)){counts.nonmatching++;continue;}\n if(r.need===\"none\"||r.budget===\"not_aligned\"){counts.lowFit++;continue;}\n if(r.need===\"unknown\"||r.timing===\"unknown\"||r.budget===\"unknown\"){counts.needsEvidence++;continue;}\n const score=(r.need===\"confirmed\"?50:25)+(r.timing===\"near_term\"?30:10)+20;\n if(score<70){counts.lowFit++;continue;}\n qualified.push({organizationKey:d,category:r.category,region:r.region,qualificationScore:score,priority:score>=90?\"high\":\"standard\",evidenceId:r.evidenceId,reviewRequired:true});\n}\nqualified.sort((a,b)=>b.qualificationScore-a.qualificationScore||(a.organizationKey<b.organizationKey?-1:a.organizationKey>b.organizationKey?1:0));\ncounts.qualified=qualified.length;\nconst selected=qualified.slice(0,criteria.limit);\ncounts.selected=selected.length;counts.deferred=qualified.length-selected.length;\nconst reconciled=counts.suppressed+counts.conflict+counts.existing+counts.unavailable+counts.notApproved+counts.nonmatching+counts.needsEvidence+counts.lowFit+counts.qualified;\nif(reconciled!==counts.uniqueDomains)throw Error(\"Qualification reconciliation failed\");\nreturn [{json:{scope:\"synthetic_offline_only\",batchId:x.batchId,criteria,policy:\"fixture-v1\",counts,selected,reviewRequired:true,contactExtractionEnabled:false,outreachEnabled:false,writeEnabled:false}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Match and qualify fictional organizations",
+      "id": "373a9fe7-bd04-4bee-90aa-000000000402"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Match and qualify fictional organizations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

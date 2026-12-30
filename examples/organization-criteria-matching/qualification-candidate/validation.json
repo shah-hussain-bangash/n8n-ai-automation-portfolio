@@ -1,0 +1,214 @@
+{
+  "project": 40,
+  "scope": "synthetic offline Code-node tests",
+  "date": "2026-12-30",
+  "runtime": "v24.24.0",
+  "codeSha256": "0715cd5571b7d97fbdc4351887047014481ce89a6e091ff48d3529d1273ca37b",
+  "passed": 50,
+  "total": 50,
+  "results": [
+    {
+      "name": "inactive manual and code only",
+      "passed": true
+    },
+    {
+      "name": "confirmed near term fit scores 100",
+      "passed": true
+    },
+    {
+      "name": "possible near term fit scores 75",
+      "passed": true
+    },
+    {
+      "name": "confirmed later scores 80",
+      "passed": true
+    },
+    {
+      "name": "possible later is low fit",
+      "passed": true
+    },
+    {
+      "name": "none need excluded",
+      "passed": true
+    },
+    {
+      "name": "budget mismatch excluded",
+      "passed": true
+    },
+    {
+      "name": "unknown need held",
+      "passed": true
+    },
+    {
+      "name": "unknown timing held",
+      "passed": true
+    },
+    {
+      "name": "unknown budget held",
+      "passed": true
+    },
+    {
+      "name": "unapproved excluded",
+      "passed": true
+    },
+    {
+      "name": "unavailable excluded",
+      "passed": true
+    },
+    {
+      "name": "wrong category excluded",
+      "passed": true
+    },
+    {
+      "name": "wrong region excluded",
+      "passed": true
+    },
+    {
+      "name": "multi-category and region matching",
+      "passed": true
+    },
+    {
+      "name": "canonical domain and normalized tags",
+      "passed": true
+    },
+    {
+      "name": "existing canonical domain excluded",
+      "passed": true
+    },
+    {
+      "name": "suppressed canonical domain excluded",
+      "passed": true
+    },
+    {
+      "name": "suppression precedes existing and conflict",
+      "passed": true
+    },
+    {
+      "name": "normalized exact duplicates count once",
+      "passed": true
+    },
+    {
+      "name": "conflicting qualification held",
+      "passed": true
+    },
+    {
+      "name": "conflicting evidence held",
+      "passed": true
+    },
+    {
+      "name": "identifiable malformed replay blocks valid row",
+      "passed": true
+    },
+    {
+      "name": "malformed only identifiable domain held",
+      "passed": true
+    },
+    {
+      "name": "reject domain real.example",
+      "passed": true
+    },
+    {
+      "name": "reject domain https://a.invalid",
+      "passed": true
+    },
+    {
+      "name": "reject domain a.invalid/path",
+      "passed": true
+    },
+    {
+      "name": "reject domain user@a.invalid",
+      "passed": true
+    },
+    {
+      "name": "reject domain bad-.invalid",
+      "passed": true
+    },
+    {
+      "name": "reject domain www.invalid",
+      "passed": true
+    },
+    {
+      "name": "missing/null organization held",
+      "passed": true
+    },
+    {
+      "name": "empty batch valid",
+      "passed": true
+    },
+    {
+      "name": "ranking score then domain deterministic",
+      "passed": true
+    },
+    {
+      "name": "limit and deferred reconcile",
+      "passed": true
+    },
+    {
+      "name": "allowlist excludes unrelated fields",
+      "passed": true
+    },
+    {
+      "name": "all effects disabled and review required",
+      "passed": true
+    },
+    {
+      "name": "scope required",
+      "passed": true
+    },
+    {
+      "name": "batch ID fixture required",
+      "passed": true
+    },
+    {
+      "name": "missing criteria fails",
+      "passed": true
+    },
+    {
+      "name": "duplicate normalized criteria fails",
+      "passed": true
+    },
+    {
+      "name": "limit rejects 0",
+      "passed": true
+    },
+    {
+      "name": "limit rejects 51",
+      "passed": true
+    },
+    {
+      "name": "limit rejects 1.5",
+      "passed": true
+    },
+    {
+      "name": "malformed known domain fails closed",
+      "passed": true
+    },
+    {
+      "name": "malformed suppressed domain fails closed",
+      "passed": true
+    },
+    {
+      "name": "missing suppression ledger fails closed",
+      "passed": true
+    },
+    {
+      "name": "input cap",
+      "passed": true
+    },
+    {
+      "name": "multiple batch items rejected",
+      "passed": true
+    },
+    {
+      "name": "empty input rejected",
+      "passed": true
+    },
+    {
+      "name": "domain dispositions reconcile",
+      "passed": true
+    }
+  ],
+  "productionChanged": false,
+  "nativeExecutionVerified": false,
+  "connectedQualificationVerified": false
+}

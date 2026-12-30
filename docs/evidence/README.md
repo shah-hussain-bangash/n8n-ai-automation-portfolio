@@ -465,3 +465,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native CRM activity cohort reconciliation — 30 December 2026
 
 [Permanent evidence](2026-12-30/crm-activity-cohort-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52708895131). 14/14 checks, 136 terminal assertions, 42 local tests repeated in CI. No real CRM, individual ranking, production change or provider acceptance; dependency warnings noted.
+
+## B2B organization qualification candidate — 30 December 2026
+
+[Permanent evidence](2026-12-30/b2b-organization-qualification-candidate.json) · [Inactive example](../../examples/organization-criteria-matching/qualification-candidate/README.md). 50/50 exact Code-node local fixture tests; suppression precedence, conflict handling, conservative qualification and aggregate reconciliation. Illustrative rule-based policy only; no production changes, AI calls, outreach or connected acceptance. Native candidate rehearsal pending.

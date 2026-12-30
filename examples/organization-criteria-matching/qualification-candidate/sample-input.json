@@ -1,0 +1,12 @@
+{
+  "scope": "synthetic_offline_only",
+  "batchId": "fixture-batch-1",
+  "criteria": {"categories":["fixture-agency"],"regions":["fixture-dubai"],"limit":5},
+  "organizations": [
+    {"domain":"alpha.invalid","category":"fixture-agency","region":"fixture-dubai","approvedForReview":true,"sourceStatus":"available","need":"confirmed","timing":"near_term","budget":"aligned","evidenceId":"fixture-evidence-1"},
+    {"domain":"beta.invalid","category":"fixture-agency","region":"fixture-dubai","approvedForReview":true,"sourceStatus":"available","need":"possible","timing":"near_term","budget":"unknown","evidenceId":"fixture-evidence-2"},
+    {"domain":"gamma.invalid","category":"fixture-agency","region":"fixture-dubai","approvedForReview":true,"sourceStatus":"available","need":"confirmed","timing":"near_term","budget":"aligned","evidenceId":"fixture-evidence-3"}
+  ],
+  "existingDomains": [],
+  "suppressedDomains": ["gamma.invalid"]
+}

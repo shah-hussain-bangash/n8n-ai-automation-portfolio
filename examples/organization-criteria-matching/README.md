@@ -26,3 +26,7 @@ Import [workflow.json](workflow.json) into disposable n8n and keep inactive. It 
 ### Native n8n execution evidence
 
 [Successful native rehearsal](../../docs/evidence/2026-12-29/crm-review-native-n8n.json) verified the inactive round-trip import and two terminal executions in temporary seeded copies preserving the original Code-node parameters: approved fictional organization selection, conflict exclusion and no extraction/no outreach/no writes. The source fingerprint was verified against main. Synthetic evidence only; no production or connected provider validation.
+
+## Extended qualification candidate
+
+[Review-only B2B qualification candidate](qualification-candidate/README.md) — [50/50 local fixture checks](../../docs/evidence/2026-12-30/b2b-organization-qualification-candidate.json). Bounded organization fit ranking, suppression and evidence holds with no real prospect data or side effects. Native candidate execution pending.
