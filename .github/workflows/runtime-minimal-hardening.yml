@@ -1,0 +1,80 @@
+name: Restricted n8n runtime hardening experiment
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/runtime-minimal-hardening.yml'
+      - 'examples/runtime-hardening/**'
+      - 'scripts/check_minimal_runtime_candidate.py'
+      - 'scripts/compare_minimal_runtime_scan.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  final-filesystem-advisory-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Build the restricted candidate and verify package-install controls
+        run: bash examples/runtime-hardening/build.sh
+      - name: Verify scanner and acquire one database snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/trivy-bin" "$RUNNER_TEMP/restricted-scan"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/trivy.tgz" https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $RUNNER_TEMP/trivy.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/trivy.tgz" -C "$RUNNER_TEMP/trivy-bin" trivy
+          "$RUNNER_TEMP/trivy-bin/trivy" image --download-db-only --cache-dir "$RUNNER_TEMP/trivy-cache"
+          cp "$RUNNER_TEMP/trivy-cache/db/metadata.json" "$RUNNER_TEMP/restricted-scan/db-metadata.json"
+      - name: Scan both images with identical flags and reconcile findings
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in official restricted; do
+            if [ "$name" = official ]; then image="n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9"; else image="portfolio/n8n-minimal:3.7.7-ci"; fi
+            docker image inspect --format '{{.Id}}' "$image" > "$RUNNER_TEMP/restricted-scan/$name-id.txt"
+            "$RUNNER_TEMP/trivy-bin/trivy" image --cache-dir "$RUNNER_TEMP/trivy-cache" --skip-db-update --offline-scan --image-src docker --scanners vuln --format json --output "$RUNNER_TEMP/restricted-scan/$name.json" --exit-code 0 --timeout 7m "$image"
+          done
+          python3 scripts/compare_minimal_runtime_scan.py "$RUNNER_TEMP/restricted-scan"
+      - name: Retain complete scanner evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: restricted-n8n-advisory-comparison
+          path: ${{ runner.temp }}/restricted-scan/
+          if-no-files-found: error
+          retention-days: 7
+  restricted-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [raw_report, atomic_storage, strict_advisory, b2b_qualification, transfer_planning]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Build the restricted candidate and verify package-install controls
+        run: bash examples/runtime-hardening/build.sh
+      - name: Execute unchanged synthetic workflow assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/restricted-native"
+          python3 scripts/check_minimal_runtime_candidate.py "${{ matrix.suite }}" | tee "$RUNNER_TEMP/restricted-native/native.json"
+      - name: Retain native evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: restricted-native-${{ matrix.suite }}
+          path: ${{ runner.temp }}/restricted-native/
+          if-no-files-found: error
+          retention-days: 7
