@@ -1,0 +1,590 @@
+{
+  "date": "2026-12-30",
+  "run_id": 52752509346,
+  "job_id": 163272731128,
+  "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52752509346",
+  "tested_commit": "7ae71417ea92d6b8780c64cded626a4d2e40e2c3",
+  "conclusion": "success",
+  "regression": {
+    "scope": "parser remediation compatibility regression",
+    "passed": 25,
+    "expected": 25,
+    "cases": [
+      "major_range_rejected",
+      "fixed_range_accepted",
+      "exact_old_rejected",
+      "unsupported_range_rejected",
+      "prior_major_rejected",
+      "union_range_accepted",
+      "node_engine_rejected",
+      "node_engine_accepted",
+      "integrity_missing",
+      "integrity_metadata_present",
+      "direct_fixed_rejected",
+      "registry_matches_installed_range",
+      "supporting_parent_versions",
+      "ancestor_constraints_filter_major",
+      "unknown_ancestors_block",
+      "multiple_ancestor_constraints",
+      "deprecated_version_excluded",
+      "prerelease_excluded",
+      "downgrade_excluded",
+      "incompatible_engine_excluded",
+      "missing_integrity_excluded",
+      "missing_installed_version_fails",
+      "registry_mismatch_blocks",
+      "parent_candidate_review_not_approval",
+      "multiple_dependency_sections_all_checked"
+    ],
+    "productionChanges": false
+  },
+  "assessment": {
+    "scope": "installed parser dependency compatibility and live registry metadata assessment",
+    "base": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "observedAt": "2026-12-30T12:44:48.088Z",
+    "nodeVersion": "v26.15.1",
+    "manifestCount": 1739,
+    "registryPackages": 9,
+    "registryMetadataDigests": {
+      "domutils": "cee71a0c3d83cecaea66a71e6abf4efb7683cec4babe7333ac36681a4c80502d",
+      "parse5": "1674d5c5d8794780c2131cc581437d2e6fb80c73bb98b6acb54325b6941484f0",
+      "css-select": "5a15c03b62f355b56db661e271ccb99c8807d556fccd7e6e76039d000fc4d7c6",
+      "cheerio-select": "5405c9508607ecdd465030c9e44f7b786e19c697e245fc524239ac5723f5131c",
+      "cheerio": "2a7f62ee22ceefdca41ad076564364b5f47ecb4bb95abc9e4cc2c5c462fe4bed",
+      "htmlparser2": "c279820e06e20b643ad07c10fddd399895d1c9d96885fdf9b4729b8fb7ebc751",
+      "jsdom": "3c0ffe64e1593fc1f30f56e95cda24f94bd63067d45ba0e542deccc1feaa72ca",
+      "parse5-htmlparser2-tree-adapter": "9b0188c50be8367fb9068445805eef544ff0937ad67ed445d95f4bac67c2042e",
+      "parse5-parser-stream": "6bd9d278af1ac6a53398624451a69ed93750d5df7debcaad00472aead659415e"
+    },
+    "affectedPhysicalManifests": 3,
+    "declaredParentEdges": 10,
+    "directFixedAllowed": 0,
+    "edgesWithEligibleParentCandidate": 0,
+    "registryRangeMismatches": 0,
+    "fixedVersions": [
+      {
+        "name": "domutils",
+        "version": "4.1.0",
+        "integrityPresent": true,
+        "nodeCompatible": true,
+        "deprecated": false
+      },
+      {
+        "name": "parse5",
+        "version": "8.1.1",
+        "integrityPresent": true,
+        "nodeCompatible": true,
+        "deprecated": false
+      }
+    ],
+    "rows": [
+      {
+        "package": "domutils",
+        "installed": "2.8.0",
+        "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@2.8.0/node_modules/domutils/package.json",
+        "fixed": "4.1.0",
+        "parents": [
+          {
+            "package": "css-select",
+            "installed": "4.3.0",
+            "section": "dependencies",
+            "declaredRange": "^2.8.0",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/css-select@4.3.0/node_modules/css-select/package.json",
+            "ancestorCount": 1,
+            "ancestors": [
+              {
+                "package": "node-html-parser",
+                "version": "5.4.2",
+                "range": "^4.2.1",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/node-html-parser@5.4.2/node_modules/node-html-parser/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 1,
+            "eligibleParentVersions": 0,
+            "firstSupporting": {
+              "version": "7.0.0",
+              "declaredRanges": [
+                "^4.0.2"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "latestSupporting": {
+              "version": "7.0.0",
+              "declaredRanges": [
+                "^4.0.2"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          }
+        ]
+      },
+      {
+        "package": "domutils",
+        "installed": "3.2.2",
+        "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/package.json",
+        "fixed": "4.1.0",
+        "parents": [
+          {
+            "package": "cheerio-select",
+            "installed": "2.1.0",
+            "section": "dependencies",
+            "declaredRange": "^3.0.1",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio-select@2.1.0/node_modules/cheerio-select/package.json",
+            "ancestorCount": 1,
+            "ancestors": [
+              {
+                "package": "cheerio",
+                "version": "1.1.0",
+                "range": "^2.1.0",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio@1.1.0/node_modules/cheerio/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 0,
+            "eligibleParentVersions": 0,
+            "firstSupporting": null,
+            "latestSupporting": null,
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          },
+          {
+            "package": "cheerio",
+            "installed": "1.1.0",
+            "section": "dependencies",
+            "declaredRange": "^3.2.2",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio@1.1.0/node_modules/cheerio/package.json",
+            "ancestorCount": 5,
+            "ancestors": [
+              {
+                "package": "@langchain/classic",
+                "version": "1.0.27",
+                "range": "*",
+                "section": "peerDependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@langchain+classic@1.0.27_@aws-sdk+credential-provider-node@3.972.80_@langchain+core@1._4fcb840e30084b77d9788f4447995040/node_modules/@langchain/classic/package.json"
+              },
+              {
+                "package": "@langchain/community",
+                "version": "1.1.27",
+                "range": "^1.2.0",
+                "section": "peerDependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@langchain+community@1.1.27_ae82df92a91a99b768af1a76e9e9ab43/node_modules/@langchain/community/package.json"
+              },
+              {
+                "package": "@langchain/community",
+                "version": "1.1.27",
+                "range": "^1.2.0",
+                "section": "peerDependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@langchain+community@1.1.27_d039672c22fe8e6781320bf31e1ebf77/node_modules/@langchain/community/package.json"
+              },
+              {
+                "package": "@n8n/n8n-nodes-langchain",
+                "version": "3.7.5",
+                "range": "catalog:",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/package.json"
+              },
+              {
+                "package": "n8n-nodes-base",
+                "version": "3.7.5",
+                "range": "catalog:",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 0,
+            "eligibleParentVersions": 0,
+            "firstSupporting": null,
+            "latestSupporting": null,
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          },
+          {
+            "package": "css-select",
+            "installed": "5.1.0",
+            "section": "dependencies",
+            "declaredRange": "^3.0.1",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/css-select@5.1.0/node_modules/css-select/package.json",
+            "ancestorCount": 1,
+            "ancestors": [
+              {
+                "package": "cheerio-select",
+                "version": "2.1.0",
+                "range": "^5.1.0",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio-select@2.1.0/node_modules/cheerio-select/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 1,
+            "eligibleParentVersions": 0,
+            "firstSupporting": {
+              "version": "7.0.0",
+              "declaredRanges": [
+                "^4.0.2"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "latestSupporting": {
+              "version": "7.0.0",
+              "declaredRanges": [
+                "^4.0.2"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          },
+          {
+            "package": "htmlparser2",
+            "installed": "10.1.0",
+            "section": "dependencies",
+            "declaredRange": "^3.2.2",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/htmlparser2@10.1.0/node_modules/htmlparser2/package.json",
+            "ancestorCount": 3,
+            "ancestors": [
+              {
+                "package": "@oracle/langchain-oracledb",
+                "version": "0.2.0",
+                "range": "^10.0.0",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@oracle+langchain-oracledb@0.2.0_@langchain+core@1.2.8_@opentelemetry+api@1.9.1_@opente_1c9dc1c14c5f6c0a105462c6f226cbb9/node_modules/@oracle/langchain-oracledb/package.json"
+              },
+              {
+                "package": "cheerio",
+                "version": "1.1.0",
+                "range": "^10.0.0",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio@1.1.0/node_modules/cheerio/package.json"
+              },
+              {
+                "package": "linkedom",
+                "version": "0.18.13",
+                "range": "^10.1.0",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/linkedom@0.18.13/node_modules/linkedom/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 2,
+            "eligibleParentVersions": 0,
+            "firstSupporting": {
+              "version": "11.0.0",
+              "declaredRanges": [
+                "^4.0.0"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "latestSupporting": {
+              "version": "12.0.0",
+              "declaredRanges": [
+                "^4.0.2"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          },
+          {
+            "package": "htmlparser2",
+            "installed": "8.0.2",
+            "section": "dependencies",
+            "declaredRange": "^3.0.1",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/htmlparser2@8.0.2/node_modules/htmlparser2/package.json",
+            "ancestorCount": 1,
+            "ancestors": [
+              {
+                "package": "html-to-text",
+                "version": "9.0.5",
+                "range": "^8.0.2",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/html-to-text@9.0.5/node_modules/html-to-text/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 2,
+            "eligibleParentVersions": 0,
+            "firstSupporting": {
+              "version": "11.0.0",
+              "declaredRanges": [
+                "^4.0.0"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "latestSupporting": {
+              "version": "12.0.0",
+              "declaredRanges": [
+                "^4.0.2"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          }
+        ]
+      },
+      {
+        "package": "parse5",
+        "installed": "7.3.0",
+        "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/parse5@7.3.0/node_modules/parse5/package.json",
+        "fixed": "8.1.1",
+        "parents": [
+          {
+            "package": "cheerio",
+            "installed": "1.1.0",
+            "section": "dependencies",
+            "declaredRange": "^7.3.0",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio@1.1.0/node_modules/cheerio/package.json",
+            "ancestorCount": 5,
+            "ancestors": [
+              {
+                "package": "@langchain/classic",
+                "version": "1.0.27",
+                "range": "*",
+                "section": "peerDependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@langchain+classic@1.0.27_@aws-sdk+credential-provider-node@3.972.80_@langchain+core@1._4fcb840e30084b77d9788f4447995040/node_modules/@langchain/classic/package.json"
+              },
+              {
+                "package": "@langchain/community",
+                "version": "1.1.27",
+                "range": "^1.2.0",
+                "section": "peerDependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@langchain+community@1.1.27_ae82df92a91a99b768af1a76e9e9ab43/node_modules/@langchain/community/package.json"
+              },
+              {
+                "package": "@langchain/community",
+                "version": "1.1.27",
+                "range": "^1.2.0",
+                "section": "peerDependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@langchain+community@1.1.27_d039672c22fe8e6781320bf31e1ebf77/node_modules/@langchain/community/package.json"
+              },
+              {
+                "package": "@n8n/n8n-nodes-langchain",
+                "version": "3.7.5",
+                "range": "catalog:",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/package.json"
+              },
+              {
+                "package": "n8n-nodes-base",
+                "version": "3.7.5",
+                "range": "catalog:",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 0,
+            "eligibleParentVersions": 0,
+            "firstSupporting": null,
+            "latestSupporting": null,
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          },
+          {
+            "package": "jsdom",
+            "installed": "23.0.1",
+            "section": "dependencies",
+            "declaredRange": "^7.1.2",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/jsdom@23.0.1_bufferutil@4.0.9_supports-color@8.1.1_utf-8-validate@5.0.10/node_modules/jsdom/package.json",
+            "ancestorCount": 6,
+            "ancestors": [
+              {
+                "package": "@langchain/community",
+                "version": "1.1.27",
+                "range": "*",
+                "section": "peerDependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@langchain+community@1.1.27_ae82df92a91a99b768af1a76e9e9ab43/node_modules/@langchain/community/package.json"
+              },
+              {
+                "package": "@langchain/community",
+                "version": "1.1.27",
+                "range": "*",
+                "section": "peerDependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@langchain+community@1.1.27_d039672c22fe8e6781320bf31e1ebf77/node_modules/@langchain/community/package.json"
+              },
+              {
+                "package": "@n8n/ai-workflow-builder",
+                "version": "2.7.4",
+                "range": "catalog:",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+ai-workflow-builder@file++++home+runner+_work+n8n+n8n+packages+@n8n+ai-workflow-builder.ee/node_modules/@n8n/ai-workflow-builder/package.json"
+              },
+              {
+                "package": "@n8n/mcp-browser",
+                "version": "1.6.0",
+                "range": "catalog:",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+mcp-browser@file++++home+runner+_work+n8n+n8n+packages+@n8n+mcp-browser/node_modules/@n8n/mcp-browser/package.json"
+              },
+              {
+                "package": "@n8n/n8n-nodes-langchain",
+                "version": "3.7.5",
+                "range": "catalog:",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/package.json"
+              },
+              {
+                "package": "n8n-nodes-base",
+                "version": "3.7.5",
+                "range": "catalog:",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 23,
+            "eligibleParentVersions": 0,
+            "firstSupporting": {
+              "version": "27.0.1",
+              "declaredRanges": [
+                "^8.0.0"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "latestSupporting": {
+              "version": "31.3.0",
+              "declaredRanges": [
+                "^8.1.1"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          },
+          {
+            "package": "parse5-htmlparser2-tree-adapter",
+            "installed": "7.1.0",
+            "section": "dependencies",
+            "declaredRange": "^7.0.0",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/parse5-htmlparser2-tree-adapter@7.1.0/node_modules/parse5-htmlparser2-tree-adapter/package.json",
+            "ancestorCount": 1,
+            "ancestors": [
+              {
+                "package": "cheerio",
+                "version": "1.1.0",
+                "range": "^7.1.0",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio@1.1.0/node_modules/cheerio/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 3,
+            "eligibleParentVersions": 0,
+            "firstSupporting": {
+              "version": "8.0.0",
+              "declaredRanges": [
+                "^8.0.0"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "latestSupporting": {
+              "version": "8.0.2",
+              "declaredRanges": [
+                "^8.1.1"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          },
+          {
+            "package": "parse5-parser-stream",
+            "installed": "7.1.2",
+            "section": "dependencies",
+            "declaredRange": "^7.0.0",
+            "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/parse5-parser-stream@7.1.2/node_modules/parse5-parser-stream/package.json",
+            "ancestorCount": 1,
+            "ancestors": [
+              {
+                "package": "cheerio",
+                "version": "1.1.0",
+                "range": "^7.1.2",
+                "section": "dependencies",
+                "manifest": "/usr/local/lib/node_modules/n8n/node_modules/.pnpm/cheerio@1.1.0/node_modules/cheerio/package.json"
+              }
+            ],
+            "directFixedVersionAllowed": false,
+            "installedRangeMatchesRegistry": true,
+            "supportingParentVersions": 3,
+            "eligibleParentVersions": 0,
+            "firstSupporting": {
+              "version": "8.0.0",
+              "declaredRanges": [
+                "^8.0.0"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "latestSupporting": {
+              "version": "8.1.1",
+              "declaredRanges": [
+                "^8.1.1"
+              ],
+              "ancestorsAccept": false,
+              "nodeCompatible": true,
+              "integrityPresent": true
+            },
+            "firstEligible": null,
+            "latestEligible": null,
+            "decision": "BLOCKED_PARENT_RANGE_OR_METADATA"
+          }
+        ]
+      }
+    ],
+    "decision": "NO_GO",
+    "remediationVerified": false,
+    "productionChanges": false,
+    "productionAcceptance": false,
+    "limitations": "Registry metadata only; no tarball integrity verification, package installation, lockfile rebuild, runtime compatibility, new image scan, vulnerability closure or deployment. Parent candidates require full upstream dependency graph review."
+  },
+  "implementation_files_verified": 5
+}
