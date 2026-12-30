@@ -25,3 +25,5 @@ No public traffic, credentials, actual customer records, external dispatch or pr
 ## Verification (2026-12-30)
 
 Local and hosted suites: 42/42 admission checks (239 assertions) and 59/59 ingress regression checks (442 assertions). [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52757815963) · [Permanent evidence](../../docs/evidence/2026-12-30/n8n-runtime-rate-limit.json). Native n8n forwarding is not tested in this phase.
+
+The separate [native integration rehearsal](../runtime-rate-limit-native/README.md) subsequently passed 37/37 native checks with actual PostgreSQL receipt reconciliation. [Permanent evidence](../../docs/evidence/2026-12-30/n8n-runtime-rate-limit-native.json).
