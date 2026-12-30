@@ -1,0 +1,575 @@
+{
+  "project": 41,
+  "date": "2026-12-30",
+  "run_id": 52711916899,
+  "job_id": 163136008680,
+  "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52711916899",
+  "test_commit": "282ba3e610f3b783f51dd89ab14a1694964cc73a",
+  "conclusion": "success",
+  "artifact_id": 18224497109,
+  "source_file": "examples/reply-pool-review/lifecycle-candidate/workflow.json",
+  "source_fingerprint_matches_local_preflight": true,
+  "code_fingerprint_matches_local": true,
+  "local_tests": {
+    "project": 41,
+    "scope": "synthetic offline Code-node checks",
+    "date": "2026-12-30",
+    "runtime": "v24.22.3",
+    "codeSha256": "305dd581e4f7353615c1a974a25328734ba0a036a493b72f87fbbbd95b97e668",
+    "passed": 54,
+    "total": 54,
+    "tests": [
+      {
+        "name": "inactive and no integrations",
+        "passed": true
+      },
+      {
+        "name": "interest goes to review only",
+        "passed": true
+      },
+      {
+        "name": "question goes to review only",
+        "passed": true
+      },
+      {
+        "name": "question takes precedence over interest",
+        "passed": true
+      },
+      {
+        "name": "cross-channel opt-out overrides interest",
+        "passed": true
+      },
+      {
+        "name": "old opt-out still overrides fresh interest",
+        "passed": true
+      },
+      {
+        "name": "existing suppression outranks every intent",
+        "passed": true
+      },
+      {
+        "name": "already suppressed opt-out not re-proposed",
+        "passed": true
+      },
+      {
+        "name": "opt-out with partial coverage preserved",
+        "passed": true
+      },
+      {
+        "name": "negative reply holds interest",
+        "passed": true
+      },
+      {
+        "name": "unknown reply holds interest",
+        "passed": true
+      },
+      {
+        "name": "automatic reply cannot qualify",
+        "passed": true
+      },
+      {
+        "name": "automatic reply cannot refresh interest",
+        "passed": true
+      },
+      {
+        "name": "stale reply held",
+        "passed": true
+      },
+      {
+        "name": "30-day boundary included",
+        "passed": true
+      },
+      {
+        "name": "latest interest permits review",
+        "passed": true
+      },
+      {
+        "name": "follow-up review permission required",
+        "passed": true
+      },
+      {
+        "name": "coverage partial holds candidate",
+        "passed": true
+      },
+      {
+        "name": "coverage unavailable holds candidate",
+        "passed": true
+      },
+      {
+        "name": "unmatched interest excluded",
+        "passed": true
+      },
+      {
+        "name": "unmatched opt-out conservatively holds matched candidates",
+        "passed": true
+      },
+      {
+        "name": "unmatched opt-out never becomes a candidate or suppression write",
+        "passed": true
+      },
+      {
+        "name": "same-channel exact replay deduped",
+        "passed": true
+      },
+      {
+        "name": "event IDs scoped by channel",
+        "passed": true
+      },
+      {
+        "name": "conflicting replay intent",
+        "passed": true
+      },
+      {
+        "name": "conflicting replay leadId",
+        "passed": true
+      },
+      {
+        "name": "conflicting replay evidenceId",
+        "passed": true
+      },
+      {
+        "name": "conflicting replay occurredAt",
+        "passed": true
+      },
+      {
+        "name": "deterministic lead ordering",
+        "passed": true
+      },
+      {
+        "name": "no raw body or extra contact fields propagated",
+        "passed": true
+      },
+      {
+        "name": "no side effects and review flags",
+        "passed": true
+      },
+      {
+        "name": "empty events valid zero counts",
+        "passed": true
+      },
+      {
+        "name": "scope fails closed",
+        "passed": true
+      },
+      {
+        "name": "invalid batch ID",
+        "passed": true
+      },
+      {
+        "name": "invalid timestamp",
+        "passed": true
+      },
+      {
+        "name": "missing coverage",
+        "passed": true
+      },
+      {
+        "name": "unsupported coverage",
+        "passed": true
+      },
+      {
+        "name": "unexpected coverage key",
+        "passed": true
+      },
+      {
+        "name": "duplicate known identity",
+        "passed": true
+      },
+      {
+        "name": "invalid permission",
+        "passed": true
+      },
+      {
+        "name": "duplicate suppression identity",
+        "passed": true
+      },
+      {
+        "name": "missing suppression ledger",
+        "passed": true
+      },
+      {
+        "name": "suppression ledger may cover not-yet-mapped fixture IDs",
+        "passed": true
+      },
+      {
+        "name": "reject invalid event {\"eventId\":\"real-id\"}",
+        "passed": true
+      },
+      {
+        "name": "reject invalid event {\"leadId\":\"real-id\"}",
+        "passed": true
+      },
+      {
+        "name": "reject invalid event {\"channel\":\"sms\"}",
+        "passed": true
+      },
+      {
+        "name": "reject invalid event {\"intent\":\"guess\"}",
+        "passed": true
+      },
+      {
+        "name": "reject invalid event {\"evidenceId\":\"none\"}",
+        "passed": true
+      },
+      {
+        "name": "reject invalid event {\"occurredAt\":\"2026-12-31T00:00:00Z\"}",
+        "passed": true
+      },
+      {
+        "name": "reject invalid event {\"occurredAt\":\"2026-12-29T10:00:00+04:00\"}",
+        "passed": true
+      },
+      {
+        "name": "event input cap",
+        "passed": true
+      },
+      {
+        "name": "known lead input cap",
+        "passed": true
+      },
+      {
+        "name": "zero or multiple items rejected",
+        "passed": true
+      },
+      {
+        "name": "aggregate counts reconcile",
+        "passed": true
+      }
+    ],
+    "productionChanged": false,
+    "nativeExecutionVerified": false,
+    "connectedProvidersVerified": false
+  },
+  "native_execution": {
+    "scope": "Native isolated n8n fictional cross-channel reply lifecycle only",
+    "n8n_version": "2.50.6",
+    "workflow_sha256": "c54d5d8a17663feef7275e913e868d357ee71bef9bc6d1731595028e6de27e44",
+    "code_sha256": "305dd581e4f7353615c1a974a25328734ba0a036a493b72f87fbbbd95b97e668",
+    "passes": 18,
+    "cases": [
+      {
+        "case": "inactive_original_round_trip",
+        "status": "passed",
+        "inactive": true,
+        "workflow_sha256": "c54d5d8a17663feef7275e913e868d357ee71bef9bc6d1731595028e6de27e44"
+      },
+      {
+        "case": "interest",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "status": "review_only",
+          "coverageComplete": true,
+          "counts.selected": 1,
+          "decisions.0.disposition": "reviewCandidate",
+          "candidates.0.reason": "interest_review",
+          "candidates.0.requiresHumanReview": true
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "question_priority",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.uniqueEvents": 2,
+          "counts.reviewedLeads": 1,
+          "counts.selected": 1,
+          "candidates.0.reason": "question_review"
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "cross_channel_opt_out",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.suppressed": 1,
+          "counts.selected": 0,
+          "candidates": [],
+          "suppressionReview.0.reason": "opt_out_observed",
+          "suppressionReview.0.leadId": "fixture-lead-a"
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "existing_suppression",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.suppressed": 1,
+          "candidates": [],
+          "suppressionReview": []
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "partial_coverage",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "coverageComplete": false,
+          "counts.coverageHold": 1,
+          "counts.selected": 0,
+          "candidates": []
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "partial_opt_out",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "coverageComplete": false,
+          "counts.suppressed": 1,
+          "suppressionReview.0.reason": "opt_out_observed"
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "unresolved_opt_out",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.unmatchedOptOut": 1,
+          "counts.unmatchedEvents": 1,
+          "counts.unresolvedOptOutHold": 1,
+          "candidates": [],
+          "suppressionReview": []
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "permission_denied",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.followupNotAllowed": 1,
+          "counts.selected": 0,
+          "candidates": []
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "freshness_boundary",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.stale": 1,
+          "counts.selected": 1,
+          "candidates.0.leadId": "fixture-lead-a",
+          "decisions.1.disposition": "stale"
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "negative_and_automatic",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.negativeOrConflicting": 1,
+          "counts.uncertain": 1,
+          "counts.selected": 0
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "channel_scoped_replay",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.inputEvents": 3,
+          "counts.uniqueEvents": 2,
+          "counts.duplicateEvents": 1,
+          "counts.selected": 1
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "privacy_and_unmatched",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.unmatchedEvents": 1,
+          "counts.matchedEvents": 1,
+          "counts.selected": 1
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "empty_batch",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "counts.inputEvents": 0,
+          "counts.uniqueEvents": 0,
+          "counts.reviewedLeads": 0,
+          "counts.selected": 0
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "conflicting_replay",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "status": "rejected",
+          "reason": "conflicting_replay",
+          "decisions": [],
+          "candidates": [],
+          "suppressionReview": []
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "future_event",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "status": "rejected",
+          "reason": "invalid_event",
+          "decisions": [],
+          "candidates": [],
+          "suppressionReview": []
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "missing_coverage",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "status": "rejected",
+          "reason": "invalid_batch",
+          "decisions": [],
+          "candidates": [],
+          "suppressionReview": []
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "bare_trigger",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-reply-v1",
+          "sendEnabled": false,
+          "writeEnabled": false,
+          "followupSchedulingEnabled": false,
+          "requiresHumanReview": true,
+          "status": "rejected",
+          "reason": "invalid_batch",
+          "decisions": [],
+          "candidates": [],
+          "suppressionReview": []
+        },
+        "terminal_node": "Review cross-channel reply evidence",
+        "round_trip_inactive": true
+      }
+    ],
+    "assertion_count": 173,
+    "production_changes": false,
+    "provider_requests": 0
+  },
+  "limitations": [
+    "Preclassified fictional reply records; no actual AI model or provider data.",
+    "No actual consent verification, identity mapping, durable suppression/replay storage, send, scheduling or CRM updates.",
+    "npm install-script/dependency warnings, punycode deprecation and setup-node@v4 Node.js 20 deprecation observed; security acceptance pending."
+  ]
+}

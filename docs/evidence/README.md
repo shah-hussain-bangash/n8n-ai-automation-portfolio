@@ -476,4 +476,8 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 
 ## Cross-channel reply lifecycle candidate — 30 December 2026
 
-[Permanent evidence](2026-12-30/cross-channel-reply-lifecycle-candidate.json) · [Inactive example](../../examples/reply-pool-review/lifecycle-candidate/README.md). 54/54 exact Code-node local fixture checks; declared coverage, opt-out precedence, cross-channel replay handling, permission, freshness and privacy. No actual classification model, provider access, message delivery or production change; native candidate rehearsal pending.
+[Permanent evidence](2026-12-30/cross-channel-reply-lifecycle-candidate.json) · [Inactive example](../../examples/reply-pool-review/lifecycle-candidate/README.md). 54/54 exact Code-node local fixture checks; declared coverage, opt-out precedence, cross-channel replay handling, permission, freshness and privacy. No actual classification model, provider access, message delivery or production change; native candidate rehearsal recorded below.
+
+## Native cross-channel reply lifecycle — 30 December 2026
+
+[Permanent evidence](2026-12-30/cross-channel-reply-lifecycle-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52711916899). 18/18 native checks (one inactive import and seventeen executions, including four rejected inputs), 173 recorded terminal assertions and 54/54 local tests repeated in CI. Disposable n8n 2.50.6; no actual messages, provider calls, CRM writes, follow-up scheduling or production acceptance. Runtime dependency and action deprecation warnings require separate review.
