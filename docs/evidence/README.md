@@ -484,4 +484,8 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 
 ## Quota-aware transfer planning candidate — 30 December 2026
 
-[Permanent evidence](2026-12-30/drive-quota-transfer-planning-candidate.json) · [Inactive example](../../examples/drive-quota-guard/transfer-planning-candidate/README.md). 62/62 exact Code-node local fixture checks; shared quota budget, source-version identity, routing, declared integrity, cooldown review and no side effects. Actual Drive quota, remote readback and production acceptance unverified; native candidate rehearsal pending.
+[Permanent evidence](2026-12-30/drive-quota-transfer-planning-candidate.json) · [Inactive example](../../examples/drive-quota-guard/transfer-planning-candidate/README.md). 62/62 exact Code-node local fixture checks; shared quota budget, source-version identity, routing, declared integrity, cooldown review and no side effects. Actual Drive quota, remote readback and production acceptance unverified; native candidate rehearsal recorded below.
+
+## Native quota-aware transfer planning — 30 December 2026
+
+[Permanent evidence](2026-12-30/drive-quota-transfer-planning-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52714566794). 22/22 native checks (one inactive import and twenty-one executions, including four rejected inputs), 223 recorded terminal assertions and 62/62 local tests repeated in CI. Disposable n8n 2.50.6; no actual bytes, Drive API calls, quota reservation, transfers, writes or deletion. Runtime dependency and action deprecation warnings require separate review.

@@ -1,0 +1,689 @@
+{
+  "project": 42,
+  "date": "2026-12-30",
+  "run_id": 52714566794,
+  "job_id": 163144828204,
+  "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52714566794",
+  "test_commit": "acf82b77b0b63bdf20b5cf866217e804695a75ee",
+  "conclusion": "success",
+  "artifact_id": 18225937944,
+  "source_file": "examples/drive-quota-guard/transfer-planning-candidate/workflow.json",
+  "source_fingerprint_matches_local_preflight": true,
+  "code_fingerprint_matches_local": true,
+  "local_tests": {
+    "project": 42,
+    "date": "2026-12-30",
+    "scope": "synthetic offline Code-node checks",
+    "runtime": "v24.22.3",
+    "codeSha256": "2bab98cae910cd572b09f296efb1416f52f94c1259da48f214e1858c8456d12d",
+    "passed": 62,
+    "total": 62,
+    "tests": [
+      {
+        "name": "inactive manual Code only",
+        "passed": true
+      },
+      {
+        "name": "available quota allocates review plan",
+        "passed": true
+      },
+      {
+        "name": "quota exhausted defers with supplied retry advice",
+        "passed": true
+      },
+      {
+        "name": "expired retry advice still defers",
+        "passed": true
+      },
+      {
+        "name": "minimum retry delay 30s",
+        "passed": true
+      },
+      {
+        "name": "permission held",
+        "passed": true
+      },
+      {
+        "name": "unknown provider held",
+        "passed": true
+      },
+      {
+        "name": "missing quota held",
+        "passed": true
+      },
+      {
+        "name": "stale quota held",
+        "passed": true
+      },
+      {
+        "name": "five minute freshness boundary",
+        "passed": true
+      },
+      {
+        "name": "request budget shortage",
+        "passed": true
+      },
+      {
+        "name": "byte budget shortage",
+        "passed": true
+      },
+      {
+        "name": "exact budget boundary allowed",
+        "passed": true
+      },
+      {
+        "name": "shared scope budget and deterministic order",
+        "passed": true
+      },
+      {
+        "name": "independent quota scope budgets",
+        "passed": true
+      },
+      {
+        "name": "missing source route held",
+        "passed": true
+      },
+      {
+        "name": "unsupported MIME blocked",
+        "passed": true
+      },
+      {
+        "name": "route size limit blocked",
+        "passed": true
+      },
+      {
+        "name": "zero-byte manifest allowed with digest declaration",
+        "passed": true
+      },
+      {
+        "name": "non-create excluded",
+        "passed": true
+      },
+      {
+        "name": "exact event replay deduped",
+        "passed": true
+      },
+      {
+        "name": "different event same manifest deduped",
+        "passed": true
+      },
+      {
+        "name": "conflicting event ID rejects batch",
+        "passed": true
+      },
+      {
+        "name": "conflicting manifest bytes",
+        "passed": true
+      },
+      {
+        "name": "conflicting manifest sha256",
+        "passed": true
+      },
+      {
+        "name": "conflicting manifest sourceFolder",
+        "passed": true
+      },
+      {
+        "name": "conflicting manifest mime",
+        "passed": true
+      },
+      {
+        "name": "different source version kept separate",
+        "passed": true
+      },
+      {
+        "name": "verified ledger and matching readback blocks duplicate transfer",
+        "passed": true
+      },
+      {
+        "name": "pending ledger held",
+        "passed": true
+      },
+      {
+        "name": "uncertain ledger held",
+        "passed": true
+      },
+      {
+        "name": "integrity mismatch expectedBytes",
+        "passed": true
+      },
+      {
+        "name": "integrity mismatch expectedSha256",
+        "passed": true
+      },
+      {
+        "name": "integrity mismatch destinationFolder",
+        "passed": true
+      },
+      {
+        "name": "integrity mismatch readbackBytes",
+        "passed": true
+      },
+      {
+        "name": "integrity mismatch readbackSha256",
+        "passed": true
+      },
+      {
+        "name": "integrity mismatch readbackFolder",
+        "passed": true
+      },
+      {
+        "name": "verified check wins over quota failure (no allocation)",
+        "passed": true
+      },
+      {
+        "name": "invalid scope rejected",
+        "passed": true
+      },
+      {
+        "name": "invalid cutoff rejected",
+        "passed": true
+      },
+      {
+        "name": "missing ledger rejected",
+        "passed": true
+      },
+      {
+        "name": "duplicate route rejected",
+        "passed": true
+      },
+      {
+        "name": "same source destination rejected",
+        "passed": true
+      },
+      {
+        "name": "route chain rejected",
+        "passed": true
+      },
+      {
+        "name": "unsupported route media rejected",
+        "passed": true
+      },
+      {
+        "name": "duplicate quota rejected",
+        "passed": true
+      },
+      {
+        "name": "future quota observation rejected",
+        "passed": true
+      },
+      {
+        "name": "negative quota rejected",
+        "passed": true
+      },
+      {
+        "name": "invalid retry delay rejected",
+        "passed": true
+      },
+      {
+        "name": "contradictory retry delay rejected",
+        "passed": true
+      },
+      {
+        "name": "duplicate ledger record rejected",
+        "passed": true
+      },
+      {
+        "name": "verified ledger missing readback rejected",
+        "passed": true
+      },
+      {
+        "name": "invalid event eventId",
+        "passed": true
+      },
+      {
+        "name": "invalid event sha256",
+        "passed": true
+      },
+      {
+        "name": "invalid event bytes",
+        "passed": true
+      },
+      {
+        "name": "invalid event bytes",
+        "passed": true
+      },
+      {
+        "name": "invalid event version",
+        "passed": true
+      },
+      {
+        "name": "event cap rejected",
+        "passed": true
+      },
+      {
+        "name": "input cardinality",
+        "passed": true
+      },
+      {
+        "name": "privacy allowlist and no side effects",
+        "passed": true
+      },
+      {
+        "name": "counts reconcile across replay, conflict, unknown and non-create",
+        "passed": true
+      },
+      {
+        "name": "empty batch valid",
+        "passed": true
+      }
+    ],
+    "productionChanged": false,
+    "nativeExecutionVerified": false,
+    "actualTransferVerified": false
+  },
+  "native_execution": {
+    "scope": "Native isolated n8n fictional quota-aware transfer planning only",
+    "n8n_version": "2.50.6",
+    "workflow_sha256": "02a32fcbd115baeacab031f4e7acdc4a46aad81292ccb240d5f7cb388a8aa285",
+    "code_sha256": "2bab98cae910cd572b09f296efb1416f52f94c1259da48f214e1858c8456d12d",
+    "passes": 22,
+    "cases": [
+      {
+        "case": "inactive_original_round_trip",
+        "status": "passed",
+        "inactive": true,
+        "workflow_sha256": "02a32fcbd115baeacab031f4e7acdc4a46aad81292ccb240d5f7cb388a8aa285"
+      },
+      {
+        "case": "available",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "status": "review_only",
+          "counts.reviewCandidate": 1,
+          "decisions.0.expectedSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "decisions.0.expectedBytes": 100,
+          "quotaPlans.0.plannedRequests": 3,
+          "quotaPlans.0.remainingRequests": 9,
+          "quotaPlans.0.remainingBytes": 900
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "shared_budget",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.reviewCandidate": 1,
+          "counts.budgetDeferred": 1,
+          "decisions.0.fileId": "fixture-file-a",
+          "decisions.1.disposition": "budgetDeferred",
+          "quotaPlans.0.remainingRequests": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "byte_budget",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.budgetDeferred": 1,
+          "quotaPlans.0.plannedRequests": 0,
+          "quotaPlans.0.remainingBytes": 99
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "independent_quotas",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.reviewCandidate": 2,
+          "quotaPlans.0.remainingRequests": 0,
+          "quotaPlans.1.remainingRequests": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "quota_retry_review",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.quotaDeferred": 1,
+          "decisions.0.reviewNotBefore": "2026-12-30T10:01:00.000Z",
+          "quotaPlans.0.plannedRequests": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "quota_stale",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.quotaStale": 1,
+          "quotaPlans.0.stale": true,
+          "quotaPlans.0.plannedRequests": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "quota_fresh_boundary",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.reviewCandidate": 1,
+          "quotaPlans.0.stale": false
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "provider_holds",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.permissionHold": 1,
+          "counts.providerUnknown": 1,
+          "counts.reviewCandidate": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "route_media_size",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.routeMissing": 1,
+          "counts.typeBlocked": 1,
+          "counts.sizeBlocked": 1,
+          "counts.reviewCandidate": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "replay_and_manifest",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.uniqueEvents": 3,
+          "counts.duplicateEvents": 1,
+          "counts.duplicateManifests": 1,
+          "counts.outOfScope": 1,
+          "counts.uniqueManifests": 1,
+          "counts.reviewCandidate": 1
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "conflicting_manifest",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.manifestConflict": 1,
+          "counts.conflictingManifestRows": 1,
+          "counts.reviewCandidate": 0,
+          "quotaPlans.0.plannedRequests": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "different_version",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.uniqueManifests": 2,
+          "counts.reviewCandidate": 2,
+          "quotaPlans.0.plannedRequests": 6
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "verified_ledger",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.alreadyVerified": 1,
+          "quotaPlans.0.plannedRequests": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "integrity_mismatch",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.integrityHold": 1,
+          "counts.reviewCandidate": 0,
+          "quotaPlans.0.plannedRequests": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "pending_uncertain",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.pendingHold": 1,
+          "counts.uncertainHold": 1,
+          "quotaPlans.0.plannedRequests": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "privacy",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.reviewCandidate": 1,
+          "decisions.0.destinationFolder": "fixture-destination-a"
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "empty_batch",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "counts.uniqueEvents": 0,
+          "counts.uniqueManifests": 0,
+          "decisions": [],
+          "quotaPlans.0.plannedRequests": 0
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "conflicting_replay",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "status": "rejected",
+          "reason": "conflicting_replay",
+          "decisions": [],
+          "quotaPlans": []
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "route_chain",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "status": "rejected",
+          "reason": "route_chain_or_loop",
+          "decisions": [],
+          "quotaPlans": []
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "missing_verified_readback",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "status": "rejected",
+          "reason": "invalid_readback",
+          "decisions": [],
+          "quotaPlans": []
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "bare_trigger",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-transfer-plan-v1",
+          "transferEnabled": false,
+          "writeEnabled": false,
+          "deleteEnabled": false,
+          "automaticRetries": 0,
+          "requiresHumanReview": true,
+          "status": "rejected",
+          "reason": "invalid_batch",
+          "decisions": [],
+          "quotaPlans": []
+        },
+        "terminal_node": "Plan safe fictional file transfers",
+        "round_trip_inactive": true
+      }
+    ],
+    "assertion_count": 223,
+    "production_changes": false,
+    "provider_requests": 0
+  },
+  "limitations": [
+    "Synthetic manifests, quota snapshots and readback declarations only; no actual bytes or provider access.",
+    "No actual Drive quota repair, durable reservation, transfer, retry or deletion; independent remote readback and production acceptance pending.",
+    "npm install-script/dependency warnings, punycode deprecation and setup-node@v4 Node.js 20 deprecation observed; security acceptance pending."
+  ]
+}
