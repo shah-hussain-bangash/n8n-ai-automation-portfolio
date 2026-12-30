@@ -1,5 +1,7 @@
 # n8n AI Automation Portfolio
 
+**Central audit and transactional outbox:** [47/47 PostgreSQL reference checks passed](docs/N8N_AUDIT_OUTBOX_POSTGRES_2026-12-30.md), covering atomic persistence, concurrency, retry, simulated receipt deduplication, escalation and restart recovery. No live notification or production acceptance. [Evidence](docs/evidence/2026-12-30/n8n-audit-outbox-postgres.json).
+
 **Enterprise incident monitoring:** [40/40 local fixture tests, 11/11 native checks and 72/72 output assertions](docs/N8N_INCIDENT_MONITORING_2026-12-30.md). Sanitized audit events, incident transitions, duplicate alerts and stale coverage. No live dispatch or production acceptance. [Evidence](docs/evidence/2026-12-30/n8n-incident-monitoring-native.json).
 
 **Network security and TLS:** [22/22 isolated native checks passed](docs/N8N_NETWORK_SECURITY_FINAL_2026-12-30.md), covering private networks, file-mounted key loading, TLS certificate/protocol checks, native owner session and anonymous denial. Production acceptance remains blocked. [Evidence](docs/evidence/2026-12-30/n8n-network-security-final.json).
