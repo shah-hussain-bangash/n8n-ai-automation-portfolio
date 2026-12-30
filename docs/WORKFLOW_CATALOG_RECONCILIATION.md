@@ -319,3 +319,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## Website health audit source review — 30 December 2026
 
 **SEO - Website Health Audit** is already represented by [Project 30](../examples/website-health-fixtures/README.md). [New source-control evidence](evidence/2026-12-30/seo-website-health-source-controls.json) and sixteen synthetic checks document selected health and crawl-planning limitations. Distinct from the scheduled monitoring blocker and independent fixture. No duplicate project or production change.
+
+## PageSpeed detailed source review and SEO consolidation — 30 December 2026
+
+**SEO - PageSpeed & Core Web Vitals Audit** is already represented by [Project 36](../examples/pagespeed-cwv-fixtures/README.md). [New predicate evidence](evidence/2026-12-30/seo-pagespeed-source-controls.json) extends the prior static review with fifteen synthetic cases. [Consolidated review](SEO_AUTOMATION_READINESS.md) covers all thirteen named SEO components and 165 recorded synthetic checks. Portfolio count remains 42; no duplicate project or production change.

@@ -389,3 +389,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Website health audit source controls — 30 December 2026
 
 [Sanitized source evidence](2026-12-30/seo-website-health-source-controls.json) · [Sixteen synthetic predicate checks](../../examples/website-health-fixtures/source-predicate-regression.mjs). Selected source has daily/weekly/monthly defaults 20/100/500, strict test cap 5, sitemap child cap 15, and GET requests. Overall status depends on homepage; robots and sitemap status failures can be masked. Scope, sentinel, nested sitemap, TLS inference and XML/body validation gaps remain. No saved executions or actual crawl verified; no production changes.
+
+## PageSpeed detailed source controls — 30 December 2026
+
+[Sanitized source evidence](2026-12-30/seo-pagespeed-source-controls.json) · [Fifteen synthetic predicate checks](../../examples/pagespeed-cwv-fixtures/source-predicate-regression.mjs). The builder creates two device requests per sampled URL; negative cap can exceed cadence and duplicates retained. Empty successful payload returns ok, zero INP falls through, and all unavailable aggregate reports ok. Field data remains distinct from lab findings. No saved executions or live provider requests. [Consolidated SEO readiness](../SEO_AUTOMATION_READINESS.md).

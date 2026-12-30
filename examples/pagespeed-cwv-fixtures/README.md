@@ -31,3 +31,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ### Source configuration follow-up
 
 [Read-only PageSpeed/CWV source review](../../docs/evidence/2026-12-29/pagespeed-source-control-review.json) records the mobile basic monitor, detailed audit sample caps and the visible non-skipped-row aggregate status risk. The detailed source design notes describe mobile/desktop and CrUX field data; actual provider results and real-user performance remain unverified. Require expected URL/device coverage, explicit partial/unavailable states and separate field/lab evidence before connected deployment. The inactive public export is unchanged.
+
+## Detailed cloud source controls — 30 December 2026
+
+[Sanitized source evidence](../../docs/evidence/2026-12-30/seo-pagespeed-source-controls.json) · [Synthetic regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for fifteen synthetic cases, including negative cap, missing INP, empty success and all-unavailable aggregate status. Source distinguishes field and lab values, but connected URL/device coverage and actual CWV outcomes remain unverified. No provider or production change.

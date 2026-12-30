@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - PageSpeed & Core Web Vitals Audit",
+  "project": 36,
+  "method": "Read-only selected visible code inspection and isolated synthetic predicate checks; extends the 29 December source review.",
+  "native_execution_history": "No executions found in visible history.",
+  "observations": {
+    "sample": "Daily 4, weekly 10, monthly 25 URLs; cap Number(pagespeed_limit) or cadence default; both mobile and desktop per URL; empty sentinel.",
+    "parser": "Non-2xx unavailable; successful response parses Lighthouse performance and numeric audits and loadingExperience field metrics separately; lab thresholds classify and produce findings.",
+    "aggregate": "Non-skipped rows counted; status ok when any non-skipped result."
+  },
+  "gaps": [
+    "Zero cap defaults, negative cap can exceed cadence by negative-end slice; no deduplication or explicit URL validation in builder.",
+    "Empty successful response can return ok despite missing measurements.",
+    "Zero INP falls through to experimental/missing value.",
+    "Field data reported separately but lab findings do not validate field CWV pass or failure.",
+    "All unavailable results aggregate ok; successful expected URL/device coverage not established."
+  ],
+  "synthetic_checks": {
+    "passed": 15,
+    "total": 15,
+    "script": "examples/pagespeed-cwv-fixtures/source-predicate-regression.mjs",
+    "meaning": "Selected predicate reproductions, including expected gaps; not actual provider calls or workflow execution."
+  },
+  "pending": [
+    "Validate finite positive caps, unique approved URL-device pairs, skip empty requests before API, response schema and field units; distinguish partial and all unavailable.",
+    "Verify field metrics and lab measurements separately on approved bounded sample; exact source export and connected acceptance."
+  ],
+  "limitations": [
+    "No actual performance, CWV pass or ranking improvement verified.",
+    "No production changes or schedules modified; prior evidence retained."
+  ]
+}

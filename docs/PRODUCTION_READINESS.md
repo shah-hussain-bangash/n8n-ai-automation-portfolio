@@ -1,6 +1,6 @@
 # Automation audit close-out and production-readiness plan
 
-**Evidence snapshot: 29 December 2026 (Dubai time).** Consolidates existing verified evidence; no new live n8n execution or production change is claimed.
+**Evidence snapshot: 30 December 2026 (Dubai time).** Consolidates existing verified evidence; no new live n8n execution or production change is claimed.
 
 ## Completion within audit scope
 
@@ -86,7 +86,7 @@ Titles are public portfolio labels, not asserted exact source titles. Source nam
 | 33 | [Offline Content and Keyword Opportunities](../examples/content-keyword-fixtures/README.md) | Independent illustration | [Content/keyword source controls](evidence/2026-12-30/seo-content-keyword-source-controls.json); content coverage, investment claim evidence, query scope, original export and connected acceptance |
 | 34 | [Offline Search and Analytics Audit Comparison](../examples/analytics-audit-comparison/README.md) | Independent illustration | [GSC source controls](evidence/2026-12-30/seo-gsc-source-controls.json) · [GA4 source controls](evidence/2026-12-30/seo-ga4-source-controls.json); period and metric aggregation, prior response validation, coverage, original exports and connected acceptance |
 | 35 | [Offline SEO Scoring and Issue Lifecycle](../examples/seo-scoring-lifecycle/README.md) | Independent illustration | [Source controls](evidence/2026-12-30/seo-scoring-source-controls.json); exact export, coverage and connected lifecycle acceptance pending |
-| 36 | [Offline PageSpeed and Core Web Vitals Audit](../examples/pagespeed-cwv-fixtures/README.md) | Independent illustration | Original source export and connected acceptance |
+| 36 | [Offline PageSpeed and Core Web Vitals Audit](../examples/pagespeed-cwv-fixtures/README.md) | Independent illustration | [Detailed source controls](evidence/2026-12-30/seo-pagespeed-source-controls.json); cap, measurement coverage, original export and connected acceptance |
 | 37 | [Offline SEO Advisory and Storage Contract](../examples/advisory-storage-contract/README.md) | Independent illustration | [AI source controls](evidence/2026-12-30/seo-ai-analysis-source-controls.json) · [Storage source controls](evidence/2026-12-30/seo-database-storage-source-controls.json); original AI/storage exports, strict validation, verified per-table writes and connected acceptance pending |
 | 38 | [Offline SEO Reporting and Error Handling](../examples/seo-reporting-error-fixtures/README.md) | Independent illustration | [Error source controls](evidence/2026-12-30/seo-error-handler-source-controls.json) · [Reporting source controls](evidence/2026-12-30/seo-reporting-source-controls.json); test-mode email gate, original exports, event identity, severity policy and connected acceptance pending |
 | 39 | [Offline CRM Activity Reporting](../examples/crm-activity-reporting/README.md) | Independent illustration | Original source export and connected acceptance |
@@ -104,3 +104,7 @@ Titles are public portfolio labels, not asserted exact source titles. Source nam
 - Publish only sanitized evidence tied to actual tests and commits; do not infer business results from synthetic coverage.
 
 **Recommended next step:** obtain read-only published and draft source versions for the website-monitoring blocker. Do not republish the draft or run production checks. If private exports cannot be obtained, preserve the blocker and request owner assistance.
+
+## SEO suite consolidation — 30 December 2026
+
+[Thirteen-component readiness review](SEO_AUTOMATION_READINESS.md) summarizes 165 recorded synthetic predicate checks and proposes an acceptance sequence. All selected source-control reviews completed; connected production acceptance remains open. No production repair is authorized or implemented.

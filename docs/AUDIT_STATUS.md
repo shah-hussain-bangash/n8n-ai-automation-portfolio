@@ -86,6 +86,7 @@ The separate [SEO analytics reconciliation reference](evidence/2026-12-29/seo-re
 | GA4 audit source controls | [Read-only inspection and fourteen synthetic checks](evidence/2026-12-30/seo-ga4-source-controls.json): period/channel mixing, summed rates and averages, landing failure masked. | Separate period and channel, correct aggregation, provider coverage and connected acceptance remain open. |
 | Content and keyword source controls | [Read-only inspection and sixteen synthetic checks](evidence/2026-12-30/seo-content-keyword-source-controls.json): limited text scope, disclaimer-token false negatives, sample-based cannibalization and capped output. | Full-content multilingual review, claim evidence, query coverage and connected acceptance remain open. |
 | Website health source controls | [Read-only inspection and sixteen synthetic checks](evidence/2026-12-30/seo-website-health-source-controls.json): homepage-only status, sitemap sentinel, crawl scope and robots rule limitations. | Validated origins, bounded limits, robust XML/robots handling and connected acceptance remain open. |
+| PageSpeed detailed source controls | [Read-only inspection and fifteen synthetic checks](evidence/2026-12-30/seo-pagespeed-source-controls.json): negative cap, empty success and all-unavailable aggregate ok. | Approved targets, URL-device coverage, field/lab distinction and connected acceptance remain open. |
 
 ## Readiness and next steps
 
@@ -94,3 +95,5 @@ The [consolidated close-out and readiness plan](PRODUCTION_READINESS.md) priorit
 ## Change controls
 
 No production workflows, schedules or provider quotas were changed during the audit. Public evidence excludes credentials, production webhook endpoints, private source identifiers, customer data and raw analytics. Connected testing and any repair require independently approved scope; the portfolio is not a claim of actual traffic, lead growth or live delivery.
+
+[Consolidated SEO automation readiness](SEO_AUTOMATION_READINESS.md): 13/13 component source reviews, 165 recorded passing synthetic predicate cases (including expected gaps), no native connected acceptance.
