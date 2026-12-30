@@ -23,3 +23,7 @@ Import [workflow.json](workflow.json) into disposable n8n and keep inactive. The
 ### Native n8n execution evidence
 
 [Successful native rehearsal](../../docs/evidence/2026-12-29/crm-review-native-n8n.json) verified the inactive round-trip import and two terminal executions in temporary seeded copies preserving the original Code-node parameters: partial cohort suppression and a complete monthly empty-count case. The source fingerprint was verified against main. Synthetic evidence only; no production or connected provider validation.
+
+## CRM cohort reconciliation candidate — 30 December 2026
+
+[Inactive candidate](cohort-reconciliation-candidate/README.md) · [42/42 local checks](../../docs/evidence/2026-12-30/crm-activity-cohort-candidate.json). Closed Dubai period, per-cell coverage reconciliation and synthetic event deduplication; partial and mismatched counts cannot produce complete-cohort rates. Team-level only, no ranking, writes or native candidate execution.

@@ -26,6 +26,8 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **Coverage-aware SEO reporting and error candidate (Project 38):** [Inactive workflow and setup](examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md) · [52/52 local checks](docs/evidence/2026-12-30/seo-coverage-reporting-candidate.json). Scope reconciliation, P0 review, strict synthetic event replay/grouping, and all-mode test suppression. No notification or logging integration; native rehearsal documented below.
 
+**CRM cohort reconciliation (Project 39):** [Inactive workflow and setup](examples/crm-activity-reporting/cohort-reconciliation-candidate/README.md) · [42/42 local checks](docs/evidence/2026-12-30/crm-activity-cohort-candidate.json). Closed Dubai reporting windows, deduplicated synthetic events, coverage and weighted team-only rates. No individual ranks, live CRM calls or writes; native verification pending.
+
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Portfolio video

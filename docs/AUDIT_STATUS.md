@@ -129,3 +129,5 @@ No production workflows, schedules or provider quotas were changed during the au
 [Coverage-aware SEO reporting and error candidate](../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md): [52/52 local checks](evidence/2026-12-30/seo-coverage-reporting-candidate.json). Native rehearsal recorded below; no notification, logging or production change.
 
 [Verified native evidence](evidence/2026-12-30/seo-coverage-reporting-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52707434983). 15/15 checks (one inactive import and fourteen executions), 143 terminal assertions; 52 local tests repeated in CI. No notification, logging, provider calls or production changes.
+
+[CRM activity cohort reconciliation candidate](../examples/crm-activity-reporting/cohort-reconciliation-candidate/README.md): [42/42 local tests](evidence/2026-12-30/crm-activity-cohort-candidate.json). Independent Project 39 reference. No native candidate, connected CRM or production acceptance; no personnel rankings.

@@ -1,0 +1,71 @@
+{
+  "name": "Offline CRM cohort reconciliation candidate",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000901",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Synthetic CRM cohort only.\nreturn [{json:{\n  \"reportId\": \"fixture-report-a\",\n  \"period\": {\n    \"type\": \"weekly\",\n    \"start\": \"2026-12-21\",\n    \"end\": \"2026-12-27\",\n    \"timezone\": \"Asia/Dubai\"\n  },\n  \"asOf\": \"2026-12-28T00:00:00Z\",\n  \"expectedAgentIds\": [\n    \"fixture-agent-a\",\n    \"fixture-agent-b\"\n  ],\n  \"coverage\": [\n    {\n      \"agentId\": \"fixture-agent-a\",\n      \"kind\": \"leads\",\n      \"state\": \"complete\",\n      \"expectedCount\": 0,\n      \"evidenceId\": \"fixture-e-a-leads\"\n    },\n    {\n      \"agentId\": \"fixture-agent-b\",\n      \"kind\": \"leads\",\n      \"state\": \"complete\",\n      \"expectedCount\": 0,\n      \"evidenceId\": \"fixture-e-b-leads\"\n    },\n    {\n      \"agentId\": \"fixture-agent-a\",\n      \"kind\": \"calls\",\n      \"state\": \"complete\",\n      \"expectedCount\": 2,\n      \"evidenceId\": \"fixture-e-a-calls\"\n    },\n    {\n      \"agentId\": \"fixture-agent-b\",\n      \"kind\": \"calls\",\n      \"state\": \"partial\",\n      \"expectedCount\": 2,\n      \"evidenceId\": \"fixture-e-b-calls\"\n    },\n    {\n      \"agentId\": \"fixture-agent-a\",\n      \"kind\": \"meetings\",\n      \"state\": \"complete\",\n      \"expectedCount\": 0,\n      \"evidenceId\": \"fixture-e-a-meetings\"\n    },\n    {\n      \"agentId\": \"fixture-agent-b\",\n      \"kind\": \"meetings\",\n      \"state\": \"complete\",\n      \"expectedCount\": 0,\n      \"evidenceId\": \"fixture-e-b-meetings\"\n    },\n    {\n      \"agentId\": \"fixture-agent-a\",\n      \"kind\": \"tasks\",\n      \"state\": \"complete\",\n      \"expectedCount\": 0,\n      \"evidenceId\": \"fixture-e-a-tasks\"\n    },\n    {\n      \"agentId\": \"fixture-agent-b\",\n      \"kind\": \"tasks\",\n      \"state\": \"complete\",\n      \"expectedCount\": 0,\n      \"evidenceId\": \"fixture-e-b-tasks\"\n    },\n    {\n      \"agentId\": \"fixture-agent-a\",\n      \"kind\": \"opportunities\",\n      \"state\": \"complete\",\n      \"expectedCount\": 0,\n      \"evidenceId\": \"fixture-e-a-opportunities\"\n    },\n    {\n      \"agentId\": \"fixture-agent-b\",\n      \"kind\": \"opportunities\",\n      \"state\": \"complete\",\n      \"expectedCount\": 0,\n      \"evidenceId\": \"fixture-e-b-opportunities\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"activityId\": \"fixture-act-a\",\n      \"agentId\": \"fixture-agent-a\",\n      \"kind\": \"calls\",\n      \"occurredAt\": \"2026-12-20T20:00:00Z\",\n      \"completedAt\": \"2026-12-21T08:00:00Z\"\n    },\n    {\n      \"activityId\": \"fixture-act-b\",\n      \"agentId\": \"fixture-agent-a\",\n      \"kind\": \"calls\",\n      \"occurredAt\": \"2026-12-27T19:59:59Z\",\n      \"completedAt\": null\n    },\n    {\n      \"activityId\": \"fixture-act-c\",\n      \"agentId\": \"fixture-agent-b\",\n      \"kind\": \"calls\",\n      \"occurredAt\": \"2026-12-22T08:00:00Z\",\n      \"completedAt\": \"2026-12-22T09:00:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "00000000-0000-4000-8000-000000000902",
+      "name": "Seed synthetic CRM cohort",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first()?.json;\nconst base={policy:'fixture-crm-cohort-v1',fixtureOnly:true,reviewOnly:true,writeEnabled:false,sendEnabled:false,providerRequests:0,employmentDecisionEnabled:false};\nconst fail=reason=>[{json:{...base,status:'invalid_input',reason,report:null}}];\nconst obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);\nconst exact=(v,keys)=>obj(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));\nconst id=v=>typeof v==='string'&&/^fixture-[a-z0-9-]{1,64}$/.test(v);\nconst day=v=>typeof v==='string'&&/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;\nconst stamp=v=>typeof v==='string'&&/^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().replace('.000Z','Z')===v;\nconst K=['leads','calls','meetings','tasks','opportunities'],DAY=86400000;\nif(!exact(x,['reportId','period','asOf','expectedAgentIds','coverage','activities'])||!id(x.reportId)||!exact(x.period,['type','start','end','timezone'])||x.period.timezone!=='Asia/Dubai'||!day(x.period.start)||!day(x.period.end)||!stamp(x.asOf)||!Array.isArray(x.expectedAgentIds)||!x.expectedAgentIds.length||x.expectedAgentIds.length>100||!x.expectedAgentIds.every(id)||new Set(x.expectedAgentIds).size!==x.expectedAgentIds.length||!Array.isArray(x.coverage)||x.coverage.length>500||!Array.isArray(x.activities)||x.activities.length>5000)return fail('envelope or scope');\nconst p=x.period,s=Date.parse(p.start+'T00:00:00Z'),e=Date.parse(p.end+'T00:00:00Z');\nif(p.type==='weekly'){if(new Date(s).getUTCDay()!==1||e-s!==6*DAY)return fail('calendar period');}\nelse if(p.type==='monthly'){const d=new Date(s);if(d.getUTCDate()!==1)return fail('calendar period');d.setUTCMonth(d.getUTCMonth()+1);if(e!==d.getTime()-DAY)return fail('calendar period');}\nelse return fail('calendar period');\nconst from=s-4*3600000,to=e+DAY-4*3600000;\nif(Date.parse(x.asOf)<to)return fail('period not closed');\nconst roster=new Set(x.expectedAgentIds),cover=new Map(),events=new Map(),buckets=new Map();\nconst key=(a,k)=>JSON.stringify([a,k]);\nfor(const r of x.coverage){\n if(!exact(r,['agentId','kind','state','expectedCount','evidenceId'])||!roster.has(r.agentId)||!K.includes(r.kind)||!['complete','partial','unavailable'].includes(r.state)||!id(r.evidenceId)||!(r.expectedCount===null||(Number.isSafeInteger(r.expectedCount)&&r.expectedCount>=0&&r.expectedCount<=5000))||(r.state==='complete'&&r.expectedCount===null)||(r.state==='unavailable'&&r.expectedCount!==null))return fail('coverage contract');\n const k=key(r.agentId,r.kind);if(cover.has(k))return fail('duplicate coverage');cover.set(k,r);\n}\nlet duplicateReplays=0;\nfor(const a of x.activities){\n if(!exact(a,['activityId','agentId','kind','occurredAt','completedAt'])||!id(a.activityId)||!roster.has(a.agentId)||!K.includes(a.kind)||!stamp(a.occurredAt)||Date.parse(a.occurredAt)<from||Date.parse(a.occurredAt)>=to||!(a.completedAt===null||(stamp(a.completedAt)&&Date.parse(a.completedAt)>=Date.parse(a.occurredAt)&&Date.parse(a.completedAt)<=Date.parse(x.asOf))))return fail('activity contract');\n const k=key(a.agentId,a.kind),c=cover.get(k);\n if(!c||c.state==='unavailable')return fail('activity without coverage');\n const normalized={activityId:a.activityId,agentId:a.agentId,kind:a.kind,occurredAt:a.occurredAt,completedAt:a.completedAt};\n const serial=JSON.stringify(normalized);\n if(events.has(a.activityId)){if(events.get(a.activityId)!==serial)return fail('conflicting activity replay');duplicateReplays++;continue;}\n events.set(a.activityId,serial);\n const b=buckets.get(k)??{total:0,completed:0};b.total++;if(a.completedAt!==null&&Date.parse(a.completedAt)<to)b.completed++;buckets.set(k,b);\n}\nconst team={};let fullyCovered=0,partial=0,unavailable=0,missing=0,mismatch=0;\nfor(const kind of K){\n const counts={complete:0,partial:0,unavailable:0,missing:0,mismatch:0};let total=0,completed=0,reported=0;\n for(const agent of roster){\n  const k=key(agent,kind),c=cover.get(k),b=buckets.get(k)??{total:0,completed:0};\n  if(!c){counts.missing++;continue;}if(c.state==='unavailable'){counts.unavailable++;continue;}\n  if(c.expectedCount!==null&&(b.total>c.expectedCount||(c.state==='complete'&&b.total!==c.expectedCount))){counts.mismatch++;continue;}\n  counts[c.state]++;reported++;total+=b.total;completed+=b.completed;\n }\n fullyCovered+=counts.complete;partial+=counts.partial;unavailable+=counts.unavailable;missing+=counts.missing;mismatch+=counts.mismatch;\n const complete=counts.complete===roster.size;\n team[kind]={coverage:counts,expectedParticipants:roster.size,reportedParticipants:reported,status:complete?'complete':reported?'partial':'unavailable',reportedTotal:reported?total:null,reportedCompleted:reported?completed:null,completeCohortRate:complete&&total>0?Math.round(completed/total*10000)/10000:null};\n}\nconst expectedCells=roster.size*K.length;\nreturn [{json:{...base,status:fullyCovered===expectedCells?'complete_coverage':'incomplete_coverage',report:{period:{...p},reportKey:JSON.stringify([p.type,p.start,p.end,p.timezone,[...roster].sort()]),windowStartUtc:new Date(from).toISOString(),windowEndExclusiveUtc:new Date(to).toISOString(),asOf:x.asOf,expectedParticipants:roster.size,expectedCells,coverage:{complete:fullyCovered,partial,unavailable,missing,mismatch},uniqueActivityCount:events.size,duplicateReplayCount:duplicateReplays,metrics:team,scope:'team_activity_only',persistenceStatus:'not_attempted'}}}];"
+      },
+      "id": "00000000-0000-4000-8000-000000000903",
+      "name": "Reconcile team activity cohort",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed synthetic CRM cohort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed synthetic CRM cohort": {
+      "main": [
+        [
+          {
+            "node": "Reconcile team activity cohort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
