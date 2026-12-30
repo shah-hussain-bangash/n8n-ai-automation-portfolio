@@ -9,3 +9,7 @@ The synthetic source includes completed, pending, retry-wait, leased non-idempot
 Run `python -B scripts/check_runtime_operational_continuity.py` in a Docker-enabled disposable fixture environment. Planned checks: 46.
 
 The self-generated digest is an integrity check, not independent authenticity or encrypted storage. No production backup, real provider acknowledgement, WAL/PITR, off-site storage, encryption/key escrow, real RTO/RPO, workload scale, n8n restore or security acceptance. Dispatch must remain frozen during any real recovery until authenticated approval and external side effects are reconciled. The previous credential-restoration evidence is separate.
+
+## Hosted verification
+
+[46/46 checks passed](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52746825186) · [Permanent evidence](../../docs/evidence/2026-12-30/n8n-operational-continuity.json) · [Report](../../docs/N8N_OPERATIONAL_CONTINUITY_2026-12-30.md). First attempt passed 17 checks before raw ACL representation differed; effective ACL normalization resolved the harness comparison. No grants changed. All restored records, permissions, continuity reconciliation and cleanup passed.
