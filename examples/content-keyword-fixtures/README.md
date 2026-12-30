@@ -31,3 +31,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ## Supplemental analytics reconciliation reference (29 December 2026)
 
 [32/32 verified synthetic Python cases](../../docs/evidence/2026-12-29/seo-reconciliation-reference.json) · [Reference implementation](../../examples/analytics-audit-comparison/reconciliation-reference/README.md). This separate analysis layer checks supplied date/property/timezone and coverage contracts, zero versus missing reports, query-page opportunities and synthetic CRM cohort counts. It does not execute this collector or modify its inactive export, verify live API data, or claim production traffic gains.
+
+## Cloud content and keyword source controls — 30 December 2026
+
+[Sanitized source observations](../../docs/evidence/2026-12-30/seo-content-keyword-source-controls.json) · [Synthetic predicate regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for sixteen isolated cases. Selected source uses 300/600 word thresholds, ASCII intro signatures and limited extracted text. Disclaimer wording alone can suppress a claim indicator; sampled cannibalization is not confirmed negative competition and can disappear at the top-100 cap. No native execution, provider access, actual investment-claim validation or production change.

@@ -311,3 +311,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## GA4 audit source review — 30 December 2026
 
 **SEO - GA4 Analytics Audit** is already represented by [Project 34](../examples/analytics-audit-comparison/README.md). [New source evidence](evidence/2026-12-30/seo-ga4-source-controls.json) and fourteen local synthetic checks reproduce period mixing and metric aggregation gaps. The independent fixture remains distinct. No duplicate or connected audit.
+
+## Content and keyword audit source review — 30 December 2026
+
+**SEO - Content & Keyword Audit** is already represented by [Project 33](../examples/content-keyword-fixtures/README.md). [New source-control evidence](evidence/2026-12-30/seo-content-keyword-source-controls.json) and sixteen local synthetic checks document heuristic scope and opportunity selection. No duplicate project, original export, connected acceptance or production modification.

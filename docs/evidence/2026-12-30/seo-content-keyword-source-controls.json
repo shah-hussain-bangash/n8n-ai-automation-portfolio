@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - Content & Keyword Audit",
+  "project": 33,
+  "method": "Read-only visible source review and isolated synthetic predicate checks.",
+  "native_execution_history": "No executions found in visible history.",
+  "observations": {
+    "trigger": "When Called With Content + GSC",
+    "nodes": 3,
+    "content": "Word count thresholds 300 and 600; first-paragraph ASCII signature of 40 words; first paragraph/title/meta description used for CTA, trust, keyword repetition, dates, location and real-estate signals.",
+    "keyword": "Merge three GSC position buckets and opportunities; exact query/page key deduplication; deterministic categories and scores; possible cannibalization for sampled query with multiple distinct pages; sort descending and truncate to 100.",
+    "missing_gsc": "Absent gsc or opportunities produces data_unavailable; truthy empty array can yield ok."
+  },
+  "gaps": [
+    "Word count missing becomes zero; unavailable extraction can appear thin.",
+    "ASCII-only signature loses non-Latin content; shared prefix not full-page similarity.",
+    "Substring CTA and trust markers do not verify actual actions or trust.",
+    "Repetition check only when fewer than 40 qualifying words; first-paragraph/title/meta scope misses body content.",
+    "Disclaimer token can suppress indicator even if claim is unsupported; no verification of legal, financial or ROI accuracy.",
+    "Historical year references can be flagged, not proof of stale information.",
+    "First matching query/page record wins; delimiter key and exact case sensitivity require validation.",
+    "Cannibalization based on capped GSC sample, not verified negative competition; fixed score 40 may be excluded from top 100.",
+    "No explicit query coverage or validation of numeric input/CTR unit."
+  ],
+  "synthetic_checks": {
+    "passed": 16,
+    "total": 16,
+    "script": "examples/content-keyword-fixtures/source-predicate-regression.mjs",
+    "meaning": "Selected predicates reproduced with synthetic data, including expected gap cases; not a connected audit."
+  },
+  "pending": [
+    "Validate extraction availability, multilingual and full-content review, evidence for investment claims, CTA journey and actual Search Console coverage.",
+    "Treat keyword and possible cannibalization results as review signals; preserve provenance and separate evidence for affected pages.",
+    "Original sanitized export and connected acceptance."
+  ],
+  "limitations": [
+    "No SEO performance or ranking change verified; no provider requests.",
+    "Production workflow and schedules unchanged; existing independent Project 33 updated."
+  ]
+}

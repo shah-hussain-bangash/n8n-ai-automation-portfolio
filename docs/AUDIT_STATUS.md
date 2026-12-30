@@ -84,6 +84,7 @@ The separate [SEO analytics reconciliation reference](evidence/2026-12-29/seo-re
 | On-page SEO source controls | [Read-only inspection and fourteen synthetic predicate checks](evidence/2026-12-30/seo-on-page-source-controls.json): outgoing-link orphan heuristic, failed-fetch metadata flags, global sampling, fallback request and positional response pairing. | Verified incoming-link coverage, safe link scope, stable correlation and connected acceptance remain open. |
 | GSC audit source controls | [Read-only inspection and fourteen synthetic predicate checks](evidence/2026-12-30/seo-gsc-source-controls.json): previous response failure can become zero, 500-row samples are not property-wide totals, absent rows may be marked lost. | Both-period status, coverage, date scope and connected acceptance remain open. |
 | GA4 audit source controls | [Read-only inspection and fourteen synthetic checks](evidence/2026-12-30/seo-ga4-source-controls.json): period/channel mixing, summed rates and averages, landing failure masked. | Separate period and channel, correct aggregation, provider coverage and connected acceptance remain open. |
+| Content and keyword source controls | [Read-only inspection and sixteen synthetic checks](evidence/2026-12-30/seo-content-keyword-source-controls.json): limited text scope, disclaimer-token false negatives, sample-based cannibalization and capped output. | Full-content multilingual review, claim evidence, query coverage and connected acceptance remain open. |
 
 ## Readiness and next steps
 

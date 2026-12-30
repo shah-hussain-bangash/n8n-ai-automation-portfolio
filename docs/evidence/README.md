@@ -381,3 +381,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## GA4 audit source controls — 30 December 2026
 
 [Sanitized source evidence](2026-12-30/seo-ga4-source-controls.json) · [Fourteen synthetic checks](../../examples/analytics-audit-comparison/ga4-source-predicate-regression.mjs). Selected code sums all rows from two periods and all channel groups, including rates and average durations; user counts are added. Landing response errors can appear empty and no organic subtotal is returned. No saved executions visible; no provider calls or production changes for the SEO audit.
+
+## Content and keyword audit source controls — 30 December 2026
+
+[Sanitized source evidence](2026-12-30/seo-content-keyword-source-controls.json) · [Sixteen synthetic predicate checks](../../examples/content-keyword-fixtures/source-predicate-regression.mjs). Selected cloud logic checks word count, limited extracted text and ASCII first-paragraph signatures, then merges GSC position/opportunity samples and ranks up to 100 rows. Disclaimer-token suppression, missing-data and sample-based cannibalization gaps are reproduced locally. No saved executions visible; no actual content, claims, rankings or traffic verified. No production change.
