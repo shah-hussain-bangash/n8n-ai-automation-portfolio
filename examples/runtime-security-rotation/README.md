@@ -15,3 +15,7 @@ Run `node scripts/test_release_evidence_guard.js` (36 fixture checks) and `pytho
 The recorded exact restricted image `sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df` has five HIGH findings (four domutils instances across two versions and one parse5 instance), 11 MEDIUM, two LOW, zero UNKNOWN/CRITICAL. These are historical scan results, not a fresh scan or assertion about the latest upstream release. The prior upstream manifest review did not verify compatible complete remediation. Do not remove findings or force major dependency overrides merely to pass a gate. Obtain a newly built supported exact artifact, scan it, verify compatibility with all regression suites and independently review all controls before considering release.
 
 No actual n8n credentials, production signing keys, secret manager, KMS, current scan, live connected acceptance or production changes. The historical decision remains NO-GO. The signed positive fixture does not represent release authorization.
+
+## Hosted verification
+
+[58/58 checks passed](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52748398919) · [Permanent evidence](../../docs/evidence/2026-12-30/n8n-secret-rotation-release-guard.json) · [Report](../../docs/N8N_SECRET_ROTATION_RELEASE_GUARD_2026-12-30.md). Initial fixture loopback authentication did not reject wrong password; explicit SCRAM rule corrected the lab, then 22 PostgreSQL tests passed. Historical release remains NO-GO.
