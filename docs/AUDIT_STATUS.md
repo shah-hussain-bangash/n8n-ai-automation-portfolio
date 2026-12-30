@@ -121,3 +121,5 @@ No production workflows, schedules or provider quotas were changed during the au
 [Strict SEO advisory candidate](../examples/advisory-storage-contract/strict-advisory-candidate/README.md): [48/48 local checks](evidence/2026-12-30/seo-strict-advisory-candidate.json), independent Project 37 reference. No provider requests, actual AI recommendations or production changes. Native rehearsal is recorded below; connected acceptance remains pending.
 
 [Verified native evidence](evidence/2026-12-30/seo-strict-advisory-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52704919755). 14/14 checks (one inactive import and thirteen executions), 102 terminal assertions. Exact original candidate fingerprint, no provider calls or execution/publication authority. Connected acceptance remains pending.
+
+[Atomic SEO storage candidate](../examples/advisory-storage-contract/atomic-storage-candidate/README.md): [27/27 validator and 29/29 SQLite checks](evidence/2026-12-30/seo-atomic-storage-candidate.json). No native candidate execution, connected PostgreSQL or production change.

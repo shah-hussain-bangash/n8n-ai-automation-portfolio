@@ -1,0 +1,71 @@
+{
+  "name": "Offline SEO atomic storage planning candidate",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000701",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Synthetic storage bundle only.\nreturn [{json:{\n  \"siteId\": \"fixture-site-a\",\n  \"runId\": \"fixture-run-a\",\n  \"siteUrl\": \"https://storage-fixture.invalid/\",\n  \"overallScore\": 72,\n  \"issues\": [\n    {\n      \"issueKey\": \"fixture-issue-a\",\n      \"url\": \"https://storage-fixture.invalid/page-a\",\n      \"category\": \"technical\",\n      \"severity\": \"P1\"\n    },\n    {\n      \"issueKey\": \"fixture-issue-b\",\n      \"url\": \"https://storage-fixture.invalid/page-b\",\n      \"category\": \"content\",\n      \"severity\": \"P2\"\n    }\n  ],\n  \"keywords\": [\n    {\n      \"query\": \"fixture query, quoted 'value'\",\n      \"page\": \"https://storage-fixture.invalid/page-a\",\n      \"clicks\": 0,\n      \"impressions\": 50\n    }\n  ],\n  \"performance\": [\n    {\n      \"url\": \"https://storage-fixture.invalid/page-a\",\n      \"strategy\": \"mobile\",\n      \"score\": null\n    }\n  ],\n  \"analytics\": {\n    \"clicks\": 0,\n    \"impressions\": 50,\n    \"sessions\": null\n  }\n}}];"
+      },
+      "id": "00000000-0000-4000-8000-000000000702",
+      "name": "Seed synthetic storage bundle",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first()?.json;\nconst base={fixtureOnly:true,writeEnabled:false,providerRequests:0,policy:'fixture-storage-v1'};\nconst fail=reason=>[{json:{...base,status:'invalid_input',reason,bundle:null}}];\nconst obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);\nconst exact=(v,keys)=>obj(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));\nconst id=v=>typeof v==='string'&&/^fixture-[a-z0-9-]{1,64}$/.test(v);\nconst url=v=>typeof v==='string'&&v.length<=300&&/^https:\\/\\/storage-fixture\\.invalid\\/(?:[a-zA-Z0-9_-]+\\/)*[a-zA-Z0-9_-]*$/.test(v);\nconst score=v=>v===null||(typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100);\nconst count=v=>v===null||(Number.isSafeInteger(v)&&v>=0&&v<=1000000000);\nconst validQuery=v=>typeof v==='string'&&v.length<=120&&/^fixture [a-zA-Z0-9 ,'-]+$/.test(v);\nif(!exact(x,['siteId','runId','siteUrl','overallScore','issues','keywords','performance','analytics'])||!id(x.siteId)||!id(x.runId)||!url(x.siteUrl)||x.siteUrl!=='https://storage-fixture.invalid/'||!score(x.overallScore))return fail('identity or run contract');\nif(![x.issues,x.keywords,x.performance].every(a=>Array.isArray(a)&&a.length<=100))return fail('bounded batch');\nconst unique=(a,key)=>new Set(a.map(key)).size===a.length;\nif(!x.issues.every(r=>exact(r,['issueKey','url','category','severity'])&&id(r.issueKey)&&url(r.url)&&['technical','content','indexability','performance','search_visibility','conversion'].includes(r.category)&&['P0','P1','P2','P3','P4'].includes(r.severity))||!unique(x.issues,r=>r.issueKey))return fail('issue identity or contract');\nif(!x.keywords.every(r=>exact(r,['query','page','clicks','impressions'])&&validQuery(r.query)&&url(r.page)&&count(r.clicks)&&count(r.impressions)&&(r.clicks===null||r.impressions===null||r.clicks<=r.impressions))||!unique(x.keywords,r=>JSON.stringify([r.query,r.page])))return fail('keyword identity or contract');\nif(!x.performance.every(r=>exact(r,['url','strategy','score'])&&url(r.url)&&['mobile','desktop'].includes(r.strategy)&&score(r.score))||!unique(x.performance,r=>JSON.stringify([r.url,r.strategy])))return fail('performance identity or contract');\nif(!exact(x.analytics,['clicks','impressions','sessions'])||![x.analytics.clicks,x.analytics.impressions,x.analytics.sessions].every(count)||(x.analytics.clicks!==null&&x.analytics.impressions!==null&&x.analytics.clicks>x.analytics.impressions))return fail('analytics contract');\nconst sorted=(a,key)=>[...a].sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0);\nconst bundle={siteId:x.siteId,runId:x.runId,siteUrl:x.siteUrl,overallScore:x.overallScore,\nissues:sorted(x.issues,r=>r.issueKey).map(r=>({issueKey:r.issueKey,url:r.url,category:r.category,severity:r.severity})),\nkeywords:sorted(x.keywords,r=>JSON.stringify([r.query,r.page])).map(r=>({query:r.query,page:r.page,clicks:r.clicks,impressions:r.impressions})),\nperformance:sorted(x.performance,r=>JSON.stringify([r.url,r.strategy])).map(r=>({url:r.url,strategy:r.strategy,score:r.score})),analytics:{clicks:x.analytics.clicks,impressions:x.analytics.impressions,sessions:x.analytics.sessions}};\nreturn [{json:{...base,status:'validated_plan',bundle,plannedCounts:{websites:1,seo_runs:1,seo_issues:bundle.issues.length,keyword_opportunities:bundle.keywords.length,pagespeed_results:bundle.performance.length,analytics_snapshots:1},persistenceStatus:'not_attempted'}}];"
+      },
+      "id": "00000000-0000-4000-8000-000000000703",
+      "name": "Validate storage plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed synthetic storage bundle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed synthetic storage bundle": {
+      "main": [
+        [
+          {
+            "node": "Validate storage plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

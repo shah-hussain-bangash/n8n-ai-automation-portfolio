@@ -22,6 +22,8 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **Strict SEO advisory candidate (Project 37):** [Inactive workflow and setup](examples/advisory-storage-contract/strict-advisory-candidate/README.md) · [48/48 local checks](docs/evidence/2026-12-30/seo-strict-advisory-candidate.json). Evidence-bound structured recommendations, bounded synthetic prompt/response, deterministic P0 review, and no execution/publishing authority. No real model calls; native rehearsal documented below.
 
+**Atomic SEO storage candidate (Project 37):** [Inactive validation workflow and SQLite reference](examples/advisory-storage-contract/atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 SQLite checks](docs/evidence/2026-12-30/seo-atomic-storage-candidate.json). Six-table atomic transaction and exact replay/reconciliation; no production database or native n8n candidate execution.
+
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Portfolio video

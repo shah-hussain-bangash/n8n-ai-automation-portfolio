@@ -49,3 +49,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 [Inactive candidate](strict-advisory-candidate/README.md) · [48/48 local checks](../../docs/evidence/2026-12-30/seo-strict-advisory-candidate.json). Evidence-bound synthetic recommendations, independent P0 review, exact response schema and byte caps. No real model, provider calls or publication; native rehearsal is recorded below.
 
 [Native strict advisory rehearsal](../../docs/evidence/2026-12-30/seo-strict-advisory-native-n8n.json): 14/14 isolated checks, 102 terminal assertions; connected acceptance remains pending.
+
+## Atomic storage candidate — 30 December 2026
+
+[Inactive workflow and SQLite reference](atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 SQLite checks](../../docs/evidence/2026-12-30/seo-atomic-storage-candidate.json). Immutable run-scoped history, six-table rollback and exact commit/replay reconciliation. Independent, no connected PostgreSQL or native candidate execution.

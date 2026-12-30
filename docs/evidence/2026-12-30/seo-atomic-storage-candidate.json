@@ -1,0 +1,435 @@
+{
+  "dateDubai": "2026-12-30",
+  "project": 37,
+  "sourceWorkflow": "SEO - Database Storage",
+  "sourceReview": "docs/evidence/2026-12-30/seo-database-storage-source-controls.json",
+  "workflow": "examples/advisory-storage-contract/atomic-storage-candidate/workflow.json",
+  "hashes": {
+    "workflow.json": "de6f5ac06d377d4bb7453ee6b40744687b6721f3c6975aade9ddb913815c777d",
+    "test-fixtures.mjs": "b91d254ba49174c9f66b9c98a29dd3fefbb3ef6d86e1b8a78b06be6afd11f74f",
+    "rehearse-storage.py": "84b5734a5b4bfbf83baaa9599ef6895e32720232d467278c6d8bcc381fb254c2"
+  },
+  "runtime": {
+    "node": "24.24.0",
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  },
+  "localCodeNode": {
+    "passed": 27,
+    "failed": 0,
+    "cases": [
+      "baseline",
+      "order normalized",
+      "empty child sets",
+      "null score",
+      "zero score",
+      "invalid site",
+      "blank run",
+      "foreign origin",
+      "unknown input field",
+      "score bounds",
+      "score type",
+      "issue limit",
+      "duplicate issue",
+      "wrong severity",
+      "unknown category",
+      "nonfixture issue ID",
+      "query URL",
+      "unknown issue field",
+      "duplicate keyword",
+      "query length",
+      "negative count",
+      "clicks exceed impressions",
+      "duplicate performance",
+      "wrong strategy",
+      "fractional count",
+      "analytics missing key",
+      "analytics impossible counts"
+    ]
+  },
+  "sqlite": {
+    "scope": "actual in-memory SQLite; exact local Code-node plan validation",
+    "sqlite_version": "3.55.0",
+    "passed": 29,
+    "failed": 0,
+    "cases": [
+      {
+        "case": "six_table_atomic_commit",
+        "status": "passed",
+        "result": {
+          "status": "committed_verified",
+          "write_attempted": true,
+          "outcomes": {
+            "websites": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_runs": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_issues": {
+              "expected": 2,
+              "observed": 2,
+              "matches": true
+            },
+            "keyword_opportunities": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "pagespeed_results": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "analytics_snapshots": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            }
+          }
+        }
+      },
+      {
+        "case": "identical_replay_no_write",
+        "status": "passed",
+        "result": {
+          "status": "replay_verified",
+          "write_attempted": false,
+          "outcomes": {
+            "websites": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_runs": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_issues": {
+              "expected": 2,
+              "observed": 2,
+              "matches": true
+            },
+            "keyword_opportunities": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "pagespeed_results": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "analytics_snapshots": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            }
+          }
+        }
+      },
+      {
+        "case": "reordered_replay",
+        "status": "passed"
+      },
+      {
+        "case": "same_key_changed_score_rejected",
+        "status": "passed",
+        "result": {
+          "status": "conflicting_replay",
+          "write_attempted": false,
+          "outcomes": {
+            "websites": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_runs": {
+              "expected": 1,
+              "observed": 1,
+              "matches": false
+            },
+            "seo_issues": {
+              "expected": 2,
+              "observed": 2,
+              "matches": true
+            },
+            "keyword_opportunities": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "pagespeed_results": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "analytics_snapshots": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            }
+          }
+        }
+      },
+      {
+        "case": "same_key_changed_children_rejected",
+        "status": "passed"
+      },
+      {
+        "case": "null_and_zero_distinct",
+        "status": "passed"
+      },
+      {
+        "case": "quoted_comma_parameter_binding",
+        "status": "passed"
+      },
+      {
+        "case": "historical_issue_identity_scoped_by_run",
+        "status": "passed"
+      },
+      {
+        "case": "same_run_id_different_site_isolated",
+        "status": "passed"
+      },
+      {
+        "case": "legitimate_empty_children",
+        "status": "passed",
+        "result": {
+          "status": "committed_verified",
+          "write_attempted": true,
+          "outcomes": {
+            "websites": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_runs": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_issues": {
+              "expected": 0,
+              "observed": 0,
+              "matches": true
+            },
+            "keyword_opportunities": {
+              "expected": 0,
+              "observed": 0,
+              "matches": true
+            },
+            "pagespeed_results": {
+              "expected": 0,
+              "observed": 0,
+              "matches": true
+            },
+            "analytics_snapshots": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            }
+          }
+        }
+      },
+      {
+        "case": "invalid_plan_no_transaction",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_websites",
+        "status": "passed",
+        "result": {
+          "status": "rolled_back_verified",
+          "write_attempted": true,
+          "outcomes": {}
+        }
+      },
+      {
+        "case": "retry_after_websites",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_seo_runs",
+        "status": "passed",
+        "result": {
+          "status": "rolled_back_verified",
+          "write_attempted": true,
+          "outcomes": {}
+        }
+      },
+      {
+        "case": "retry_after_seo_runs",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_seo_issues",
+        "status": "passed",
+        "result": {
+          "status": "rolled_back_verified",
+          "write_attempted": true,
+          "outcomes": {}
+        }
+      },
+      {
+        "case": "retry_after_seo_issues",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_keyword_opportunities",
+        "status": "passed",
+        "result": {
+          "status": "rolled_back_verified",
+          "write_attempted": true,
+          "outcomes": {}
+        }
+      },
+      {
+        "case": "retry_after_keyword_opportunities",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_pagespeed_results",
+        "status": "passed",
+        "result": {
+          "status": "rolled_back_verified",
+          "write_attempted": true,
+          "outcomes": {}
+        }
+      },
+      {
+        "case": "retry_after_pagespeed_results",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_analytics_snapshots",
+        "status": "passed",
+        "result": {
+          "status": "rolled_back_verified",
+          "write_attempted": true,
+          "outcomes": {}
+        }
+      },
+      {
+        "case": "retry_after_analytics_snapshots",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_preserves_existing_history",
+        "status": "passed"
+      },
+      {
+        "case": "same_count_changed_row_not_false_success",
+        "status": "passed"
+      },
+      {
+        "case": "lost_ack_not_success",
+        "status": "passed",
+        "result": {
+          "status": "unknown",
+          "write_attempted": true,
+          "outcomes": {}
+        }
+      },
+      {
+        "case": "lost_ack_reconciled_by_same_bundle",
+        "status": "passed",
+        "result": {
+          "status": "replay_verified",
+          "write_attempted": false,
+          "outcomes": {
+            "websites": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_runs": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_issues": {
+              "expected": 2,
+              "observed": 2,
+              "matches": true
+            },
+            "keyword_opportunities": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "pagespeed_results": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "analytics_snapshots": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            }
+          }
+        }
+      },
+      {
+        "case": "missing_child_not_false_success",
+        "status": "passed",
+        "result": {
+          "status": "conflicting_replay",
+          "write_attempted": false,
+          "outcomes": {
+            "websites": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_runs": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "seo_issues": {
+              "expected": 2,
+              "observed": 0,
+              "matches": false
+            },
+            "keyword_opportunities": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "pagespeed_results": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            },
+            "analytics_snapshots": {
+              "expected": 1,
+              "observed": 1,
+              "matches": true
+            }
+          }
+        }
+      },
+      {
+        "case": "foreign_key_rejects_orphan",
+        "status": "passed"
+      }
+    ],
+    "production_changes": false,
+    "external_database_connections": 0
+  },
+  "nativeN8n": false,
+  "productionChanges": false,
+  "externalDatabaseConnections": 0,
+  "limitations": [
+    "Independent synthetic design, not original PostgreSQL DDL or connected acceptance. No original export.",
+    "Single-process in-memory reference; no real crash, concurrent writers, lock retry, auth, durable backup or network commit ambiguity tests. Lost acknowledgement is deliberately simulated after commit.",
+    "The inactive n8n fixture only validates and plans; writes occur only in the Python test's in-memory database. No recommendation persistence, cross-run resolution, or retention policy."
+  ]
+}

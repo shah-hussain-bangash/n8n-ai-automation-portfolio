@@ -80,3 +80,7 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 ## Native strict SEO advisory rehearsal
 
 [Verified native evidence](evidence/2026-12-30/seo-strict-advisory-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52704919755). 14/14 checks (one inactive import and thirteen executions), 102 terminal assertions. Exact original candidate fingerprint, no provider calls or execution/publication authority. Connected acceptance remains pending.
+
+## Atomic storage candidate
+
+[Candidate](../examples/advisory-storage-contract/atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 actual SQLite tests](evidence/2026-12-30/seo-atomic-storage-candidate.json). Scope: synthetic six-table atomic transaction, immutable replay, per-table reconciliation, failure injection and simulated ambiguous acknowledgement. Native and PostgreSQL acceptance pending; no production database changes.
