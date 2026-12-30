@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 N8N="n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9"
 NGINX="nginx:alpine"
-EXPECTED=21
+EXPECTED=22
 
 def run(args, data=None, env=None, ok=True, timeout=120):
     p=subprocess.run(args,input=data,capture_output=True,env=env,timeout=timeout)
@@ -58,7 +58,7 @@ def main():
             checks.append("both_networks_internal")
             env=dict(HOME="/data",N8N_USER_FOLDER="/data",DB_TYPE="sqlite",N8N_ENCRYPTION_KEY_FILE="/run/secrets/n8n_key",
                      N8N_HOST="localhost",N8N_PORT="5678",N8N_PROTOCOL="https",N8N_WEBHOOK_URL="https://localhost/",
-                     N8N_PROXY_HOPS="1",N8N_SECURE_COOKIE="true",N8N_DIAGNOSTICS_ENABLED="false",
+                     N8N_PROXY_HOPS="1",N8N_ENDPOINT_REST="rest",N8N_DISABLE_UI="false",N8N_SECURE_COOKIE="true",N8N_DIAGNOSTICS_ENABLED="false",
                      N8N_VERSION_NOTIFICATIONS_ENABLED="false",N8N_TEMPLATES_ENABLED="false",
                      N8N_COMMUNITY_PACKAGES_ENABLED="false",N8N_BLOCK_ENV_ACCESS_IN_NODE="true",
                      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS="true",N8N_RUNNERS_ENABLED="true",N8N_RUNNERS_MODE="internal",
@@ -90,23 +90,6 @@ def main():
             configs=list(state.rglob("config"))
             assert len(configs)==1 and json.loads(configs[0].read_text())["encryptionKey"]==key
             checks.append("native_key_file_loaded")
-            stage="native owner bootstrap and authenticated controls"
-            client_digest=docker("image","inspect","--format","{{index .RepoDigests 0}}","python:3.12-alpine").stdout.decode().strip()
-            assert "@sha256:" in client_digest
-            report["client_image"]=client_digest
-            # Bootstrap only this empty lab, over the private backend; no setup route on the edge.
-            bootstrap=docker("run","--rm","-i","--pull","never","--network",back,
-                    "--cap-drop","ALL","--security-opt","no-new-privileges",
-                    "--mount",f"type=bind,source={ROOT/'examples/runtime-network-security'/'owner_client.py'},target=/lab/owner.py,readonly",
-                    client_digest,"python","-B","/lab/owner.py",
-                    data=json.dumps({"server":server,"password":"FixtureA1!"+secrets.token_hex(24)}).encode(),ok=False)
-            owner_summary=json.loads(bootstrap.stdout)
-            checks.extend(owner_summary["checks"])
-            if bootstrap.returncode or owner_summary["status"]!="passed":
-                stage="owner: "+owner_summary.get("failed_stage","unknown")
-                report["owner_status"]=owner_summary.get("last_http_status")
-                report["owner_failure_type"]=owner_summary.get("failure_type")
-                raise RuntimeError("owner bootstrap or authorization failed")
             stage="network boundary negative control"
             addr=inspect(server)["NetworkSettings"]["Networks"][back]["IPAddress"]
             # A probe on the separate front network must not reach the backend address.
@@ -115,7 +98,7 @@ def main():
             assert probe.returncode==23
             checks.append("front_cannot_connect_directly_to_upstream")
             stage="TLS edge startup"
-            # No host port is published: the host runner reaches the private bridge IP directly.
+            # No host port is published; the client runs within the private front network.
             docker("run","-d","--name",edge,"--pull","never","--network",back,
                    "--security-opt","no-new-privileges",
                    "--mount",f"type=bind,source={tls},target=/lab-tls,readonly",
@@ -130,19 +113,43 @@ def main():
             assert "@sha256:" in client_digest
             report["client_image"]=client_digest
             client=ROOT/"examples/runtime-network-security/tls_client.py"
-            probe=docker("run","--rm","-i","--pull","never","--network",front,
-                   "--cap-drop","ALL","--security-opt","no-new-privileges",
-                   "--mount",f"type=bind,source={client},target=/lab/client.py,readonly",
-                   "--mount",f"type=bind,source={tls/'ca.crt'},target=/lab/ca.crt,readonly",
-                   client_digest,"python","-B","/lab/client.py",
-                   data=json.dumps({"edge":edge,"auth":auth}).encode(),ok=False,timeout=180)
-            summary=json.loads(probe.stdout)
-            checks.extend(summary["checks"])
-            if probe.returncode or summary["status"]!="passed":
-                stage="TLS client: "+summary.get("failed_stage","unknown")
-                report["client_failure_type"]=summary.get("failure_type")
-                report["client_status"]=summary.get("last_http_status")
-                raise RuntimeError("TLS client failed")
+            def tls_probe(mode):
+                probe=docker("run","--rm","-i","--pull","never","--network",front,
+                       "--cap-drop","ALL","--security-opt","no-new-privileges",
+                       "--mount",f"type=bind,source={client},target=/lab/client.py,readonly",
+                       "--mount",f"type=bind,source={tls/'ca.crt'},target=/lab/ca.crt,readonly",
+                       client_digest,"python","-B","/lab/client.py",
+                       data=json.dumps({"edge":edge,"auth":auth,"mode":mode}).encode(),ok=False,timeout=180)
+                summary=json.loads(probe.stdout)
+                checks.extend(summary["checks"])
+                return summary
+            transport=tls_probe("transport")
+            report["transport_suite"]=transport
+            stage="native owner bootstrap and authenticated controls"
+            client_digest=docker("image","inspect","--format","{{index .RepoDigests 0}}","python:3.12-alpine").stdout.decode().strip()
+            assert "@sha256:" in client_digest
+            report["client_image"]=client_digest
+            # Bootstrap only this empty lab, over the private backend; no setup route on the edge.
+            bootstrap=docker("run","--rm","-i","--pull","never","--network",back,
+                    "--cap-drop","ALL","--security-opt","no-new-privileges",
+                    "--mount",f"type=bind,source={ROOT/'examples/runtime-network-security'/'owner_client.py'},target=/lab/owner.py,readonly",
+                    client_digest,"python","-B","/lab/owner.py",
+                    data=json.dumps({"server":server,"password":"FixtureA1!"+secrets.token_hex(24)}).encode(),ok=False)
+            owner_summary=json.loads(bootstrap.stdout)
+            checks.extend(owner_summary["checks"])
+            report["owner_suite"]=owner_summary
+            if bootstrap.returncode or owner_summary["status"]!="passed":
+                stage="owner: "+owner_summary.get("failed_stage","unknown")
+                report["owner_status"]=owner_summary.get("last_http_status")
+                report["owner_failure_type"]=owner_summary.get("failure_type")
+                report["owner_suite"]=owner_summary
+            if owner_summary["status"]=="passed":
+                native_edge=tls_probe("native")
+                report["native_edge_suite"]=native_edge
+            else:
+                report["native_edge_suite"]={"status":"not_run","reason":"owner identity not established"}
+            stage="final acceptance"
+            assert all(report[k]["status"]=="passed" for k in ("transport_suite","owner_suite","native_edge_suite"))
             assert len(checks)==EXPECTED
         report.update(status="passed",checks=checks,passed=len(checks),expected=EXPECTED)
     except Exception as e:

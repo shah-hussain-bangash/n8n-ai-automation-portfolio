@@ -31,6 +31,13 @@ def refused(fn):
 def main():
     global stage,last
     ctx=ssl.create_default_context(cafile="/lab/ca.crt");ctx.minimum_version=ssl.TLSVersion.TLSv1_2
+    if payload["mode"]=="native":
+        stage="native authentication"
+        last=request(ctx,credential=auth,path="/rest/workflows")[0]
+        assert last in (401,403)
+        checks.append("edge_credentials_do_not_grant_native_workflow_access")
+        return
+    assert payload["mode"]=="transport"
     for _ in range(20):
         try:
             last=request(ctx,credential=auth)[0]
@@ -46,10 +53,6 @@ def main():
     stage="invalid credentials"
     assert request(ctx,credential="fixture:wrong")[0]==401
     checks.append("invalid_edge_credentials_denied")
-    stage="native authentication"
-    last=request(ctx,credential=auth,path="/rest/workflows")[0]
-    assert last in (401,403)
-    checks.append("edge_credentials_do_not_grant_native_workflow_access")
     stage="public API"
     assert request(ctx,credential=auth,path="/api/v1/workflows")[0]==404
     checks.append("public_api_not_routed")
