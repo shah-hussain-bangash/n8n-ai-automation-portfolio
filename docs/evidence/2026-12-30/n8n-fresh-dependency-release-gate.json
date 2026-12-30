@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-30",
+  "run_id": 52751473371,
+  "job_id": 163269247863,
+  "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52751473371",
+  "tested_commit": "9539922178c3e1ce3054104c1d45ec6599ec8502",
+  "run_conclusion": "failure",
+  "scan_step": "success",
+  "release_gate_step": "failure (correctly blocked)",
+  "regression": {
+    "scope": "fresh runtime release gate synthetic regression",
+    "passed": 31,
+    "expected": 31,
+    "checks": [
+      "fresh_database",
+      "stale_db",
+      "future_db",
+      "download_before_update",
+      "future_download",
+      "overdue_refresh",
+      "wrong_schema",
+      "missing_timezone",
+      "matched_scan",
+      "high_blocks",
+      "critical_decision",
+      "unknown_decision",
+      "medium_decision",
+      "low_decision",
+      "empty_findings_with_both_classes",
+      "wrong_image",
+      "invalid_artifact",
+      "invalid_report_schema",
+      "missing_targets",
+      "missing_os_coverage",
+      "missing_language_coverage",
+      "unknown_severity_value",
+      "missing_package",
+      "duplicate_finding",
+      "malformed_list",
+      "bad_fixed_version",
+      "count_mismatch",
+      "negative_count",
+      "historical_persisting",
+      "historical_absence_not_remediation",
+      "new_severe_detected"
+    ],
+    "production_changes": false
+  },
+  "scan": {
+    "scope": "fresh restricted and upstream runtime vulnerability scan and fail-closed release gate",
+    "scanner": "Trivy 0.77.0",
+    "scan_observed_at": "2026-12-30T12:38:59.736226+00:00",
+    "db": {
+      "Version": 2,
+      "NextUpdate": "2026-12-31T07:18:06.207728722Z",
+      "UpdatedAt": "2026-12-30T07:18:06.20772929Z",
+      "DownloadedAt": "2026-12-30T12:38:43.21183624Z"
+    },
+    "upstream_digest": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "production_changes": false,
+    "deployment_authorized": false,
+    "production_acceptance": false,
+    "restricted": {
+      "image_id": "sha256:5638cc23f9cfc1f7ea9dbf7346a21ddbc19cfd425a4a6970f9a0b1e2f4f189cb",
+      "counts": {
+        "UNKNOWN": 0,
+        "LOW": 2,
+        "MEDIUM": 11,
+        "HIGH": 5,
+        "CRITICAL": 0
+      },
+      "target_count": 4,
+      "classes": [
+        "lang-pkgs",
+        "os-pkgs"
+      ],
+      "total": 18,
+      "severe_findings": [
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH",
+          "fixed": "4.1.0",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH",
+          "fixed": "4.1.0",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH",
+          "fixed": "4.1.0",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH",
+          "fixed": "4.1.0",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        },
+        {
+          "id": "CVE-2026-133245",
+          "package": "parse5",
+          "installed": "7.3.0",
+          "severity": "HIGH",
+          "fixed": "8.1.1",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        }
+      ],
+      "report_sha256": "785e9fcb62bc090ff1fac2fcbd78e3c4c1016ba992b7b566dd2ce7e906415bf1",
+      "decision": "NO_GO",
+      "historical_reconciliation": {
+        "historical_tuples": 5,
+        "still_reported": [
+          {
+            "id": "CVE-2026-133245",
+            "package": "parse5",
+            "installed": "7.3.0"
+          },
+          {
+            "id": "CVE-2026-145164",
+            "package": "domutils",
+            "installed": "2.8.0"
+          },
+          {
+            "id": "CVE-2026-145164",
+            "package": "domutils",
+            "installed": "3.2.2"
+          },
+          {
+            "id": "CVE-2026-145165",
+            "package": "domutils",
+            "installed": "2.8.0"
+          },
+          {
+            "id": "CVE-2026-145165",
+            "package": "domutils",
+            "installed": "3.2.2"
+          }
+        ],
+        "not_reported_in_current_severe_findings": [],
+        "new_severe_tuples": [],
+        "remediation_verified": false,
+        "note": "Absence from this scan is not proof of remediation or reachability."
+      }
+    },
+    "upstream": {
+      "image_id": "sha256:689f92bd84f052f62afe0f51fb8308135c17fa77ac83831789a62f41ad0c1443",
+      "counts": {
+        "UNKNOWN": 0,
+        "LOW": 3,
+        "MEDIUM": 14,
+        "HIGH": 6,
+        "CRITICAL": 0
+      },
+      "target_count": 4,
+      "classes": [
+        "lang-pkgs",
+        "os-pkgs"
+      ],
+      "total": 23,
+      "severe_findings": [
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH",
+          "fixed": "4.1.0",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH",
+          "fixed": "4.1.0",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH",
+          "fixed": "4.1.0",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH",
+          "fixed": "4.1.0",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        },
+        {
+          "id": "CVE-2026-133245",
+          "package": "parse5",
+          "installed": "7.3.0",
+          "severity": "HIGH",
+          "fixed": "8.1.1",
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        },
+        {
+          "id": "CVE-2026-127109",
+          "package": "promzard",
+          "installed": "3.0.1",
+          "severity": "HIGH",
+          "fixed": null,
+          "class": "lang-pkgs",
+          "type": "node-pkg"
+        }
+      ],
+      "report_sha256": "ff20edfb8514a2b408129646c4a4cc7c8ba6c13c71fe0fc1a16f988f18763f5c",
+      "decision": "NO_GO",
+      "historical_reconciliation": {
+        "historical_tuples": 5,
+        "still_reported": [
+          {
+            "id": "CVE-2026-133245",
+            "package": "parse5",
+            "installed": "7.3.0"
+          },
+          {
+            "id": "CVE-2026-145164",
+            "package": "domutils",
+            "installed": "2.8.0"
+          },
+          {
+            "id": "CVE-2026-145164",
+            "package": "domutils",
+            "installed": "3.2.2"
+          },
+          {
+            "id": "CVE-2026-145165",
+            "package": "domutils",
+            "installed": "2.8.0"
+          },
+          {
+            "id": "CVE-2026-145165",
+            "package": "domutils",
+            "installed": "3.2.2"
+          }
+        ],
+        "not_reported_in_current_severe_findings": [],
+        "new_severe_tuples": [
+          {
+            "id": "CVE-2026-127109",
+            "package": "promzard",
+            "installed": "3.0.1"
+          }
+        ],
+        "remediation_verified": false,
+        "note": "Absence from this scan is not proof of remediation or reachability."
+      }
+    },
+    "same_image": false,
+    "release_decision": "NO_GO",
+    "upstream_candidate_decision": "NO_GO",
+    "limitations": "Fresh final filesystem scan only; no reachability or exploitability analysis, no upgrade execution, complete compatibility suite, live controls or production approval."
+  },
+  "implementation_files_verified": 4
+}
