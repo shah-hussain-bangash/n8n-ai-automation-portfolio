@@ -51,7 +51,17 @@ def main():
         ea=[x for k,v in ENV.items() for x in ("-e",k+"="+v)]
         r=docker("run","--rm","--pull","never","--network",net,"--cap-drop","ALL","--security-opt","no-new-privileges",
                  "--user",f"{os.getuid()}:{os.getgid()}","--mount",f"type=bind,source={folder},target=/data",*ea,N8N,*args,ok=False)
-        if r.returncode:raise RuntimeError("native CLI failed: "+args[0])
+        if r.returncode:
+            report["failed_cli_command"]=args[0]
+            report["cli_exit_code"]=r.returncode
+            combined=(r.stdout+r.stderr).decode(errors="replace").lower()
+            report["diagnostic_categories"]=[k for k in ("permission denied","enoent","credential","workflow","migration","sqlite","invalid","unknown","not found","database","policy","error","network","timeout","duplicate","syntax","cannot","no such file") if k in combined]
+            # Only fixture CLI logs are used, and only a limited error line after secret-value redaction.
+            import re
+            for v in passwords.values():combined=combined.replace(v,"[redacted]")
+            candidates=[line for line in combined.splitlines() if ("error" in line or "failed" in line) and not any(x in line for x in ("password","encryption","secret","token","credential data","data:","connection string"))]
+            if candidates:report["cli_error_hint"]=re.sub(r"[a-f0-9]{24,}","[redacted]",candidates[-1])[:180]
+            raise RuntimeError("native CLI failed: "+args[0])
         return r.stdout.decode()
     try:
         docker("network","create","--internal",net)
@@ -101,12 +111,15 @@ def main():
                            "name":"Fixture audit ingest" if role=="audit_ingest" else "Fixture audit worker","type":"postgres",
                            "data":{"host":server,"port":5432,"database":"postgres","user":role,"password":pw,"ssl":"disable","allowUnauthorizedCerts":False,"maxConnections":2}} for role,pw in passwords.items()]
             file=folder/"creds.json";file.write_text(json.dumps(credentials));file.chmod(0o600)
+            stage="native credential import"
             cli(folder,"import:credentials","--input=/data/creds.json");file.unlink()
             for i,w in enumerate(workflows):
                 assert w["active"] is False and not w.get("pinData")
                 assert all(n["type"] in ("n8n-nodes-base.manualTrigger","n8n-nodes-base.code","n8n-nodes-base.postgres") for n in w["nodes"])
                 (imports/f"{i}.json").write_text(json.dumps(w))
+            stage="native workflow import"
             cli(folder,"import:workflow","--separate","--input=/data/imports")
+            stage="native workflow export"
             cli(folder,"export:workflow","--all","--output=/data/exported.json")
             exported={w["name"]:w for w in json.loads((folder/"exported.json").read_text())}
             check("inactive_native_import_roundtrip",set(exported)=={w["name"] for w in workflows} and all(not exported[w["name"]]["active"] and round_trip_config(exported[w["name"]])==round_trip_config(w) and exported[w["name"]]["connections"]==w["connections"] for w in workflows))
