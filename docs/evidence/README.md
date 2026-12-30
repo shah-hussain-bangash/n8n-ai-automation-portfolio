@@ -444,4 +444,8 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 
 ## Atomic SEO storage candidate — 30 December 2026
 
-[Permanent evidence](2026-12-30/seo-atomic-storage-candidate.json) · [Inactive example](../../examples/advisory-storage-contract/atomic-storage-candidate/README.md). 27/27 exact Code-node local tests and 29/29 actual in-memory SQLite tests; immutable scoped keys, six-stage rollback, exact row reconciliation and simulated ambiguous acknowledgement. No original cloud export, native candidate execution, live database or production change.
+[Permanent evidence](2026-12-30/seo-atomic-storage-candidate.json) · [Inactive example](../../examples/advisory-storage-contract/atomic-storage-candidate/README.md). 27/27 exact Code-node local tests and 29/29 actual in-memory SQLite tests; immutable scoped keys, six-stage rollback, exact row reconciliation and simulated ambiguous acknowledgement. No original cloud export, live database or production change; native planning evidence below.
+
+## Native atomic SEO storage rehearsal — 30 December 2026
+
+[Permanent evidence](2026-12-30/seo-atomic-storage-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52705988509). 14/14 native checks, 98 terminal assertions, independent 27/27 Code-node and 29/29 SQLite checks repeated in CI. Native candidate only validates plans; no real PostgreSQL connection, production change or SEO outcome.

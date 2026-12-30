@@ -1,0 +1,440 @@
+{
+  "recorded_date": "2026-12-30",
+  "observed_at_utc": "2026-12-30T07:51:41.0452732Z",
+  "observed_at_dubai": "2026-12-30T11:51:41+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52705988509",
+    "job_id": 163116429432,
+    "tested_commit": "b67901435b97cd29c33c3e4267a4bc7ebb3e617d",
+    "run_conclusion": "success",
+    "artifact_id": 18221991987,
+    "artifact_zip_sha256": "eb1448ba3ecd1d3dbed34a2b9cb751263a00d23f4b4c7b2337ecf6d8819d399f",
+    "method": "Parsed native and separate fixture/SQLite JSON from successful hosted job log; verified artifact metadata and source fingerprint, ZIP contents not independently downloaded."
+  },
+  "project": 37,
+  "workflow": "examples/advisory-storage-contract/atomic-storage-candidate/workflow.json",
+  "scope": "Native isolated n8n synthetic atomic storage planning rehearsal only",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "de6f5ac06d377d4bb7453ee6b40744687b6721f3c6975aade9ddb913815c777d",
+  "passes": 14,
+  "cases": [
+    {
+      "case": "inactive_original_round_trip",
+      "status": "passed",
+      "workflow_sha256": "de6f5ac06d377d4bb7453ee6b40744687b6721f3c6975aade9ddb913815c777d",
+      "inactive": true
+    },
+    {
+      "case": "baseline",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "validated_plan",
+        "persistenceStatus": "not_attempted",
+        "plannedCounts": {
+          "websites": 1,
+          "seo_runs": 1,
+          "seo_issues": 2,
+          "keyword_opportunities": 1,
+          "pagespeed_results": 1,
+          "analytics_snapshots": 1
+        },
+        "bundle.siteId": "fixture-site-a",
+        "bundle.runId": "fixture-run-a",
+        "bundle.analytics.clicks": 0,
+        "bundle.analytics.sessions": null,
+        "bundle.performance.0.score": null,
+        "bundle.keywords.0.query": "fixture query, quoted 'value'",
+        "bundle.issues.0.issueKey": "fixture-issue-a"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "reordered",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "validated_plan",
+        "bundle": {
+          "siteId": "fixture-site-a",
+          "runId": "fixture-run-a",
+          "siteUrl": "https://storage-fixture.invalid/",
+          "overallScore": 72,
+          "issues": [
+            {
+              "issueKey": "fixture-issue-a",
+              "url": "https://storage-fixture.invalid/page-a",
+              "category": "technical",
+              "severity": "P1"
+            },
+            {
+              "issueKey": "fixture-issue-b",
+              "url": "https://storage-fixture.invalid/page-b",
+              "category": "content",
+              "severity": "P2"
+            }
+          ],
+          "keywords": [
+            {
+              "query": "fixture query, quoted 'value'",
+              "page": "https://storage-fixture.invalid/page-a",
+              "clicks": 0,
+              "impressions": 50
+            }
+          ],
+          "performance": [
+            {
+              "url": "https://storage-fixture.invalid/page-a",
+              "strategy": "mobile",
+              "score": null
+            }
+          ],
+          "analytics": {
+            "clicks": 0,
+            "impressions": 50,
+            "sessions": null
+          }
+        },
+        "persistenceStatus": "not_attempted"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "empty_children",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "validated_plan",
+        "plannedCounts.seo_issues": 0,
+        "plannedCounts.keyword_opportunities": 0,
+        "plannedCounts.pagespeed_results": 0,
+        "persistenceStatus": "not_attempted"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "null_score",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "validated_plan",
+        "bundle.overallScore": null
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "zero_score",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "validated_plan",
+        "bundle.overallScore": 0
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "blank_run",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "invalid_input",
+        "bundle": null,
+        "reason": "identity or run contract"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "foreign_origin",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "invalid_input",
+        "bundle": null,
+        "reason": "identity or run contract"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "unknown_field",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "invalid_input",
+        "bundle": null,
+        "reason": "identity or run contract"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_issue",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "invalid_input",
+        "bundle": null,
+        "reason": "issue identity or contract"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_keyword",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "invalid_input",
+        "bundle": null,
+        "reason": "keyword identity or contract"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_performance",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "invalid_input",
+        "bundle": null,
+        "reason": "performance identity or contract"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "impossible_analytics",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "invalid_input",
+        "bundle": null,
+        "reason": "analytics contract"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "oversized_batch",
+      "status": "passed",
+      "assertions": {
+        "fixtureOnly": true,
+        "writeEnabled": false,
+        "providerRequests": 0,
+        "policy": "fixture-storage-v1",
+        "status": "invalid_input",
+        "bundle": null,
+        "reason": "bounded batch"
+      },
+      "terminal_node": "Validate storage plan",
+      "round_trip_inactive": true
+    }
+  ],
+  "assertion_count": 98,
+  "production_changes": false,
+  "provider_requests": 0,
+  "hosted_local": {
+    "passed": 27,
+    "failed": 0,
+    "cases": [
+      "baseline",
+      "order normalized",
+      "empty child sets",
+      "null score",
+      "zero score",
+      "invalid site",
+      "blank run",
+      "foreign origin",
+      "unknown input field",
+      "score bounds",
+      "score type",
+      "issue limit",
+      "duplicate issue",
+      "wrong severity",
+      "unknown category",
+      "nonfixture issue ID",
+      "query URL",
+      "unknown issue field",
+      "duplicate keyword",
+      "query length",
+      "negative count",
+      "clicks exceed impressions",
+      "duplicate performance",
+      "wrong strategy",
+      "fractional count",
+      "analytics missing key",
+      "analytics impossible counts"
+    ]
+  },
+  "hosted_sqlite": {
+    "passed": 29,
+    "failed": 0,
+    "sqlite_version": "3.45.1",
+    "cases": [
+      {
+        "case": "six_table_atomic_commit",
+        "status": "passed"
+      },
+      {
+        "case": "identical_replay_no_write",
+        "status": "passed"
+      },
+      {
+        "case": "reordered_replay",
+        "status": "passed"
+      },
+      {
+        "case": "same_key_changed_score_rejected",
+        "status": "passed"
+      },
+      {
+        "case": "same_key_changed_children_rejected",
+        "status": "passed"
+      },
+      {
+        "case": "null_and_zero_distinct",
+        "status": "passed"
+      },
+      {
+        "case": "quoted_comma_parameter_binding",
+        "status": "passed"
+      },
+      {
+        "case": "historical_issue_identity_scoped_by_run",
+        "status": "passed"
+      },
+      {
+        "case": "same_run_id_different_site_isolated",
+        "status": "passed"
+      },
+      {
+        "case": "legitimate_empty_children",
+        "status": "passed"
+      },
+      {
+        "case": "invalid_plan_no_transaction",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_websites",
+        "status": "passed"
+      },
+      {
+        "case": "retry_after_websites",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_seo_runs",
+        "status": "passed"
+      },
+      {
+        "case": "retry_after_seo_runs",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_seo_issues",
+        "status": "passed"
+      },
+      {
+        "case": "retry_after_seo_issues",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_keyword_opportunities",
+        "status": "passed"
+      },
+      {
+        "case": "retry_after_keyword_opportunities",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_pagespeed_results",
+        "status": "passed"
+      },
+      {
+        "case": "retry_after_pagespeed_results",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_after_analytics_snapshots",
+        "status": "passed"
+      },
+      {
+        "case": "retry_after_analytics_snapshots",
+        "status": "passed"
+      },
+      {
+        "case": "rollback_preserves_existing_history",
+        "status": "passed"
+      },
+      {
+        "case": "same_count_changed_row_not_false_success",
+        "status": "passed"
+      },
+      {
+        "case": "lost_ack_not_success",
+        "status": "passed"
+      },
+      {
+        "case": "lost_ack_reconciled_by_same_bundle",
+        "status": "passed"
+      },
+      {
+        "case": "missing_child_not_false_success",
+        "status": "passed"
+      },
+      {
+        "case": "foreign_key_rejects_orphan",
+        "status": "passed"
+      }
+    ]
+  },
+  "limitations": [
+    "Original inactive export plus twelve temporary seeded variants; exact terminal adapter retained. Native workflow does not persist anything.",
+    "Separate Python in-memory SQLite transaction tests execute local mocked Code-node validator, not an n8n database node. No original production schema, live PostgreSQL, concurrency, real crash recovery or provider acceptance.",
+    "Pinned runtime installation emitted deprecation/dependency warnings; not a security assessment. No SEO traffic outcome."
+  ]
+}

@@ -28,8 +28,12 @@ No real database credentials are needed. SQLite is an independent local referenc
 
 ## Verified evidence
 
-[27/27 Code-node tests and 29/29 actual SQLite tests](../../../docs/evidence/2026-12-30/seo-atomic-storage-candidate.json) passed on 30 December 2026 Dubai time. Includes all six failure injection points and retry, rollback preserving earlier runs, binding of commas/quotes, cross-site/run isolation, conflicting replay, missing or changed stored rows and simulated ambiguous commit. Native n8n execution of this candidate remains pending.
+[27/27 Code-node tests and 29/29 actual SQLite tests](../../../docs/evidence/2026-12-30/seo-atomic-storage-candidate.json) passed on 30 December 2026 Dubai time. Includes all six failure injection points and retry, rollback preserving earlier runs, binding of commas/quotes, cross-site/run isolation, conflicting replay, missing or changed stored rows and simulated ambiguous commit. Native planning rehearsal is recorded below.
 
 ## Limitations
 
 SQLite is single-process and in-memory. Real PostgreSQL schema, SQL binding, network failure, concurrent writers, lock acquisition and retry, durable crash recovery, privileges, migrations, encryption, monitoring and recommendation storage are not tested. The reference may raise on unexpected infrastructure errors; it is not a production error handler. Historical issue identity does not imply cross-run resolution. No provider traffic or live database writes, and no SEO improvement claimed.
+
+## Native n8n rehearsal
+
+[Permanent evidence](../../../docs/evidence/2026-12-30/seo-atomic-storage-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52705988509). 14/14 native checks (inactive import plus thirteen executions), 98 terminal assertions in disposable n8n 2.50.6. The separate 27 Code-node and 29 SQLite tests also passed in CI. Native outputs are plans only; PostgreSQL acceptance remains pending. Dependency warnings noted.

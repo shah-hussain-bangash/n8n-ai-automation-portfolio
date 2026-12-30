@@ -52,4 +52,6 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 
 ## Atomic storage candidate — 30 December 2026
 
-[Inactive workflow and SQLite reference](atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 SQLite checks](../../docs/evidence/2026-12-30/seo-atomic-storage-candidate.json). Immutable run-scoped history, six-table rollback and exact commit/replay reconciliation. Independent, no connected PostgreSQL or native candidate execution.
+[Inactive workflow and SQLite reference](atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 SQLite checks](../../docs/evidence/2026-12-30/seo-atomic-storage-candidate.json). Immutable run-scoped history, six-table rollback and exact commit/replay reconciliation. Independent; no connected PostgreSQL. Native planning rehearsal recorded below.
+
+[Native atomic storage planning rehearsal](../../docs/evidence/2026-12-30/seo-atomic-storage-native-n8n.json): 14/14 isolated checks, 98 terminal assertions; separate hosted 27/27 and 29/29 suites passed. No n8n persistence or PostgreSQL acceptance.

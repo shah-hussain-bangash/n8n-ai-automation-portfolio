@@ -22,7 +22,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **Strict SEO advisory candidate (Project 37):** [Inactive workflow and setup](examples/advisory-storage-contract/strict-advisory-candidate/README.md) · [48/48 local checks](docs/evidence/2026-12-30/seo-strict-advisory-candidate.json). Evidence-bound structured recommendations, bounded synthetic prompt/response, deterministic P0 review, and no execution/publishing authority. No real model calls; native rehearsal documented below.
 
-**Atomic SEO storage candidate (Project 37):** [Inactive validation workflow and SQLite reference](examples/advisory-storage-contract/atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 SQLite checks](docs/evidence/2026-12-30/seo-atomic-storage-candidate.json). Six-table atomic transaction and exact replay/reconciliation; no production database or native n8n candidate execution.
+**Atomic SEO storage candidate (Project 37):** [Inactive validation workflow and SQLite reference](examples/advisory-storage-contract/atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 SQLite checks](docs/evidence/2026-12-30/seo-atomic-storage-candidate.json). Six-table atomic transaction and exact replay/reconciliation; no production database; native planning rehearsal documented below.
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
@@ -367,3 +367,5 @@ The first native test uncovered a synthetic URL parsing compatibility issue. The
 **SEO component audit:** [Consolidated SEO automation readiness](docs/SEO_AUTOMATION_READINESS.md) — 13 named workflows with selected source-control reviews and 165 recorded synthetic predicate checks. Expected flaws reproduced; no connected production acceptance or SEO outcome claimed.
 
 **Native strict SEO advisory (Project 37):** [Verified evidence](docs/evidence/2026-12-30/seo-strict-advisory-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52704919755) — 14/14 checks and 102 terminal assertions in disposable n8n 2.50.6. No model invocation, production changes or traffic impact claim.
+
+**Native atomic SEO storage planning (Project 37):** [Verified evidence](docs/evidence/2026-12-30/seo-atomic-storage-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52705988509) — 14/14 checks and 98 terminal assertions in n8n 2.50.6, independent 27/27 validator and 29/29 SQLite tests repeated in CI. No n8n database writes or connected production acceptance.

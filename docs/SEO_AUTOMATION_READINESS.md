@@ -83,4 +83,8 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 
 ## Atomic storage candidate
 
-[Candidate](../examples/advisory-storage-contract/atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 actual SQLite tests](evidence/2026-12-30/seo-atomic-storage-candidate.json). Scope: synthetic six-table atomic transaction, immutable replay, per-table reconciliation, failure injection and simulated ambiguous acknowledgement. Native and PostgreSQL acceptance pending; no production database changes.
+[Candidate](../examples/advisory-storage-contract/atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 actual SQLite tests](evidence/2026-12-30/seo-atomic-storage-candidate.json). Scope: synthetic six-table atomic transaction, immutable replay, per-table reconciliation, failure injection and simulated ambiguous acknowledgement. Native rehearsal recorded below; PostgreSQL acceptance pending; no production database changes.
+
+## Native atomic storage planning rehearsal
+
+[Verified native evidence](evidence/2026-12-30/seo-atomic-storage-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52705988509). 14/14 checks (one inactive import and thirteen executions), 98 terminal assertions, plus independent 27/27 Code-node and 29/29 SQLite checks repeated on the hosted runner. No external database, real writes by n8n or production changes.
