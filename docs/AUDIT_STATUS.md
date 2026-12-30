@@ -106,4 +106,6 @@ No production workflows, schedules or provider quotas were changed during the au
 
 [Native crawl coverage candidate evidence](evidence/2026-12-30/seo-crawl-coverage-native-n8n.json): 11/11 isolated native checks and 46 terminal assertions, no network requests. Separate from earlier local/source-control counts.
 
-[Organic opportunity review candidate](../examples/content-keyword-fixtures/organic-opportunity-candidate/README.md): [39/39 local checks](evidence/2026-12-30/seo-organic-opportunity-candidate.json) for Project 33. Review-only keyword priorities and claim evidence; native/provider acceptance pending. No traffic forecast or production change.
+[Organic opportunity review candidate](../examples/content-keyword-fixtures/organic-opportunity-candidate/README.md): [39/39 local checks](evidence/2026-12-30/seo-organic-opportunity-candidate.json) for Project 33. Review-only keyword priorities and claim evidence; native evidence is recorded below; provider acceptance remains pending. No traffic forecast or production change.
+
+[Native organic opportunity candidate evidence](evidence/2026-12-30/seo-organic-opportunity-native-n8n.json): 13/13 isolated native checks and 53 terminal assertions, no provider requests. Separate from earlier local/source-control counts.

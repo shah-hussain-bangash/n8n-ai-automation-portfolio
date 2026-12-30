@@ -413,3 +413,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Inactive organic opportunity review candidate — 30 December 2026
 
 [39/39 local synthetic checks](2026-12-30/seo-organic-opportunity-candidate.json) · [Candidate](../../examples/content-keyword-fixtures/organic-opportunity-candidate/README.md). Exact exported Code-node tests on fictional query-page evidence and normalized content observations; review priorities, comparable periods, missing/invalid states, sample overlap and claim evidence. No actual provider requests, content changes, native candidate execution or SEO uplift.
+
+## Native organic opportunity review candidate — 30 December 2026
+
+[Sanitized permanent evidence](2026-12-30/seo-organic-opportunity-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52699751213). 13/13 checks in disposable n8n 2.50.6: one original inactive round trip and twelve executions; 53 assertions. Exact terminal adapter, same source fingerprint as local tests. No actual provider request, ranking/traffic outcome, claim verification or production change. Dependency warnings; not a security audit.

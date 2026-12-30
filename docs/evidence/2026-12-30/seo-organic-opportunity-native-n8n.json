@@ -1,0 +1,197 @@
+{
+  "recorded_date": "2026-12-30",
+  "observed_at_utc": "2026-12-30T07:07:31.6245264Z",
+  "observed_at_dubai": "2026-12-30T11:07:31+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52699751213",
+    "job_id": 163096012003,
+    "tested_commit": "31821e49882a6e11f33f825fc67a326a58c1b613",
+    "job_conclusion": "success",
+    "artifact_id": 18219222884,
+    "artifact_zip_sha256": "4b06a74236979f99557eab7d2eda17143152719f10ec7d7f4294770ae76624ce",
+    "method": "Parsed native JSON from successful hosted job log; artifact metadata and original source fingerprint verified."
+  },
+  "project": 33,
+  "workflow": "examples/content-keyword-fixtures/organic-opportunity-candidate/workflow.json",
+  "scope": "Native isolated n8n synthetic organic opportunity rehearsal only",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "1c673502aad0f2131c9288d384068a9111728b85b76eba68e77a8f1f48af1757",
+  "passes": 13,
+  "cases": [
+    {
+      "case": "inactive_original_round_trip",
+      "status": "passed",
+      "workflow_sha256": "1c673502aad0f2131c9288d384068a9111728b85b76eba68e77a8f1f48af1757",
+      "inactive": true
+    },
+    {
+      "case": "baseline",
+      "status": "passed",
+      "assertions": {
+        "status": "fixture_review",
+        "reviewOnly": true,
+        "windows.current.start": "2026-11-30",
+        "windows.previous.end": "2026-11-29",
+        "queueCount": 5,
+        "queue.0.page": "https://keyword-fixture.invalid/a",
+        "queue.0.priority": 1,
+        "queue.0.clicks": 0,
+        "queue.0.impressions": 500,
+        "queue.1.comparison.clickDelta": -7,
+        "queue.1.comparison.positionDelta": 5,
+        "queue.2.ctr": 0.01,
+        "queue.3.comparison.status": "not_observed_previous_sample",
+        "queue.4.query": "عقار تجريبي",
+        "unobservedPrevious.0.status": "not_observed_current_sample",
+        "overlapReview.0.pages": [
+          "https://keyword-fixture.invalid/a",
+          "https://keyword-fixture.invalid/b"
+        ],
+        "content.pages.0.claims.0.verified": false,
+        "content.pages.1.unknown": [
+          "full_content_review"
+        ],
+        "content.pages.2.claims.0.disposition": "human_evidence_review_required"
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "queue_cap",
+      "status": "passed",
+      "assertions": {
+        "queueCount": 5,
+        "deferredCount": 4,
+        "queue.0.priority": 1,
+        "overlapReview.0.pages": [
+          "https://keyword-fixture.invalid/a",
+          "https://keyword-fixture.invalid/b"
+        ]
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "prior_unavailable",
+      "status": "passed",
+      "assertions": {
+        "gsc.previous.status": "unavailable",
+        "queue.0.comparison.status": "baseline_unavailable",
+        "unobservedPrevious": []
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "prior_scope_mismatch",
+      "status": "passed",
+      "assertions": {
+        "gsc.previous.status": "invalid",
+        "queue.0.comparison.status": "baseline_unavailable"
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "current_unavailable",
+      "status": "passed",
+      "assertions": {
+        "gsc.current.status": "unavailable",
+        "queue": [],
+        "content.status": "supplied",
+        "content.pages.0.claims.0.verified": false
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "empty_current",
+      "status": "passed",
+      "assertions": {
+        "gsc.current.status": "no_report_rows",
+        "queue": [],
+        "unobservedPrevious": []
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "invalid_ctr",
+      "status": "passed",
+      "assertions": {
+        "gsc.current.status": "invalid_rows",
+        "queue": [],
+        "content.status": "supplied"
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_row",
+      "status": "passed",
+      "assertions": {
+        "gsc.current.status": "invalid_rows",
+        "queue": []
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "prior_zero",
+      "status": "passed",
+      "assertions": {
+        "queue.0.comparison.relativeClickChange": null,
+        "queue.0.comparison.status": "matched_observed_pair",
+        "queue.0.priority": 1
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_content",
+      "status": "passed",
+      "assertions": {
+        "content.status": "invalid",
+        "content.pages": [],
+        "queueCount": 5,
+        "queue.0.contentEvidence": "not_supplied"
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "missing_word_count",
+      "status": "passed",
+      "assertions": {
+        "content.pages.0.unknown": [
+          "word_count"
+        ],
+        "content.pages.0.tags": [
+          "claim_evidence_review"
+        ],
+        "content.pages.0.claims.0.verified": false
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "invalid_queue_limit",
+      "status": "passed",
+      "assertions": {
+        "status": "invalid_input",
+        "queue": [],
+        "reviewOnly": true
+      },
+      "terminal_node": "Prioritize observed organic opportunities",
+      "round_trip_inactive": true
+    }
+  ],
+  "assertion_count": 53,
+  "production_changes": false,
+  "provider_requests": 0,
+  "limitations": [
+    "Original workflow and eleven temporary seeded variants use supplied synthetic evidence; exact terminal Code node preserved.",
+    "No actual provider data, content extraction, claim verification, search performance, traffic forecast, cloud source equivalence or production acceptance.",
+    "Pinned runtime installation emitted dependency warnings; functional rehearsal only, not security assessment."
+  ]
+}

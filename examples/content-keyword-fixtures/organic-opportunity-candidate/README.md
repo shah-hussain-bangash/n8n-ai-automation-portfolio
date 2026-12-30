@@ -32,8 +32,14 @@ Import [workflow.json](workflow.json) into disposable n8n and keep inactive. Man
 node test-fixtures.mjs
 ```
 
-The harness executes the exact exported seed and terminal Code-node text with mocked n8n input. [Verification evidence](../../../docs/evidence/2026-12-30/seo-organic-opportunity-candidate.json) records 39/39 local checks and the workflow fingerprint. Native execution and connected provider acceptance remain pending.
+The harness executes the exact exported seed and terminal Code-node text with mocked n8n input. [Verification evidence](../../../docs/evidence/2026-12-30/seo-organic-opportunity-candidate.json) records 39/39 local checks and the workflow fingerprint. Native execution is recorded below; connected provider acceptance remains pending.
 
 ## Limitations
 
 Supplied manifests do not authenticate actual Search Console scope, dates, finality, privacy filtering or coverage. No pagination, actual content retrieval, language segmentation, full-text similarity, claim substantiation, search intent validation, conversion attribution, Google indexing or effect on traffic is verified. Real review requires live authorized data, independently confirmed claim sources, manual content/CTA inspection, and post-change comparison with consistent reporting scopes. No actual website, data, production workflow or schedule has changed.
+
+## Native n8n rehearsal — 30 December 2026
+
+[Permanent evidence](../../../docs/evidence/2026-12-30/seo-organic-opportunity-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52699751213). Disposable n8n 2.50.6 passed **13/13 checks**, comprising one inactive original round-trip import and twelve terminal executions with 53 assertions. Eleven temporary variants change only the synthetic seed, preserving the exact terminal Code node and graph. The source fingerprint matches the 39 local tests. No provider calls or production changes. Dependency warnings observed; not a security audit.
+
+Reproduce from the repository root with `python3 scripts/check_organic_opportunity_runtime.py` in disposable n8n 2.50.6; `--preflight` only prepares variants without native execution.

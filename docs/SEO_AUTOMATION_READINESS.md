@@ -51,4 +51,8 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 
 ## Organic opportunity review candidate — 30 December 2026
 
-[Project 33 inactive candidate](../examples/content-keyword-fixtures/organic-opportunity-candidate/README.md) · [39/39 local synthetic cases](evidence/2026-12-30/seo-organic-opportunity-candidate.json). Prioritizes explicitly observed zero-click/low-CTR pairs, matched click/position declines and multilingual query overlap; independent extraction and claim review retains unknowns and requires human evidence. No property-total inference, traffic forecast, actual claim verification or publication. Native and connected acceptance remain pending.
+[Project 33 inactive candidate](../examples/content-keyword-fixtures/organic-opportunity-candidate/README.md) · [39/39 local synthetic cases](evidence/2026-12-30/seo-organic-opportunity-candidate.json). Prioritizes explicitly observed zero-click/low-CTR pairs, matched click/position declines and multilingual query overlap; independent extraction and claim review retains unknowns and requires human evidence. No property-total inference, traffic forecast, actual claim verification or publication. Native rehearsal is recorded below; connected acceptance remains pending.
+
+## Native organic opportunity candidate rehearsal
+
+[Verified native evidence](evidence/2026-12-30/seo-organic-opportunity-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52699751213). 13/13 checks (one inactive import plus twelve executions), 53 terminal assertions; source fingerprint matches the 39 local checks. No live provider access, claim verification, website change or traffic forecast. Connected acceptance remains open.
