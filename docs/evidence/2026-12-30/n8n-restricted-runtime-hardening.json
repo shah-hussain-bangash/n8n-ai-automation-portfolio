@@ -1,0 +1,1672 @@
+{
+  "date": "2026-12-30",
+  "scope": "CI-only no-community-packages derived runtime experiment",
+  "implementation_commit": "1d715ca51706590f8c5b356e4adf0713034989c2",
+  "original_image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+  "run_id": 52725685340,
+  "scan_job_id": 163182270197,
+  "scan_conclusion": "failure",
+  "scan": {
+    "scope": "same-run final filesystem scans; no vulnerability exclusions or suppressions",
+    "scanner": "Trivy 0.77.0",
+    "db": {
+      "Version": 2,
+      "NextUpdate": "2026-12-31T07:18:06.207728722Z",
+      "UpdatedAt": "2026-12-30T07:18:06.20772929Z",
+      "DownloadedAt": "2026-12-30T09:56:31.65779637Z"
+    },
+    "official": {
+      "image_id": "sha256:689f92bd84f052f62afe0f51fb8308135c17fa77ac83831789a62f41ad0c1443",
+      "total": 23,
+      "counts": {
+        "UNKNOWN": 0,
+        "LOW": 3,
+        "MEDIUM": 14,
+        "HIGH": 6,
+        "CRITICAL": 0
+      },
+      "classes": [
+        "lang-pkgs",
+        "os-pkgs"
+      ],
+      "findings": [
+        {
+          "id": "CVE-2026-101915",
+          "package": "@grpc/grpc-js",
+          "installed": "1.14.5",
+          "severity": "LOW"
+        },
+        {
+          "id": "CVE-2026-137058",
+          "package": "cron-parser",
+          "installed": "4.9.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145158",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145166",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145167",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145158",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145166",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145167",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145168",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162207",
+          "package": "minimatch",
+          "installed": "11.0.12",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162207",
+          "package": "minimatch",
+          "installed": "11.0.12",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-133245",
+          "package": "parse5",
+          "installed": "7.3.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-144684",
+          "package": "postcss-selector-parser",
+          "installed": "7.1.6",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-127109",
+          "package": "promzard",
+          "installed": "3.0.1",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-137201",
+          "package": "semver",
+          "installed": "7.7.3",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162009",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162009",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-161970",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "LOW"
+        },
+        {
+          "id": "CVE-2026-161970",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "LOW"
+        }
+      ],
+      "promzard_findings": 1
+    },
+    "restricted": {
+      "image_id": "sha256:b747ddeca2e6f04f2c282939bfc33ce593c25de00594249669dccb678984249f",
+      "total": 18,
+      "counts": {
+        "UNKNOWN": 0,
+        "LOW": 2,
+        "MEDIUM": 11,
+        "HIGH": 5,
+        "CRITICAL": 0
+      },
+      "classes": [
+        "lang-pkgs",
+        "os-pkgs"
+      ],
+      "findings": [
+        {
+          "id": "CVE-2026-101915",
+          "package": "@grpc/grpc-js",
+          "installed": "1.14.5",
+          "severity": "LOW"
+        },
+        {
+          "id": "CVE-2026-137058",
+          "package": "cron-parser",
+          "installed": "4.9.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145158",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145166",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145167",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145158",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145166",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145167",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145168",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162207",
+          "package": "minimatch",
+          "installed": "11.0.12",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-133245",
+          "package": "parse5",
+          "installed": "7.3.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-137201",
+          "package": "semver",
+          "installed": "7.7.3",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162009",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-161970",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "LOW"
+        }
+      ],
+      "promzard_findings": 0
+    },
+    "delta_restricted_minus_official": {
+      "UNKNOWN": 0,
+      "LOW": -1,
+      "MEDIUM": -3,
+      "HIGH": -1,
+      "CRITICAL": 0
+    },
+    "promzard_absent_from_restricted_findings": true,
+    "security_gate": "failed",
+    "production_acceptance": false
+  },
+  "additional_native_results": [
+    {
+      "job": 163182270643,
+      "conclusion": "success",
+      "suite": "transfer_planning",
+      "image": "sha256:328b825ca3473bbb5679aa9981a0f7ef70763c8a5b7b485df97676b3cc33fff2",
+      "network_disabled": true,
+      "legacy_script_sha256": "7cf6421559727c5a81a3b14bd1afb79a48bef35fd8df63b6ca1cbd20ff438023",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n fictional quota-aware transfer planning only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "02a32fcbd115baeacab031f4e7acdc4a46aad81292ccb240d5f7cb388a8aa285",
+        "code_sha256": "2bab98cae910cd572b09f296efb1416f52f94c1259da48f214e1858c8456d12d",
+        "passes": 22,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "inactive": true,
+            "workflow_sha256": "02a32fcbd115baeacab031f4e7acdc4a46aad81292ccb240d5f7cb388a8aa285"
+          },
+          {
+            "case": "available",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "review_only",
+              "counts.reviewCandidate": 1,
+              "decisions.0.expectedSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "decisions.0.expectedBytes": 100,
+              "quotaPlans.0.plannedRequests": 3,
+              "quotaPlans.0.remainingRequests": 9,
+              "quotaPlans.0.remainingBytes": 900
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "shared_budget",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.reviewCandidate": 1,
+              "counts.budgetDeferred": 1,
+              "decisions.0.fileId": "fixture-file-a",
+              "decisions.1.disposition": "budgetDeferred",
+              "quotaPlans.0.remainingRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "byte_budget",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.budgetDeferred": 1,
+              "quotaPlans.0.plannedRequests": 0,
+              "quotaPlans.0.remainingBytes": 99
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "independent_quotas",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.reviewCandidate": 2,
+              "quotaPlans.0.remainingRequests": 0,
+              "quotaPlans.1.remainingRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "quota_retry_review",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.quotaDeferred": 1,
+              "decisions.0.reviewNotBefore": "2026-12-30T10:01:00.000Z",
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "quota_stale",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.quotaStale": 1,
+              "quotaPlans.0.stale": true,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "quota_fresh_boundary",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.reviewCandidate": 1,
+              "quotaPlans.0.stale": false
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "provider_holds",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.permissionHold": 1,
+              "counts.providerUnknown": 1,
+              "counts.reviewCandidate": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "route_media_size",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.routeMissing": 1,
+              "counts.typeBlocked": 1,
+              "counts.sizeBlocked": 1,
+              "counts.reviewCandidate": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "replay_and_manifest",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.uniqueEvents": 3,
+              "counts.duplicateEvents": 1,
+              "counts.duplicateManifests": 1,
+              "counts.outOfScope": 1,
+              "counts.uniqueManifests": 1,
+              "counts.reviewCandidate": 1
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "conflicting_manifest",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.manifestConflict": 1,
+              "counts.conflictingManifestRows": 1,
+              "counts.reviewCandidate": 0,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "different_version",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.uniqueManifests": 2,
+              "counts.reviewCandidate": 2,
+              "quotaPlans.0.plannedRequests": 6
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "verified_ledger",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.alreadyVerified": 1,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "integrity_mismatch",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.integrityHold": 1,
+              "counts.reviewCandidate": 0,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "pending_uncertain",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.pendingHold": 1,
+              "counts.uncertainHold": 1,
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "privacy",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.reviewCandidate": 1,
+              "decisions.0.destinationFolder": "fixture-destination-a"
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_batch",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "counts.uniqueEvents": 0,
+              "counts.uniqueManifests": 0,
+              "decisions": [],
+              "quotaPlans.0.plannedRequests": 0
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "conflicting_replay",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "conflicting_replay",
+              "decisions": [],
+              "quotaPlans": []
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "route_chain",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "route_chain_or_loop",
+              "decisions": [],
+              "quotaPlans": []
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_verified_readback",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "invalid_readback",
+              "decisions": [],
+              "quotaPlans": []
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "bare_trigger",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-transfer-plan-v1",
+              "transferEnabled": false,
+              "writeEnabled": false,
+              "deleteEnabled": false,
+              "automaticRetries": 0,
+              "requiresHumanReview": true,
+              "status": "rejected",
+              "reason": "invalid_batch",
+              "decisions": [],
+              "quotaPlans": []
+            },
+            "terminal_node": "Plan safe fictional file transfers",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 223,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163182270664,
+      "conclusion": "success",
+      "suite": "b2b_qualification",
+      "image": "sha256:2f92179f3c993dff9ca69e50678c2b1a0d13082b57b6fe43ca81978fc3ff96c7",
+      "network_disabled": true,
+      "legacy_script_sha256": "24d608c80df3eb169abfbd7894a226a5919a57e5c1a91eb5115de9c5ca1a382b",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n fictional organization qualification only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "284cfaef9583c3b027626628364cdf1cfd404a5a7c42d1e6e8e2fd167d167af7",
+        "code_sha256": "0715cd5571b7d97fbdc4351887047014481ce89a6e091ff48d3529d1273ca37b",
+        "passes": 15,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "inactive": true,
+            "workflow_sha256": "284cfaef9583c3b027626628364cdf1cfd404a5a7c42d1e6e8e2fd167d167af7"
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.qualified": 1,
+              "counts.selected": 1,
+              "selected.0.organizationKey": "a.invalid",
+              "selected.0.qualificationScore": 100,
+              "selected.0.priority": "high",
+              "selected.0.reviewRequired": true
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "ranking_and_limit",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.qualified": 3,
+              "counts.deferred": 1,
+              "counts.selected": 2,
+              "selected.0.organizationKey": "a.invalid",
+              "selected.1.organizationKey": "z.invalid"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "standard_scores",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.selected": 2,
+              "selected.0.organizationKey": "c.invalid",
+              "selected.0.qualificationScore": 80,
+              "selected.1.qualificationScore": 75,
+              "selected.1.priority": "standard"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "suppression_priority",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.suppressed": 1,
+              "counts.existing": 0,
+              "counts.conflict": 0,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "known_domain",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.existing": 1,
+              "counts.qualified": 0,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "normalized_replay",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.duplicateRows": 1,
+              "counts.uniqueDomains": 1,
+              "counts.qualified": 1,
+              "selected.0.organizationKey": "a.invalid"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "conflict_and_malformed",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.conflict": 2,
+              "counts.malformedRows": 1,
+              "counts.uniqueDomains": 2,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "coverage_holds",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.needsEvidence": 3,
+              "counts.unavailable": 1,
+              "counts.notApproved": 1,
+              "counts.nonmatching": 1,
+              "counts.uniqueDomains": 6,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "low_fit",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.lowFit": 3,
+              "counts.qualified": 0,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "invalid_domain_and_privacy",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.malformedRows": 1,
+              "counts.unidentifiedRows": 1,
+              "counts.uniqueDomains": 1,
+              "selected.0.organizationKey": "b.invalid"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_batch",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.inputRows": 0,
+              "counts.uniqueDomains": 0,
+              "counts.qualified": 0,
+              "selected": []
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "multi_criteria",
+            "status": "passed",
+            "assertions": {
+              "scope": "synthetic_offline_only",
+              "policy": "fixture-v1",
+              "reviewRequired": true,
+              "contactExtractionEnabled": false,
+              "outreachEnabled": false,
+              "writeEnabled": false,
+              "counts.nonmatching": 1,
+              "counts.qualified": 1,
+              "selected.0.category": "fixture-investor",
+              "selected.0.region": "fixture-abudhabi"
+            },
+            "terminal_node": "Match and qualify fictional organizations",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "missing_suppression_ledger",
+            "status": "passed",
+            "expected_rejection": "Invalid synthetic batch contract",
+            "assertions": {
+              "error_detected": true,
+              "reason_matched": true
+            }
+          },
+          {
+            "case": "wrong_scope",
+            "status": "passed",
+            "expected_rejection": "Invalid synthetic batch contract",
+            "assertions": {
+              "error_detected": true,
+              "reason_matched": true
+            }
+          }
+        ],
+        "assertion_count": 128,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163182270710,
+      "conclusion": "success",
+      "suite": "atomic_storage",
+      "image": "sha256:07d222859e2a68fab4b473b578bde0106ea222f424e730663bca604b30231143",
+      "network_disabled": true,
+      "legacy_script_sha256": "b6f693bb0c1ee0db6a500a5aae0b8266a4a75da0b9262a57bf9c05396b6c510f",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic atomic storage planning rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "de6f5ac06d377d4bb7453ee6b40744687b6721f3c6975aade9ddb913815c777d",
+        "passes": 14,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "de6f5ac06d377d4bb7453ee6b40744687b6721f3c6975aade9ddb913815c777d",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "persistenceStatus": "not_attempted",
+              "plannedCounts": {
+                "websites": 1,
+                "seo_runs": 1,
+                "seo_issues": 2,
+                "keyword_opportunities": 1,
+                "pagespeed_results": 1,
+                "analytics_snapshots": 1
+              },
+              "bundle.siteId": "fixture-site-a",
+              "bundle.runId": "fixture-run-a",
+              "bundle.analytics.clicks": 0,
+              "bundle.analytics.sessions": null,
+              "bundle.performance.0.score": null,
+              "bundle.keywords.0.query": "fixture query, quoted 'value'",
+              "bundle.issues.0.issueKey": "fixture-issue-a"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "reordered",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "bundle": {
+                "siteId": "fixture-site-a",
+                "runId": "fixture-run-a",
+                "siteUrl": "https://storage-fixture.invalid/",
+                "overallScore": 72,
+                "issues": [
+                  {
+                    "issueKey": "fixture-issue-a",
+                    "url": "https://storage-fixture.invalid/page-a",
+                    "category": "technical",
+                    "severity": "P1"
+                  },
+                  {
+                    "issueKey": "fixture-issue-b",
+                    "url": "https://storage-fixture.invalid/page-b",
+                    "category": "content",
+                    "severity": "P2"
+                  }
+                ],
+                "keywords": [
+                  {
+                    "query": "fixture query, quoted 'value'",
+                    "page": "https://storage-fixture.invalid/page-a",
+                    "clicks": 0,
+                    "impressions": 50
+                  }
+                ],
+                "performance": [
+                  {
+                    "url": "https://storage-fixture.invalid/page-a",
+                    "strategy": "mobile",
+                    "score": null
+                  }
+                ],
+                "analytics": {
+                  "clicks": 0,
+                  "impressions": 50,
+                  "sessions": null
+                }
+              },
+              "persistenceStatus": "not_attempted"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_children",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "plannedCounts.seo_issues": 0,
+              "plannedCounts.keyword_opportunities": 0,
+              "plannedCounts.pagespeed_results": 0,
+              "persistenceStatus": "not_attempted"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "null_score",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "bundle.overallScore": null
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "zero_score",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "validated_plan",
+              "bundle.overallScore": 0
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "blank_run",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "identity or run contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "foreign_origin",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "identity or run contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "unknown_field",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "identity or run contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_issue",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "issue identity or contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_keyword",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "keyword identity or contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_performance",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "performance identity or contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "impossible_analytics",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "analytics contract"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "oversized_batch",
+            "status": "passed",
+            "assertions": {
+              "fixtureOnly": true,
+              "writeEnabled": false,
+              "providerRequests": 0,
+              "policy": "fixture-storage-v1",
+              "status": "invalid_input",
+              "bundle": null,
+              "reason": "bounded batch"
+            },
+            "terminal_node": "Validate storage plan",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 98,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163182270715,
+      "conclusion": "success",
+      "suite": "strict_advisory",
+      "image": "sha256:67508a7cde0c6f988b97d97beab6e39b14ae68ffa92b04ecb4279d87ffaa6622",
+      "network_disabled": true,
+      "legacy_script_sha256": "256ccf77da1fea5da97b25f378ea5b57f229d60a2ffc6553e7097bca275bd4cd",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic strict advisory rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "7ce0ef9a1d7b799469be501ae63f29aee46f00655464a9e33b1347bd43576f26",
+        "passes": 14,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "7ce0ef9a1d7b799469be501ae63f29aee46f00655464a9e33b1347bd43576f26",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "review_ready",
+              "findingCount": 4,
+              "promptFindingCount": 4,
+              "recommendations.0.findingId": "fixture-f2",
+              "recommendations.0.verified": false,
+              "recommendations.0.reviewRequired": true,
+              "recommendations.0.execute": false,
+              "recommendations.0.publish": false,
+              "recommendations.1.priority": "P1",
+              "criticalReview.0.findingId": "fixture-f2",
+              "missingCriticalIds": [],
+              "omittedPromptFindingIds": []
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "disabled",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "disabled",
+              "prompt": null,
+              "recommendations": []
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "no_response",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "response_not_supplied",
+              "criticalReview.0.findingId": "fixture-f2",
+              "recommendations": []
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "unavailable",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "model_unavailable",
+              "recommendations": []
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "omitted_critical",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "valid_partial_review",
+              "missingCriticalIds": [
+                "fixture-f2"
+              ],
+              "criticalReview.0.findingId": "fixture-f2",
+              "recommendations.0.priority": "P1"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_recommendations",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "no_recommendations",
+              "recommendations": [],
+              "missingCriticalIds": [
+                "fixture-f2"
+              ]
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "wrong_evidence",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "evidence or enum validation"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "wrong_action",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "evidence or enum validation"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "wrong_request",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "request correlation"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "free_text",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "recommendation identity or schema"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "malformed",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_response",
+              "recommendations": [],
+              "reason": "malformed JSON"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "duplicate_identity",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "invalid_input",
+              "recommendations": [],
+              "reason": "duplicate finding identity"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "bounded_selection",
+            "status": "passed",
+            "assertions": {
+              "reviewOnly": true,
+              "execute": false,
+              "publish": false,
+              "providerRequests": 0,
+              "status": "response_not_supplied",
+              "promptFindingCount": 20,
+              "omittedFindingCount": 1,
+              "criticalReview.0.findingId": "fixture-batch-20",
+              "prompt.data.findings.0.severity": "P0"
+            },
+            "terminal_node": "Validate advisory evidence and response",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 102,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    },
+    {
+      "job": 163182270898,
+      "conclusion": "success",
+      "suite": "raw_report",
+      "image": "sha256:c7b05a193014892bc0ed8e68980879bdb858057622c95458485be2b71962b3d3",
+      "network_disabled": true,
+      "legacy_script_sha256": "5f3ec6dbc2f1f00669d157ce2d44baa4ef43f721f0aaf58964636034131476ab",
+      "only_version_assertion_adapted": true,
+      "native_execution": {
+        "scope": "Native isolated n8n synthetic raw-report rehearsal only",
+        "n8n_version": "3.7.7",
+        "workflow_sha256": "ba8bde842bba2647a40c570b270996fa1a5f1172afab4d26eac72f7bb095453a",
+        "passes": 8,
+        "cases": [
+          {
+            "case": "inactive_original_round_trip",
+            "status": "passed",
+            "workflow_sha256": "ba8bde842bba2647a40c570b270996fa1a5f1172afab4d26eac72f7bb095453a",
+            "inactive": true
+          },
+          {
+            "case": "baseline",
+            "status": "passed",
+            "assertions": {
+              "status": "fixture_report",
+              "windows.current.start": "2026-11-30",
+              "windows.previous.end": "2026-11-29",
+              "results.ga4Property.current.totals.sessions": 100,
+              "results.ga4Property.previous.totals.totalUsers": 70,
+              "results.ga4Property.current.totals.engagementRate": 0.6,
+              "results.ga4Organic.current.totals.sessions": 40,
+              "results.ga4Landing.current.truncated": true,
+              "results.gscProperty.current.totals.clicks": 70,
+              "results.gscQueryPage.comparison.status": "observed_pairs_only",
+              "results.gscQueryPage.comparison.matched.0.positionDelta": -3,
+              "results.gscQueryPage.comparison.unobservedCurrent.0.0": "old sample"
+            },
+            "terminal_node": "Validate and compare reported scopes",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "previous_http_failure",
+            "status": "passed",
+            "assertions": {
+              "results.gscProperty.previous.status": "unavailable",
+              "results.gscProperty.comparison.status": "not_comparable"
+            },
+            "terminal_node": "Validate and compare reported scopes",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "landing_http_failure",
+            "status": "passed",
+            "assertions": {
+              "results.ga4Landing.current.status": "unavailable",
+              "results.ga4Property.current.totals.sessions": 100
+            },
+            "terminal_node": "Validate and compare reported scopes",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "zero_baseline",
+            "status": "passed",
+            "assertions": {
+              "results.ga4Property.previous.status": "ok",
+              "results.ga4Property.previous.totals.sessions": 0,
+              "results.ga4Property.comparison.metrics.sessions.relativeChange": null
+            },
+            "terminal_node": "Validate and compare reported scopes",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "thresholded",
+            "status": "passed",
+            "assertions": {
+              "results.ga4Property.current.status": "incomplete",
+              "results.ga4Property.comparison.status": "not_comparable"
+            },
+            "terminal_node": "Validate and compare reported scopes",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "period_mismatch",
+            "status": "passed",
+            "assertions": {
+              "results.ga4Organic.current.status": "invalid",
+              "results.ga4Organic.comparison.status": "not_comparable"
+            },
+            "terminal_node": "Validate and compare reported scopes",
+            "round_trip_inactive": true
+          },
+          {
+            "case": "empty_report",
+            "status": "passed",
+            "assertions": {
+              "results.gscProperty.current.status": "no_report_rows",
+              "results.gscProperty.comparison.status": "not_comparable"
+            },
+            "terminal_node": "Validate and compare reported scopes",
+            "round_trip_inactive": true
+          }
+        ],
+        "assertion_count": 25,
+        "production_changes": false,
+        "provider_requests": 0
+      }
+    }
+  ],
+  "native_totals": {
+    "suites": 5,
+    "checks": 73,
+    "assertions": 576
+  },
+  "scanned_image_id_matches_native_build_ids": 0,
+  "identical_recipe_and_base": true,
+  "bit_identical_image_not_established": true,
+  "artifacts": [
+    {
+      "id": 18231095636,
+      "name": "restricted-native-atomic_storage",
+      "expired": false,
+      "size": 1354
+    },
+    {
+      "id": 18230636027,
+      "name": "restricted-n8n-advisory-comparison",
+      "expired": false,
+      "size": 244246
+    },
+    {
+      "id": 18230132029,
+      "name": "restricted-native-raw_report",
+      "expired": false,
+      "size": 1048
+    },
+    {
+      "id": 18230112004,
+      "name": "restricted-native-strict_advisory",
+      "expired": false,
+      "size": 1147
+    },
+    {
+      "id": 18229984746,
+      "name": "restricted-native-transfer_planning",
+      "expired": false,
+      "size": 1549
+    },
+    {
+      "id": 18229603050,
+      "name": "restricted-native-b2b_qualification",
+      "expired": false,
+      "size": 1328
+    }
+  ],
+  "integrity_gate": {
+    "run_id": 52725685274,
+    "conclusion": "success"
+  },
+  "limitations": [
+    "npm toolchain files deleted from final filesystem but inherited layers remain recoverable",
+    "separate builds had different image IDs; scan and compatibility are not for a bit-identical image",
+    "shell command-v negations in build check do not fail closed on their own under set -e; observed logs show no npm/npx path and explicit file absence test passed; improve to positive exit-status assertions before gate acceptance",
+    "community package installation/loading unavailable; only five fixture suites executed",
+    "five high findings remain; no suppressions, parser package modifications, production changes, or acceptance"
+  ],
+  "production_changes": false,
+  "production_acceptance": false
+}
