@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 N8N="n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9"
 NGINX="nginx:alpine"
-EXPECTED=18
+EXPECTED=21
 
 def run(args, data=None, env=None, ok=True, timeout=120):
     p=subprocess.run(args,input=data,capture_output=True,env=env,timeout=timeout)
@@ -90,6 +90,23 @@ def main():
             configs=list(state.rglob("config"))
             assert len(configs)==1 and json.loads(configs[0].read_text())["encryptionKey"]==key
             checks.append("native_key_file_loaded")
+            stage="native owner bootstrap and authenticated controls"
+            client_digest=docker("image","inspect","--format","{{index .RepoDigests 0}}","python:3.12-alpine").stdout.decode().strip()
+            assert "@sha256:" in client_digest
+            report["client_image"]=client_digest
+            # Bootstrap only this empty lab, over the private backend; no setup route on the edge.
+            bootstrap=docker("run","--rm","-i","--pull","never","--network",back,
+                    "--cap-drop","ALL","--security-opt","no-new-privileges",
+                    "--mount",f"type=bind,source={ROOT/'examples/runtime-network-security'/'owner_client.py'},target=/lab/owner.py,readonly",
+                    client_digest,"python","-B","/lab/owner.py",
+                    data=json.dumps({"server":server,"password":"FixtureA1!"+secrets.token_hex(24)}).encode(),ok=False)
+            owner_summary=json.loads(bootstrap.stdout)
+            checks.extend(owner_summary["checks"])
+            if bootstrap.returncode or owner_summary["status"]!="passed":
+                stage="owner: "+owner_summary.get("failed_stage","unknown")
+                report["owner_status"]=owner_summary.get("last_http_status")
+                report["owner_failure_type"]=owner_summary.get("failure_type")
+                raise RuntimeError("owner bootstrap or authorization failed")
             stage="network boundary negative control"
             addr=inspect(server)["NetworkSettings"]["Networks"][back]["IPAddress"]
             # A probe on the separate front network must not reach the backend address.
