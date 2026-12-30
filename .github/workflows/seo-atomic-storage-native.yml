@@ -1,0 +1,51 @@
+name: Isolated SEO atomic storage candidate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/seo-atomic-storage-native.yml'
+      - 'scripts/check_atomic_storage_runtime.py'
+      - 'scripts/check_reliability_runtime.py'
+      - 'examples/advisory-storage-contract/atomic-storage-candidate/workflow.json'
+      - 'examples/advisory-storage-contract/atomic-storage-candidate/test-fixtures.mjs'
+      - 'examples/advisory-storage-contract/atomic-storage-candidate/rehearse-storage.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  atomic-storage-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Verify exported Code-node fixture tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/atomic-storage-evidence"
+          node examples/advisory-storage-contract/atomic-storage-candidate/test-fixtures.mjs | tee "$RUNNER_TEMP/atomic-storage-evidence/local.json"
+      - name: Rehearse independent SQLite transaction reference
+        run: |
+          set -euo pipefail
+          python3 examples/advisory-storage-contract/atomic-storage-candidate/rehearse-storage.py | tee "$RUNNER_TEMP/atomic-storage-evidence/sqlite.json"
+      - name: Install tested n8n version
+        run: npm install --prefix "$RUNNER_TEMP/n8n-runtime" --no-audit --no-fund n8n@2.50.6
+      - name: Rehearse original and twelve seeded storage-plan copies
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/n8n-runtime/node_modules/.bin:$PATH"
+          python3 scripts/check_atomic_storage_runtime.py | tee "$RUNNER_TEMP/atomic-storage-evidence/native.json"
+      - name: Retain evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: atomic-storage-native-evidence
+          path: ${{ runner.temp }}/atomic-storage-evidence/
+          if-no-files-found: error
+          retention-days: 7
