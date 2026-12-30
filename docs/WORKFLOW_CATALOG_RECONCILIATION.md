@@ -275,3 +275,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## SEO master orchestrator detail — 30 December 2026
 
 **SEO - Master Orchestrator - 320 Websites** is already represented by [Project 29](../examples/seo-audit-orchestration-rehearsal/README.md), an independent illustrative rehearsal. [New source-control evidence](evidence/2026-12-30/seo-master-orchestrator-source-controls.json) verifies actual selected configuration and test-cap logic, with seven isolated predicate checks. Original source and child exports remain pending; no duplicate project added or live audit claimed.
+
+## SEO scoring and change detection — 30 December 2026
+
+**SEO - Scoring & Severity + Change Detection** is represented by [Project 35](../examples/seo-scoring-lifecycle/README.md). [New source inspection and nine local predicate checks](evidence/2026-12-30/seo-scoring-source-controls.json) expose coverage and lifecycle differences from the independent example. No original export, connected acceptance, duplicate project or production modification.

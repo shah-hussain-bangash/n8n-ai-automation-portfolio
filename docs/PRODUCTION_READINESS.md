@@ -85,7 +85,7 @@ Titles are public portfolio labels, not asserted exact source titles. Source nam
 | 32 | [Offline On-Page SEO Findings](../examples/on-page-seo-fixtures/README.md) | Independent illustration | Original source export and connected acceptance |
 | 33 | [Offline Content and Keyword Opportunities](../examples/content-keyword-fixtures/README.md) | Independent illustration | Original source export and connected acceptance |
 | 34 | [Offline Search and Analytics Audit Comparison](../examples/analytics-audit-comparison/README.md) | Independent illustration | Original source export and connected acceptance |
-| 35 | [Offline SEO Scoring and Issue Lifecycle](../examples/seo-scoring-lifecycle/README.md) | Independent illustration | Original source export and connected acceptance |
+| 35 | [Offline SEO Scoring and Issue Lifecycle](../examples/seo-scoring-lifecycle/README.md) | Independent illustration | [Source controls](evidence/2026-12-30/seo-scoring-source-controls.json); exact export, coverage and connected lifecycle acceptance pending |
 | 36 | [Offline PageSpeed and Core Web Vitals Audit](../examples/pagespeed-cwv-fixtures/README.md) | Independent illustration | Original source export and connected acceptance |
 | 37 | [Offline SEO Advisory and Storage Contract](../examples/advisory-storage-contract/README.md) | Independent illustration | Original source export and connected acceptance |
 | 38 | [Offline SEO Reporting and Error Handling](../examples/seo-reporting-error-fixtures/README.md) | Independent illustration | Original source export and connected acceptance |

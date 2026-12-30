@@ -32,3 +32,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ### Supplemental raw crawl reference
 
 [Independent offline Python reference](../technical-seo-fixtures/crawl-reference/README.md) parses supplied sitemap XML and HTML and flags response, canonical and robots issues. [35/35 local and hosted cases](../../docs/evidence/2026-12-29/technical-crawl-reference.json) passed. It does not modify this inactive workflow or establish live crawl or Google indexing evidence.
+
+## Cloud source-control review — 30 December 2026
+
+[Sanitized source observations](../../docs/evidence/2026-12-30/seo-scoring-source-controls.json) · [Synthetic predicate reproduction](source-predicate-regression.mjs). The unpublished cloud workflow's two code nodes and history were inspected. Nine local cases reproduce selected visible predicates: 100 at only 10% weighted coverage, GSC/GA4 baseline defaults when data is missing, duplicate penalties, absence-based resolution without a recheck gate, inclusive click threshold, poor-performance count, and post-score P0 escalation (plus null for unavailable coverage). The existing independent fixture instead validates completeness and equivalent coverage before marking resolved and reports represented weight. Run `node source-predicate-regression.mjs`. This is not a cloud export, native execution or live SEO score. Confirm exact source revision, history, coverage, metric semantics and P0 policy before activation.

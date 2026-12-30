@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - Scoring & Severity + Change Detection",
+  "portfolioProject": 35,
+  "method": "Read-only signed-in editor; two code nodes and execution history observed; selected predicates reproduced offline in Node",
+  "cloud": {
+    "publication": "Unpublished; Publish button visible",
+    "savedExecutions": "No executions found",
+    "graph": [
+      "When Called With All Findings",
+      "Compute Scores & Severity",
+      "Change & Anomaly Detection"
+    ],
+    "weights": {
+      "technical": 25,
+      "indexability": 20,
+      "onpage": 15,
+      "performance": 15,
+      "search_visibility": 10,
+      "content": 10,
+      "conversion": 5
+    },
+    "penalties": {
+      "P0": 40,
+      "P1": 20,
+      "P2": 8,
+      "P3": 3,
+      "P4": 1
+    },
+    "availability": {
+      "technical": "pages_checked > 0",
+      "onpage": "pages_checked > 0",
+      "indexability": "technical availability",
+      "performance": "status === ok",
+      "search_visibility": "status === ok",
+      "content": "Array.isArray(content_findings)",
+      "conversion": "status === ok"
+    },
+    "overall": "Renormalize across available weights; null if none; no represented-weight field in shown scores object",
+    "issueKey": "website ID + URL + issue type; fallback values for missing identity; no explicit deduplication in observed gathered findings",
+    "lifecycle": "Current issues compared by issue_key and P0–P4 severity rank; previous resolved issue reappearing increments reopened count; previous nonresolved issue absent from current keys marked Resolved without an explicit coverage check in shown code",
+    "anomaly": "Inclusive click <= -25% and impression <= -30% defaults; 5 ranking declines with absolute movement >=3, 3 noindex findings, 3 poor performance findings; downtime/robots and sitemap disappearing also flagged. Poor performance count does not compare previous performance in shown predicate.",
+    "availabilityEscalation": "P0 issue appended after overall score calculation; separate severity count"
+  },
+  "localRegression": {
+    "script": "examples/seo-scoring-lifecycle/source-predicate-regression.mjs",
+    "passed": 9,
+    "failed": 0,
+    "scope": "Synthetic selected predicate reproduction, not exact complete cloud execution",
+    "checks": [
+      {
+        "case": "empty content array as sole available category",
+        "result": "100 overall at 10% weight"
+      },
+      {
+        "case": "all unavailable",
+        "result": "null overall"
+      },
+      {
+        "case": "GSC ok missing comparison",
+        "result": "75 baseline"
+      },
+      {
+        "case": "GA4 ok missing totals",
+        "result": "70 baseline"
+      },
+      {
+        "case": "duplicate P1 findings",
+        "result": "60 from two 20-point penalties"
+      },
+      {
+        "case": "prior issue missing current findings",
+        "result": "marked resolved without coverage test"
+      },
+      {
+        "case": "exact 25% click drop",
+        "result": "inclusive threshold fires"
+      },
+      {
+        "case": "three poor performance findings",
+        "result": "count threshold fires without historical comparison"
+      },
+      {
+        "case": "down site and one perfect available category",
+        "result": "overall 100 and P0 count 1"
+      }
+    ]
+  },
+  "comparison": "Existing independent Project 35 fixture uses explicit completeness, coverage weight, equivalent-scope comparison and not-rechecked state; its native fixture is not proof of original cloud behavior.",
+  "acceptance": [
+    "Require measured coverage and equivalent inspection scope; preserve unavailable vs zero",
+    "Require validated baseline and totals, not just provider status",
+    "Deduplicate valid issue identities and validate severity",
+    "Separate current poor performance from measured decline",
+    "Define treatment of P0 in overall score and alert precedence",
+    "Verify actual historical inputs, first/last dates and reopened lifecycle",
+    "Obtain exact sanitized source export and isolated connected acceptance"
+  ],
+  "limitations": [
+    "No actual site scores, source export, native cloud execution, provider calls or production changes",
+    "Slack excluded; no credentials, private IDs or customer data"
+  ]
+}
