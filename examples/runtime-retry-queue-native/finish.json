@@ -1,0 +1,85 @@
+{
+  "name": "Offline retry queue finish",
+  "id": "RetryNative00003",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "00000000-0000-4000-8000-000000000801"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\"job\":\"job-a\",\"lease\":\"lease-a\",\"at\":\"2026-12-30T10:00:01.000Z\",\"kind\":\"failure\",\"error\":\"timeout\",\"outcome\":\"not_applied\",\"retryAfter\":0}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Seed fictional command",
+      "id": "00000000-0000-4000-8000-000000000802"
+    },
+    {
+      "name": "Settle leased job",
+      "id": "00000000-0000-4000-8000-000000000803",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT retry_lab.api_finish($1::text,$2::text,$3::timestamptz,$4::text,NULLIF($5::text,'none'),NULLIF($6::text,'none'),$7::integer) AS result",
+        "options": {
+          "queryReplacement": "={{ [$json.job, $json.lease, $json.at, $json.kind, $json.error, $json.outcome, $json.retryAfter] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "RetryWorker00001",
+          "name": "Fixture queue worker A"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed fictional command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed fictional command": {
+      "main": [
+        [
+          {
+            "node": "Settle leased job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
