@@ -1,0 +1,35 @@
+# Disposable read-only laboratory edge; NOT a production editor proxy.
+events {}
+http {
+  access_log off;
+  server_tokens off;
+  server {
+    listen 8443 ssl;
+    server_name localhost;
+    ssl_certificate /lab-tls/server.crt;
+    ssl_certificate_key /lab-tls/server.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    auth_basic "Fixture security lab";
+    auth_basic_user_file /lab-tls/htpasswd;
+    location = /healthz {
+      if ($request_method != GET) { return 405; }
+      proxy_set_header Authorization "";
+      proxy_set_header Host localhost;
+      proxy_set_header X-Forwarded-Host localhost;
+      proxy_set_header X-Forwarded-Proto https;
+      proxy_set_header X-Forwarded-For $remote_addr;
+      proxy_pass http://__UPSTREAM__:5678;
+    }
+    location = /rest/workflows {
+      if ($request_method != GET) { return 405; }
+      proxy_set_header Authorization "";
+      proxy_set_header Cookie "";
+      proxy_set_header Host localhost;
+      proxy_set_header X-Forwarded-Host localhost;
+      proxy_set_header X-Forwarded-Proto https;
+      proxy_set_header X-Forwarded-For $remote_addr;
+      proxy_pass http://__UPSTREAM__:5678;
+    }
+    location / { return 404; }
+  }
+}
