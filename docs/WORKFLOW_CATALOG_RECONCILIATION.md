@@ -271,3 +271,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## Master Traffic Orchestrator source revision — 30 December 2026
 
 **WF-01 Master Traffic Orchestrator** is covered by [Project 19](../workflows/19-master-traffic-orchestrator/README.md). [Rendered source graph comparison](evidence/2026-12-30/master-traffic-orchestrator-source-review.json) confirms sequential routing in the unpublished cloud editor differs from repository fan-out/merge and explicit active-input gate. No saved executions visible. Exact source export and native acceptance remain pending; no duplicate project or production change.
+
+## SEO master orchestrator detail — 30 December 2026
+
+**SEO - Master Orchestrator - 320 Websites** is already represented by [Project 29](../examples/seo-audit-orchestration-rehearsal/README.md), an independent illustrative rehearsal. [New source-control evidence](evidence/2026-12-30/seo-master-orchestrator-source-controls.json) verifies actual selected configuration and test-cap logic, with seven isolated predicate checks. Original source and child exports remain pending; no duplicate project added or live audit claimed.

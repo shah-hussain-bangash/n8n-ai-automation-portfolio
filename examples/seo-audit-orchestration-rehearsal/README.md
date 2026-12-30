@@ -25,3 +25,9 @@ Run `node test-orchestration.mjs` from this folder to execute the exact exported
 ### Native n8n execution evidence
 
 [Successful native rehearsal](../../docs/evidence/2026-12-29/seo-analytics-native-n8n.json) verified the inactive round-trip import and one terminal execution in a temporary seeded copy preserving the exact Code-node parameters: 320 fictional sites in 16 batches with one isolated error. The source fingerprint was verified against main. This is synthetic, isolated n8n 2.50.6 evidence only, not an original source export or connected production validation.
+
+## Cloud configuration review — 30 December 2026
+
+[Source controls and findings](../../docs/evidence/2026-12-30/seo-master-orchestrator-source-controls.json) · [Local synthetic predicate regression](source-predicate-regression.mjs).
+
+The unpublished cloud design has no visible saved executions. The actual configuration sets batch size 5 and test mode true; the filter limits valid sites to two but returns all invalid active rows for error handling and counts all active rows as planned. The independent example uses different counting and exclusion rules. Seven synthetic checks reproduce selected source behavior; these are not native executions of the cloud source. The cloud code's URL scheme checks, typed property fields, duplicate identity, UTC date windows and run tally isolation require connected acceptance. Run the new offline script with `node source-predicate-regression.mjs`. No production or external-provider changes.

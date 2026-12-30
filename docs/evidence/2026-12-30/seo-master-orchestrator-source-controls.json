@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - Master Orchestrator - 320 Websites",
+  "portfolioProject": 29,
+  "method": "Read-only signed-in editor, rendered graph, selected visible code and execution history; synthetic Node reproduction of selected predicates",
+  "cloud": {
+    "publication": "Unpublished; publish disabled",
+    "savedExecutions": "No executions found",
+    "triggerLabel": "Schedule (Daily/Weekly/Monthly); actual schedule parameters not inspected",
+    "configuration": {
+      "run_type": "daily",
+      "batch_size": 5,
+      "crawl_limits": {
+        "daily": 20,
+        "weekly": 100,
+        "monthly": 500
+      },
+      "pagespeed_limit": 25,
+      "http_timeout_ms": 15000,
+      "max_retries": 3,
+      "test_mode": true,
+      "traffic_drop_threshold": 25,
+      "impression_drop_threshold": 30,
+      "ranking_drop_threshold": 3,
+      "critical_score_threshold": 50
+    },
+    "routing": [
+      "Schedule",
+      "Initialize Run & Config",
+      "Load Website Config",
+      "Filter Active & Validate Config",
+      "Config Valid?",
+      "Loop Over Websites",
+      "Run Website Health",
+      "Run Technical Audit",
+      "Run On-Page Audit",
+      "Run GSC Audit",
+      "Run GA4 Audit",
+      "Run Content & Keyword Audit",
+      "Run PageSpeed Audit",
+      "Run Scoring & Change Detection",
+      "Assemble Audit Summary",
+      "Run AI Analysis",
+      "Run Database Storage",
+      "Build Alert Payload & Tally",
+      "Send Per-Site Alerts",
+      "Loop Over Websites"
+    ],
+    "otherBranches": [
+      "Config Valid? → Log Config Error",
+      "Loop Over Websites → Build Portfolio Summary → Send Portfolio Report"
+    ],
+    "testCap": "Observed valid.slice(0,2) only in test mode, followed by valid.concat(invalid); all active rows counted planned, all invalid active rows retained for config error branch",
+    "urlValidation": "new URL checks hostname presence and dot, not protocol; no explicit duplicate handling in inspected filter",
+    "propertyValidation": "Enabled GSC/GA4 property check invokes trim on truthy value; non-string input can throw",
+    "dateWindow": "UTC ISO date strings from now and now minus 28 days; actual property reporting semantics not verified",
+    "tally": "Global workflow static data initialized with run_id and counters; overlapping-run isolation not established",
+    "failureHandling": "Design note claims onError=continue; settings of each child not verified",
+    "sideEffects": "Graph has database storage and reporting/alert stages; read-only website checks do not prove absence of reporting writes or external delivery"
+  },
+  "localRegression": {
+    "script": "examples/seo-audit-orchestration-rehearsal/source-predicate-regression.mjs",
+    "passed": 7,
+    "failed": 0,
+    "scope": "Offline synthetic reproduction of selection and URL/date/type predicates only",
+    "checks": [
+      "two valid and three invalid selected from seven active rows in test mode",
+      "all four valid rows selected in full mode",
+      "selection does not deduplicate duplicate IDs",
+      "FTP accepted by dotted-host predicate",
+      "HTTPS accepted",
+      "numeric trim throws TypeError",
+      "UTC date differs from Dubai date in early local hours"
+    ]
+  },
+  "comparison": {
+    "existingExample": "Independent inactive manual fixture; 14 local checks and native rehearsal including 320 synthetic rows in sixteen batches; different batch size and validation mechanics. No source-equivalence claim.",
+    "priorNativeEvidence": "docs/evidence/2026-12-29/seo-analytics-native-n8n.json"
+  },
+  "acceptance": [
+    "Require explicit HTTP(S) and site identity validation; normalize field types",
+    "Define eligible, deferred, invalid and processed counts separately",
+    "Check actual loop node batch expression and all child error settings",
+    "Confirm UTC/property/Dubai date semantics and finalized coverage",
+    "Test run-local tally or overlapping-run isolation",
+    "Verify complete exact sanitized source revision and child mappings; isolated connected acceptance before activation"
+  ],
+  "limitations": [
+    "No original source export; selected source code only",
+    "No n8n execution, actual site audits or external requests",
+    "No production changes, schedule changes or activation",
+    "Slack excluded; private IDs, credentials and customer data omitted"
+  ]
+}

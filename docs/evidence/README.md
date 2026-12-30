@@ -337,3 +337,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Master traffic orchestrator cloud revision — 30 December 2026
 
 [Sanitized graph comparison](2026-12-30/master-traffic-orchestrator-source-review.json). **WF-01 Master Traffic Orchestrator** is unpublished with no visible saved executions. Its rendered cloud chain calls five collectors sequentially; the inactive repository JSON fans out to five collectors and merges, with an explicit active-input gate. The cloud status code and actual behavior were not established. Existing five integrated fixture passes apply only to the uploaded suite, not the differing cloud graph. No original export, provider call, execution or production change; Slack excluded.
+
+## SEO master orchestrator source controls — 30 December 2026
+
+[Sanitized source review](2026-12-30/seo-master-orchestrator-source-controls.json) · [Seven local predicate checks](../../examples/seo-audit-orchestration-rehearsal/source-predicate-regression.mjs). **SEO - Master Orchestrator - 320 Websites** remains unpublished with no saved executions visible. Configuration sets batch size 5, test mode true; filter caps valid rows at two but retains all invalid rows. Local synthetic checks reproduce a permissive protocol predicate, duplicate selection, numeric trim failure and timezone boundary, plus selection behavior. Global static tally and child error settings require acceptance. Existing 320-site fixture evidence is independent; no live audit, provider call or production change.
