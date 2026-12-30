@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DIR=ROOT/"examples/runtime-audit-outbox-native"
 PG="postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93"
 N8N="n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9"
+BASELINE="n8nio/n8n@sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df"
 ENV=dict(HOME="/data",N8N_USER_FOLDER="/data",DB_TYPE="sqlite",N8N_DIAGNOSTICS_ENABLED="false",
  N8N_VERSION_NOTIFICATIONS_ENABLED="false",N8N_TEMPLATES_ENABLED="false",N8N_RUNNERS_ENABLED="true",
  N8N_RUNNERS_MODE="internal",NODE_FUNCTION_ALLOW_BUILTIN="",NODE_FUNCTION_ALLOW_EXTERNAL="",
@@ -47,10 +48,10 @@ def main():
     def denied(role,sql):
         r=admin("SET ROLE "+role+"; "+sql,ok=False)
         return r.returncode!=0 and "permission denied" in r.stderr.decode()
-    def cli(folder,*args):
+    def cli(folder,*args,image=N8N):
         ea=[x for k,v in ENV.items() for x in ("-e",k+"="+v)]
         r=docker("run","--rm","--pull","never","--network",net,"--cap-drop","ALL","--security-opt","no-new-privileges",
-                 "--user",f"{os.getuid()}:{os.getgid()}","--mount",f"type=bind,source={folder},target=/data",*ea,N8N,*args,ok=False)
+                 "--user",f"{os.getuid()}:{os.getgid()}","--mount",f"type=bind,source={folder},target=/data",*ea,image,*args,ok=False)
         if r.returncode:
             report["failed_cli_command"]=args[0]
             report["cli_exit_code"]=r.returncode
@@ -112,7 +113,8 @@ def main():
                            "data":{"host":server,"port":5432,"database":"postgres","user":role,"password":pw,"ssl":"disable","allowUnauthorizedCerts":False,"maxConnections":2}} for role,pw in passwords.items()]
             file=folder/"creds.json";file.write_text(json.dumps(credentials));file.chmod(0o600)
             stage="native credential import"
-            cli(folder,"import:credentials","--input=/data/creds.json");file.unlink()
+            cli(folder,"import:credentials","--input=/data/creds.json",image=BASELINE);file.unlink()
+            report["credential_bootstrap_image"]=BASELINE
             for i,w in enumerate(workflows):
                 assert w["active"] is False and not w.get("pinData")
                 assert all(n["type"] in ("n8n-nodes-base.manualTrigger","n8n-nodes-base.code","n8n-nodes-base.postgres") for n in w["nodes"])

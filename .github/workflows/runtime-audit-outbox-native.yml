@@ -18,6 +18,7 @@ jobs:
           persist-credentials: false
       - name: Pull exact official images
         run: |
+          docker pull n8nio/n8n@sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df
           docker pull postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
           docker pull n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9
       - name: Execute isolated native connector and role rehearsal
