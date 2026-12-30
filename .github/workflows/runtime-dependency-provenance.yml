@@ -1,0 +1,36 @@
+name: Official runtime dependency provenance
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/runtime-dependency-provenance.yml'
+      - 'scripts/inspect_runtime_dependency_provenance.cjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trace-manifests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Pull exact scanned candidate digest
+        run: docker pull --platform linux/amd64 n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9
+      - name: Inspect manifest provenance without loading package code or enabling network
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/provenance"
+          docker run --rm --pull never --network none --cap-drop ALL --security-opt no-new-privileges --read-only --entrypoint node -i n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9 < scripts/inspect_runtime_dependency_provenance.cjs | tee "$RUNNER_TEMP/provenance/provenance.json"
+      - name: Retain manifest evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: official-runtime-dependency-provenance
+          path: ${{ runner.temp }}/provenance/provenance.json
+          if-no-files-found: error
+          retention-days: 7
