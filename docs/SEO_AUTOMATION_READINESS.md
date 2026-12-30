@@ -88,3 +88,7 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 ## Native atomic storage planning rehearsal
 
 [Verified native evidence](evidence/2026-12-30/seo-atomic-storage-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52705988509). 14/14 checks (one inactive import and thirteen executions), 98 terminal assertions, plus independent 27/27 Code-node and 29/29 SQLite checks repeated on the hosted runner. No external database, real writes by n8n or production changes.
+
+## Coverage-aware reporting and error candidate
+
+[Inactive candidate](../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md) · [52/52 local checks](evidence/2026-12-30/seo-coverage-reporting-candidate.json). Project 38 independent candidate: reconcile expected scope, distinguish health and coverage, suppress test notifications across modes, retain unresolved P0, deduplicate normalized event identities without claiming durable persistence. Native and connected acceptance pending.

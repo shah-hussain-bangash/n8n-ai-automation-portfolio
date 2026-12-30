@@ -125,3 +125,5 @@ No production workflows, schedules or provider quotas were changed during the au
 [Atomic SEO storage candidate](../examples/advisory-storage-contract/atomic-storage-candidate/README.md): [27/27 validator and 29/29 SQLite checks](evidence/2026-12-30/seo-atomic-storage-candidate.json). Native rehearsal recorded below; no connected PostgreSQL or production change.
 
 [Verified native evidence](evidence/2026-12-30/seo-atomic-storage-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52705988509). 14/14 checks (one inactive import and thirteen executions), 98 terminal assertions, plus independent 27/27 Code-node and 29/29 SQLite checks repeated on the hosted runner. No external database, real writes by n8n or production changes.
+
+[Coverage-aware SEO reporting and error candidate](../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md): [52/52 local checks](evidence/2026-12-30/seo-coverage-reporting-candidate.json). No native candidate execution, notification, logging or production change.

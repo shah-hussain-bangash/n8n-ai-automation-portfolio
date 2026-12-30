@@ -24,6 +24,8 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **Atomic SEO storage candidate (Project 37):** [Inactive validation workflow and SQLite reference](examples/advisory-storage-contract/atomic-storage-candidate/README.md) · [27/27 Code-node and 29/29 SQLite checks](docs/evidence/2026-12-30/seo-atomic-storage-candidate.json). Six-table atomic transaction and exact replay/reconciliation; no production database; native planning rehearsal documented below.
 
+**Coverage-aware SEO reporting and error candidate (Project 38):** [Inactive workflow and setup](examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md) · [52/52 local checks](docs/evidence/2026-12-30/seo-coverage-reporting-candidate.json). Scope reconciliation, P0 review, strict synthetic event replay/grouping, and all-mode test suppression. No notification or logging integration; native candidate testing pending.
+
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Portfolio video

@@ -1,0 +1,71 @@
+{
+  "name": "Offline SEO coverage-aware reporting and error candidate",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000801",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Synthetic report and errors only.\nreturn [{json:{\n  \"runId\": \"fixture-run-a\",\n  \"mode\": \"digest\",\n  \"testMode\": true,\n  \"emailEnabled\": true,\n  \"expectedSiteIds\": [\n    \"fixture-site-a\",\n    \"fixture-site-b\",\n    \"fixture-site-c\"\n  ],\n  \"sites\": [\n    {\n      \"siteId\": \"fixture-site-a\",\n      \"status\": \"complete\",\n      \"score\": 72,\n      \"issues\": [\n        {\n          \"issueId\": \"fixture-issue-a\",\n          \"evidenceId\": \"fixture-e-a\",\n          \"severity\": \"P0\",\n          \"lifecycle\": \"worsened\",\n          \"important\": true\n        },\n        {\n          \"issueId\": \"fixture-issue-b\",\n          \"evidenceId\": \"fixture-e-b\",\n          \"severity\": \"P2\",\n          \"lifecycle\": \"resolved_explicit_recheck\",\n          \"important\": false\n        }\n      ],\n      \"anomalies\": [\n        {\n          \"anomalyId\": \"fixture-anomaly-a\",\n          \"evidenceId\": \"fixture-e-c\",\n          \"severity\": \"P1\",\n          \"lifecycle\": \"new\",\n          \"important\": true\n        }\n      ]\n    },\n    {\n      \"siteId\": \"fixture-site-b\",\n      \"status\": \"failed\",\n      \"score\": null,\n      \"issues\": [],\n      \"anomalies\": []\n    }\n  ],\n  \"errors\": [\n    {\n      \"eventId\": \"fixture-event-a\",\n      \"siteId\": \"fixture-site-b\",\n      \"runId\": \"fixture-run-a\",\n      \"stage\": \"health\",\n      \"kind\": \"http\",\n      \"url\": \"https://report-fixture.invalid/page-a\",\n      \"httpStatus\": 503,\n      \"retryCount\": 1,\n      \"occurredAt\": \"2026-12-30T06:00:00Z\",\n      \"rawMessage\": \"fixture-secret-marker\"\n    },\n    {\n      \"eventId\": \"fixture-event-b\",\n      \"siteId\": \"fixture-site-b\",\n      \"runId\": \"fixture-run-a\",\n      \"stage\": \"health\",\n      \"kind\": \"http\",\n      \"url\": \"https://report-fixture.invalid/page-a\",\n      \"httpStatus\": 503,\n      \"retryCount\": 2,\n      \"occurredAt\": \"2026-12-30T06:03:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "00000000-0000-4000-8000-000000000802",
+      "name": "Seed synthetic report and errors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first()?.json;\nconst base={policy:'fixture-report-v1',fixtureOnly:true,reviewOnly:true,sendEnabled:false,writeEnabled:false,providerRequests:0};\nconst fail=reason=>[{json:{...base,status:'invalid_input',reason,report:null,alerts:[],errors:[]}}];\nconst obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);\nconst exact=(v,keys)=>obj(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));\nconst id=v=>typeof v==='string'&&/^fixture-[a-z0-9-]{1,64}$/.test(v);\nconst url=v=>typeof v==='string'&&v.length<=300&&/^https:\\/\\/report-fixture\\.invalid\\/(?:[a-zA-Z0-9_-]+\\/)*[a-zA-Z0-9_-]*$/.test(v);\nconst priority=['P0','P1','P2','P3','P4'];\nconst life=['new','worsened','existing','reopened','resolved_explicit_recheck','not_rechecked'];\nconst unique=(a,key)=>new Set(a.map(key)).size===a.length;\nconst date=v=>typeof v==='string'&&/^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().replace('.000Z','Z')===v;\nconst keySort=(a,b)=>a<b?-1:a>b?1:0;\nif(!exact(x,['runId','mode','testMode','emailEnabled','expectedSiteIds','sites','errors'])||!id(x.runId)||!['alert','digest','portfolio'].includes(x.mode)||typeof x.testMode!=='boolean'||typeof x.emailEnabled!=='boolean'||!Array.isArray(x.expectedSiteIds)||!x.expectedSiteIds.length||x.expectedSiteIds.length>100||!x.expectedSiteIds.every(id)||!unique(x.expectedSiteIds,v=>v)||!Array.isArray(x.sites)||x.sites.length>100||!Array.isArray(x.errors)||x.errors.length>200)return fail('envelope or scope');\nconst expected=new Set(x.expectedSiteIds),observed=new Map(),alerts=[],criticalReview=[];\nconst validFinding=(r,k)=>exact(r,[k,'evidenceId','severity','lifecycle','important'])&&id(r[k])&&id(r.evidenceId)&&priority.includes(r.severity)&&life.includes(r.lifecycle)&&typeof r.important==='boolean';\nfor(const s of x.sites){\n if(!exact(s,['siteId','status','score','issues','anomalies'])||!expected.has(s.siteId)||observed.has(s.siteId)||!['complete','partial','failed','unavailable'].includes(s.status)||!(s.score===null||(s.status==='complete'&&typeof s.score==='number'&&Number.isFinite(s.score)&&s.score>=0&&s.score<=100))||!Array.isArray(s.issues)||!Array.isArray(s.anomalies)||s.issues.length>100||s.anomalies.length>100||(!['complete','partial'].includes(s.status)&&(s.issues.length||s.anomalies.length)))return fail('site outcome contract');\n if(!s.issues.every(r=>validFinding(r,'issueId'))||!s.anomalies.every(r=>validFinding(r,'anomalyId'))||!unique(s.issues,r=>r.issueId)||!unique(s.anomalies,r=>r.anomalyId))return fail('finding contract');\n observed.set(s.siteId,s);\n for(const [type,arr,k] of [['issue',s.issues,'issueId'],['anomaly',s.anomalies,'anomalyId']]){\n  for(const r of arr){\n   const row={siteId:s.siteId,type,findingId:r[k],evidenceId:r.evidenceId,severity:r.severity,lifecycle:r.lifecycle};\n   if(r.severity==='P0'&&r.lifecycle!=='resolved_explicit_recheck')criticalReview.push(row);\n   if(['new','worsened','reopened'].includes(r.lifecycle)&&(r.severity==='P0'||(r.severity==='P1'&&r.important)))alerts.push(row);\n  }\n }\n}\nconst stages=['health','crawl','search','analytics','performance','storage','reporting','orchestrator'];\nconst kinds=['http','auth','timeout','rate_limit','downtime','config','storage','unknown'];\nconst events=new Map(),groups=new Map();\nlet replays=0;\nfor(const r of x.errors){\n if(!obj(r)||!id(r.eventId)||!expected.has(r.siteId)||r.runId!==x.runId||!stages.includes(r.stage)||!kinds.includes(r.kind)||!url(r.url)||!(r.httpStatus===null||(Number.isInteger(r.httpStatus)&&r.httpStatus>=100&&r.httpStatus<=599))||!Number.isInteger(r.retryCount)||r.retryCount<0||r.retryCount>10||!date(r.occurredAt))return fail('error contract');\n // Normalize only allowlisted fields. No raw errors, headers, stacks or arbitrary metadata.\n const event={eventId:r.eventId,siteId:r.siteId,runId:r.runId,stage:r.stage,kind:r.kind,url:r.url,httpStatus:r.httpStatus,retryCount:r.retryCount,occurredAt:r.occurredAt};\n const serialized=JSON.stringify(event);\n if(events.has(event.eventId)){if(events.get(event.eventId)!==serialized)return fail('conflicting event replay');replays++;continue;}\n events.set(event.eventId,serialized);\n // Downtime and auth/config/storage failures outrank transient status classification.\n const severity=r.kind==='downtime'?'P0':(['auth','config','storage'].includes(r.kind)||[401,403].includes(r.httpStatus)||(r.httpStatus!==null&&r.httpStatus>=500))?'P1':(['timeout','rate_limit'].includes(r.kind)||[408,429].includes(r.httpStatus))?'P3':'P2';\n const groupKey=JSON.stringify([r.siteId,r.runId,r.stage,r.kind,r.url,r.httpStatus]);\n const existing=groups.get(groupKey)??{groupKey,siteId:r.siteId,runId:r.runId,stage:r.stage,kind:r.kind,url:r.url,httpStatus:r.httpStatus,severity,occurrences:0,firstSeen:r.occurredAt,lastSeen:r.occurredAt,maxRetryCount:0,eventIds:[]};\n existing.occurrences++;existing.firstSeen=r.occurredAt<existing.firstSeen?r.occurredAt:existing.firstSeen;existing.lastSeen=r.occurredAt>existing.lastSeen?r.occurredAt:existing.lastSeen;existing.maxRetryCount=Math.max(existing.maxRetryCount,r.retryCount);existing.eventIds.push(r.eventId);groups.set(groupKey,existing);\n}\nconst errors=[...groups.values()].map(g=>({...g,eventIds:g.eventIds.sort(keySort)})).sort((a,b)=>keySort(a.groupKey,b.groupKey));\nfor(const g of errors)if(['P0','P1'].includes(g.severity))alerts.push({siteId:g.siteId,type:'error',groupKey:g.groupKey,severity:g.severity,occurrences:g.occurrences});\nfor(const g of errors)if(g.severity==='P0')criticalReview.push({siteId:g.siteId,type:'error',groupKey:g.groupKey,severity:g.severity,occurrences:g.occurrences});\nconst sortAlert=(a,b)=>priority.indexOf(a.severity)-priority.indexOf(b.severity)||keySort(JSON.stringify([a.siteId,a.type,a.findingId??a.groupKey]),JSON.stringify([b.siteId,b.type,b.findingId??b.groupKey]));\nalerts.sort(sortAlert);criticalReview.sort(sortAlert);\nconst counters={complete:0,partial:0,failed:0,unavailable:0,missing:0},scores=[];let newIssues=0,resolvedIssues=0,notRechecked=0;\nconst siteOutcomes=[...expected].sort(keySort).map(siteId=>{\n const s=observed.get(siteId);if(!s){counters.missing++;return {siteId,status:'missing',score:null};}\n counters[s.status]++;if(s.status==='complete'&&s.score!==null)scores.push(s.score);\n for(const r of s.issues){if(r.lifecycle==='new')newIssues++;if(r.lifecycle==='resolved_explicit_recheck')resolvedIssues++;if(r.lifecycle==='not_rechecked')notRechecked++;}\n return {siteId,status:s.status,score:s.score};\n});\nconst full=counters.complete===expected.size;\nconst status=full?'complete_coverage':counters.failed===expected.size?'all_failed':'incomplete_coverage';\nconst healthStatus=criticalReview.length?'critical_review':counters.failed||errors.some(g=>g.severity==='P1')?'failure_review':!full||alerts.length||errors.length?'warning_review':'no_reported_alerts';\nconst report={runId:x.runId,mode:x.mode,healthStatus,siteCount:expected.size,observedSiteCount:observed.size,counters,siteOutcomes,scoreCoverage:scores.length,reportedScoreMean:scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length*100)/100:null,portfolioScore:full&&scores.length===expected.size&&criticalReview.length===0?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length*100)/100:null,observedNewIssues:newIssues,observedResolvedIssues:resolvedIssues,observedNotRechecked:notRechecked,errorEventCount:events.size,duplicateReplayCount:replays,errorGroupCount:errors.length};\nconst draftStatus=x.testMode?'test_suppressed':!x.emailEnabled?'channel_disabled':x.mode==='alert'&&!alerts.length?'no_alert_candidates':'review_required';\nreturn [{json:{...base,status,report,alerts,criticalReview,errors,draftStatus,automaticRetries:0,notificationDelivery:'not_attempted',logPersistence:'not_attempted'}}];"
+      },
+      "id": "00000000-0000-4000-8000-000000000803",
+      "name": "Reconcile reporting and error evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed synthetic report and errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed synthetic report and errors": {
+      "main": [
+        [
+          {
+            "node": "Reconcile reporting and error evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

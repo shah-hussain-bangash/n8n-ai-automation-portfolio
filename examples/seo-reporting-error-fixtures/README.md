@@ -34,3 +34,7 @@ Run `node test-fixtures.mjs` to execute the actual Code-node text with mocked in
 ## Cloud reporting source controls — 30 December 2026
 
 [Sanitized source observations](../../docs/evidence/2026-12-30/seo-reporting-source-controls.json) · [Synthetic predicate regression](reporting-source-predicate-regression.mjs). Selected cloud formatter and email gates show status-based P0/P1 issue filtering, major anomalies without status gate and digest counters supplied by upstream inputs. Test-mode email suppression applies only to portfolio mode, unlike this independent example. Run `node reporting-source-predicate-regression.mjs` for fourteen synthetic checks including expected gap cases. Neither native execution nor actual delivery verified; no production changes.
+
+## Coverage-aware reporting and error candidate — 30 December 2026
+
+[Inactive candidate](coverage-reporting-candidate/README.md) · [52/52 local checks](../../docs/evidence/2026-12-30/seo-coverage-reporting-candidate.json). Derived scope counts, severity separate from coverage, P0 review, all-mode test suppression, normalized event identity and group metadata. No actual notification, retry, persistence or native candidate execution.

@@ -449,3 +449,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native atomic SEO storage rehearsal — 30 December 2026
 
 [Permanent evidence](2026-12-30/seo-atomic-storage-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52705988509). 14/14 native checks, 98 terminal assertions, independent 27/27 Code-node and 29/29 SQLite checks repeated in CI. Native candidate only validates plans; no real PostgreSQL connection, production change or SEO outcome.
+
+## Coverage-aware SEO reporting and error candidate — 30 December 2026
+
+[Permanent evidence](2026-12-30/seo-coverage-reporting-candidate.json) · [Inactive example](../../examples/seo-reporting-error-fixtures/coverage-reporting-candidate/README.md). 52/52 exact Code-node local checks on synthetic data, coverage reconciliation, lifecycle and P0 review, all-mode test suppression, event replay/grouping. No native candidate execution, actual notification, logging or SEO outcome.
