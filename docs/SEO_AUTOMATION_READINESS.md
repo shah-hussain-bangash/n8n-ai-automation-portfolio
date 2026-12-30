@@ -72,3 +72,7 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 ## Native evidence-based scoring and lifecycle rehearsal
 
 [Verified native evidence](evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52703583392). 13/13 checks (one inactive import plus twelve executions), 54 terminal assertions; source fingerprint matches the 40 local checks. No live scores, actual issue resolution, persisted history or production change. Connected acceptance remains open.
+
+## Strict SEO advisory candidate
+
+[Inactive candidate](../examples/advisory-storage-contract/strict-advisory-candidate/README.md) · [48/48 local checks](evidence/2026-12-30/seo-strict-advisory-candidate.json). Independent Project 37 reference, with bounded synthetic evidence, exact response schema, request/evidence linkage, independent P0 review and explicit non-execution. No model calls or real recommendations. Native and connected acceptance remain pending.

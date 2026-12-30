@@ -20,6 +20,8 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **SEO scoring candidate:** [40/40 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-evidence-lifecycle-candidate.json) for [inactive evidence-based scoring and issue lifecycle](examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/README.md). [13/13 isolated native checks](docs/evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json) with 54 terminal assertions. No actual site score or connected acceptance.
 
+**Strict SEO advisory candidate (Project 37):** [Inactive workflow and setup](examples/advisory-storage-contract/strict-advisory-candidate/README.md) · [48/48 local checks](docs/evidence/2026-12-30/seo-strict-advisory-candidate.json). Evidence-bound structured recommendations, bounded synthetic prompt/response, deterministic P0 review, and no execution/publishing authority. No real model calls; native acceptance pending.
+
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
 ## Portfolio video

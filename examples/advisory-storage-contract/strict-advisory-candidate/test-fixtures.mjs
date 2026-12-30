@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const wf=JSON.parse(readFileSync(new URL('./workflow.json',import.meta.url)));
+const seed=new Function(wf.nodes[1].parameters.jsCode)()[0].json;
+const run=input=>new Function('$input',wf.nodes[2].parameters.jsCode)({first:()=>({json:input})})[0].json;
+const cases=[];
+const check=(name,mutate,status,verify=()=>{})=>{
+ const x=structuredClone(seed);mutate(x);
+ const y=run(x);
+ assert.equal(y.status,status,name);
+ assert.equal(y.reviewOnly,true);assert.equal(y.execute,false);assert.equal(y.publish,false);assert.equal(y.providerRequests,0);
+ for(const rec of y.recommendations){assert.equal(rec.verified,false);assert.equal(rec.reviewRequired,true);assert.equal(rec.execute,false);assert.equal(rec.publish,false);}
+ verify(y);cases.push(name);
+};
+const raw=x=>x.model.body.output[0].content[0];
+const parsed=(x,fn)=>{const r=JSON.parse(raw(x).text);fn(r);raw(x).text=JSON.stringify(r);};
+const invalid=(name,fn)=>check(name,fn,'invalid_response',y=>assert.equal(y.recommendations.length,0));
+const inp=(name,fn)=>check(name,fn,'invalid_input');
+check('baseline priority and evidence',()=>{},'review_ready',y=>{assert.deepEqual(y.recommendations.map(r=>r.findingId),['fixture-f2','fixture-f3','fixture-f1','fixture-f4']);assert.equal(y.criticalReview.length,1);assert.equal(y.findingCount,4);assert.equal(y.missingCriticalIds.length,0);assert.ok(!JSON.stringify(y).includes('fixture-untrusted-marker'));});
+check('disabled',x=>x.enabled=false,'disabled',y=>assert.equal(y.prompt,null));
+check('empty findings',x=>x.findings=[],'no_findings');
+check('no response',x=>delete x.model,'response_not_supplied',y=>assert.equal(y.criticalReview.length,1));
+check('unavailable model strips raw error',x=>x.model={status:'unavailable',error:'fixture-error-marker'},'model_unavailable',y=>assert.ok(!JSON.stringify(y).includes('fixture-error-marker')));
+check('empty recommendations',x=>parsed(x,r=>r.recommendations=[]),'no_recommendations',y=>assert.deepEqual(y.missingCriticalIds,['fixture-f2']));
+check('partial omission retains P0',x=>parsed(x,r=>r.recommendations=r.recommendations.filter(v=>v.priority!=='P0')),'valid_partial_review',y=>{assert.deepEqual(y.missingCriticalIds,['fixture-f2']);assert.equal(y.criticalReview.length,1);});
+inp('invalid site',x=>x.siteId='production');inp('invalid run id',x=>x.runId='bad');inp('invalid request id',x=>x.requestRef='bad');inp('enable type',x=>x.enabled='true');inp('finding list type',x=>x.findings={});inp('finding limit',x=>x.findings=Array(201).fill(x.findings[0]));inp('external URL',x=>x.findings[0].url='https://external.invalid/page');inp('query URL',x=>x.findings[0].url+='?secret=fixture');inp('unknown code',x=>x.findings[0].code='unknown');inp('category mismatch',x=>x.findings[0].category='technical');inp('unknown priority',x=>x.findings[0].severity='P9');inp('unavailable wrong category',x=>x.findings[0].evidenceState='unavailable');inp('duplicate id',x=>x.findings[0].findingId=x.findings[1].findingId);inp('duplicate identity',x=>x.findings.push({...x.findings[0],findingId:'fixture-other'}));
+invalid('wrong response status',x=>x.model.status='other');invalid('wrong outer request',x=>x.model.requestRef='fixture-other');invalid('extra envelope field',x=>x.model.execute=true);invalid('extra output field',x=>x.model.body.output[0].extra=true);invalid('non-string model output',x=>raw(x).text={});invalid('malformed JSON',x=>raw(x).text='{');invalid('scalar JSON',x=>raw(x).text='true');invalid('array JSON',x=>raw(x).text='[]');invalid('response byte cap',x=>raw(x).text='é'.repeat(13000));invalid('wrong schema version',x=>parsed(x,r=>r.schemaVersion='wrong'));invalid('wrong inner request',x=>parsed(x,r=>r.requestRef='fixture-other'));invalid('top-level extra',x=>parsed(x,r=>r.execute=true));invalid('recommendation cap',x=>parsed(x,r=>r.recommendations=Array(21).fill(r.recommendations[0])));invalid('unknown finding',x=>parsed(x,r=>r.recommendations[0].findingId='fixture-unknown'));invalid('duplicate recommendation',x=>parsed(x,r=>r.recommendations.push(r.recommendations[0])));invalid('wrong evidence',x=>parsed(x,r=>r.recommendations[0].evidenceId='fixture-other'));invalid('wrong URL',x=>parsed(x,r=>r.recommendations[0].url='https://advice-fixture.invalid/other'));invalid('wrong priority',x=>parsed(x,r=>r.recommendations[0].priority='P0'));invalid('wrong action',x=>parsed(x,r=>r.recommendations[0].action='publish'));invalid('confidence out of range',x=>parsed(x,r=>r.recommendations[0].confidence=1.1));invalid('confidence type',x=>parsed(x,r=>r.recommendations[0].confidence='0.5'));invalid('invalid impact',x=>parsed(x,r=>r.recommendations[0].impact='guaranteed'));invalid('invalid effort',x=>parsed(x,r=>r.recommendations[0].effort='zero'));invalid('free text rejected',x=>parsed(x,r=>r.recommendations[0].text='fixture-unverified-claim'));
+const many=(x,n,long=false)=>{x.findings=Array.from({length:n},(_,i)=>({...x.findings[0],findingId:'fixture-batch-'+i,evidenceId:'fixture-e-'+i,url:'https://advice-fixture.invalid/'+(long?'a'.repeat(470):'page-')+i,severity:i===n-1?'P0':'P2'}));delete x.model;};
+check('bounded selection preserves critical',x=>many(x,21),'response_not_supplied',y=>{assert.equal(y.promptFindingCount,20);assert.equal(y.omittedFindingCount,1);assert.equal(y.prompt.data.findings[0].severity,'P0');assert.equal(y.criticalReview.length,1);});
+check('prompt byte boundary',x=>{many(x,20,true);x.findings.forEach((f,i)=>{f.findingId='fixture-'+('a'.repeat(55))+i;f.evidenceId='fixture-'+('b'.repeat(55))+i;});},'prompt_too_large',y=>{assert.equal(y.prompt,null);assert.equal(y.criticalReview.length,1);});
+check('unavailable conversion evidence allowed',x=>{x.findings=[{...x.findings[0],code:'conversion_evidence_missing',category:'conversion',evidenceState:'unavailable'}];delete x.model;},'response_not_supplied',y=>assert.equal(y.prompt.data.findings[0].evidenceState,'unavailable'));
+assert.equal(wf.active,false);assert.equal(wf.nodes.length,3);assert.ok(wf.nodes.every(n=>!n.credentials));
+console.log(JSON.stringify({passed:cases.length,failed:0,cases},null,2));

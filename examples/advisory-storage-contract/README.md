@@ -43,3 +43,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ## Cloud storage source-control review — 30 December 2026
 
 [Sanitized evidence](../../docs/evidence/2026-12-30/seo-database-storage-source-controls.json) · [Synthetic source predicates](storage-source-predicate-regression.mjs). The unpublished source shows no saved executions. Three inspected write nodes use positional placeholders and explicit conflict keys but display Connect to Postgres. The graph has no invalid-input gate before writes; the final node returns all six table names and ok without checking write outcomes. Nine offline cases reproduce selected identity, deduplication, null and terminal status predicates. This is not SQL or cloud execution; the existing SQLite example is independent. Run `node storage-source-predicate-regression.mjs`. Verify all SQL bindings, exact schema, identity, transactions and per-table outcome reconciliation with isolated test credentials before any activation.
+
+## Strict advisory evidence candidate — 30 December 2026
+
+[Inactive candidate](strict-advisory-candidate/README.md) · [48/48 local checks](../../docs/evidence/2026-12-30/seo-strict-advisory-candidate.json). Evidence-bound synthetic recommendations, independent P0 review, exact response schema and byte caps. No real model, provider calls, publication or native candidate execution.
