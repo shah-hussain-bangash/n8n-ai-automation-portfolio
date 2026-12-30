@@ -1,0 +1,85 @@
+name: Isolated official n8n image comparison
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/runtime-image-comparison.yml'
+      - 'scripts/check_runtime_image_candidate.py'
+      - 'scripts/summarize_runtime_image_scan.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare-image-advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Obtain verified Trivy scanner and one advisory database snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/trivy-bin" "$RUNNER_TEMP/image-evidence"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/trivy.tgz" https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $RUNNER_TEMP/trivy.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/trivy.tgz" -C "$RUNNER_TEMP/trivy-bin" trivy
+          "$RUNNER_TEMP/trivy-bin/trivy" --version
+          "$RUNNER_TEMP/trivy-bin/trivy" image --download-db-only --cache-dir "$RUNNER_TEMP/trivy-cache"
+          cp "$RUNNER_TEMP/trivy-cache/db/metadata.json" "$RUNNER_TEMP/image-evidence/db-metadata.json"
+      - name: Scan the official baseline and candidate images with identical settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          for version in 2.50.6 3.7.7; do
+            tag="n8nio/n8n:$version"
+            docker pull --platform linux/amd64 "$tag"
+            digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$tag")
+            test -n "$digest"
+            echo "$digest" > "$RUNNER_TEMP/image-evidence/$version-digest.txt"
+            "$RUNNER_TEMP/trivy-bin/trivy" image --cache-dir "$RUNNER_TEMP/trivy-cache" --skip-db-update --offline-scan --image-src docker --scanners vuln --format json --output "$RUNNER_TEMP/image-evidence/$version.json" --exit-code 0 --timeout 7m "$digest"
+            docker image rm "$tag" || true
+          done
+      - name: Reconcile comparable counts and enforce candidate advisory gate
+        run: python3 scripts/summarize_runtime_image_scan.py "$RUNNER_TEMP/image-evidence"
+      - name: Retain scanner evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: official-n8n-image-scans
+          path: ${{ runner.temp }}/image-evidence/
+          if-no-files-found: error
+          retention-days: 7
+  candidate-native-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Pull candidate and identify immutable image digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull --platform linux/amd64 n8nio/n8n:3.7.7
+          digest=$(docker image inspect --format '{{index .RepoDigests 0}}' n8nio/n8n:3.7.7)
+          echo "CANDIDATE_IMAGE=$digest" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/image-native-evidence"
+          echo "$digest" > "$RUNNER_TEMP/image-native-evidence/digest.txt"
+      - name: Rehearse exact synthetic raw-report workflow under network isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check_runtime_image_candidate.py "$CANDIDATE_IMAGE" | tee "$RUNNER_TEMP/image-native-evidence/native.json"
+      - name: Retain native evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: official-n8n-candidate-native
+          path: ${{ runner.temp }}/image-native-evidence/
+          if-no-files-found: error
+          retention-days: 7
