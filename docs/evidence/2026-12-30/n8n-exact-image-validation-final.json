@@ -1,0 +1,569 @@
+{
+  "date": "2026-12-30",
+  "scope": "completed single-build exact-image synthetic compatibility and same-run final-filesystem scan",
+  "implementation_commit": "c168922a458e391c143be8886497246c253f97c4",
+  "original_run_id": 52727601487,
+  "original_job_id": 163188710531,
+  "original_run_conclusion": "failure",
+  "compatibility_step_conclusion": "success",
+  "security_gate_step_conclusion": "failure",
+  "positive_toolchain_control": "passed",
+  "negative_toolchain_control": "passed; official base rejected because npm was available",
+  "scan": {
+    "scope": "same-run final filesystem scans; no vulnerability exclusions or suppressions",
+    "scanner": "Trivy 0.77.0",
+    "db": {
+      "Version": 2,
+      "NextUpdate": "2026-12-31T07:18:06.207728722Z",
+      "UpdatedAt": "2026-12-30T07:18:06.20772929Z",
+      "DownloadedAt": "2026-12-30T10:08:43.984137303Z"
+    },
+    "official": {
+      "image_id": "sha256:689f92bd84f052f62afe0f51fb8308135c17fa77ac83831789a62f41ad0c1443",
+      "total": 23,
+      "counts": {
+        "UNKNOWN": 0,
+        "LOW": 3,
+        "MEDIUM": 14,
+        "HIGH": 6,
+        "CRITICAL": 0
+      },
+      "classes": [
+        "lang-pkgs",
+        "os-pkgs"
+      ],
+      "findings": [
+        {
+          "id": "CVE-2026-101915",
+          "package": "@grpc/grpc-js",
+          "installed": "1.14.5",
+          "severity": "LOW"
+        },
+        {
+          "id": "CVE-2026-137058",
+          "package": "cron-parser",
+          "installed": "4.9.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145158",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145166",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145167",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145158",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145166",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145167",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145168",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162207",
+          "package": "minimatch",
+          "installed": "11.0.12",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162207",
+          "package": "minimatch",
+          "installed": "11.0.12",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-133245",
+          "package": "parse5",
+          "installed": "7.3.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-144684",
+          "package": "postcss-selector-parser",
+          "installed": "7.1.6",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-127109",
+          "package": "promzard",
+          "installed": "3.0.1",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-137201",
+          "package": "semver",
+          "installed": "7.7.3",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162009",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162009",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-161970",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "LOW"
+        },
+        {
+          "id": "CVE-2026-161970",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "LOW"
+        }
+      ],
+      "promzard_findings": 1
+    },
+    "restricted": {
+      "image_id": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+      "total": 18,
+      "counts": {
+        "UNKNOWN": 0,
+        "LOW": 2,
+        "MEDIUM": 11,
+        "HIGH": 5,
+        "CRITICAL": 0
+      },
+      "classes": [
+        "lang-pkgs",
+        "os-pkgs"
+      ],
+      "findings": [
+        {
+          "id": "CVE-2026-101915",
+          "package": "@grpc/grpc-js",
+          "installed": "1.14.5",
+          "severity": "LOW"
+        },
+        {
+          "id": "CVE-2026-137058",
+          "package": "cron-parser",
+          "installed": "4.9.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145158",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145166",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145167",
+          "package": "domutils",
+          "installed": "2.8.0",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145164",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145165",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-145158",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145166",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145167",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-145168",
+          "package": "domutils",
+          "installed": "3.2.2",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162207",
+          "package": "minimatch",
+          "installed": "11.0.12",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-133245",
+          "package": "parse5",
+          "installed": "7.3.0",
+          "severity": "HIGH"
+        },
+        {
+          "id": "CVE-2026-137201",
+          "package": "semver",
+          "installed": "7.7.3",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-162009",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "MEDIUM"
+        },
+        {
+          "id": "CVE-2026-161970",
+          "package": "tar",
+          "installed": "8.1.6",
+          "severity": "LOW"
+        }
+      ],
+      "promzard_findings": 0
+    },
+    "delta_restricted_minus_official": {
+      "UNKNOWN": 0,
+      "LOW": -1,
+      "MEDIUM": -3,
+      "HIGH": -1,
+      "CRITICAL": 0
+    },
+    "promzard_absent_from_restricted_findings": true,
+    "security_gate": "failed",
+    "production_acceptance": false
+  },
+  "native": {
+    "scope": "single-built-image security and compatibility verification, no deployment",
+    "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+    "scanned_image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+    "suites_passed": 12,
+    "suites_expected": 12,
+    "checks": 170,
+    "assertions": 1236,
+    "all_suite_images_match": true,
+    "cases": [
+      {
+        "suite": "atomic_storage",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 14,
+        "assertions": 98,
+        "workflow_sha256": "de6f5ac06d377d4bb7453ee6b40744687b6721f3c6975aade9ddb913815c777d",
+        "legacy_script_sha256": "b6f693bb0c1ee0db6a500a5aae0b8266a4a75da0b9262a57bf9c05396b6c510f"
+      },
+      {
+        "suite": "b2b_qualification",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 15,
+        "assertions": 128,
+        "workflow_sha256": "284cfaef9583c3b027626628364cdf1cfd404a5a7c42d1e6e8e2fd167d167af7",
+        "legacy_script_sha256": "24d608c80df3eb169abfbd7894a226a5919a57e5c1a91eb5115de9c5ca1a382b"
+      },
+      {
+        "suite": "coverage_reporting",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 15,
+        "assertions": 143,
+        "workflow_sha256": "7c8317592b099d3d6b16818dd11f9fc77e5d73e3c79eb31b9f2f58e54d6982bf",
+        "legacy_script_sha256": "9e6864b6f9396b6d13e1225658150bf83183b9efc9ffba79fd8b1da3dd23d455"
+      },
+      {
+        "suite": "crawl_coverage",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 11,
+        "assertions": 46,
+        "workflow_sha256": "b814ae4b1c3b0dcf0bb686de4ab245af0839e04ba1f1c7ae1596de56b3def62a",
+        "legacy_script_sha256": "8096bba18496764522fe935addcc49021b9b431ec21f56e4c591d91215e5f102"
+      },
+      {
+        "suite": "crm_cohort",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 14,
+        "assertions": 136,
+        "workflow_sha256": "58f23124098f70a9f1b5e482436171c4e43ddd56e19e88fd166d88ed4083b6fc",
+        "legacy_script_sha256": "814facbeec972eba487eb2639a5359759e19862ef4177ea12bf73e37d2554235"
+      },
+      {
+        "suite": "evidence_lifecycle",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 13,
+        "assertions": 54,
+        "workflow_sha256": "387358e977139d95ca017f65606ebe49c191eb85da67810d1565600574d1d8ca",
+        "legacy_script_sha256": "d35ac5add4350c2346c8c1e910d9856c721c3a1be992de542b83a8458046e89e"
+      },
+      {
+        "suite": "organic_opportunity",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 13,
+        "assertions": 53,
+        "workflow_sha256": "1c673502aad0f2131c9288d384068a9111728b85b76eba68e77a8f1f48af1757",
+        "legacy_script_sha256": "0b2ef3f8ee2ba70b799196bf2ddc36e0ff34a244aad02b92fce0f454228465b4"
+      },
+      {
+        "suite": "raw_performance",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 13,
+        "assertions": 55,
+        "workflow_sha256": "63bc7d613ae9b0d8e9b5b016bc1c84b33ce50f6b180aa4cf5824b478e13ab5a5",
+        "legacy_script_sha256": "2b602ca2b6f662c0c8d1462c8f8f804bcf574df24e6de77813f6c1d5515318df"
+      },
+      {
+        "suite": "raw_report",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 8,
+        "assertions": 25,
+        "workflow_sha256": "ba8bde842bba2647a40c570b270996fa1a5f1172afab4d26eac72f7bb095453a",
+        "legacy_script_sha256": "5f3ec6dbc2f1f00669d157ce2d44baa4ef43f721f0aaf58964636034131476ab"
+      },
+      {
+        "suite": "reply_lifecycle",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 18,
+        "assertions": 173,
+        "workflow_sha256": "c54d5d8a17663feef7275e913e868d357ee71bef9bc6d1731595028e6de27e44",
+        "legacy_script_sha256": "eb5a419e5aa54dfd53d0773af7f2856237adfdbc591dd2d13d184d09ecd691a0"
+      },
+      {
+        "suite": "strict_advisory",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 14,
+        "assertions": 102,
+        "workflow_sha256": "7ce0ef9a1d7b799469be501ae63f29aee46f00655464a9e33b1347bd43576f26",
+        "legacy_script_sha256": "256ccf77da1fea5da97b25f378ea5b57f229d60a2ffc6553e7097bca275bd4cd"
+      },
+      {
+        "suite": "transfer_planning",
+        "status": "passed",
+        "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+        "checks": 22,
+        "assertions": 223,
+        "workflow_sha256": "02a32fcbd115baeacab031f4e7acdc4a46aad81292ccb240d5f7cb388a8aa285",
+        "legacy_script_sha256": "7cf6421559727c5a81a3b14bd1afb79a48bef35fd8df63b6ca1cbd20ff438023"
+      }
+    ],
+    "security_gate": "failed",
+    "production_acceptance": false
+  },
+  "independent_reconciliation": {
+    "implementation_commit": "0cd4371b8e87ec3f60bb30fe6447a3893df7cb9f",
+    "run_id": 52729249182,
+    "regression_job_id": 163194288109,
+    "regression_tests": 12,
+    "artifact_job_id": 163194288823,
+    "conclusion": "success",
+    "report": {
+      "status": "evidence_reconciled",
+      "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+      "suites": 12,
+      "checks": 170,
+      "assertions": 1236,
+      "security_gate": "failed",
+      "official_counts": {
+        "UNKNOWN": 0,
+        "LOW": 3,
+        "MEDIUM": 14,
+        "HIGH": 6,
+        "CRITICAL": 0
+      },
+      "restricted_counts": {
+        "UNKNOWN": 0,
+        "LOW": 2,
+        "MEDIUM": 11,
+        "HIGH": 5,
+        "CRITICAL": 0
+      },
+      "production_acceptance": false,
+      "cases": [
+        {
+          "suite": "atomic_storage",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 14,
+          "assertions": 98,
+          "workflow_sha256": "de6f5ac06d377d4bb7453ee6b40744687b6721f3c6975aade9ddb913815c777d"
+        },
+        {
+          "suite": "b2b_qualification",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 15,
+          "assertions": 128,
+          "workflow_sha256": "284cfaef9583c3b027626628364cdf1cfd404a5a7c42d1e6e8e2fd167d167af7"
+        },
+        {
+          "suite": "coverage_reporting",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 15,
+          "assertions": 143,
+          "workflow_sha256": "7c8317592b099d3d6b16818dd11f9fc77e5d73e3c79eb31b9f2f58e54d6982bf"
+        },
+        {
+          "suite": "crawl_coverage",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 11,
+          "assertions": 46,
+          "workflow_sha256": "b814ae4b1c3b0dcf0bb686de4ab245af0839e04ba1f1c7ae1596de56b3def62a"
+        },
+        {
+          "suite": "crm_cohort",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 14,
+          "assertions": 136,
+          "workflow_sha256": "58f23124098f70a9f1b5e482436171c4e43ddd56e19e88fd166d88ed4083b6fc"
+        },
+        {
+          "suite": "evidence_lifecycle",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 13,
+          "assertions": 54,
+          "workflow_sha256": "387358e977139d95ca017f65606ebe49c191eb85da67810d1565600574d1d8ca"
+        },
+        {
+          "suite": "organic_opportunity",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 13,
+          "assertions": 53,
+          "workflow_sha256": "1c673502aad0f2131c9288d384068a9111728b85b76eba68e77a8f1f48af1757"
+        },
+        {
+          "suite": "raw_performance",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 13,
+          "assertions": 55,
+          "workflow_sha256": "63bc7d613ae9b0d8e9b5b016bc1c84b33ce50f6b180aa4cf5824b478e13ab5a5"
+        },
+        {
+          "suite": "raw_report",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 8,
+          "assertions": 25,
+          "workflow_sha256": "ba8bde842bba2647a40c570b270996fa1a5f1172afab4d26eac72f7bb095453a"
+        },
+        {
+          "suite": "reply_lifecycle",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 18,
+          "assertions": 173,
+          "workflow_sha256": "c54d5d8a17663feef7275e913e868d357ee71bef9bc6d1731595028e6de27e44"
+        },
+        {
+          "suite": "strict_advisory",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 14,
+          "assertions": 102,
+          "workflow_sha256": "7ce0ef9a1d7b799469be501ae63f29aee46f00655464a9e33b1347bd43576f26"
+        },
+        {
+          "suite": "transfer_planning",
+          "image": "sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df",
+          "checks": 22,
+          "assertions": 223,
+          "workflow_sha256": "02a32fcbd115baeacab031f4e7acdc4a46aad81292ccb240d5f7cb388a8aa285"
+        }
+      ]
+    }
+  },
+  "original_artifacts": [
+    {
+      "id": 18232120844,
+      "name": "restricted-n8n-exact-image-evidence",
+      "expired": false,
+      "size": 263393
+    }
+  ],
+  "production_changes": false,
+  "production_acceptance": false,
+  "limitations": [
+    "CI-only derivative, not official n8n distribution",
+    "five parser-related high-severity findings remain; no suppressions or parser overrides",
+    "deleted npm bytes remain recoverable in inherited layers",
+    "community packages unavailable; only synthetic contracts across projects 30–42 verified; no live production integrations"
+  ]
+}

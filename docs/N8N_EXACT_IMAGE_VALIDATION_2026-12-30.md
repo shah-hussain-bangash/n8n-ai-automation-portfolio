@@ -1,12 +1,35 @@
 # Exact-image restricted runtime validation — 2026-12-30
 
-The CI experiment now builds the derivative once, tests fail-closed package-tool removal on both the restricted image (positive control) and unchanged official image (negative control), scans both with the same verified Trivy binary and database, and requires the 12 synthetic suites to report the restricted scan's local image ID. It uses a single GitHub-hosted runner and bounded four-suite concurrency. The scanner and native outputs are retained together, while high/critical findings still fail the final security gate.
+## Completed verification
 
-At this progress snapshot, both controls passed, scanner execution completed, and native suite testing remained in progress. The separate portfolio integrity gate passed. No final vulnerability counts or native totals are asserted by this snapshot.
+The CI experiment built one restricted candidate and used the same local image ID for the scan and all 12 native suites: `sha256:d99c2e9167e95ec6d74c8cc9b1a1e4fc2b4bf3ba2bde7f2c38f9214cebdf88df`. The fail-closed toolchain checks passed on the restricted image, while the original official image was correctly rejected because npm was present. This resolves the prior separate-build identity mismatch and shell-negation gap.
 
-- [Implementation commit](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/commit/c168922a458e391c143be8886497246c253f97c4)
+| Verification | Observed result |
+|---|---:|
+| Native suites | 12/12 |
+| Native checks | 170/170 |
+| Terminal output assertions | 1,236/1,236 |
+| Scanned and tested image identity | 12/12 match |
+| Independent evidence regression tests | 12/12 |
+| Independent raw artifact reconciliation | Passed |
+
+| Severity | Official 3.7.7 | Restricted |
+|---|---:|---:|
+| Critical | 0 | 0 |
+| High | 6 | 5 |
+| Medium | 14 | 11 |
+| Low | 3 | 2 |
+| Total | 23 | 18 |
+
+The reduction is 21.7% in reported findings on the same scanner/database. The final vulnerability gate deliberately failed: five high-severity findings remain. The original hosted run is marked failure for that reason, not a native compatibility failure. No vulnerability suppression or parser major-version override was applied.
+
+A separate read-only job downloaded the original scan and native artifacts and independently reconciled all 12 suite identities, historical workflow fingerprints, script fingerprints, checked cases, assertion totals, and severity counts. Its 12 positive/negative regression scenarios passed; artifact reconciliation also passed. This verifies the evidence's consistency, not production safety.
+
 - [Hosted exact-image validation](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52727601487)
-- [Hosted portfolio gate](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52727601465)
-- [Progress snapshot](evidence/2026-12-30/n8n-exact-image-validation-progress.json)
+- [Independent artifact reconciliation](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52729249182)
+- [Final machine-readable evidence](evidence/2026-12-30/n8n-exact-image-validation-final.json)
+- [Historical progress snapshot](evidence/2026-12-30/n8n-exact-image-validation-progress.json)
 
-No image is pushed or deployed. This is a CI-only derivative and not an official n8n distribution. Community-package installation/loading remains unavailable, inherited layers retain removed bytes, and production acceptance has not been established.
+## Decision
+
+Compatibility passed for the 12 synthetic suites across projects 30–42; security acceptance failed. No image was pushed or deployed; the official base and existing production workflows remain unchanged. The derived image is not an official distribution, does not support community-package installation/loading, and inherited image layers retain the removed bytes. Next: retain the final gate, investigate compatible upstream parser fixes, and build an explicit exposure/rollback and release-readiness plan before any deployment.
