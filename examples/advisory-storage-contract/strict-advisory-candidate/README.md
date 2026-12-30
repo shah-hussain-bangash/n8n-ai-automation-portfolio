@@ -20,8 +20,12 @@ Import [workflow.json](workflow.json) into isolated n8n with activation off; man
 
 ## Verified evidence
 
-[48/48 local checks](../../../docs/evidence/2026-12-30/seo-strict-advisory-candidate.json) passed on 30 December 2026 (Dubai). Exact Code-node JavaScript executed under mocked n8n input. These checks are distinct from source-predicate reproduction and previous advisory/storage examples. Native execution of this candidate remains pending.
+[48/48 local checks](../../../docs/evidence/2026-12-30/seo-strict-advisory-candidate.json) passed on 30 December 2026 (Dubai). Exact Code-node JavaScript executed under mocked n8n input. These checks are distinct from source-predicate reproduction and previous advisory/storage examples. Native verification is now recorded below.
 
 ## Limitations and acceptance gates
 
-Scores and impact/effort labels are model self-reports, not verified facts. The fixed synthetic envelope is not a general provider API adapter. Raw data is minimized, not a proof of prompt-injection resistance. Standard JSON parsing cannot detect duplicate JSON object keys. Byte bounds do not replace provider token/cost limits. Request-reference matching is not cryptographic or persisted replay protection. Human-review flags do not implement authenticated approval. Before any connected acceptance, verify trusted evidence provenance, approved model schema and billing, replay/authorization boundaries, audit logging, and isolated native execution. No actual model analysis, production edits, schedule changes, SEO ranking improvement or traffic increase is claimed.
+Scores and impact/effort labels are model self-reports, not verified facts. The fixed synthetic envelope is not a general provider API adapter. Raw data is minimized, not a proof of prompt-injection resistance. Standard JSON parsing cannot detect duplicate JSON object keys. Byte bounds do not replace provider token/cost limits. Request-reference matching is not cryptographic or persisted replay protection. Human-review flags do not implement authenticated approval. Before any connected acceptance, verify trusted evidence provenance, approved model schema and billing, replay/authorization boundaries, audit logging, and connected acceptance in a separate isolated environment. No actual model analysis, production edits, schedule changes, SEO ranking improvement or traffic increase is claimed.
+
+## Native n8n rehearsal
+
+[Permanent evidence](../../../docs/evidence/2026-12-30/seo-strict-advisory-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52704919755). 14/14 checks (inactive original import plus thirteen executions); 102 terminal assertions in disposable n8n 2.50.6. Exact terminal adapter and fixture fingerprint preserved. No external requests or real model recommendations; installation emitted dependency warnings.

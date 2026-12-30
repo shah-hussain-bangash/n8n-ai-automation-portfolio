@@ -436,4 +436,8 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 
 ## Strict SEO advisory candidate — 30 December 2026
 
-[Sanitized evidence](2026-12-30/seo-strict-advisory-candidate.json) · [Inactive example](../../examples/advisory-storage-contract/strict-advisory-candidate/README.md). 48/48 exact Code-node local fixture checks, bounded data, response schema, evidence linkage and critical review. No actual model invocation, provider acceptance, native candidate execution or production change.
+[Sanitized evidence](2026-12-30/seo-strict-advisory-candidate.json) · [Inactive example](../../examples/advisory-storage-contract/strict-advisory-candidate/README.md). 48/48 exact Code-node local fixture checks, bounded data, response schema, evidence linkage and critical review. No actual model invocation, provider acceptance or production change; see native evidence below.
+
+## Native strict SEO advisory rehearsal — 30 December 2026
+
+[Permanent evidence](2026-12-30/seo-strict-advisory-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52704919755). 14/14 checks and 102 terminal assertions; inactive original plus thirteen executions in n8n 2.50.6. No real model calls or SEO outcomes; dependency warnings noted.

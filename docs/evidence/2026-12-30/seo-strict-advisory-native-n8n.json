@@ -1,0 +1,246 @@
+{
+  "recorded_date": "2026-12-30",
+  "observed_at_utc": "2026-12-30T07:43:00.7464268Z",
+  "observed_at_dubai": "2026-12-30T11:43:00+04:00",
+  "source": {
+    "run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52704919755",
+    "job_id": 163112953698,
+    "tested_commit": "7f4e3a352d2dfdfa64939eba363192cb691199bb",
+    "run_conclusion": "success",
+    "artifact_id": 18221806340,
+    "artifact_zip_sha256": "9ca920c00d0430fbfe933b713788be6e1828b82f693d4744b10b7d6c2bf855dd",
+    "method": "Parsed native JSON from successful hosted job log; verified artifact metadata and source fingerprint; ZIP contents not independently downloaded."
+  },
+  "project": 37,
+  "workflow": "examples/advisory-storage-contract/strict-advisory-candidate/workflow.json",
+  "scope": "Native isolated n8n synthetic strict advisory rehearsal only",
+  "n8n_version": "2.50.6",
+  "workflow_sha256": "7ce0ef9a1d7b799469be501ae63f29aee46f00655464a9e33b1347bd43576f26",
+  "passes": 14,
+  "cases": [
+    {
+      "case": "inactive_original_round_trip",
+      "status": "passed",
+      "workflow_sha256": "7ce0ef9a1d7b799469be501ae63f29aee46f00655464a9e33b1347bd43576f26",
+      "inactive": true
+    },
+    {
+      "case": "baseline",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "review_ready",
+        "findingCount": 4,
+        "promptFindingCount": 4,
+        "recommendations.0.findingId": "fixture-f2",
+        "recommendations.0.verified": false,
+        "recommendations.0.reviewRequired": true,
+        "recommendations.0.execute": false,
+        "recommendations.0.publish": false,
+        "recommendations.1.priority": "P1",
+        "criticalReview.0.findingId": "fixture-f2",
+        "missingCriticalIds": [],
+        "omittedPromptFindingIds": []
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "disabled",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "disabled",
+        "prompt": null,
+        "recommendations": []
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "no_response",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "response_not_supplied",
+        "criticalReview.0.findingId": "fixture-f2",
+        "recommendations": []
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "unavailable",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "model_unavailable",
+        "recommendations": []
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "omitted_critical",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "valid_partial_review",
+        "missingCriticalIds": [
+          "fixture-f2"
+        ],
+        "criticalReview.0.findingId": "fixture-f2",
+        "recommendations.0.priority": "P1"
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "empty_recommendations",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "no_recommendations",
+        "recommendations": [],
+        "missingCriticalIds": [
+          "fixture-f2"
+        ]
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "wrong_evidence",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "invalid_response",
+        "recommendations": [],
+        "reason": "evidence or enum validation"
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "wrong_action",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "invalid_response",
+        "recommendations": [],
+        "reason": "evidence or enum validation"
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "wrong_request",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "invalid_response",
+        "recommendations": [],
+        "reason": "request correlation"
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "free_text",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "invalid_response",
+        "recommendations": [],
+        "reason": "recommendation identity or schema"
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "malformed",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "invalid_response",
+        "recommendations": [],
+        "reason": "malformed JSON"
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "duplicate_identity",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "invalid_input",
+        "recommendations": [],
+        "reason": "duplicate finding identity"
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    },
+    {
+      "case": "bounded_selection",
+      "status": "passed",
+      "assertions": {
+        "reviewOnly": true,
+        "execute": false,
+        "publish": false,
+        "providerRequests": 0,
+        "status": "response_not_supplied",
+        "promptFindingCount": 20,
+        "omittedFindingCount": 1,
+        "criticalReview.0.findingId": "fixture-batch-20",
+        "prompt.data.findings.0.severity": "P0"
+      },
+      "terminal_node": "Validate advisory evidence and response",
+      "round_trip_inactive": true
+    }
+  ],
+  "assertion_count": 102,
+  "production_changes": false,
+  "provider_requests": 0,
+  "limitations": [
+    "Original inactive export and twelve temporary seed variants; exact terminal Code node retained. 102 counted key/value assertions plus raw-marker exclusion and import/topology checks.",
+    "Simulated evidence and AI response only; no model invocation, actual advice, provider acceptance, authenticated approval, traffic outcome or production changes.",
+    "Pinned install emitted dependency deprecation/security warnings; functional rehearsal only, not a security assessment."
+  ]
+}

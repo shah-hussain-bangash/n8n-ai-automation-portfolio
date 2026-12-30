@@ -75,4 +75,8 @@ The existing portfolio remains 42 projects, and the inventory snapshot classifie
 
 ## Strict SEO advisory candidate
 
-[Inactive candidate](../examples/advisory-storage-contract/strict-advisory-candidate/README.md) · [48/48 local checks](evidence/2026-12-30/seo-strict-advisory-candidate.json). Independent Project 37 reference, with bounded synthetic evidence, exact response schema, request/evidence linkage, independent P0 review and explicit non-execution. No model calls or real recommendations. Native and connected acceptance remain pending.
+[Inactive candidate](../examples/advisory-storage-contract/strict-advisory-candidate/README.md) · [48/48 local checks](evidence/2026-12-30/seo-strict-advisory-candidate.json). Independent Project 37 reference, with bounded synthetic evidence, exact response schema, request/evidence linkage, independent P0 review and explicit non-execution. No model calls or real recommendations. Native rehearsal is recorded below; connected acceptance remains pending.
+
+## Native strict SEO advisory rehearsal
+
+[Verified native evidence](evidence/2026-12-30/seo-strict-advisory-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52704919755). 14/14 checks (one inactive import and thirteen executions), 102 terminal assertions. Exact original candidate fingerprint, no provider calls or execution/publication authority. Connected acceptance remains pending.

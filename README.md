@@ -20,7 +20,7 @@ I build and test n8n workflows for real estate operations, including lead qualif
 
 **SEO scoring candidate:** [40/40 local synthetic Code-node checks](docs/evidence/2026-12-30/seo-evidence-lifecycle-candidate.json) for [inactive evidence-based scoring and issue lifecycle](examples/seo-scoring-lifecycle/evidence-lifecycle-candidate/README.md). [13/13 isolated native checks](docs/evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json) with 54 terminal assertions. No actual site score or connected acceptance.
 
-**Strict SEO advisory candidate (Project 37):** [Inactive workflow and setup](examples/advisory-storage-contract/strict-advisory-candidate/README.md) · [48/48 local checks](docs/evidence/2026-12-30/seo-strict-advisory-candidate.json). Evidence-bound structured recommendations, bounded synthetic prompt/response, deterministic P0 review, and no execution/publishing authority. No real model calls; native acceptance pending.
+**Strict SEO advisory candidate (Project 37):** [Inactive workflow and setup](examples/advisory-storage-contract/strict-advisory-candidate/README.md) · [48/48 local checks](docs/evidence/2026-12-30/seo-strict-advisory-candidate.json). Evidence-bound structured recommendations, bounded synthetic prompt/response, deterministic P0 review, and no execution/publishing authority. No real model calls; native rehearsal documented below.
 
 [Read the two-minute case study](docs/REAL_ESTATE_LEAD_CASE_STUDY.md) · [Start with the workflow walkthrough](#end-to-end-walkthrough) · [Browse all projects](#projects) · [Open the evidence index](docs/evidence/README.md) · [View audit status and open gaps](docs/AUDIT_STATUS.md) · [View the visual gallery](docs/GALLERY.md)
 
@@ -363,3 +363,5 @@ The first native test uncovered a synthetic URL parsing compatibility issue. The
 [Execution evidence](docs/evidence/2026-12-29/crm-review-native-n8n.json) verifies **9/9** cases and **46/46** terminal assertions across Projects 39–41 in disposable n8n 2.50.6: partial cohort reporting, legitimate zero-count handling, organization conflict exclusion, opt-out precedence and conflicting replay rejection. No outreach, writes, actual provider access or production validation.
 
 **SEO component audit:** [Consolidated SEO automation readiness](docs/SEO_AUTOMATION_READINESS.md) — 13 named workflows with selected source-control reviews and 165 recorded synthetic predicate checks. Expected flaws reproduced; no connected production acceptance or SEO outcome claimed.
+
+**Native strict SEO advisory (Project 37):** [Verified evidence](docs/evidence/2026-12-30/seo-strict-advisory-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52704919755) — 14/14 checks and 102 terminal assertions in disposable n8n 2.50.6. No model invocation, production changes or traffic impact claim.

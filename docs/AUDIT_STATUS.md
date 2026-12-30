@@ -118,4 +118,6 @@ No production workflows, schedules or provider quotas were changed during the au
 
 [Native evidence-based scoring and lifecycle](evidence/2026-12-30/seo-evidence-lifecycle-native-n8n.json): 13/13 isolated native checks and 54 terminal assertions, no provider requests. Separate from earlier local/source-control counts.
 
-[Strict SEO advisory candidate](../examples/advisory-storage-contract/strict-advisory-candidate/README.md): [48/48 local checks](evidence/2026-12-30/seo-strict-advisory-candidate.json), independent Project 37 reference. No provider requests, actual AI recommendations or production changes. Native acceptance pending.
+[Strict SEO advisory candidate](../examples/advisory-storage-contract/strict-advisory-candidate/README.md): [48/48 local checks](evidence/2026-12-30/seo-strict-advisory-candidate.json), independent Project 37 reference. No provider requests, actual AI recommendations or production changes. Native rehearsal is recorded below; connected acceptance remains pending.
+
+[Verified native evidence](evidence/2026-12-30/seo-strict-advisory-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52704919755). 14/14 checks (one inactive import and thirteen executions), 102 terminal assertions. Exact original candidate fingerprint, no provider calls or execution/publication authority. Connected acceptance remains pending.
