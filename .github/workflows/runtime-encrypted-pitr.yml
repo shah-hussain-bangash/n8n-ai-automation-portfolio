@@ -1,0 +1,35 @@
+name: Authenticated backup and point-in-time recovery rehearsal
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/backup_envelope.js'
+      - 'scripts/test_backup_envelope.js'
+      - 'scripts/check_runtime_encrypted_pitr.py'
+      - '.github/workflows/runtime-encrypted-pitr.yml'
+permissions:
+  contents: read
+jobs:
+  pitr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Execute encryption and retention fixture suite
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/backup-evidence"
+          node scripts/test_backup_envelope.js | tee "$RUNNER_TEMP/backup-evidence/local.json"
+      - name: Pull pinned PostgreSQL image
+        run: docker pull postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+      - name: Execute encrypted physical backup and WAL replay
+        run: |
+          set -o pipefail
+          python -B scripts/check_runtime_encrypted_pitr.py | tee "$RUNNER_TEMP/backup-evidence/pitr.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: encrypted-pitr-summary
+          path: ${{ runner.temp }}/backup-evidence/
