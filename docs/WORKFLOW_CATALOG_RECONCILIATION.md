@@ -291,3 +291,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## SEO error handler source review — 30 December 2026
 
 **SEO - Error Handler & Logger** is represented by [Project 38](../examples/seo-reporting-error-fixtures/README.md). [New source-control review](evidence/2026-12-30/seo-error-handler-source-controls.json) confirms selected normalization, grouping, classification and upsert predicates. Twelve synthetic checks demonstrate behavior differences from the independent replay-safe example. Original source export and connected acceptance remain open; no duplicate project or production change.
+
+## SEO reporting source review — 30 December 2026
+
+**SEO - Reporting & Alerts** is already represented by [Project 38](../examples/seo-reporting-error-fixtures/README.md). [New source-control evidence](evidence/2026-12-30/seo-reporting-source-controls.json) and fourteen local synthetic checks document the gap between the independent review-only example and the source's mode-dependent email test gate. No duplicate project, original export, connected acceptance or production modification.

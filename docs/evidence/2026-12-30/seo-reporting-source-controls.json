@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "SEO - Reporting & Alerts",
+  "project": 38,
+  "method": "Read-only browser inspection of selected visible formatter and email routing predicates; separate local synthetic reproduction.",
+  "native_execution_history": "No executions found in visible history.",
+  "observations": {
+    "trigger": "When Called For Reporting",
+    "default_mode": "alert",
+    "critical_issues": "P0/P1 with New or Worsened status; sorted P0 before P1",
+    "major_anomalies": "P0/P1 without status predicate",
+    "skip_gate": "skip is false",
+    "email_gate": "should_email is true",
+    "email_enabled": "strict boolean true",
+    "test_prefix": "[TEST] ",
+    "test_suppression": "portfolio only; digest and alert can preserve email eligibility",
+    "digest": "Provided summary counters; zero preserved, missing values displayed n/a; no reconciliation demonstrated",
+    "portfolio": "Top improving and declining lists each sliced to ten; input order retained"
+  },
+  "synthetic_checks": {
+    "count": 14,
+    "passed": 14,
+    "script": "examples/seo-reporting-error-fixtures/reporting-source-predicate-regression.mjs",
+    "meaning": "Reproduction of selected source predicates, including expected gap cases; not full source execution or delivery validation."
+  },
+  "open": [
+    "Apply consistent test-mode email suppression before connected testing",
+    "Validate anomaly lifecycle and important P1 semantics",
+    "Validate source totals and ordering against upstream inputs",
+    "Verify actual email delivery in authorized isolated environment",
+    "Original sanitized export and connected acceptance pending"
+  ],
+  "limitations": [
+    "No execution or email attempted",
+    "Excluded notification channel outside scope",
+    "No production modifications or schedule changes",
+    "No duplicate project; independent fixture remains distinct"
+  ]
+}

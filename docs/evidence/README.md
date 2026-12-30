@@ -357,3 +357,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## SEO error handler source controls — 30 December 2026
 
 [Sanitized source evidence](2026-12-30/seo-error-handler-source-controls.json) · [Twelve synthetic predicate checks](../../examples/seo-reporting-error-fixtures/error-source-predicate-regression.mjs). **SEO - Error Handler & Logger** is unpublished with no saved executions visible. Its error key omits URL/status; visible upsert increments occurrences on conflict and replaces latest severity/status without updating run/URL. Timeout suppression may override downtime; typed/redacted input and actual retry execution remain unverified. PostgreSQL node shows Connect to Postgres. Synthetic predicates are not live SQL or native execution. No notification or production change.
+
+## SEO reporting source controls — 30 December 2026
+
+[Sanitized source evidence](2026-12-30/seo-reporting-source-controls.json) · [Fourteen synthetic predicate checks](../../examples/seo-reporting-error-fixtures/reporting-source-predicate-regression.mjs). Selected formatter and email-gate inspection shows P0/P1 new/worsened issue filtering, P0/P1 anomalies without status gate, digest zero preservation and top-ten list truncation. Test mode prefixes subjects but suppresses email only for portfolio mode; alert and digest can remain eligible. No saved executions visible. The tests reproduce selected predicates, not actual delivery; no production change.
