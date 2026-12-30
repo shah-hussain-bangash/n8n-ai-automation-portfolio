@@ -361,3 +361,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## SEO reporting source controls — 30 December 2026
 
 [Sanitized source evidence](2026-12-30/seo-reporting-source-controls.json) · [Fourteen synthetic predicate checks](../../examples/seo-reporting-error-fixtures/reporting-source-predicate-regression.mjs). Selected formatter and email-gate inspection shows P0/P1 new/worsened issue filtering, P0/P1 anomalies without status gate, digest zero preservation and top-ten list truncation. Test mode prefixes subjects but suppresses email only for portfolio mode; alert and digest can remain eligible. No saved executions visible. The tests reproduce selected predicates, not actual delivery; no production change.
+
+## Technical SEO source controls — 30 December 2026
+
+[Sanitized source evidence](2026-12-30/seo-technical-source-controls.json) · [Fourteen synthetic predicate checks](../../examples/technical-seo-fixtures/source-predicate-regression.mjs). Selected source configuration shows GET, batches of five, redirects disabled, 15-second default timeout, three tries and Continue on error. The local checks reproduce blank URL placeholder, negative timeout, unvalidated input, HTTP classification, robots precedence gaps, failed-page HTML findings and non-skipped coverage count. No saved executions visible; no HTTP request or live crawl attempted. Existing independent reference remains distinct.

@@ -29,3 +29,7 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ## Raw sitemap and HTML reference
 
 See the [offline crawl reference](crawl-reference/) for bounded synthetic raw sitemap XML, HTML canonical and indexability checks. This is supplemental sample code, not live indexing evidence or a production workflow change.
+
+## Cloud technical SEO source controls — 30 December 2026
+
+[Sanitized source observations](../../docs/evidence/2026-12-30/seo-technical-source-controls.json) · [Synthetic predicate regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for fourteen isolated cases. The original source's expansion does not validate/deduplicate URLs, emits a blank placeholder on empty input and accepts negative timeout. Selected checks have robots rule-precedence and failed-fetch false-positive gaps; aggregation counts all non-skipped items. Existing independent examples distinguish failed content evidence and use synthetic-only inputs. No native execution, real HTTP request, connected acceptance or production change.

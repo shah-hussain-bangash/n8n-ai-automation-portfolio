@@ -80,6 +80,7 @@ The separate [SEO analytics reconciliation reference](evidence/2026-12-29/seo-re
 | Keyword ranking source review | [Read-only evidence](evidence/2026-12-30/keyword-ranking-source-review.json); 9 local synthetic hostname checks pass with candidate, 7 observed-predicate mismatches under strict policy. | Actual SERP coverage, provider failure handling, subdomain policy and composite upsert acceptance open; no native execution. |
 | PageSpeed and CWV source review | [Read-only evidence](evidence/2026-12-29/pagespeed-source-control-review.json) for mobile monitor, detailed request caps and explicit unavailable parser result. | Aggregate status can treat unavailable non-skipped rows as ok; source revision, complete URL/device coverage, field data and connected acceptance remain open. |
 | Technical SEO raw crawl reference | [35/35 local and hosted Python fixture cases](evidence/2026-12-29/technical-crawl-reference.json) for bounded sitemap XML, HTML and response checks. | Live crawling, full robots.txt processing, actual indexing, ranking and production integration remain unverified. |
+| Technical SEO source controls | [Read-only inspection and fourteen synthetic predicate checks](evidence/2026-12-30/seo-technical-source-controls.json): blank URL placeholder, simple robots prefix matching, failed-page HTML findings and attempted-page counts. | Safe URL scope, true crawl coverage, retries, actual indexing and connected acceptance remain open. |
 
 ## Readiness and next steps
 
