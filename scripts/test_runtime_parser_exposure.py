@@ -21,5 +21,7 @@ check("unknown_not_safe",summarize({"nodes":[node("fictional.custom")]},"a.json"
 check("no_flag_not_proven_safe",summarize({"nodes":[node("n8n-nodes-base.manualTrigger")]},"a.json")["conclusion"]=="no_selected_static_signal")
 check("privacy_safe", "CANARY_PRIVATE_STRING" not in json.dumps(summarize({"nodes":[node("n8n-nodes-base.code",{"value":"CANARY_PRIVATE_STRING"})]},"a.json")))
 check("counts_distinct",summarize({"nodes":[node("n8n-nodes-base.html"),node("n8n-nodes-base.html")]},"a.json")["review_flags"]["explicit_parser_node"]==2)
-print(json.dumps({"scope":"static parser exposure inventory regression","passed":len(checks),"expected":15,"checks":checks},indent=2))
-assert len(checks)==15
+check("empty_shape_review",summarize({"nodes":[]},"empty.json")["review_flags"]=={"uninspectable_workflow_shape":1})
+check("nonlist_shape_review",summarize({"nodes":{}},"invalid.json")["conclusion"]=="manual_review_required")
+print(json.dumps({"scope":"static parser exposure inventory regression","passed":len(checks),"expected":17,"checks":checks},indent=2))
+assert len(checks)==17

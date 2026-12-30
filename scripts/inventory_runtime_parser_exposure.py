@@ -25,7 +25,8 @@ def classify(node):
     return flags
 def summarize(workflow,path):
     nodes=workflow["nodes"]
-    if not isinstance(nodes,list) or not nodes:raise ValueError("empty or invalid workflow nodes")
+    if not isinstance(nodes,list) or not nodes:
+        return {"path":path,"declared_active":workflow.get("active") if type(workflow.get("active")) is bool else None,"nodes":0,"review_flags":{"uninspectable_workflow_shape":1},"node_types":{},"conclusion":"manual_review_required"}
     counts=Counter();types=Counter()
     for n in nodes:
         if not isinstance(n,dict):raise ValueError("invalid node")
@@ -51,7 +52,7 @@ def inventory(root):
         workflows_with.update(r["review_flags"].keys())
     return {"scope":"static parser exposure review of repository workflow exports",
             "json_files_inspected":files,"nonworkflow_json_files":nonworkflow,"workflow_exports":len(results),"nodes":sum(r["nodes"] for r in results),
-            "workflows_flagged":sum(bool(r["review_flags"]) for r in results),"node_flag_counts":dict(sorted(total.items())),
+            "workflows_flagged":sum(bool(r["review_flags"]) for r in results),"uninspectable_workflow_shapes":sum("uninspectable_workflow_shape" in r["review_flags"] for r in results),"node_flag_counts":dict(sorted((k,v) for k,v in total.items() if k!="uninspectable_workflow_shape")),
             "workflow_flag_counts":dict(sorted(workflows_with.items())),"declared_active_exports":sum(r["declared_active"] is True for r in results),
             "production_reachability_verified":False,"production_changes":False,"security_decision":"NO_GO",
             "limitations":"Static heuristic flags are non-exhaustive. Node types and literal parameter references only; no call graph, runtime reachability, live activation, upstream fixes or exploitability established. No parameter values or node names emitted.",
