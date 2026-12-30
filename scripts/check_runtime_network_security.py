@@ -1,11 +1,8 @@
 """Private disposable network/TLS lab. No external targets or production data."""
-import base64
 import hashlib
-import http.client
 import json
 import os
 import secrets
-import ssl
 import subprocess
 import tempfile
 import time
@@ -24,21 +21,6 @@ def run(args, data=None, env=None, ok=True, timeout=120):
 def docker(*args,**kw): return run(["docker",*args],**kw)
 def openssl(*args,**kw): return run(["openssl",*args],**kw)
 def inspect(name): return json.loads(docker("inspect",name).stdout)[0]
-
-def request(port,ctx,path="/healthz",auth=None,host="localhost",method="GET"):
-    c=http.client.HTTPSConnection(host,port,context=ctx,timeout=8)
-    headers={}
-    if auth: headers["Authorization"]="Basic "+base64.b64encode(auth.encode()).decode()
-    try:
-        c.request(method,path,headers=headers)
-        r=c.getresponse(); body=r.read(65536)
-        return r.status,body,dict(r.getheaders())
-    finally: c.close()
-
-def refused(fn):
-    try: fn()
-    except (ssl.SSLError, OSError, http.client.HTTPException): return True
-    return False
 
 def main():
     started=time.monotonic()
@@ -124,58 +106,26 @@ def main():
             docker("network","connect",front,edge)
             edgeinfo=inspect(edge); assert set(edgeinfo["NetworkSettings"]["Networks"])=={front,back}
             assert not edgeinfo["HostConfig"]["PortBindings"]
-            ip=edgeinfo["NetworkSettings"]["Networks"][front]["IPAddress"]
-            # Connect transport to private IP while verifying the certificate DNS name localhost.
-            class PrivateHTTPS(http.client.HTTPSConnection):
-                def connect(self):
-                    self.sock=self._context.wrap_socket(__import__("socket").create_connection((ip,self.port),self.timeout),server_hostname=self.host)
-            global request
-            def private_request(port,ctx,path="/healthz",auth=None,host="localhost",method="GET"):
-                c=PrivateHTTPS(host,port,context=ctx,timeout=8);headers={}
-                if auth:headers["Authorization"]="Basic "+base64.b64encode(auth.encode()).decode()
-                try:
-                    c.request(method,path,headers=headers)
-                    r=c.getresponse();return r.status,r.read(65536),dict(r.getheaders())
-                finally:c.close()
-            request=private_request
-            ctx=ssl.create_default_context(cafile=str(tls/"ca.crt"));ctx.minimum_version=ssl.TLSVersion.TLSv1_2
-            for _ in range(20):
-                try:
-                    if request(8443,ctx,auth=auth)[0]==200:break
-                except (OSError,ssl.SSLError,http.client.HTTPException):pass
-                time.sleep(1)
-            else:raise RuntimeError("TLS proxy did not become ready")
-            checks.append("trusted_tls_authenticated_native_health")
-            stage="edge authentication controls"
-            status,_,headers=request(8443,ctx)
-            assert status==401 and any(k.lower()=="www-authenticate" for k in headers)
-            checks.append("missing_edge_credentials_denied")
-            assert request(8443,ctx,auth=user+":wrong")[0]==401
-            checks.append("invalid_edge_credentials_denied")
-            assert request(8443,ctx,auth=auth,path="/rest/workflows")[0] in (401,403)
-            checks.append("edge_credentials_do_not_grant_native_workflow_access")
-            assert request(8443,ctx,auth=auth,path="/api/v1/workflows")[0]==404
-            checks.append("public_api_not_routed")
-            assert request(8443,ctx,auth=auth,path="/rest/settings")[0]==404
-            checks.append("unlisted_route_denied")
-            assert request(8443,ctx,auth=auth,method="POST")[0]==405
-            checks.append("non_read_method_denied")
-            stage="TLS negative controls"
-            assert refused(lambda:request(8443,ssl.create_default_context(),auth=auth))
-            checks.append("untrusted_certificate_denied")
-            assert refused(lambda:request(8443,ctx,auth=auth,host="wrong.invalid"))
-            checks.append("hostname_mismatch_denied")
-            # Explicit TLS 1.2 positive, TLS 1.3 positive, older TLS negotiation negative.
-            v12=ssl.create_default_context(cafile=str(tls/"ca.crt"));v12.minimum_version=v12.maximum_version=ssl.TLSVersion.TLSv1_2
-            assert request(8443,v12,auth=auth)[0]==200
-            v13=ssl.create_default_context(cafile=str(tls/"ca.crt"));v13.minimum_version=v13.maximum_version=ssl.TLSVersion.TLSv1_3
-            assert request(8443,v13,auth=auth)[0]==200
-            checks.append("tls_1_2_and_1_3_supported")
-            legacy=ssl.create_default_context(cafile=str(tls/"ca.crt"))
-            legacy.minimum_version=legacy.maximum_version=ssl.TLSVersion.TLSv1_1
-            legacy.set_ciphers("ALL:@SECLEVEL=0")
-            assert refused(lambda:request(8443,legacy,auth=auth))
-            checks.append("tls_1_1_rejected")
+            stage="TLS private client"
+            # The runner is not a member of the private front network. Probe from a
+            # disposable client in that network instead of depending on host routing.
+            client_digest=docker("image","inspect","--format","{{index .RepoDigests 0}}","python:3.12-alpine").stdout.decode().strip()
+            assert "@sha256:" in client_digest
+            report["client_image"]=client_digest
+            client=ROOT/"examples/runtime-network-security/tls_client.py"
+            probe=docker("run","--rm","-i","--pull","never","--network",front,
+                   "--cap-drop","ALL","--security-opt","no-new-privileges",
+                   "--mount",f"type=bind,source={client},target=/lab/client.py,readonly",
+                   "--mount",f"type=bind,source={tls/'ca.crt'},target=/lab/ca.crt,readonly",
+                   client_digest,"python","-B","/lab/client.py",
+                   data=json.dumps({"edge":edge,"auth":auth}).encode(),ok=False,timeout=180)
+            summary=json.loads(probe.stdout)
+            checks.extend(summary["checks"])
+            if probe.returncode or summary["status"]!="passed":
+                stage="TLS client: "+summary.get("failed_stage","unknown")
+                report["client_failure_type"]=summary.get("failure_type")
+                report["client_status"]=summary.get("last_http_status")
+                raise RuntimeError("TLS client failed")
             assert len(checks)==EXPECTED
         report.update(status="passed",checks=checks,passed=len(checks),expected=EXPECTED)
     except Exception as e:

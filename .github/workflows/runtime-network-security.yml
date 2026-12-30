@@ -19,6 +19,7 @@ jobs:
       - name: Pull official isolated lab images
         run: |
           docker pull nginx:alpine
+          docker pull python:3.12-alpine
           docker pull n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9
       - name: Verify isolated TLS and network controls
         run: |
