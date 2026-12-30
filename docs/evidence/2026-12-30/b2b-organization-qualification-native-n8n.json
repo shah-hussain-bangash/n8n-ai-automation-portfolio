@@ -1,0 +1,488 @@
+{
+  "project": 40,
+  "date": "2026-12-30",
+  "run_id": 52710705926,
+  "job_id": 163131960255,
+  "run_url": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52710705926",
+  "test_commit": "b7d9713fea94157c23f0fd49fb46af191041add6",
+  "conclusion": "success",
+  "artifact_id": 18223288349,
+  "source_file": "examples/organization-criteria-matching/qualification-candidate/workflow.json",
+  "source_fingerprint_matches_local_preflight": true,
+  "code_fingerprint_matches_local": true,
+  "local_tests": {
+    "project": 40,
+    "scope": "synthetic offline Code-node tests",
+    "date": "2026-12-30",
+    "runtime": "v24.22.3",
+    "codeSha256": "0715cd5571b7d97fbdc4351887047014481ce89a6e091ff48d3529d1273ca37b",
+    "passed": 50,
+    "total": 50,
+    "results": [
+      {
+        "name": "inactive manual and code only",
+        "passed": true
+      },
+      {
+        "name": "confirmed near term fit scores 100",
+        "passed": true
+      },
+      {
+        "name": "possible near term fit scores 75",
+        "passed": true
+      },
+      {
+        "name": "confirmed later scores 80",
+        "passed": true
+      },
+      {
+        "name": "possible later is low fit",
+        "passed": true
+      },
+      {
+        "name": "none need excluded",
+        "passed": true
+      },
+      {
+        "name": "budget mismatch excluded",
+        "passed": true
+      },
+      {
+        "name": "unknown need held",
+        "passed": true
+      },
+      {
+        "name": "unknown timing held",
+        "passed": true
+      },
+      {
+        "name": "unknown budget held",
+        "passed": true
+      },
+      {
+        "name": "unapproved excluded",
+        "passed": true
+      },
+      {
+        "name": "unavailable excluded",
+        "passed": true
+      },
+      {
+        "name": "wrong category excluded",
+        "passed": true
+      },
+      {
+        "name": "wrong region excluded",
+        "passed": true
+      },
+      {
+        "name": "multi-category and region matching",
+        "passed": true
+      },
+      {
+        "name": "canonical domain and normalized tags",
+        "passed": true
+      },
+      {
+        "name": "existing canonical domain excluded",
+        "passed": true
+      },
+      {
+        "name": "suppressed canonical domain excluded",
+        "passed": true
+      },
+      {
+        "name": "suppression precedes existing and conflict",
+        "passed": true
+      },
+      {
+        "name": "normalized exact duplicates count once",
+        "passed": true
+      },
+      {
+        "name": "conflicting qualification held",
+        "passed": true
+      },
+      {
+        "name": "conflicting evidence held",
+        "passed": true
+      },
+      {
+        "name": "identifiable malformed replay blocks valid row",
+        "passed": true
+      },
+      {
+        "name": "malformed only identifiable domain held",
+        "passed": true
+      },
+      {
+        "name": "reject domain real.example",
+        "passed": true
+      },
+      {
+        "name": "reject domain https://a.invalid",
+        "passed": true
+      },
+      {
+        "name": "reject domain a.invalid/path",
+        "passed": true
+      },
+      {
+        "name": "reject domain user@a.invalid",
+        "passed": true
+      },
+      {
+        "name": "reject domain bad-.invalid",
+        "passed": true
+      },
+      {
+        "name": "reject domain www.invalid",
+        "passed": true
+      },
+      {
+        "name": "missing/null organization held",
+        "passed": true
+      },
+      {
+        "name": "empty batch valid",
+        "passed": true
+      },
+      {
+        "name": "ranking score then domain deterministic",
+        "passed": true
+      },
+      {
+        "name": "limit and deferred reconcile",
+        "passed": true
+      },
+      {
+        "name": "allowlist excludes unrelated fields",
+        "passed": true
+      },
+      {
+        "name": "all effects disabled and review required",
+        "passed": true
+      },
+      {
+        "name": "scope required",
+        "passed": true
+      },
+      {
+        "name": "batch ID fixture required",
+        "passed": true
+      },
+      {
+        "name": "missing criteria fails",
+        "passed": true
+      },
+      {
+        "name": "duplicate normalized criteria fails",
+        "passed": true
+      },
+      {
+        "name": "limit rejects 0",
+        "passed": true
+      },
+      {
+        "name": "limit rejects 51",
+        "passed": true
+      },
+      {
+        "name": "limit rejects 1.5",
+        "passed": true
+      },
+      {
+        "name": "malformed known domain fails closed",
+        "passed": true
+      },
+      {
+        "name": "malformed suppressed domain fails closed",
+        "passed": true
+      },
+      {
+        "name": "missing suppression ledger fails closed",
+        "passed": true
+      },
+      {
+        "name": "input cap",
+        "passed": true
+      },
+      {
+        "name": "multiple batch items rejected",
+        "passed": true
+      },
+      {
+        "name": "empty input rejected",
+        "passed": true
+      },
+      {
+        "name": "domain dispositions reconcile",
+        "passed": true
+      }
+    ],
+    "productionChanged": false,
+    "nativeExecutionVerified": false,
+    "connectedQualificationVerified": false
+  },
+  "native_execution": {
+    "scope": "Native isolated n8n fictional organization qualification only",
+    "n8n_version": "2.50.6",
+    "workflow_sha256": "284cfaef9583c3b027626628364cdf1cfd404a5a7c42d1e6e8e2fd167d167af7",
+    "code_sha256": "0715cd5571b7d97fbdc4351887047014481ce89a6e091ff48d3529d1273ca37b",
+    "passes": 15,
+    "cases": [
+      {
+        "case": "inactive_original_round_trip",
+        "status": "passed",
+        "inactive": true,
+        "workflow_sha256": "284cfaef9583c3b027626628364cdf1cfd404a5a7c42d1e6e8e2fd167d167af7"
+      },
+      {
+        "case": "baseline",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.qualified": 1,
+          "counts.selected": 1,
+          "selected.0.organizationKey": "a.invalid",
+          "selected.0.qualificationScore": 100,
+          "selected.0.priority": "high",
+          "selected.0.reviewRequired": true
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "ranking_and_limit",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.qualified": 3,
+          "counts.deferred": 1,
+          "counts.selected": 2,
+          "selected.0.organizationKey": "a.invalid",
+          "selected.1.organizationKey": "z.invalid"
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "standard_scores",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.selected": 2,
+          "selected.0.organizationKey": "c.invalid",
+          "selected.0.qualificationScore": 80,
+          "selected.1.qualificationScore": 75,
+          "selected.1.priority": "standard"
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "suppression_priority",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.suppressed": 1,
+          "counts.existing": 0,
+          "counts.conflict": 0,
+          "selected": []
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "known_domain",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.existing": 1,
+          "counts.qualified": 0,
+          "selected": []
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "normalized_replay",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.duplicateRows": 1,
+          "counts.uniqueDomains": 1,
+          "counts.qualified": 1,
+          "selected.0.organizationKey": "a.invalid"
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "conflict_and_malformed",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.conflict": 2,
+          "counts.malformedRows": 1,
+          "counts.uniqueDomains": 2,
+          "selected": []
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "coverage_holds",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.needsEvidence": 3,
+          "counts.unavailable": 1,
+          "counts.notApproved": 1,
+          "counts.nonmatching": 1,
+          "counts.uniqueDomains": 6,
+          "selected": []
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "low_fit",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.lowFit": 3,
+          "counts.qualified": 0,
+          "selected": []
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "invalid_domain_and_privacy",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.malformedRows": 1,
+          "counts.unidentifiedRows": 1,
+          "counts.uniqueDomains": 1,
+          "selected.0.organizationKey": "b.invalid"
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "empty_batch",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.inputRows": 0,
+          "counts.uniqueDomains": 0,
+          "counts.qualified": 0,
+          "selected": []
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "multi_criteria",
+        "status": "passed",
+        "assertions": {
+          "scope": "synthetic_offline_only",
+          "policy": "fixture-v1",
+          "reviewRequired": true,
+          "contactExtractionEnabled": false,
+          "outreachEnabled": false,
+          "writeEnabled": false,
+          "counts.nonmatching": 1,
+          "counts.qualified": 1,
+          "selected.0.category": "fixture-investor",
+          "selected.0.region": "fixture-abudhabi"
+        },
+        "terminal_node": "Match and qualify fictional organizations",
+        "round_trip_inactive": true
+      },
+      {
+        "case": "missing_suppression_ledger",
+        "status": "passed",
+        "expected_rejection": "Invalid synthetic batch contract",
+        "assertions": {
+          "error_detected": true,
+          "reason_matched": true
+        }
+      },
+      {
+        "case": "wrong_scope",
+        "status": "passed",
+        "expected_rejection": "Invalid synthetic batch contract",
+        "assertions": {
+          "error_detected": true,
+          "reason_matched": true
+        }
+      }
+    ],
+    "assertion_count": 128,
+    "production_changes": false,
+    "provider_requests": 0
+  },
+  "limitations": [
+    "Fictional fixtures and rule-based qualification only; no AI inference or provider integration.",
+    "No connected CRM, durable replay ledger, outreach, database writes or actual commercial outcomes verified.",
+    "npm install-script and dependency warnings, punycode deprecation and setup-node@v4 Node.js 20 deprecation observed; security acceptance pending."
+  ]
+}

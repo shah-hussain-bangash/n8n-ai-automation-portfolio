@@ -42,4 +42,8 @@ One unique identifiable domain receives exactly one disposition; row-level malfo
 
 [50/50 local synthetic checks](../../../docs/evidence/2026-12-30/b2b-organization-qualification-candidate.json) executed using the exact exported Code-node text in Node.js. Tests cover canonicalization, criteria validation, score boundaries, suppression, malformed/contradictory rows, replay, privacy-safe allowlisting and reconciliation.
 
-Native n8n candidate execution, connected CRM, real source completeness, entity resolution, evidence provenance, calibrated business scoring, and security/production acceptance are pending. No production settings, actual organization/person data, schedules or provider credentials were changed or used.
+Connected CRM, real source completeness, entity resolution, evidence provenance, calibrated business scoring, and security/production acceptance are pending. No production settings, actual organization/person data, schedules or provider credentials were changed or used.
+
+## Native n8n rehearsal
+
+[Permanent evidence](../../../docs/evidence/2026-12-30/b2b-organization-qualification-native-n8n.json) · [Hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52710705926). 15/15 native checks (one inactive import and fourteen seeded executions, including two expected rejections), 128 recorded assertions, and 50/50 local tests repeated in CI. Disposable n8n 2.50.6; no real organization or individual information, provider calls, outreach, writes or production acceptance. Dependency and action deprecation warnings require separate review. The original was round-trip imported inactive; seeded copies preserve the candidate Code-node parameters. The independently computed source and code fingerprints match the hosted output. The rule-based policy is illustrative, and production security and provider acceptance remain pending.

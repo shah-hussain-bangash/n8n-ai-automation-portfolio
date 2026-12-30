@@ -468,4 +468,8 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 
 ## B2B organization qualification candidate — 30 December 2026
 
-[Permanent evidence](2026-12-30/b2b-organization-qualification-candidate.json) · [Inactive example](../../examples/organization-criteria-matching/qualification-candidate/README.md). 50/50 exact Code-node local fixture tests; suppression precedence, conflict handling, conservative qualification and aggregate reconciliation. Illustrative rule-based policy only; no production changes, AI calls, outreach or connected acceptance. Native candidate rehearsal pending.
+[Permanent evidence](2026-12-30/b2b-organization-qualification-candidate.json) · [Inactive example](../../examples/organization-criteria-matching/qualification-candidate/README.md). 50/50 exact Code-node local fixture tests; suppression precedence, conflict handling, conservative qualification and aggregate reconciliation. Illustrative rule-based policy only; no production changes, AI calls, outreach or connected acceptance. Native candidate rehearsal is recorded below.
+
+## Native B2B organization qualification — 30 December 2026
+
+[Permanent evidence](2026-12-30/b2b-organization-qualification-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52710705926). 15/15 native checks (one inactive import and fourteen seeded executions, including two expected rejections), 128 recorded assertions, and 50/50 local tests repeated in CI. Disposable n8n 2.50.6; no real organization or individual information, provider calls, outreach, writes or production acceptance. Dependency and action deprecation warnings require separate review.
