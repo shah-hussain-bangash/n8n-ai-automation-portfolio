@@ -1,0 +1,1107 @@
+[
+  {
+    "name": "english",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      }
+    ],
+    "expected": {
+      "status": "fixture_accepted",
+      "reason": null,
+      "acceptedCount": 1
+    }
+  },
+  {
+    "name": "arabic",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "طلب استفسار عقاري، يرجى المراجعة."
+        }
+      }
+    ],
+    "expected": {
+      "status": "fixture_accepted",
+      "reason": null,
+      "acceptedCount": 1
+    }
+  },
+  {
+    "name": "chinese",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "请审核虚构的房产咨询。"
+        }
+      }
+    ],
+    "expected": {
+      "status": "fixture_accepted",
+      "reason": null,
+      "acceptedCount": 1
+    }
+  },
+  {
+    "name": "russian",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Пожалуйста, проверьте запрос."
+        }
+      }
+    ],
+    "expected": {
+      "status": "fixture_accepted",
+      "reason": null,
+      "acceptedCount": 1
+    }
+  },
+  {
+    "name": "multiple_sources",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-two",
+          "kind": "plain_text",
+          "source": "seo",
+          "text": "Page review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-three",
+          "kind": "plain_text",
+          "source": "support",
+          "text": "Support enquiry."
+        }
+      }
+    ],
+    "expected": {
+      "status": "fixture_accepted",
+      "reason": null,
+      "acceptedCount": 3
+    }
+  },
+  {
+    "name": "exact_byte_limit",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    ],
+    "expected": {
+      "status": "fixture_accepted",
+      "reason": null,
+      "acceptedCount": 1
+    }
+  },
+  {
+    "name": "utf8_byte_limit",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+        }
+      }
+    ],
+    "expected": {
+      "status": "fixture_accepted",
+      "reason": null,
+      "acceptedCount": 1
+    }
+  },
+  {
+    "name": "exact_batch_byte_limit",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-0",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-1",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-2",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-3",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    ],
+    "expected": {
+      "status": "fixture_accepted",
+      "reason": null,
+      "acceptedCount": 4
+    }
+  },
+  {
+    "name": "max_item_count",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-0",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "A"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-1",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "A"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-2",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "A"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-3",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "A"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-4",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "A"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-5",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "A"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-6",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "A"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-7",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "A"
+        }
+      }
+    ],
+    "expected": {
+      "status": "fixture_accepted",
+      "reason": null,
+      "acceptedCount": 8
+    }
+  },
+  {
+    "name": "empty_batch",
+    "items": [],
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_batch",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "too_many_items",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-0",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-1",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-2",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-3",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-4",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-5",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-6",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-7",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-8",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_batch",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "missing_item",
+    "items": [
+      null
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "binary_or_invalid_item",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "binary_attachment",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        },
+        "binary": {
+          "data": {
+            "fileName": "fictional.html"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "binary_or_invalid_item",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "binary_empty",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        },
+        "binary": {}
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "binary_or_invalid_item",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "nonobject_envelope",
+    "items": [
+      {
+        "json": "fictional"
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_envelope",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "array_envelope",
+    "items": [
+      {
+        "json": []
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_envelope",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "missing_field",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional",
+          "kind": "plain_text",
+          "source": "crm"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_envelope",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "unknown_field",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review.",
+          "extra": "CANARY_PRIVATE_STRING"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_envelope",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "fixture_required",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": false,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_scope",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "source_unknown",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "unknown",
+          "text": "Fictional enquiry, please review."
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_scope",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "html_type",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "html",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_scope",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "bad_id",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "Fictional",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_id",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "long_id",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "invalid_id",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "duplicate_ids",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "duplicate_id",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "empty_text",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": ""
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "text_size",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "wrong_text_type",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": {
+            "value": "fictional"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "text_size",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "byte_limit",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "text_size",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "unicode_byte_limit",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "text_size",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "batch_size",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-0",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-1",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-2",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-3",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fixture-4",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "batch_size",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "html",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "<p>Fictional</p>"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "xml",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "<record>Fictional</record>"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "entity",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "&lt;fixture&gt;"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "percent_encoded",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "%3Cfixture%3E"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "backslash",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "fictional\\text"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "markdown_link",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "[fixture](example.com)"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "url",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "https://example.invalid"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "path",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "folder/file"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "inline_code",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "`fictional`"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "control",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "fictional\ntext"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "bidi",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "fictional‮ text"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "zero_width",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "fictional​ text"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "leading_space",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": " fictional"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "trailing_space",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "fictional "
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "unicode_angle",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "＜fictional＞"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "emoji",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "fictional 😀"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "malformed_surrogate",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "fictional\ud800"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "text_size",
+      "acceptedCount": 0
+    }
+  },
+  {
+    "name": "atomic_reject",
+    "items": [
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "fictional-record",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "Fictional enquiry, please review."
+        }
+      },
+      {
+        "json": {
+          "fixtureOnly": true,
+          "id": "other",
+          "kind": "plain_text",
+          "source": "crm",
+          "text": "<p>CANARY_PRIVATE_STRING</p>"
+        }
+      }
+    ],
+    "expected": {
+      "status": "rejected",
+      "reason": "unsupported_text",
+      "acceptedCount": 0
+    }
+  }
+]

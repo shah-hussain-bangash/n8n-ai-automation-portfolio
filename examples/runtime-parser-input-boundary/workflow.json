@@ -1,0 +1,76 @@
+{
+  "name": "Offline parser input boundary rehearsal",
+  "id": "ParserBoundary01",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "00000000-0000-4000-8000-000000001001"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\"fixtureOnly\":true,\"id\":\"fictional-record\",\"kind\":\"plain_text\",\"source\":\"crm\",\"text\":\"Fictional enquiry, please review.\"}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Seed plain text fixture",
+      "id": "00000000-0000-4000-8000-000000001002"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Conservative plain-text fixture boundary. No parser, URL fetch, HTML rendering or dispatch.\nconst base={productionValidated:false,parserDispatchEnabled:false,externalEffects:0};\nconst reject=reason=>[{json:{...base,status:\"rejected\",reason,accepted:[],acceptedCount:0}}];\nconst plain=value=>typeof value===\"string\"&&value.length>0&&value===value.trim()&&/^[\\p{L}\\p{M}\\p{N} .,!?،؛。！？'’()\\-–—]+$/u.test(value);\nfunction utf8(s){\n  let n=0;\n  for(const ch of s){const cp=ch.codePointAt(0);if(cp>=0xd800&&cp<=0xdfff)return Infinity;n+=cp<0x80?1:cp<0x800?2:cp<0x10000?3:4;}\n  return n;\n}\nconst items=$input.all();\nif(!Array.isArray(items)||items.length<1||items.length>8)return reject(\"invalid_batch\");\nconst accepted=[],seen=new Set();let total=0;\nfor(const item of items){\n  if(!item||typeof item!==\"object\"||Object.prototype.hasOwnProperty.call(item,\"binary\"))return reject(\"binary_or_invalid_item\");\n  const x=item.json;\n  if(!x||typeof x!==\"object\"||Array.isArray(x)||Object.keys(x).sort().join(\"|\")!==\"fixtureOnly|id|kind|source|text\")return reject(\"invalid_envelope\");\n  if(x.fixtureOnly!==true||x.kind!==\"plain_text\"||![\"crm\",\"seo\",\"support\"].includes(x.source))return reject(\"unsupported_scope\");\n  if(typeof x.id!==\"string\"||!/^[a-z][a-z0-9-]{0,39}$/.test(x.id))return reject(\"invalid_id\");\n  if(seen.has(x.id))return reject(\"duplicate_id\");\n  seen.add(x.id);\n  if(typeof x.text!==\"string\"||x.text.length<1||x.text.length>512||utf8(x.text)>512)return reject(\"text_size\");\n  if(!plain(x.text))return reject(\"unsupported_text\");\n  total+=utf8(x.text);\n  if(total>2048)return reject(\"batch_size\");\n  accepted.push({id:x.id,source:x.source,kind:\"plain_text\",text:x.text});\n}\nreturn [{json:{...base,status:\"fixture_accepted\",reason:null,accepted,acceptedCount:accepted.length}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "name": "Evaluate plain text boundary",
+      "id": "00000000-0000-4000-8000-000000001003"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed plain text fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed plain text fixture": {
+      "main": [
+        [
+          {
+            "node": "Evaluate plain text boundary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
