@@ -29,3 +29,5 @@ The first isolated native rehearsal rejected the default synthetic URL in the we
 ## Cloud on-page SEO source controls — 30 December 2026
 
 [Sanitized source observations](../../docs/evidence/2026-12-30/seo-on-page-source-controls.json) · [Synthetic predicate regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for fourteen selected cases. The source uses 30–65 title, 70–160 meta and 300-word review thresholds; global link caps 60/30 and exact-text duplicate comparison differ from the illustrative per-page fixture. Failed page metadata, outgoing-link orphan indicator, empty-link fallback, first-source deduplication and positional response pairing are review gates. No native execution or network request; original export and connected acceptance remain pending.
+
+[Shared inactive crawl coverage candidate](../technical-seo-fixtures/crawl-coverage-candidate/README.md): [44/44 synthetic checks](../../docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json) retain all observed link sources, correlate exact response identity and distinguish incomplete scope from no incoming evidence. No verified orphan or indexing claim.

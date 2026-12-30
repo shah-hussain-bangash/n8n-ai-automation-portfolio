@@ -101,3 +101,5 @@ No production workflows, schedules or provider quotas were changed during the au
 [Raw-report measurement candidate](../examples/analytics-audit-comparison/raw-report-candidate/README.md): [37/37 local checks](evidence/2026-12-30/seo-raw-report-candidate.json) on a credential-free inactive example. Separate from source-predicate counts and previous native fixture evidence; candidate native evidence is documented below; provider acceptance pending.
 
 [Native raw-report candidate evidence](evidence/2026-12-30/seo-raw-report-native-n8n.json): 8/8 isolated checks (inactive original import + seven executions), 25 verified terminal assertions, no actual provider requests. Separate from earlier fixture and source-control counts.
+
+[Crawl coverage candidate](../examples/technical-seo-fixtures/crawl-coverage-candidate/README.md): [44/44 local checks](evidence/2026-12-30/seo-crawl-coverage-candidate.json) on independent inactive normalized-evidence adapter for Projects 30–32. Native/provider acceptance pending. No real indexing or orphan evidence.

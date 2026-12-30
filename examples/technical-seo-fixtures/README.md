@@ -33,3 +33,7 @@ See the [offline crawl reference](crawl-reference/) for bounded synthetic raw si
 ## Cloud technical SEO source controls — 30 December 2026
 
 [Sanitized source observations](../../docs/evidence/2026-12-30/seo-technical-source-controls.json) · [Synthetic predicate regression](source-predicate-regression.mjs). Run `node source-predicate-regression.mjs` for fourteen isolated cases. The original source's expansion does not validate/deduplicate URLs, emits a blank placeholder on empty input and accepts negative timeout. Selected checks have robots rule-precedence and failed-fetch false-positive gaps; aggregation counts all non-skipped items. Existing independent examples distinguish failed content evidence and use synthetic-only inputs. No native execution, real HTTP request, connected acceptance or production change.
+
+## Inactive crawl coverage and link evidence candidate — 30 December 2026
+
+[Candidate and setup](crawl-coverage-candidate/README.md) · [44/44 verified local checks](../../docs/evidence/2026-12-30/seo-crawl-coverage-candidate.json). The normalized-evidence adapter validates bounded plans, guards against missing/failed/duplicate responses, separates crawl/eligibility and preserves incoming link sources. No native or connected acceptance yet; the earlier raw parser reference is separate.

@@ -401,3 +401,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Native GA4 and GSC raw-report candidate — 30 December 2026
 
 [Permanent sanitized evidence](2026-12-30/seo-raw-report-native-n8n.json) · [Successful hosted run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52697059959). 8/8 checks in disposable n8n 2.50.6: original inactive round trip, original baseline execution and six synthetic failure/zero variants; 25 terminal assertions. Source fingerprint matches previous local evidence. No provider calls, source equivalence or production modification. Dependency warnings were observed; not a security audit.
+
+## Inactive technical SEO crawl coverage candidate — 30 December 2026
+
+[44/44 local synthetic checks](2026-12-30/seo-crawl-coverage-candidate.json) · [Candidate](../../examples/technical-seo-fixtures/crawl-coverage-candidate/README.md). Projects 30–32 share the independent normalized-evidence adapter; exact Code-node tests cover bounded same-origin plans, supplied sitemap/robots states, response identity, failed content, indexing eligibility and multi-source link evidence. No live crawl, confirmed indexation, native candidate execution or production change.

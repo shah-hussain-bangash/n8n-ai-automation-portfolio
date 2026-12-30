@@ -1,0 +1,75 @@
+{
+  "name": "Offline SEO crawl coverage and link evidence candidate",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "00000000-0000-4000-8000-000000000201"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic normalized crawl observations only.\nreturn [{json:{\"config\":{\"origin\":\"https://crawl-fixture.invalid\",\"cadence\":\"daily\",\"testMode\":true,\"limit\":5,\"timeoutMs\":15000},\"sitemap\":{\"httpStatus\":200,\"format\":\"xml\",\"parseStatus\":\"parsed\",\"complete\":true,\"urls\":[\"https://crawl-fixture.invalid/\",\"https://crawl-fixture.invalid/a\",\"https://crawl-fixture.invalid/b\",\"https://crawl-fixture.invalid/missing\",\"https://crawl-fixture.invalid/a\"]},\"robots\":{\"httpStatus\":200,\"parseStatus\":\"parsed\",\"agent\":\"Googlebot\",\"decisions\":[{\"url\":\"https://crawl-fixture.invalid/\",\"allowed\":true},{\"url\":\"https://crawl-fixture.invalid/a\",\"allowed\":true},{\"url\":\"https://crawl-fixture.invalid/b\",\"allowed\":true},{\"url\":\"https://crawl-fixture.invalid/missing\",\"allowed\":true}]},\"responses\":[{\"requestId\":\"page:/\",\"url\":\"https://crawl-fixture.invalid/\",\"outcome\":\"http\",\"status\":200,\"contentType\":\"text/html\",\"htmlStatus\":\"parsed\",\"noindex\":false,\"canonical\":\"https://crawl-fixture.invalid/\",\"linksComplete\":true,\"internalLinks\":[\"https://crawl-fixture.invalid/a\",\"https://crawl-fixture.invalid/missing\",\"https://crawl-fixture.invalid/a\"]},{\"requestId\":\"page:/a\",\"url\":\"https://crawl-fixture.invalid/a\",\"outcome\":\"http\",\"status\":200,\"contentType\":\"text/html\",\"htmlStatus\":\"parsed\",\"noindex\":false,\"canonical\":\"https://crawl-fixture.invalid/a\",\"linksComplete\":true,\"internalLinks\":[]},{\"requestId\":\"page:/b\",\"url\":\"https://crawl-fixture.invalid/b\",\"outcome\":\"http\",\"status\":200,\"contentType\":\"text/html\",\"htmlStatus\":\"parsed\",\"noindex\":true,\"canonical\":\"https://crawl-fixture.invalid/b\",\"linksComplete\":true,\"internalLinks\":[\"https://crawl-fixture.invalid/a\",\"https://crawl-fixture.invalid/missing\"]},{\"requestId\":\"page:/missing\",\"url\":\"https://crawl-fixture.invalid/missing\",\"outcome\":\"http\",\"status\":404,\"contentType\":\"text/html\",\"htmlStatus\":\"parsed\",\"noindex\":false,\"canonical\":\"https://crawl-fixture.invalid/missing\",\"linksComplete\":true,\"internalLinks\":[]}]}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Synthetic crawl evidence",
+      "id": "00000000-0000-4000-8000-000000000202"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.first()?.json??{};\nconst origin='https://crawl-fixture.invalid', root=origin+'/';\nconst pathOf=v=>typeof v==='string'&&v.length<=512&&v.startsWith(origin+'/')&&/^\\/(?:[a-zA-Z0-9_-]+\\/)*[a-zA-Z0-9_-]*$/.test(v.slice(origin.length))?v.slice(origin.length):null;\nconst validUrl=v=>pathOf(v)!==null;\nconst integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;\nconst limits={daily:20,weekly:100,monthly:500};\nconst invalid=reason=>[{json:{status:'invalid_input',reason,requests:[]}}];\nconst cfg=input.config;\nif(!cfg||cfg.origin!==origin||!Object.hasOwn(limits,cfg.cadence)||typeof cfg.testMode!=='boolean'||\n !integer(cfg.limit,1,limits[cfg.cadence])||!integer(cfg.timeoutMs,1000,30000))return invalid('scope, cadence, limit or timeout');\nconst cap=Math.min(cfg.limit,cfg.testMode?5:500);\nconst statusCheck=(r,kind)=>{\n if(r===undefined)return 'not_supplied';\n if(!r||!integer(r.httpStatus,100,599))return 'invalid';\n if(r.httpStatus!==200)return 'http_unavailable';\n if(r.parseStatus!=='parsed'||(kind==='sitemap'&&r.format!=='xml'))return 'unverified_content';\n return 'parsed';\n};\nlet sitemapState=statusCheck(input.sitemap,'sitemap'), robotsState=statusCheck(input.robots,'robots');\nconst discovered=new Set([root]), sitemapSet=new Set();\nlet rejectedSitemap=0, duplicateSitemap=0;\nif(sitemapState==='parsed'){\n const urls=input.sitemap.urls;\n if(!Array.isArray(urls)||urls.length>2000||typeof input.sitemap.complete!=='boolean')sitemapState='invalid';\n else {\n  for(const u of urls){\n   if(!validUrl(u)){rejectedSitemap++;continue;}\n   if(sitemapSet.has(u)){duplicateSitemap++;continue;}\n   sitemapSet.add(u);discovered.add(u);\n  }\n  if(!input.sitemap.complete||rejectedSitemap)sitemapState='partial';\n }\n}\nconst robots=new Map();\nif(robotsState==='parsed'){\n const rows=input.robots.decisions;\n if(!Array.isArray(rows)||rows.length>2000||input.robots.agent!=='Googlebot')robotsState='invalid';\n else for(const r of rows){\n  if(!r||!validUrl(r.url)||typeof r.allowed!=='boolean'||robots.has(r.url)){robotsState='invalid';break;}\n  robots.set(r.url,r.allowed);\n }\n}\nif(robotsState!=='parsed')robots.clear();\nconst candidates=[root,...[...discovered].filter(u=>u!==root).sort()];\nconst selected=candidates.slice(0,cap),deferred=candidates.slice(cap);\nconst pages=selected.map(url=>{\n const permission=robots.has(url)?robots.get(url):null;\n return {url,requestId:'page:'+pathOf(url),sitemapMembership:sitemapSet.has(url)?'observed':sitemapState==='parsed'?'not_observed_complete_fixture':'unknown',robots:permission===true?'allowed':permission===false?'blocked':'unknown'};\n});\nconst planned=pages.filter(p=>p.robots==='allowed');\nconst plan=planned.map(p=>({requestId:p.requestId,url:p.url,timeoutMs:cfg.timeoutMs}));\nconst allowed=new Map(plan.map(p=>[p.requestId,p.url]));\nif(input.responses!==undefined&&(!Array.isArray(input.responses)||input.responses.length>2000))return invalid('response batch');\nconst responses=new Map(),conflicts=new Set();\nlet unexpectedResponses=0, rejectedResponses=0;\nfor(const r of input.responses??[]){\n if(!r||typeof r.requestId!=='string'||!allowed.has(r.requestId)){unexpectedResponses++;continue;}\n if(r.url!==allowed.get(r.requestId)){rejectedResponses++;conflicts.add(r.requestId);continue;}\n if(responses.has(r.requestId)){rejectedResponses++;conflicts.add(r.requestId);continue;}\n responses.set(r.requestId,r);\n}\nconst redirectCodes=new Set([301,302,303,307,308]);\nconst incoming=new Map(),linkSources=new Map();\nfunction addIncoming(target,source){if(!incoming.has(target))incoming.set(target,new Set());incoming.get(target).add(source);}\nfor(const p of pages){\n p.indexEligibility='unknown';p.linkEvidence='unavailable';p.findings=[];\n if(p.robots==='blocked'){p.crawl='not_planned_robots_blocked';p.indexEligibility='crawl_blocked_review';continue;}\n if(p.robots!=='allowed'){p.crawl='not_planned_robots_unknown';continue;}\n if(conflicts.has(p.requestId)){p.crawl='invalid_response_identity';continue;}\n const r=responses.get(p.requestId);\n if(!r){p.crawl='not_observed';continue;}\n if(r.outcome==='timeout'||r.outcome==='network_error'){p.crawl=r.outcome;continue;}\n if(r.outcome!=='http'||!integer(r.status,100,599)){p.crawl='invalid_response';continue;}\n p.httpStatus=r.status;\n if(r.status===304){p.crawl='not_modified_unverified';continue;}\n if(redirectCodes.has(r.status)){p.crawl='redirect';p.indexEligibility='redirect_review';p.redirectTarget=validUrl(r.location)?r.location:null;continue;}\n if(r.status>=400){p.crawl='http_failure';p.indexEligibility=r.status===404||r.status===410?'not_eligible_http_status':'http_failure_review';continue;}\n if(r.status!==200){p.crawl='unsupported_http_status';continue;}\n if(r.contentType!=='text/html'||r.htmlStatus!=='parsed'){p.crawl='successful_http_unverified_html';continue;}\n p.crawl='html_parsed';\n if(r.noindex===true){p.indexEligibility='not_eligible_noindex';}\n else if(typeof r.noindex!=='boolean'||r.canonical===undefined){p.indexEligibility='unknown';}\n else if(r.canonical===null){p.indexEligibility='canonical_absent_review';}\n else if(!validUrl(r.canonical)){p.indexEligibility='canonical_scope_review';}\n else if(r.canonical!==p.url){p.indexEligibility='alternate_canonical_review';}\n else p.indexEligibility='eligible_candidate_only';\n if(r.noindex===true)p.findings.push('noindex');\n if(r.canonical!==undefined&&r.canonical!==p.url)p.findings.push('canonical_review');\n if(!Array.isArray(r.internalLinks)||r.internalLinks.length>2000||typeof r.linksComplete!=='boolean')continue;\n const targets=new Set();let rejected=0;\n for(const target of r.internalLinks){\n  if(!validUrl(target)){rejected++;continue;}\n  targets.add(target);\n }\n for(const target of targets){\n  if(target!==p.url)addIncoming(target,p.url);\n  if(!linkSources.has(target))linkSources.set(target,new Set());linkSources.get(target).add(p.url);\n }\n p.linkEvidence=r.linksComplete&&!rejected?'complete_fixture':'partial_fixture';\n p.linkCount=targets.size;p.rejectedLinks=rejected;\n}\nconst selectedSet=new Set(selected);\nconst linkTargetsOutsideSelected=[...linkSources.keys()].filter(u=>!selectedSet.has(u));\nconst sourceCoverage=linkTargetsOutsideSelected.length===0&&deferred.length===0&&sitemapState==='parsed'&&pages.every(p=>p.crawl==='html_parsed'&&p.linkEvidence==='complete_fixture')&&unexpectedResponses===0&&rejectedResponses===0;\nfor(const p of pages){\n p.incomingSources=[...(incoming.get(p.url)??[])].sort();\n p.incomingEvidence=p.incomingSources.length?'observed_incoming':p.url===root?'homepage_not_assessed':sourceCoverage?'no_incoming_in_complete_fixture':'unknown_incomplete_scope';\n}\nconst byUrl=new Map(pages.map(p=>[p.url,p]));\nconst linkReview=[...linkSources.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([target,sources])=>{\n const result=byUrl.get(target);\n return {target,sources:[...sources].sort(),status:result?.crawl==='html_parsed'?'observed_html':result?.httpStatus===404||result?.httpStatus===410?'observed_missing':result?.crawl==='redirect'?'redirect_review':result?.crawl==='http_failure'?'http_failure_review':'unverified'};\n});\nconst counts={discovered:candidates.length,selected:pages.length,deferred:deferred.length,planned:plan.length,\n responseIdentitiesObserved:responses.size,linkTargetsOutsideSelected:linkTargetsOutsideSelected.length,unexpectedResponses,rejectedResponses,htmlParsed:pages.filter(p=>p.crawl==='html_parsed').length,\n eligibleCandidates:pages.filter(p=>p.indexEligibility==='eligible_candidate_only').length,robotsBlocked:pages.filter(p=>p.robots==='blocked').length,\n robotsUnknown:pages.filter(p=>p.robots==='unknown').length};\nreturn [{json:{status:'fixture_report',origin,cap,sitemap:{status:sitemapState,observedUrls:sitemapSet.size,rejected:rejectedSitemap,duplicates:duplicateSitemap},robots:{status:robotsState},counts,requests:plan,deferred,pages,linkReview,sourceCoverage:sourceCoverage?'complete_selected_fixture':'incomplete',limitations:['No network calls. Supplied normalized evidence is not independently verified.','Eligibility and incoming-link observations do not establish Google indexing, actual orphan status, or ranking.']}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "name": "Reconcile crawl and link coverage",
+      "id": "00000000-0000-4000-8000-000000000203"
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic crawl evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic crawl evidence": {
+      "main": [
+        [
+          {
+            "node": "Reconcile crawl and link coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
