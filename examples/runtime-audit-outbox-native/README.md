@@ -1,0 +1,5 @@
+# Native PostgreSQL outbox integration lab
+
+Two inactive manual-trigger workflows exercise the previous incident reducer and transactional outbox through actual n8n PostgreSQL nodes, with parameterized queries. The test generates fictional credentials, imports them into a temporary n8n SQLite state, then runs on a private internal Docker network against a disposable PostgreSQL database. Credentials in exports are placeholder references only; do not import these into a live instance. The simulated receiver writes a receipt table, not a network notification.
+
+Non-login schema owner, distinct ingest and worker logins, no table grants, PUBLIC function execution revoked, narrowly granted security-definer functions with explicit search paths. Tests check expected privilege denials and stored results. No production roles, certificate-based database TLS, secret vault, actual receiver or production acceptance tested. The fixture database transport is private but not TLS-encrypted. Retention, authorization of input collectors, and external provider receipt/idempotency requirements remain open.

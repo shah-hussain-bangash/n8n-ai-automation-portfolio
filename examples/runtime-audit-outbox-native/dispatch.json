@@ -1,0 +1,155 @@
+{
+  "name": "Offline audit outbox dispatch",
+  "id": "AuditNative00002",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual fixture trigger",
+      "id": "00000000-0000-4000-8000-000000000101"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{worker:\"fixture-worker-1\",now:\"2026-12-30T10:22:00.000Z\"}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Seed delivery fixture",
+      "id": "00000000-0000-4000-8000-000000000102"
+    },
+    {
+      "name": "Claim alert",
+      "id": "00000000-0000-4000-8000-000000000105",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT audit_lab.claim_alert($1::text,$2::timestamptz) AS claim, $2::text AS now",
+        "options": {
+          "queryReplacement": "={{ [$json.worker, $json.now] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "AuditWorker00001",
+          "name": "Fixture audit worker"
+        }
+      }
+    },
+    {
+      "name": "Simulate receipt",
+      "id": "00000000-0000-4000-8000-000000000106",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT $1::text AS alert_id, $2::text AS worker, $3::integer AS attempt, $4::text AS now, audit_lab.fixture_send($1::text,$2::text,$3::integer,$4::timestamptz) AS receipt",
+        "options": {
+          "queryReplacement": "={{ [$json.claim.alertId, $json.claim.worker, $json.claim.attempt, $json.now] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "AuditWorker00001",
+          "name": "Fixture audit worker"
+        }
+      }
+    },
+    {
+      "name": "Acknowledge receipt",
+      "id": "00000000-0000-4000-8000-000000000107",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT audit_lab.complete_alert($1::text,$2::text,$3::integer,$4::timestamptz,'sent',$5::text) AS result",
+        "options": {
+          "queryReplacement": "={{ [$json.alert_id, $json.worker, $json.attempt, $json.now, $json.receipt] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "AuditWorker00001",
+          "name": "Fixture audit worker"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual fixture trigger": {
+      "main": [
+        [
+          {
+            "node": "Seed delivery fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed delivery fixture": {
+      "main": [
+        [
+          {
+            "node": "Claim alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim alert": {
+      "main": [
+        [
+          {
+            "node": "Simulate receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulate receipt": {
+      "main": [
+        [
+          {
+            "node": "Acknowledge receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
