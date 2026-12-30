@@ -1,0 +1,67 @@
+name: Official n8n candidate expanded compatibility
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/runtime-candidate-expansion.yml'
+      - 'scripts/check_runtime_candidate_suite.py'
+      - 'scripts/review_runtime_candidate_findings.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  advisory-triage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Retrieve the original scanner artifact read-only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/triage"
+          gh run download 52723698229 --repo "${{ github.repository }}" --name official-n8n-image-scans --dir "$RUNNER_TEMP/triage"
+      - name: Reconcile high-severity rows with the original image digest
+        run: python3 scripts/review_runtime_candidate_findings.py "$RUNNER_TEMP/triage"
+      - name: Retain high-severity triage evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: candidate-high-severity-triage
+          path: ${{ runner.temp }}/triage/triage.json
+          if-no-files-found: error
+          retention-days: 7
+  native-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [atomic_storage, b2b_qualification, coverage_reporting, crawl_coverage, crm_cohort, evidence_lifecycle, organic_opportunity, raw_performance, reply_lifecycle, strict_advisory, transfer_planning]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Pull the exact previously scanned candidate image
+        run: docker pull --platform linux/amd64 n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9
+      - name: Execute original synthetic contract with only the version assertion adapted
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/candidate-evidence"
+          python3 scripts/check_runtime_candidate_suite.py "${{ matrix.suite }}" | tee "$RUNNER_TEMP/candidate-evidence/native.json"
+      - name: Retain native results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: candidate-native-${{ matrix.suite }}
+          path: ${{ runner.temp }}/candidate-evidence/
+          if-no-files-found: error
+          retention-days: 7
