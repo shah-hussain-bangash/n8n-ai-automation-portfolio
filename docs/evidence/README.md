@@ -333,3 +333,7 @@ The initial [ten-example native n8n run](https://github.com/shah-hussain-bangash
 ## Keyword ranking source controls — 30 December 2026
 
 [Read-only source review](2026-12-30/keyword-ranking-source-review.json) · [Local regression script](../../workflows/18-keyword-ranking/hostname-match-regression.mjs). **WF-08 Keyword Ranking** is unpublished with no visible saved executions. The Google query requests 100 results; the visible matcher uses substring matching. An isolated Node check found seven mismatches under a strict hostname policy (six unrelated/malformed cases and one policy-dependent subdomain); the proposed candidate passed nine of nine, plus separate subdomain opt-in. No new Google ranking measurement, native execution or production change.
+
+## Master traffic orchestrator cloud revision — 30 December 2026
+
+[Sanitized graph comparison](2026-12-30/master-traffic-orchestrator-source-review.json). **WF-01 Master Traffic Orchestrator** is unpublished with no visible saved executions. Its rendered cloud chain calls five collectors sequentially; the inactive repository JSON fans out to five collectors and merges, with an explicit active-input gate. The cloud status code and actual behavior were not established. Existing five integrated fixture passes apply only to the uploaded suite, not the differing cloud graph. No original export, provider call, execution or production change; Slack excluded.

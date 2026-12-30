@@ -267,3 +267,7 @@ Exact source name **EspoCRM Backup to Google Drive** verified. [Published config
 ## Keyword ranking source review — 30 December 2026
 
 **WF-08 Keyword Ranking** is already covered by [Project 18](../workflows/18-keyword-ranking/README.md); the [source review and synthetic regression](evidence/2026-12-30/keyword-ranking-source-review.json) document a newly inspected domain-matching risk. No additional project; original revision equivalence and connected acceptance remain open.
+
+## Master Traffic Orchestrator source revision — 30 December 2026
+
+**WF-01 Master Traffic Orchestrator** is covered by [Project 19](../workflows/19-master-traffic-orchestrator/README.md). [Rendered source graph comparison](evidence/2026-12-30/master-traffic-orchestrator-source-review.json) confirms sequential routing in the unpublished cloud editor differs from repository fan-out/merge and explicit active-input gate. No saved executions visible. Exact source export and native acceptance remain pending; no duplicate project or production change.

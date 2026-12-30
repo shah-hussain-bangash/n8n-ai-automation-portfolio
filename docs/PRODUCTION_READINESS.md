@@ -69,7 +69,7 @@ Titles are public portfolio labels, not asserted exact source titles. Source nam
 | 16 | [Website Uptime Monitor](../workflows/16-uptime-monitor/README.md) | Historical core export | Separate monitoring blocker and version diff |
 | 17 | [PageSpeed Performance Monitor](../workflows/17-pagespeed-monitor/README.md) | Historical core export | Connected acceptance and revision match |
 | 18 | [Keyword Ranking Collector](../workflows/18-keyword-ranking/README.md) | Historical core export | Connected acceptance and revision match |
-| 19 | [Master Traffic Orchestrator](../workflows/19-master-traffic-orchestrator/README.md) | Historical core export | Connected acceptance and revision match |
+| 19 | [Master Traffic Orchestrator](../workflows/19-master-traffic-orchestrator/README.md) | Historical core export | [Cloud graph mismatch](evidence/2026-12-30/master-traffic-orchestrator-source-review.json); exact revision and connected acceptance pending |
 | 20 | [EspoCRM Lead Management](../workflows/20-espocrm-lead-management/README.md) | Historical core export | Connected acceptance and revision match |
 | 21 | [EspoCRM Email Reply Management](../workflows/21-espocrm-email-reply-management/README.md) | Historical core export | Connected acceptance and revision match |
 | 22 | [Social Media Post Automation](../workflows/22-social-media-post-automation/README.md) | Historical core export | Connected acceptance and revision match |

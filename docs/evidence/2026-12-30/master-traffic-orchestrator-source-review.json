@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Dubai",
+  "workflow": "WF-01 Master Traffic Orchestrator",
+  "portfolioProject": 19,
+  "method": "Read-only signed-in editor; expand rendered groups, map visible edges to node names; compare with inactive GitHub JSON; inspect history",
+  "cloud": {
+    "publication": "Unpublished in inventory and editor; publish disabled",
+    "savedExecutions": "No executions found",
+    "scheduleLabel": "Daily 06:00 Asia/Dubai",
+    "scheduleParameterVerification": "Not inspected; label only",
+    "edges": [
+      [
+        "Daily 06:00 Asia/Dubai",
+        "Read Websites Tab"
+      ],
+      [
+        "Read Websites Tab",
+        "Active = TRUE"
+      ],
+      [
+        "Active = TRUE",
+        "Loop Over Websites"
+      ],
+      [
+        "KPI Engine",
+        "Append Workflow_Log"
+      ],
+      [
+        "WF-02 GA4 Daily",
+        "WF-04 GSC Daily"
+      ],
+      [
+        "WF-04 GSC Daily",
+        "WF-06 Uptime"
+      ],
+      [
+        "WF-06 Uptime",
+        "WF-07 PageSpeed"
+      ],
+      [
+        "WF-07 PageSpeed",
+        "WF-08 Keyword"
+      ],
+      [
+        "WF-08 Keyword",
+        "Combine Website Status"
+      ],
+      [
+        "Combine Website Status",
+        "Loop Over Websites"
+      ],
+      [
+        "Loop Over Websites",
+        "KPI Engine"
+      ],
+      [
+        "Loop Over Websites",
+        "WF-02 GA4 Daily"
+      ]
+    ],
+    "collectorRouting": "Sequential five-collector chain, then Combine Website Status and loop back",
+    "completionRouting": "Loop also connects to KPI Engine and Append Workflow_Log",
+    "missingRelativeToExport": [
+      "Any Active Websites?",
+      "Wait for Collector Results"
+    ],
+    "statusCode": "Panel did not open; exact status implementation not verified"
+  },
+  "github": {
+    "active": false,
+    "edges": [
+      [
+        "Daily 06:00 Asia/Dubai",
+        "Read Websites Tab"
+      ],
+      [
+        "Read Websites Tab",
+        "Active = TRUE"
+      ],
+      [
+        "Active = TRUE",
+        "Any Active Websites?"
+      ],
+      [
+        "KPI Engine",
+        "Append Workflow_Log"
+      ],
+      [
+        "WF-02 GA4 Daily",
+        "Wait for Collector Results"
+      ],
+      [
+        "WF-04 GSC Daily",
+        "Wait for Collector Results"
+      ],
+      [
+        "WF-06 Uptime",
+        "Wait for Collector Results"
+      ],
+      [
+        "WF-07 PageSpeed",
+        "Wait for Collector Results"
+      ],
+      [
+        "WF-08 Keyword",
+        "Wait for Collector Results"
+      ],
+      [
+        "Combine Website Status",
+        "Loop Over Websites"
+      ],
+      [
+        "Loop Over Websites",
+        "KPI Engine"
+      ],
+      [
+        "Loop Over Websites",
+        "WF-02 GA4 Daily"
+      ],
+      [
+        "Loop Over Websites",
+        "WF-04 GSC Daily"
+      ],
+      [
+        "Loop Over Websites",
+        "WF-06 Uptime"
+      ],
+      [
+        "Loop Over Websites",
+        "WF-07 PageSpeed"
+      ],
+      [
+        "Loop Over Websites",
+        "WF-08 Keyword"
+      ],
+      [
+        "Any Active Websites?",
+        "Loop Over Websites"
+      ],
+      [
+        "Any Active Websites?",
+        "KPI Engine"
+      ],
+      [
+        "Wait for Collector Results",
+        "Combine Website Status"
+      ]
+    ],
+    "collectorRouting": "Fan-out from loop to all five collectors, then converge at Wait for Collector Results; explicit Any Active Websites? gate",
+    "priorEvidence": "docs/evidence/2026-12-15/traffic-suite-integration.json",
+    "priorFixtureScope": "5 integrated simulated-provider scenarios on uploaded suite; not this cloud revision"
+  },
+  "finding": "Rendered graph differs structurally from repository copy. Sequential collector output may affect downstream context or error propagation; actual behavior is unverified. Prior fixture results cannot establish cloud revision readiness.",
+  "acceptance": [
+    "Obtain sanitized exact cloud revision",
+    "Verify status schema and site identity preservation across sequential collector calls",
+    "Verify no-active-website path, skipped/failed/missing collector status, continuation and per-site isolation",
+    "Verify multi-batch completeness and end-to-end log coverage with synthetic providers in isolated test environment",
+    "Compare schedule and callable mappings before any separately authorized activation"
+  ],
+  "limitations": [
+    "No source export or code panel access; no native execution, live provider calls or production changes",
+    "Excluded Slack nodes and edges from comparison",
+    "Private workflow IDs and resource details omitted",
+    "Project already covered; no duplicate project added"
+  ]
+}

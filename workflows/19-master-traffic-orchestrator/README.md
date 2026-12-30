@@ -90,3 +90,7 @@ Related visuals:
 - [Azure traffic reference architecture](../../docs/images/traffic-designs/azure-traffic-reference.png) — Design reference. Alternative Python/Azure/Power BI design; not an n8n workflow export or verified Azure deployment.
 
 [Browse all 35 images](../../docs/GALLERY.md).
+
+## Cloud source revision review — 30 December 2026
+
+[Sanitized evidence](../../docs/evidence/2026-12-30/master-traffic-orchestrator-source-review.json). The cloud editor was unpublished and showed no saved executions. Its rendered collector chain is sequential (GA4 → GSC → Uptime → PageSpeed → Keyword → Combine Website Status); the loop also routes to KPI Engine and workflow logging. The repository JSON instead fans out from the loop and merges the five results; it also contains an explicit active-input gate not visible in the cloud graph. Prior five-of-five fixture runs are evidence for this repository revision only. Cloud code, actual schedule parameters, status handling and connected execution were not verified. Obtain an exact sanitized cloud export and test per-site identity, missing/failure statuses, empty input and multi-batch logging before activation. No production edits or Slack inspection.
