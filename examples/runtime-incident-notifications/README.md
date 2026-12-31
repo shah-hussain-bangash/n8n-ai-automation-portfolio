@@ -7,3 +7,7 @@ Escalation is illustrative: active, unacknowledged dead-letter incidents qualify
 Run the hosted workflow or scripts/check_runtime_incident_notifications.py using the pinned PostgreSQL image. The test uses fictional gateway records, simulated clock, internal destination receipt ledger, distinct database roles and a network-disabled disposable database. Reporting exposes only fixed incident category, generation, event, timestamps, state and attempts, not raw business data, notification identifiers, credentials or lease tokens.
 
 No actual messaging provider, recipient routing, live human acknowledgement, scheduled dispatch or native n8n integration is present. The thresholds and retry policy require production review. Native integration and external provider acceptance are pending; production is unchanged and release remains NO-GO.
+
+## Hosted verification
+
+[Successful run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52917392384) · [Permanent evidence](../../docs/evidence/2026-12-31/n8n-incident-notification-lifecycle.json). 293 fixture regressions + 44 new checks = 337/337. Six durable notifications, five unique simulated destination receipts, one terminal failure, two acknowledgements. No external notification was sent. Database cleanup passed. Prior native n8n suites were not rerun here.
