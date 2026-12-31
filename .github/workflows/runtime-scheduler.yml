@@ -1,0 +1,70 @@
+name: Durable scheduling and distributed execution
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/runtime-distributed-rate/**'
+      - 'examples/runtime-distributed-idempotency/**'
+      - 'examples/runtime-transactional-outbox/**'
+      - 'examples/runtime-dead-letter-review/**'
+      - 'examples/runtime-observability/**'
+      - 'scripts/check_runtime_observability.py'
+      - 'examples/runtime-incident-notifications/**'
+      - 'scripts/check_runtime_incident_notifications.py'
+      - 'examples/runtime-scheduler/**'
+      - 'scripts/check_runtime_scheduler.py'
+      - 'scripts/check_runtime_dead_letter_review.py'
+      - 'scripts/check_runtime_transactional_outbox.py'
+      - 'scripts/check_runtime_distributed_idempotency.py'
+      - 'examples/runtime-webhook-ingress/gateway.py'
+      - 'examples/runtime-rate-limit/limiter.py'
+      - 'scripts/check_runtime_distributed_rate.py'
+      - 'scripts/test_runtime_rate_limit.py'
+      - 'scripts/test_runtime_webhook_ingress.py'
+      - '.github/workflows/runtime-scheduler.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify existing HTTP fixtures
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/scheduler"
+          python3 -B scripts/test_runtime_webhook_ingress.py | tee "$RUNNER_TEMP/scheduler/ingress.json"
+          python3 -B scripts/test_runtime_rate_limit.py | tee "$RUNNER_TEMP/scheduler/local.json"
+      - name: Pull pinned private database image
+        run: docker pull postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+      - name: Verify shared quota and independent processes
+        shell: bash
+        run: python3 -B scripts/check_runtime_distributed_rate.py | tee "$RUNNER_TEMP/scheduler/native.json"
+      - name: Verify combined quota and receipt transaction
+        shell: bash
+        run: python3 -B scripts/check_runtime_distributed_idempotency.py | tee "$RUNNER_TEMP/scheduler/idempotency.json"
+      - name: Verify transactional outbox and fenced recovery
+        shell: bash
+        run: python3 -B scripts/check_runtime_transactional_outbox.py | tee "$RUNNER_TEMP/scheduler/outbox.json"
+      - name: Verify role-separated dead-letter review and audit
+        shell: bash
+        run: python3 -B scripts/check_runtime_dead_letter_review.py | tee "$RUNNER_TEMP/scheduler/review.json"
+      - name: Verify operational metrics and incident lifecycle
+        shell: bash
+        run: python3 -B scripts/check_runtime_observability.py | tee "$RUNNER_TEMP/scheduler/observability.json"
+      - name: Verify durable notification and escalation lifecycle
+        shell: bash
+        run: python3 -B scripts/check_runtime_incident_notifications.py | tee "$RUNNER_TEMP/scheduler/notification.json"
+      - name: Verify durable scheduler and fenced execution
+        shell: bash
+        run: python3 -B scripts/check_runtime_scheduler.py | tee "$RUNNER_TEMP/scheduler/scheduler.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: scheduler-evidence
+          path: ${{ runner.temp }}/scheduler/
+          retention-days: 7
