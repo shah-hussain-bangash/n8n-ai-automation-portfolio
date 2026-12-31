@@ -8,3 +8,7 @@ Install schema.sql after the distributed rate, atomic receipt, outbox and dead-l
 - Separate monitor and reporter privileges; reporter cannot poll or mutate incidents, but snapshot updates the monotonic worker-clock watermark. Database/clock failure raises rather than returning a healthy report. Pinned private database, fictional inputs, simulated clock and fixture destination.
 
 Not an active n8n workflow, a migration of populated storage, a real monitoring service or external notification integration. No rejection/traffic rate, latency percentile, dashboard, live SLA, security clearance or production acceptance. Existing production workflows remain unchanged; release remains NO-GO.
+
+## Hosted verification
+
+[Successful run](https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52915226196) · [Permanent evidence](../../docs/evidence/2026-12-31/n8n-operational-metrics.json). 254 earlier fixture regressions + 39 new operational checks = 293/293. Four accepted, three confirmed; two on-time, one late and one unresolved overdue. Ten exact open/resolution transitions and two active incidents at the final snapshot. Database cleanup passed. Previous native n8n integration suites were not rerun by this job.
