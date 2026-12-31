@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-31",
+  "candidate_commit": "8e009e027f8216b8ee63ba593055c3e938218434",
+  "hosted_run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52916516199",
+  "job_id": 163826218654,
+  "conclusion": "success",
+  "passed": 337,
+  "expected": 337,
+  "regression_checks": 293,
+  "native_checks": 44,
+  "suites": [
+    {
+      "scope": "loopback authenticated webhook transport and durable replay fixture",
+      "passed": 59,
+      "expected": 59
+    },
+    {
+      "scope": "rolling admission and overload loopback fixture",
+      "passed": 42,
+      "expected": 42
+    },
+    {
+      "scope": "distributed PostgreSQL quota across independent gateway processes",
+      "passed": 31,
+      "expected": 31,
+      "cleanup_success": true
+    },
+    {
+      "scope": "atomic distributed quota and idempotency across independent gateway processes",
+      "passed": 34,
+      "expected": 34,
+      "cleanup_success": true
+    },
+    {
+      "scope": "transactional outbox and fenced worker recovery",
+      "passed": 40,
+      "expected": 40,
+      "cleanup_success": true
+    },
+    {
+      "scope": "dead-letter separate approval and controlled replay audit",
+      "passed": 48,
+      "expected": 48,
+      "cleanup_success": true
+    },
+    {
+      "scope": "central operational metrics and deduplicated incident transitions",
+      "passed": 39,
+      "expected": 39,
+      "cleanup_success": true
+    },
+    {
+      "scope": "native n8n operational metrics and incident lifecycle lab",
+      "passed": 44,
+      "expected": 44,
+      "cleanup_success": true
+    }
+  ],
+  "native_observability": {
+    "scope": "native n8n operational metrics and incident lifecycle lab",
+    "n8n_image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "credential_bootstrap_image": "n8nio/n8n@sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df",
+    "postgres_image": "postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+    "client_image": "python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc",
+    "production_changes": false,
+    "external_effects": 0,
+    "workflow_sha256": "3b1f4023efcf0efda8a429636dea8d5000d623a366171946e37428748fa93caf",
+    "metrics": {
+      "asOf": 1798632040,
+      "scopes": {
+        "all": {
+          "dead": 1,
+          "leased": 0,
+          "pending": 0,
+          "accepted": 4,
+          "delivered": 3,
+          "slaOnTime": 2,
+          "slaBreaches": 2,
+          "slaEligible": 4,
+          "staleLeases": 0,
+          "slaBasisPoints": 5000,
+          "overdueUnresolved": 1
+        },
+        "crm": {
+          "dead": 0,
+          "leased": 0,
+          "pending": 0,
+          "accepted": 2,
+          "delivered": 2,
+          "slaOnTime": 2,
+          "slaBreaches": 0,
+          "slaEligible": 2,
+          "staleLeases": 0,
+          "slaBasisPoints": 10000,
+          "overdueUnresolved": 0
+        },
+        "seo": {
+          "dead": 0,
+          "leased": 0,
+          "pending": 0,
+          "accepted": 1,
+          "delivered": 1,
+          "slaOnTime": 0,
+          "slaBreaches": 1,
+          "slaEligible": 1,
+          "staleLeases": 0,
+          "slaBasisPoints": 0,
+          "overdueUnresolved": 0
+        },
+        "support": {
+          "dead": 1,
+          "leased": 0,
+          "pending": 0,
+          "accepted": 1,
+          "delivered": 0,
+          "slaOnTime": 0,
+          "slaBreaches": 1,
+          "slaEligible": 1,
+          "staleLeases": 0,
+          "slaBasisPoints": 0,
+          "overdueUnresolved": 1
+        }
+      },
+      "slaSeconds": 10,
+      "expiredReviews": 0,
+      "pendingReviews": 0
+    },
+    "alert_transitions": [
+      {
+        "kind": "overdue_unresolved",
+        "generation": 1,
+        "event": "opened",
+        "happened_at": 1798632014,
+        "observed_count": 1
+      },
+      {
+        "kind": "dead_letter",
+        "generation": 1,
+        "event": "opened",
+        "happened_at": 1798632019,
+        "observed_count": 1
+      },
+      {
+        "kind": "dead_letter",
+        "generation": 1,
+        "event": "resolved",
+        "happened_at": 1798632019,
+        "observed_count": 0
+      },
+      {
+        "kind": "stale_lease",
+        "generation": 1,
+        "event": "opened",
+        "happened_at": 1798632019,
+        "observed_count": 1
+      },
+      {
+        "kind": "stale_lease",
+        "generation": 1,
+        "event": "resolved",
+        "happened_at": 1798632019,
+        "observed_count": 0
+      },
+      {
+        "kind": "dead_letter",
+        "generation": 2,
+        "event": "opened",
+        "happened_at": 1798632020,
+        "observed_count": 1
+      },
+      {
+        "kind": "overdue_unresolved",
+        "generation": 1,
+        "event": "resolved",
+        "happened_at": 1798632020,
+        "observed_count": 0
+      },
+      {
+        "kind": "expired_review",
+        "generation": 1,
+        "event": "opened",
+        "happened_at": 1798632030,
+        "observed_count": 1
+      },
+      {
+        "kind": "expired_review",
+        "generation": 1,
+        "event": "resolved",
+        "happened_at": 1798632030,
+        "observed_count": 0
+      },
+      {
+        "kind": "overdue_unresolved",
+        "generation": 2,
+        "event": "opened",
+        "happened_at": 1798632031,
+        "observed_count": 1
+      }
+    ],
+    "status": "passed",
+    "passed": 44,
+    "expected": 44,
+    "checks": [
+      "internal_network",
+      "reporter_cannot_poll",
+      "monitor_has_only_function_access",
+      "published_source_inactive",
+      "inactive_workflow_native_roundtrip",
+      "neither_backend_publishes_ports",
+      "native_header_auth_ready",
+      "monitor_requires_authentication",
+      "reporter_header_cannot_poll",
+      "monitor_header_cannot_report",
+      "malformed_request_fails_without_incident",
+      "empty_snapshot_unknown",
+      "empty_poll_no_alerts",
+      "accepted_pending_not_eligible",
+      "on_time_confirmation",
+      "second_receipt_pending",
+      "deadline_inclusive",
+      "overdue_report_does_not_poll",
+      "concurrent_native_poll_deduplicates",
+      "repeat_poll_no_duplicate",
+      "stale_lease_incident",
+      "reclaim_resolves_stale_lease",
+      "dead_letter_incident",
+      "pending_review_report",
+      "approved_replay_resolves_dead",
+      "late_delivery_resolves_overdue",
+      "dead_letter_generation_reopens",
+      "expired_review_incident",
+      "expired_review_deduplicates",
+      "expired_review_resolves",
+      "fourth_receipt_fresh",
+      "overdue_generation_reopens",
+      "exact_boundary_confirmation",
+      "native_snapshot_exact_database_metrics",
+      "aggregate_only_response",
+      "exact_ten_persistent_transitions",
+      "backward_clock_no_healthy_report",
+      "native_outage_no_healthy_report",
+      "native_restart_recovers_auth",
+      "native_restart_preserves_incident_dedup",
+      "database_outage_fails_closed",
+      "database_restart_metrics_and_alerts_persist",
+      "gateway_stopped_cleanly",
+      "fixture_unpublished_after_rehearsal"
+    ],
+    "alert_transition_count": 10,
+    "open_incidents": 2,
+    "external_notifications": 0,
+    "cleanup_success": true,
+    "elapsed_seconds": 73.8,
+    "limitations": "Actual authenticated native monitoring routes with synthetic receipt and destination fixtures, simulated clock and actual container restart. No scheduled polling, external notifications, live SLA or production acceptance."
+  },
+  "limitations": [
+    "Actual native authenticated reporting and polling; synthetic gateway receipts, destination confirmation, review and clock.",
+    "Illustrative ten-second all-time confirmation objective; not live SLA.",
+    "No scheduled polling, outbound notifications, production acceptance or fresh security scan. Prior native delivery/review suites not rerun here."
+  ]
+}
