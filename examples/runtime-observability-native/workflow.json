@@ -1,0 +1,181 @@
+{
+  "name": "Private operational metrics and incident poll",
+  "id": "NativeOpsMonitor01",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-ops-reporter",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Authenticate reporter",
+      "id": "00000000-0000-4000-8000-000000002001",
+      "webhookId": "00000000-0000-4000-8000-000000002099",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeOpsHeaderreporter",
+          "name": "Fixture reporter header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b=$input.first().json.body; if (!b || typeof b!==\"object\" || Array.isArray(b) || Object.keys(b).length!==1 || b.fixtureOnly!==true) throw new Error(\"Invalid monitoring fixture\"); return [{json:{fixtureOnly:true}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Validate reporter fixture",
+      "id": "00000000-0000-4000-8000-000000002011"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT rate_lab.ops_snapshot() AS result",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        0
+      ],
+      "name": "Read aggregate metrics",
+      "id": "00000000-0000-4000-8000-000000002021",
+      "credentials": {
+        "postgres": {
+          "id": "NativeOpsDBreporter",
+          "name": "Fixture reporter database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-ops-monitor",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        240
+      ],
+      "name": "Authenticate monitor",
+      "id": "00000000-0000-4000-8000-000000002101",
+      "webhookId": "00000000-0000-4000-8000-000000002199",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeOpsHeadermonitor",
+          "name": "Fixture monitor header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b=$input.first().json.body; if (!b || typeof b!==\"object\" || Array.isArray(b) || Object.keys(b).length!==1 || b.fixtureOnly!==true) throw new Error(\"Invalid monitoring fixture\"); return [{json:{fixtureOnly:true}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        240
+      ],
+      "name": "Validate monitor fixture",
+      "id": "00000000-0000-4000-8000-000000002111"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT rate_lab.poll_incidents() AS result",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        240
+      ],
+      "name": "Poll incident lifecycle",
+      "id": "00000000-0000-4000-8000-000000002121",
+      "credentials": {
+        "postgres": {
+          "id": "NativeOpsDBmonitor",
+          "name": "Fixture monitor database"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Authenticate reporter": {
+      "main": [
+        [
+          {
+            "node": "Validate reporter fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate reporter fixture": {
+      "main": [
+        [
+          {
+            "node": "Read aggregate metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticate monitor": {
+      "main": [
+        [
+          {
+            "node": "Validate monitor fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate monitor fixture": {
+      "main": [
+        [
+          {
+            "node": "Poll incident lifecycle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
