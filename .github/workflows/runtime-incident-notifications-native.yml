@@ -1,0 +1,75 @@
+name: Native incident notifications and acknowledgement
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/runtime-distributed-rate/**'
+      - 'examples/runtime-distributed-idempotency/**'
+      - 'examples/runtime-transactional-outbox/**'
+      - 'examples/runtime-dead-letter-review/**'
+      - 'examples/runtime-observability/**'
+      - 'scripts/check_runtime_observability.py'
+      - 'examples/runtime-incident-notifications/**'
+      - 'scripts/check_runtime_incident_notifications.py'
+      - 'examples/runtime-incident-notifications-native/**'
+      - 'scripts/check_runtime_incident_notifications_native.py'
+      - 'scripts/check_runtime_dead_letter_review.py'
+      - 'scripts/check_runtime_transactional_outbox.py'
+      - 'scripts/check_runtime_distributed_idempotency.py'
+      - 'examples/runtime-webhook-ingress/gateway.py'
+      - 'examples/runtime-rate-limit/limiter.py'
+      - 'scripts/check_runtime_distributed_rate.py'
+      - 'scripts/test_runtime_rate_limit.py'
+      - 'scripts/test_runtime_webhook_ingress.py'
+      - '.github/workflows/runtime-incident-notifications-native.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify existing HTTP fixtures
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/incident-notifications-native"
+          python3 -B scripts/test_runtime_webhook_ingress.py | tee "$RUNNER_TEMP/incident-notifications-native/ingress.json"
+          python3 -B scripts/test_runtime_rate_limit.py | tee "$RUNNER_TEMP/incident-notifications-native/local.json"
+      - name: Pull pinned private database image
+        run: docker pull postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+      - name: Verify shared quota and independent processes
+        shell: bash
+        run: python3 -B scripts/check_runtime_distributed_rate.py | tee "$RUNNER_TEMP/incident-notifications-native/native.json"
+      - name: Verify combined quota and receipt transaction
+        shell: bash
+        run: python3 -B scripts/check_runtime_distributed_idempotency.py | tee "$RUNNER_TEMP/incident-notifications-native/idempotency.json"
+      - name: Verify transactional outbox and fenced recovery
+        shell: bash
+        run: python3 -B scripts/check_runtime_transactional_outbox.py | tee "$RUNNER_TEMP/incident-notifications-native/outbox.json"
+      - name: Verify role-separated dead-letter review and audit
+        shell: bash
+        run: python3 -B scripts/check_runtime_dead_letter_review.py | tee "$RUNNER_TEMP/incident-notifications-native/review.json"
+      - name: Verify operational metrics and incident lifecycle
+        shell: bash
+        run: python3 -B scripts/check_runtime_observability.py | tee "$RUNNER_TEMP/incident-notifications-native/observability.json"
+      - name: Verify durable notification and escalation lifecycle
+        shell: bash
+        run: python3 -B scripts/check_runtime_incident_notifications.py | tee "$RUNNER_TEMP/incident-notifications-native/notification.json"
+      - name: Pull pinned native fixture images
+        run: |
+          docker pull n8nio/n8n@sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df
+          docker pull n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9
+          docker pull python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+      - name: Verify native notification lifecycle
+        shell: bash
+        run: python3 -B scripts/check_runtime_incident_notifications_native.py | tee "$RUNNER_TEMP/incident-notifications-native/native-notification.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: incident-notifications-native-evidence
+          path: ${{ runner.temp }}/incident-notifications-native/
+          retention-days: 7

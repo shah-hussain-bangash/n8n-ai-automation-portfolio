@@ -1,0 +1,607 @@
+{
+  "name": "Private incident notification lifecycle",
+  "id": "NativeNoticeLab01",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-notice-poll",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Authenticate poll",
+      "id": "00000000-0000-4000-8000-000000003001",
+      "webhookId": "00000000-0000-4000-8000-000000003099",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeNoticeHeadermonitor",
+          "name": "Fixture notice monitor header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b=$input.first().json.body; if (!b || typeof b!=='object' || Array.isArray(b) || Object.keys(b).sort().join('|')!=='fixtureOnly' || b.fixtureOnly!==true) throw new Error('Invalid notification fixture'); return [{json:{fixtureOnly:true}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Validate poll",
+      "id": "00000000-0000-4000-8000-000000003011"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT rate_lab.poll_incidents() AS result",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        0
+      ],
+      "name": "Execute poll",
+      "id": "00000000-0000-4000-8000-000000003021",
+      "credentials": {
+        "postgres": {
+          "id": "NativeNoticeDBmonitor",
+          "name": "Fixture notice monitor database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-notice-escalate",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        208
+      ],
+      "name": "Authenticate escalate",
+      "id": "00000000-0000-4000-8000-000000003101",
+      "webhookId": "00000000-0000-4000-8000-000000003199",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeNoticeHeadermonitor",
+          "name": "Fixture notice monitor header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b=$input.first().json.body; if (!b || typeof b!=='object' || Array.isArray(b) || Object.keys(b).sort().join('|')!=='fixtureOnly' || b.fixtureOnly!==true) throw new Error('Invalid notification fixture'); return [{json:{fixtureOnly:true}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        208
+      ],
+      "name": "Validate escalate",
+      "id": "00000000-0000-4000-8000-000000003111"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT jsonb_build_object('count',rate_lab.enqueue_escalations()) AS result",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        208
+      ],
+      "name": "Execute escalate",
+      "id": "00000000-0000-4000-8000-000000003121",
+      "credentials": {
+        "postgres": {
+          "id": "NativeNoticeDBmonitor",
+          "name": "Fixture notice monitor database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-notice-claim",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        416
+      ],
+      "name": "Authenticate claim",
+      "id": "00000000-0000-4000-8000-000000003201",
+      "webhookId": "00000000-0000-4000-8000-000000003299",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeNoticeHeadernotifier",
+          "name": "Fixture notice notifier header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b=$input.first().json.body; if (!b || typeof b!=='object' || Array.isArray(b) || Object.keys(b).sort().join('|')!=='fixtureOnly' || b.fixtureOnly!==true) throw new Error('Invalid notification fixture'); return [{json:{fixtureOnly:true}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        416
+      ],
+      "name": "Validate claim",
+      "id": "00000000-0000-4000-8000-000000003211"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT jsonb_build_object('job',rate_lab.claim_notification()) AS result",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        416
+      ],
+      "name": "Execute claim",
+      "id": "00000000-0000-4000-8000-000000003221",
+      "credentials": {
+        "postgres": {
+          "id": "NativeNoticeDBnotifier",
+          "name": "Fixture notice notifier database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-notice-receive",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        624
+      ],
+      "name": "Authenticate receive",
+      "id": "00000000-0000-4000-8000-000000003301",
+      "webhookId": "00000000-0000-4000-8000-000000003399",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeNoticeHeadersink",
+          "name": "Fixture notice sink header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b=$input.first().json.body; if (!b || typeof b!=='object' || Array.isArray(b) || Object.keys(b).sort().join('|')!=='fixtureOnly|leaseToken' || b.fixtureOnly!==true || typeof b.leaseToken!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(b.leaseToken)) throw new Error('Invalid notification fixture'); return [{json:{leaseToken:b.leaseToken}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        624
+      ],
+      "name": "Validate receive",
+      "id": "00000000-0000-4000-8000-000000003311"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT jsonb_build_object('status',rate_lab.receive_notification($1::uuid)) AS result",
+        "options": {
+          "queryReplacement": "={{ [$json.leaseToken] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        624
+      ],
+      "name": "Execute receive",
+      "id": "00000000-0000-4000-8000-000000003321",
+      "credentials": {
+        "postgres": {
+          "id": "NativeNoticeDBsink",
+          "name": "Fixture notice sink database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-notice-finish",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        832
+      ],
+      "name": "Authenticate finish",
+      "id": "00000000-0000-4000-8000-000000003401",
+      "webhookId": "00000000-0000-4000-8000-000000003499",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeNoticeHeadernotifier",
+          "name": "Fixture notice notifier header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b=$input.first().json.body; if (!b || typeof b!=='object' || Array.isArray(b) || Object.keys(b).sort().join('|')!=='fixtureOnly|leaseToken|outcome' || b.fixtureOnly!==true || typeof b.leaseToken!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(b.leaseToken)||!['success','transient','permanent'].includes(b.outcome)) throw new Error('Invalid notification fixture'); return [{json:{leaseToken:b.leaseToken,outcome:b.outcome}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        832
+      ],
+      "name": "Validate finish",
+      "id": "00000000-0000-4000-8000-000000003411"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT jsonb_build_object('status',rate_lab.finish_notification($1::uuid,$2::text)) AS result",
+        "options": {
+          "queryReplacement": "={{ [$json.leaseToken, $json.outcome] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        832
+      ],
+      "name": "Execute finish",
+      "id": "00000000-0000-4000-8000-000000003421",
+      "credentials": {
+        "postgres": {
+          "id": "NativeNoticeDBnotifier",
+          "name": "Fixture notice notifier database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-notice-ack",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        1040
+      ],
+      "name": "Authenticate ack",
+      "id": "00000000-0000-4000-8000-000000003501",
+      "webhookId": "00000000-0000-4000-8000-000000003599",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeNoticeHeaderresponder",
+          "name": "Fixture notice responder header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b=$input.first().json.body; if (!b || typeof b!=='object' || Array.isArray(b) || Object.keys(b).sort().join('|')!=='fixtureOnly|generation|kind' || b.fixtureOnly!==true || !['dead_letter','overdue_unresolved','expired_review','stale_lease'].includes(b.kind)||!Number.isInteger(b.generation)||b.generation<1||b.generation>2147483647) throw new Error('Invalid notification fixture'); return [{json:{kind:b.kind,generation:b.generation}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        1040
+      ],
+      "name": "Validate ack",
+      "id": "00000000-0000-4000-8000-000000003511"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT jsonb_build_object('status',rate_lab.ack_incident($1::text,$2::integer)) AS result",
+        "options": {
+          "queryReplacement": "={{ [$json.kind, $json.generation] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        1040
+      ],
+      "name": "Execute ack",
+      "id": "00000000-0000-4000-8000-000000003521",
+      "credentials": {
+        "postgres": {
+          "id": "NativeNoticeDBresponder",
+          "name": "Fixture notice responder database"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixture-notice-history",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        1248
+      ],
+      "name": "Authenticate history",
+      "id": "00000000-0000-4000-8000-000000003601",
+      "webhookId": "00000000-0000-4000-8000-000000003699",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NativeNoticeHeaderreporter",
+          "name": "Fixture notice reporter header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b=$input.first().json.body; if (!b || typeof b!=='object' || Array.isArray(b) || Object.keys(b).sort().join('|')!=='fixtureOnly' || b.fixtureOnly!==true) throw new Error('Invalid notification fixture'); return [{json:{fixtureOnly:true}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        1248
+      ],
+      "name": "Validate history",
+      "id": "00000000-0000-4000-8000-000000003611"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT jsonb_build_object('notifications',(SELECT COALESCE(jsonb_agg(x ORDER BY created_at,kind,generation,event),'[]') FROM rate_lab.notification_history x),'acknowledgements',(SELECT COALESCE(jsonb_agg(y ORDER BY acknowledged_at,kind,generation),'[]') FROM rate_lab.ack_history y)) AS result",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        1248
+      ],
+      "name": "Execute history",
+      "id": "00000000-0000-4000-8000-000000003621",
+      "credentials": {
+        "postgres": {
+          "id": "NativeNoticeDBreporter",
+          "name": "Fixture notice reporter database"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Authenticate poll": {
+      "main": [
+        [
+          {
+            "node": "Validate poll",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate poll": {
+      "main": [
+        [
+          {
+            "node": "Execute poll",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticate escalate": {
+      "main": [
+        [
+          {
+            "node": "Validate escalate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate escalate": {
+      "main": [
+        [
+          {
+            "node": "Execute escalate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticate claim": {
+      "main": [
+        [
+          {
+            "node": "Validate claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate claim": {
+      "main": [
+        [
+          {
+            "node": "Execute claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticate receive": {
+      "main": [
+        [
+          {
+            "node": "Validate receive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate receive": {
+      "main": [
+        [
+          {
+            "node": "Execute receive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticate finish": {
+      "main": [
+        [
+          {
+            "node": "Validate finish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate finish": {
+      "main": [
+        [
+          {
+            "node": "Execute finish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticate ack": {
+      "main": [
+        [
+          {
+            "node": "Validate ack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate ack": {
+      "main": [
+        [
+          {
+            "node": "Execute ack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticate history": {
+      "main": [
+        [
+          {
+            "node": "Validate history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate history": {
+      "main": [
+        [
+          {
+            "node": "Execute history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
