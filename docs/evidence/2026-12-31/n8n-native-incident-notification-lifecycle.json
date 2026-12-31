@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-31",
+  "candidate_commit": "acf57fc47adc8e846107cdf25ab703ae3132f0b4",
+  "hosted_run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52917954334",
+  "job_id": 163830942517,
+  "conclusion": "success",
+  "passed": 396,
+  "expected": 396,
+  "regression_checks": 337,
+  "native_checks": 59,
+  "suites": [
+    {
+      "scope": "loopback authenticated webhook transport and durable replay fixture",
+      "passed": 59,
+      "expected": 59
+    },
+    {
+      "scope": "rolling admission and overload loopback fixture",
+      "passed": 42,
+      "expected": 42
+    },
+    {
+      "scope": "distributed PostgreSQL quota across independent gateway processes",
+      "passed": 31,
+      "expected": 31,
+      "cleanup_success": true
+    },
+    {
+      "scope": "atomic distributed quota and idempotency across independent gateway processes",
+      "passed": 34,
+      "expected": 34,
+      "cleanup_success": true
+    },
+    {
+      "scope": "transactional outbox and fenced worker recovery",
+      "passed": 40,
+      "expected": 40,
+      "cleanup_success": true
+    },
+    {
+      "scope": "dead-letter separate approval and controlled replay audit",
+      "passed": 48,
+      "expected": 48,
+      "cleanup_success": true
+    },
+    {
+      "scope": "central operational metrics and deduplicated incident transitions",
+      "passed": 39,
+      "expected": 39,
+      "cleanup_success": true
+    },
+    {
+      "scope": "durable incident notification and acknowledgement fixture",
+      "passed": 44,
+      "expected": 44,
+      "cleanup_success": true
+    },
+    {
+      "scope": "native n8n incident notification lifecycle lab",
+      "passed": 59,
+      "expected": 59,
+      "cleanup_success": true
+    }
+  ],
+  "native_notification_lifecycle": {
+    "scope": "native n8n incident notification lifecycle lab",
+    "n8n_image": "n8nio/n8n@sha256:c4fbd417238ab9a44c29ef191a1ff09334db120ab5c3315db6983f274a6427c9",
+    "credential_bootstrap_image": "n8nio/n8n@sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df",
+    "postgres_image": "postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+    "client_image": "python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc",
+    "production_changes": false,
+    "external_effects": 0,
+    "workflow_sha256": "dc72ea65ef1988d14b577bf33c951d26dd0865ce0013d155b9d6de9c40f439a6",
+    "notification_history": [
+      {
+        "kind": "dead_letter",
+        "event": "opened",
+        "state": "delivered",
+        "attempts": 2,
+        "created_at": 1798632000,
+        "generation": 1,
+        "received_at": 1798632000,
+        "confirmed_at": 1798632005
+      },
+      {
+        "kind": "dead_letter",
+        "event": "resolved",
+        "state": "delivered",
+        "attempts": 1,
+        "created_at": 1798632005,
+        "generation": 1,
+        "received_at": 1798632005,
+        "confirmed_at": 1798632005
+      },
+      {
+        "kind": "dead_letter",
+        "event": "opened",
+        "state": "dead",
+        "attempts": 3,
+        "created_at": 1798632005,
+        "generation": 2,
+        "received_at": null,
+        "confirmed_at": null
+      },
+      {
+        "kind": "dead_letter",
+        "event": "escalated",
+        "state": "delivered",
+        "attempts": 1,
+        "created_at": 1798632010,
+        "generation": 2,
+        "received_at": 1798632010,
+        "confirmed_at": 1798632010
+      },
+      {
+        "kind": "overdue_unresolved",
+        "event": "opened",
+        "state": "delivered",
+        "attempts": 1,
+        "created_at": 1798632016,
+        "generation": 1,
+        "received_at": 1798632016,
+        "confirmed_at": 1798632016
+      },
+      {
+        "kind": "overdue_unresolved",
+        "event": "escalated",
+        "state": "delivered",
+        "attempts": 1,
+        "created_at": 1798632026,
+        "generation": 1,
+        "received_at": 1798632026,
+        "confirmed_at": 1798632026
+      }
+    ],
+    "acknowledgements": [
+      {
+        "kind": "dead_letter",
+        "generation": 1,
+        "acknowledged_at": 1798632005
+      },
+      {
+        "kind": "dead_letter",
+        "generation": 2,
+        "acknowledged_at": 1798632010
+      }
+    ],
+    "status": "passed",
+    "passed": 59,
+    "expected": 59,
+    "checks": [
+      "internal_network",
+      "role_separation_database",
+      "published_source_inactive",
+      "inactive_workflow_native_roundtrip",
+      "neither_backend_publishes_ports",
+      "native_header_auth_ready",
+      "claim_requires_auth",
+      "reporter_cannot_claim",
+      "notifier_cannot_receive",
+      "sink_cannot_acknowledge",
+      "malformed_token_rejected",
+      "malformed_ack_rejected",
+      "extra_query_rejected",
+      "empty_queue",
+      "accepted_event",
+      "dead_letter_event",
+      "enqueue_failure_rolls_back_incident",
+      "atomic_open_enqueue",
+      "repeat_poll_no_duplicate",
+      "ack_before_confirmation_denied",
+      "concurrent_dispatch_single_claim",
+      "cannot_confirm_without_receipt",
+      "destination_accepts_once",
+      "escalation_not_early",
+      "expired_lease_fenced",
+      "lost_ack_recovery_stable_id_new_lease",
+      "concurrent_ack_once",
+      "ack_suppresses_escalation_at_deadline",
+      "review_replay_resolves_incident",
+      "recovered_business_event",
+      "resolution_enqueued_once",
+      "resolved_incident_not_ackable",
+      "second_dead_letter_reopens_generation",
+      "prior_ack_not_inherited",
+      "transient_retry_backoff",
+      "before_retry_deadline",
+      "retry_same_notice",
+      "concurrent_escalation_once_at_deadline",
+      "escalation_can_deliver_while_primary_retries",
+      "escalation_confirmation_allows_ack",
+      "third_failure_terminal",
+      "terminal_failure_not_false_confirmation",
+      "overdue_independent_incident",
+      "other_incident_primary_delivered",
+      "other_escalation_not_early",
+      "other_escalation_at_deadline",
+      "escalation_delivery_is_distinct",
+      "reporter_sanitized_history",
+      "exact_final_states",
+      "exact_destination_receipt_count",
+      "backward_clock_fails_closed",
+      "native_history_exact_database",
+      "native_outage_no_ack_or_claim",
+      "native_restart_auth_ready",
+      "native_restart_preserves_history",
+      "database_outage_fails_closed",
+      "database_restart_preserves_notification_dedup",
+      "gateway_stopped_cleanly",
+      "fixture_unpublished_after_rehearsal"
+    ],
+    "notification_count": 6,
+    "fixture_receipts": 5,
+    "terminal_failures": 1,
+    "acknowledgements_count": 2,
+    "external_notifications": 0,
+    "cleanup_success": true,
+    "elapsed_seconds": 132,
+    "limitations": "Actual native n8n authenticated notification lifecycle routes. Fictional gateway records, simulated destination receipt and responder, synthetic clock. No live provider, scheduling or production acceptance."
+  },
+  "limitations": [
+    "Native authenticated queries; fictional ingress, synthetic clock, simulated sink and responder.",
+    "Illustrative escalation policy; historical notices may be out of order. No scheduled dispatch, external provider, production acceptance or fresh security scan.",
+    "Prior native delivery/monitoring suites were not rerun here."
+  ]
+}
