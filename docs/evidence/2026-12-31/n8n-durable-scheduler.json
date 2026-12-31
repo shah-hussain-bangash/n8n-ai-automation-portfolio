@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-31",
+  "candidate_commit": "cff7045e1f43d41ffbd1cb27aa0cb85a35fbd382",
+  "hosted_run": "https://github.com/shah-hussain-bangash/n8n-ai-automation-portfolio/actions/runs/52921401100",
+  "job_id": 163842133071,
+  "conclusion": "success",
+  "passed": 380,
+  "expected": 380,
+  "regression_checks": 337,
+  "new_checks": 43,
+  "suites": [
+    {
+      "scope": "loopback authenticated webhook transport and durable replay fixture",
+      "passed": 59,
+      "expected": 59
+    },
+    {
+      "scope": "rolling admission and overload loopback fixture",
+      "passed": 42,
+      "expected": 42
+    },
+    {
+      "scope": "distributed PostgreSQL quota across independent gateway processes",
+      "passed": 31,
+      "expected": 31,
+      "cleanup_success": true
+    },
+    {
+      "scope": "atomic distributed quota and idempotency across independent gateway processes",
+      "passed": 34,
+      "expected": 34,
+      "cleanup_success": true
+    },
+    {
+      "scope": "transactional outbox and fenced worker recovery",
+      "passed": 40,
+      "expected": 40,
+      "cleanup_success": true
+    },
+    {
+      "scope": "dead-letter separate approval and controlled replay audit",
+      "passed": 48,
+      "expected": 48,
+      "cleanup_success": true
+    },
+    {
+      "scope": "central operational metrics and deduplicated incident transitions",
+      "passed": 39,
+      "expected": 39,
+      "cleanup_success": true
+    },
+    {
+      "scope": "durable incident notification and acknowledgement fixture",
+      "passed": 44,
+      "expected": 44,
+      "cleanup_success": true
+    },
+    {
+      "scope": "distributed durable scheduling and fenced execution fixture",
+      "passed": 43,
+      "expected": 43,
+      "cleanup_success": true
+    }
+  ],
+  "scheduler": {
+    "scope": "distributed durable scheduling and fenced execution fixture",
+    "postgres_image": "postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+    "production_changes": false,
+    "external_effects": 0,
+    "status": "passed",
+    "passed": 43,
+    "expected": 43,
+    "checks": [
+      "network_disabled",
+      "role_separation",
+      "no_raw_table_access",
+      "empty_history",
+      "tick_rollback_across_schedules",
+      "concurrent_ticks_once",
+      "repeat_tick_idempotent",
+      "different_schedules_parallel_claim",
+      "success_without_evidence_rejected",
+      "effect_applied_exactly_once",
+      "no_early_reclaim",
+      "seo_completes_separately",
+      "expired_lease_fenced",
+      "reclaim_preserves_run_key",
+      "discarded_ack_recovers_no_duplicate_effect",
+      "no_early_slot",
+      "exact_due_boundary",
+      "transient_retry",
+      "retry_not_early",
+      "retry_new_token",
+      "third_attempt_terminal",
+      "bounded_missed_job_recovery",
+      "exact_skipped_range",
+      "cursor_advances_to_next_slot",
+      "repeat_catchup_does_not_duplicate",
+      "oldest_per_schedule_and_parallel",
+      "one_schedule_can_progress_while_other_leased",
+      "next_seo_run_without_crm_overlap",
+      "seo_second_completion",
+      "seo_third_completion",
+      "expired_crm_reclaim_before_later_slots",
+      "oldest_remaining_crm",
+      "next_crm_after_terminal",
+      "second_catchup_bounded",
+      "outstanding_capacity_bound",
+      "full_capacity_explicit_skip",
+      "gap_records_exact_slot_counts",
+      "reporter_history_no_tokens",
+      "no_duplicate_effects_or_false_completion",
+      "all_due_slots_accounted_for",
+      "backward_clock_fails_closed",
+      "database_outage_fails_closed",
+      "restart_preserves_pending_and_cursors"
+    ],
+    "run_history": [
+      {
+        "schedule": "crm",
+        "due_at": 1798632000,
+        "state": "completed",
+        "attempts": 2,
+        "completed_at": 1798632005,
+        "applied_at": 1798632000
+      },
+      {
+        "schedule": "crm",
+        "due_at": 1798632010,
+        "state": "dead",
+        "attempts": 3,
+        "completed_at": null,
+        "applied_at": null
+      },
+      {
+        "schedule": "crm",
+        "due_at": 1798632040,
+        "state": "completed",
+        "attempts": 2,
+        "completed_at": 1798632065,
+        "applied_at": 1798632065
+      },
+      {
+        "schedule": "crm",
+        "due_at": 1798632050,
+        "state": "dead",
+        "attempts": 1,
+        "completed_at": null,
+        "applied_at": null
+      },
+      {
+        "schedule": "crm",
+        "due_at": 1798632060,
+        "state": "completed",
+        "attempts": 1,
+        "completed_at": 1798632065,
+        "applied_at": 1798632065
+      },
+      {
+        "schedule": "crm",
+        "due_at": 1798632080,
+        "state": "pending",
+        "attempts": 0,
+        "completed_at": null,
+        "applied_at": null
+      },
+      {
+        "schedule": "crm",
+        "due_at": 1798632090,
+        "state": "pending",
+        "attempts": 0,
+        "completed_at": null,
+        "applied_at": null
+      },
+      {
+        "schedule": "crm",
+        "due_at": 1798632100,
+        "state": "pending",
+        "attempts": 0,
+        "completed_at": null,
+        "applied_at": null
+      },
+      {
+        "schedule": "seo",
+        "due_at": 1798632000,
+        "state": "completed",
+        "attempts": 1,
+        "completed_at": 1798632004,
+        "applied_at": 1798632004
+      },
+      {
+        "schedule": "seo",
+        "due_at": 1798632020,
+        "state": "completed",
+        "attempts": 1,
+        "completed_at": 1798632060,
+        "applied_at": 1798632060
+      },
+      {
+        "schedule": "seo",
+        "due_at": 1798632040,
+        "state": "completed",
+        "attempts": 1,
+        "completed_at": 1798632060,
+        "applied_at": 1798632060
+      },
+      {
+        "schedule": "seo",
+        "due_at": 1798632060,
+        "state": "completed",
+        "attempts": 1,
+        "completed_at": 1798632060,
+        "applied_at": 1798632060
+      },
+      {
+        "schedule": "seo",
+        "due_at": 1798632080,
+        "state": "pending",
+        "attempts": 0,
+        "completed_at": null,
+        "applied_at": null
+      },
+      {
+        "schedule": "seo",
+        "due_at": 1798632100,
+        "state": "pending",
+        "attempts": 0,
+        "completed_at": null,
+        "applied_at": null
+      }
+    ],
+    "skipped_history": [
+      {
+        "schedule": "crm",
+        "first_due": 1798632020,
+        "last_due": 1798632030,
+        "slot_count": 2,
+        "recorded_at": 1798632060
+      },
+      {
+        "schedule": "crm",
+        "first_due": 1798632070,
+        "last_due": 1798632070,
+        "slot_count": 1,
+        "recorded_at": 1798632100
+      },
+      {
+        "schedule": "crm",
+        "first_due": 1798632110,
+        "last_due": 1798632110,
+        "slot_count": 1,
+        "recorded_at": 1798632110
+      }
+    ],
+    "cursors": [
+      {
+        "name": "crm",
+        "period_seconds": 10,
+        "next_due": 1798632120
+      },
+      {
+        "name": "seo",
+        "period_seconds": 20,
+        "next_due": 1798632120
+      }
+    ],
+    "run_count": 14,
+    "skipped_slots": 4,
+    "effect_count": 7,
+    "cleanup_success": true
+  },
+  "limitations": [
+    "Private standalone PostgreSQL fixture with synthetic clock, fixed intervals and simulated effects.",
+    "No native n8n schedule trigger, live destination, calendar/DST scheduling or multi-host throughput; fixture lease fences database activity only.",
+    "Production unchanged; prior native suites not rerun and release remains NO-GO."
+  ]
+}
